@@ -252,9 +252,21 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">02 / Избранные работы</p><h2>Проекты и доказательства</h2></div>
-          <p class="section-intro">Пять проектов под Application Support и Help Desk: тикеты, диагностика Windows/Linux, инциденты, API и автоматизация. В каждом доступны исходники и пошаговые материалы.</p>
+          <p class="section-intro">Шесть инженерных лабораторий под Application Support и Help Desk: тикеты, диагностика Windows/Linux, API, SQL, расследование инцидентов и автоматизация. В каждом доступны исходники и пошаговые материалы.</p>
         </div>
         <div class="projects">
+          <article class="project">
+            <div class="project-top"><span>Application Support L2 / Production Support</span><span class="tag">Engineering lab</span></div>
+            <h3>Application Support L2 Engineering Lab</h3>
+            <p>Инженерный кейс по расследованию деградации платёжного API: от request ID и JSONL-логов до SQL-проверок целостности данных и безопасной эскалации.</p>
+            <ul>
+              <li>Python CLI: фильтрация по correlation ID, HTTP 5xx, latency и агрегация по endpoint.</li>
+              <li>7 unit-тестов, обработка повреждённых строк и CI-проверки.</li>
+              <li>PostgreSQL read-only SQL: статусы платежей, дубли webhook, orphan events и audit timeline.</li>
+              <li>Runbook: impact, timeline, гипотезы, recovery и reconciliation.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab">Открыть L2-лабораторию ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/docs/recruiter-guide-application-support.md">Гид для рекрутера ↗</a></div>
+          </article>
           <article class="project">
             <div class="project-top"><span>Help Desk / Service Desk</span><span class="tag">Practice lab</span></div>
             <h3>Help Desk & Service Desk Operations Lab</h3>
