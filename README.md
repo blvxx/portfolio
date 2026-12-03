@@ -1,10 +1,16 @@
 # Артём Калинин — портфолио
 
+**Application Support · Technical Support L1/L2 · Help Desk / Service Desk · IT Support**
+
+Профессиональный опыт поддержки B2B-сервисов и пользователей, системного администрирования и диагностики приложений; 2 года 3 месяца по резюме.
+
 **[Открыть единое портфолио](https://blvxx.github.io/portfolio/)**
 
 ## Навыки
 
-**Systems & troubleshooting:** Linux · systemd · Nginx · DNS · TLS · TCP/IP · Docker · incident triage · log analysis
+**Help Desk / Service Desk:** Windows · Active Directory · PowerShell · ticket triage · user support · Jira · escalation · handover
+
+**Systems & troubleshooting:** Windows · Linux · systemd · Nginx · DNS · TLS · TCP/IP · Docker · incident triage · log analysis
 
 **API & integrations:** HTTP · REST API · Postman · OpenAPI · webhook integrations
 
@@ -20,7 +26,7 @@
 
 | Репозиторий | Что можно проверить |
 |---|---|
-| [application-support-labs](https://github.com/blvxx/application-support-labs) | Linux troubleshooting, incident investigation, SQL, runbooks, log triage и support casebooks |
+| [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk ticket casebook, Windows diagnostics, Linux troubleshooting, incident investigation, SQL, runbooks и log triage |
 | [qa-engineering-labs](https://github.com/blvxx/qa-engineering-labs) | API, checkout, FinTech, DWH/data-quality, test strategy и evidence index |
 | [E2E-Automation](https://github.com/blvxx/E2E-Automation) | Playwright, Workboard SPA, Vitest и browser regression |
 | [python-backend-projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и AI support tooling |

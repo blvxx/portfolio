@@ -1,5 +1,7 @@
 # Артём Калинин
 
+**Application Support · Technical Support L1/L2 · Help Desk / Service Desk**
+
 <p align="center">
   <a href="https://blvxx.github.io/portfolio/"><strong>Портфолио и проекты →</strong></a>
 </p>
@@ -16,7 +18,9 @@
 
 ## Навыки
 
-**Systems & troubleshooting:** Linux · systemd · journalctl · Nginx · DNS · TLS · TCP/IP · Docker · incident triage · log analysis
+**Systems & troubleshooting:** Windows · Linux · Active Directory · PowerShell · systemd · journalctl · Nginx · DNS · TLS · TCP/IP · VPN · incident triage · log analysis
+
+**Help Desk / Service Desk:** ticket triage · user support · access management · Jira · Bitrix24 · escalation · handover
 
 **API & integrations:** HTTP · REST API · Postman · OpenAPI · webhook integrations · request tracing
 
@@ -30,9 +34,10 @@
 
 | Проект | Что можно проверить |
 |---|---|
+| [Help Desk & Service Desk Operations Lab](https://github.com/blvxx/application-support-labs/tree/main/help-desk-operations-lab) | 8 тикет-кейсов, Windows diagnostics PowerShell, triage, escalation и шаблоны обращений |
 | [Linux Support Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/support-engineering-lab) | Сценарии диагностики, incident playbooks и Python log-triage CLI |
 | [Incident Investigation Lab](https://github.com/blvxx/application-support-labs/tree/main/incident-lab) | Webhook-инцидент, логи, SQL reconciliation, RCA и recovery |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для тестирования надёжности webhook-интеграций; [публичная Alpha 0.1.0a1](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a1) |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для тестирования надёжности webhook-интеграций; [публичная Alpha 0.1.0a1](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
 | [QA Engineering Evidence](https://github.com/blvxx/qa-engineering-labs) | API, browser, integration и data-quality testing |
 | [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | E2E-сценарии и документированные ручные проверки |
 | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram-интеграции, PostgreSQL, Redis и automation |
