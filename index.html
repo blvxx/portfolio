@@ -261,7 +261,7 @@
             <p>Инженерный кейс по расследованию деградации платёжного API: от request ID и JSONL-логов до SQL-проверок целостности данных и безопасной эскалации.</p>
             <ul>
               <li>Python CLI: фильтрация по correlation ID, HTTP 5xx, latency и агрегация по endpoint.</li>
-              <li>7 unit-тестов, обработка повреждённых строк и CI-проверки.</li>
+              <li>9 unit-тестов, p95 latency и HTTP 5xx rate, обработка повреждённых строк и CI-проверки.</li>
               <li>PostgreSQL read-only SQL: статусы платежей, дубли webhook, orphan events и audit timeline.</li>
               <li>Runbook: impact, timeline, гипотезы, recovery и reconciliation.</li>
             </ul>
