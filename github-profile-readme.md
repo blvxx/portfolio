@@ -11,7 +11,7 @@
 </p>
 
 <!-- PROFILE_CARD_START -->
-<!-- Personal visual card will be added here after the final image is supplied. Planned path: assets/profile-card.png -->
+<!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
 <!-- PROFILE_CARD_END -->
 
 <p align="center">
@@ -25,6 +25,15 @@
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
+
+
+
+## С чего начать
+
+- **Для Application Support / Technical Support:** [L2 Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab) — диагностика логов, request ID, метрики, SQL и RCA.
+- **Для QA:** [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) и [Playwright E2E](https://github.com/blvxx/E2E-Automation) — тест-дизайн, API, интеграции и браузерная автоматизация.
+- **Для Backend / Python:** [Python Backend Projects](https://github.com/blvxx/python-backend-projects) — API, интеграции, автоматизация и тестирование.
+- **Для Data / BI:** [SmartStock](https://github.com/blvxx/SmartStock-ERP-Analytics) — ETL, SQL-модель, качество данных и аналитика запасов.
 
 ## Основные направления
 
@@ -53,6 +62,18 @@
 
 - [Input Assistant](https://github.com/blvxx/Input-Assistant) — экспериментальный userscript для облегчённого ввода текста.
 - [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина; не смешивается с инженерным портфолио.
+
+
+## Архитектура проектов
+
+Четыре схемы помогают быстро понять устройство ключевых инженерных кейсов:
+
+| Схема | Что показывает |
+|---|---|
+| [Application Support — расследование инцидента](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg) | От первичного обращения до RCA и профилактики |
+| [QA — контроль качества](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg) | От анализа рисков до решения о выпуске |
+| [SmartStock — аналитический pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg) | От выгрузки ERP до витрин и прогноза спроса |
+| [HookStorm — тестирование вебхуков](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg) | От YAML-сценария до проверки состояния и отчёта |
 
 ## Как читать это портфолио
 
