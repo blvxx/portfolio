@@ -9,11 +9,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = ("index.html", "now.html", "journal.html", "404.html")
+HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "404.html")
 REQUIRED_IDS = {
     "index.html": {"focus", "projects", "architecture", "approach", "toolkit", "transparency", "contact"},
     "now.html": {"focus", "next"},
     "journal.html": {"log"},
+    "case-studies.html": {"hookstorm", "smartstock", "qa"},
 }
 
 
@@ -120,7 +121,7 @@ def main() -> int:
         errors.append("Missing sitemap.xml")
     else:
         sitemap_text = sitemap.read_text(encoding="utf-8")
-        for filename in ("index.html", "now.html", "journal.html"):
+        for filename in ("index.html", "now.html", "journal.html", "case-studies.html"):
             expected = "https://blvxx.github.io/portfolio/" if filename == "index.html" else f"https://blvxx.github.io/portfolio/{filename}"
             if expected not in sitemap_text:
                 errors.append(f"sitemap.xml: missing {expected}")
