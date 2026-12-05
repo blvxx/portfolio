@@ -1,11 +1,11 @@
-# Артём Калинин
+# blvxx — Independent Engineering
 
-**Application Support Engineer · Technical Support L1/L2 · QA & Backend Engineering**
+**Build · Investigate · Test · Automate**
 
-Диагностика B2B-сервисов и инцидентов, Linux/Windows troubleshooting, API и SQL, Python-автоматизация, тестирование интеграций и инженерная документация. Опыт — 2 года 3 месяца по резюме.
+Я Артём. Здесь собраны мои инженерные проекты, эксперименты и инструменты: от надёжности webhook-интеграций и автоматизации тестирования до backend-систем, аналитики данных и инженерных лабораторий. Это не каталог технологий, а открытая история того, как идеи превращаются в работающие и проверяемые системы.
 
 <p align="center">
-  <a href="https://blvxx.github.io/portfolio/"><strong>Открыть единое инженерное портфолио →</strong></a>
+  <a href="https://blvxx.github.io/portfolio/"><strong>Открыть инженерную лабораторию →</strong></a>
   ·
   <a href="https://github.com/blvxx?tab=repositories"><strong>Все репозитории</strong></a>
 </p>
@@ -34,14 +34,14 @@
 
 
 
-## С чего начать
+## Карта лаборатории
 
 - **Для Application Support / Technical Support:** [L2 Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab) — диагностика логов, request ID, метрики, SQL и RCA.
 - **Для QA:** [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) и [Playwright E2E](https://github.com/blvxx/E2E-Automation) — тест-дизайн, API, интеграции и браузерная автоматизация.
 - **Для Backend / Python:** [Python Backend Projects](https://github.com/blvxx/python-backend-projects) — API, интеграции, автоматизация и тестирование.
 - **Для Data / BI:** [SmartStock](https://github.com/blvxx/SmartStock-ERP-Analytics) — ETL, SQL-модель, качество данных и аналитика запасов.
 
-## Основные направления
+## Области исследования
 
 | Направление | Практические навыки |
 |---|---|
@@ -56,7 +56,7 @@
 | Проект | Инженерное доказательство |
 |---|---|
 | [Application Support L2 Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab) | JSONL log triage, request-ID correlation, p95 latency, HTTP 5xx rate, read-only SQL, RCA и тесты |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для проверки retries, duplicates, ordering, signatures и webhook receiver behavior; [последний опубликованный alpha (0.1.0a4); 0.1.0a5 подготовлен в main, публикация ещё не выполнена](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для проверки retries, duplicates, ordering, signatures и webhook receiver behavior; [последний опубликованный alpha](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
 | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) | API, browser, integration, FinTech и DWH/data-quality testing |
 | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression, React + TypeScript Workboard, Vitest и ручные QA evidence |
 | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
@@ -81,13 +81,13 @@
 | [SmartStock — аналитический pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg) | От выгрузки ERP до витрин и прогноза спроса |
 | [HookStorm — тестирование вебхуков](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg) | От YAML-сценария до проверки состояния и отчёта |
 
-## Как читать это портфолио
+## Инженерные принципы
 
 - В каждом проекте есть собственные инструкции, область применения и ограничения.
 - Учебные лаборатории, синтетические данные и прототипы явно обозначены и не выдаются за коммерческие внедрения.
 - Статусы CI и релизов указываются только по фактически завершённым проверкам и опубликованным версиям.
-- Начальная точка для рекрутера — [единое портфолио](https://blvxx.github.io/portfolio/), затем исходный код и тестовые доказательства в репозиториях.
+- Каждый проект должен объяснять задачу, показывать устройство решения и давать способ проверить результат.
 
-## Контакты
+## Связь и открытая разработка
 
 [Email](mailto:blvx8x@gmail.com) · [Telegram](https://t.me/blvlxx) · [GitHub](https://github.com/blvxx)
