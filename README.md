@@ -28,7 +28,7 @@
 | [python-backend-projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
 | [Data-Analytics-Projects-Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue |
 | [SmartStock-ERP-Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) | 1C-inspired ETL, inventory analytics, forecasting и Streamlit |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [последний опубликованный alpha — 0.1.0a4](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [последний опубликованный alpha — 0.1.0a4; 0.1.0a5 подготовлен в main, публикация ещё не выполнена](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
 | [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
 ## Архитектурные схемы
