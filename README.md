@@ -43,6 +43,7 @@
 - `github-profile-readme.md` — синхронизируемый исходник профильного README.
 - `docs/publish-github-profile-readme.md` — инструкция по публикации профильного README.
 - `docs/README-visual-system.md` — план единой визуальной системы README и графических материалов.
+- `docs/portfolio-roadmap.md` — приоритеты модернизации всех публичных репозиториев и следующие этапы.
 
 ## Прозрачность
 
