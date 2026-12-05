@@ -6,9 +6,8 @@ This document defines the shared visual treatment for the public repositories. I
 
 - Canonical planned filename in each repository: `assets/profile-card.webp`.
 - Keep the supplied source at 400 × 400 px. A lossless WebP export is acceptable only when decoded pixels are identical; do not crop, upscale, sharpen, recolor or add text.
-- Keep the subject, name and short role line readable at GitHub's narrow mobile width.
 - Use one consistent visual identity across repositories; do not make a different personal banner for every project.
-- Keep the card separate from project-specific product screenshots.
+- Keep the brand visual separate from project-specific product screenshots.
 - Add the image only after the final supplied asset is reviewed and committed. Do not leave a broken image URL or a placeholder image in a published README.
 
 Insertion point is marked by `PROFILE_CARD_START` / `PROFILE_CARD_END` comments in all 12 public root README files, including both profile and portfolio READMEs. The image rollout is intentionally pending the final approved asset. The eventual Markdown can be (centered and deliberately compact):
@@ -26,7 +25,7 @@ For repositories whose README is in the root, use the same relative path and fil
 Use this order where it fits the project:
 
 1. Project name and one-sentence value proposition.
-2. Personal card (shared identity) only where it does not push the product title too far down.
+2. Shared brand visual only where it does not push the product title too far down.
 3. Project status, license and CI badges.
 4. Demo / quickstart links.
 5. What the project does and does not do.
@@ -71,8 +70,8 @@ Project-specific images belong under `docs/images/` or the project's existing st
 ## 6. Rollout checklist
 
 - [x] Review the supplied original image and verify a lossless WebP export decodes to identical pixels.
-- [ ] Commit the lossless WebP binary to the profile repository and portfolio repository first.
-- [ ] Propagate the same asset and alt text to the remaining public project repositories.
+- [x] Commit the pixel-identical lossless WebP binary to the profile repository and portfolio repository.
+- [x] Propagate the same asset and alt text to all 12 public root repositories.
 - [ ] Select profile animation references and implement only elements supported by GitHub Markdown.
 - [ ] Check each README in light/dark mode and at mobile width.
 - [ ] Verify all image paths, links, badges and demo URLs.
