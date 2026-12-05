@@ -14,6 +14,12 @@
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
 <!-- PROFILE_CARD_END -->
 
+<!-- PROFILE_ACTIVITY_START -->
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&size=16&duration=3200&pause=1100&color=94A3B8&center=true&vCenter=true&width=560&lines=Investigate+%C2%B7+Test+%C2%B7+Automate;Build+reliable+systems+with+clear+evidence" alt="Investigate, test and automate" />
+</p>
+<!-- PROFILE_ACTIVITY_END -->
+
 <p align="center">
   <img src="https://img.shields.io/badge/Linux-111827?style=flat&logo=linux&logoColor=white" alt="Linux">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
