@@ -9,6 +9,8 @@
   ·
   <a href="https://blvxx.github.io/portfolio/case-studies.html"><strong>Engineering Case Studies</strong></a>
   ·
+  <a href="https://blvxx.github.io/portfolio/engineering-map.html"><strong>Engineering System Map</strong></a>
+  ·
   <a href="https://github.com/blvxx?tab=repositories"><strong>Все репозитории</strong></a>
 </p>
 
