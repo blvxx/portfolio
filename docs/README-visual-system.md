@@ -11,7 +11,7 @@ This document defines the shared visual treatment for the public repositories. I
 - Keep the card separate from project-specific product screenshots.
 - Add the image only after the final supplied asset is reviewed and committed. Do not leave a broken image URL or a placeholder image in a published README.
 
-Insertion point is marked by `PROFILE_CARD_START` / `PROFILE_CARD_END` comments in the profile and portfolio README files. The eventual Markdown can be:
+Insertion point is marked by `PROFILE_CARD_START` / `PROFILE_CARD_END` comments in all 12 public root README files, including both profile and portfolio READMEs. The image rollout is intentionally pending the final approved asset. The eventual Markdown can be:
 
 ```md
 <p align="center">
