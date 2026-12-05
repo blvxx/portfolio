@@ -26,8 +26,8 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.
 - [x] Publish Engineering Case Studies for HookStorm, SmartStock, QA Engineering Labs, Application Support L2 and Python Backend Systems, with architecture, verified capabilities, CI evidence and explicit limitations.
 - [x] Publish an Engineering System Map that connects the five domains, supporting projects, source modules, CI evidence and explicit boundaries.
-- [x] Expand portfolio CI to validate all public HTML pages, local links, anchors, metadata and sitemap entries.
-- [x] Add Now, Engineering Journal and Engineering Case Studies to `sitemap.xml`.
+- [x] Expand portfolio CI to validate all public HTML pages, local links and images, required anchors, metadata, accessible SVG structure and XML sitemap entries; run the same checks on pushes and pull requests.
+- [x] Add Now, Engineering Journal, Engineering Case Studies and Engineering System Map to `sitemap.xml`.
 - [x] Verify post-merge `main` CI and the HookStorm webhook scenario checks.
 - [ ] Create the GitHub pre-release only after the remaining release checklist and artifact state are re-verified.
 - [ ] Publish to PyPI only after Trusted Publisher configuration and the `PUBLISH_TO_PYPI` gate are verified.
