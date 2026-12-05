@@ -21,10 +21,12 @@ This roadmap prioritizes making the existing public work coherent, verifiable an
 - [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs, GitHub profile and portfolio site.
 - [x] Add a responsive architecture gallery to the portfolio site, with accessible descriptions and direct SVG links.
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
-- [ ] Complete HookStorm 0.1.0a5 release preparation only after its full CI matrix is green.
-- [ ] Reconcile the profile, portfolio page, README and release notes with the actual published HookStorm version.
+- [x] Complete HookStorm 0.1.0a5 release preparation and merge PR #122 after the release-branch CI matrix passed.
+- [x] Reconcile the profile, portfolio page and repository README with the actual release state: 0.1.0a5 is prepared in `main`; 0.1.0a4 remains the latest published GitHub release.
+- [ ] Wait for post-merge `main` CI to finish, then create the GitHub pre-release only if all required checks remain green.
+- [ ] Publish to PyPI only after Trusted Publisher configuration and the `PUBLISH_TO_PYPI` gate are verified.
 
-Current HookStorm release PR: [#122](https://github.com/blvxx/HookStorm/pull/122). A CI failure was traced to a missing changelog entry for wheel/source-distribution smoke validation; the changelog has been corrected on the PR branch and a fresh CI run is pending. Do not merge or publish while required checks are pending or failing. PyPI publication remains separately gated by repository configuration.
+HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was merged to `main` on 2026-12-05 as commit `258d46f42e86d6d83fbbae33261a410cb893c2a1`. The release-branch CI matrix passed, including Windows/Linux package smoke tests and MCP checks. Post-merge `main` CI is still running; the GitHub pre-release and PyPI publication have not been created. PyPI remains separately gated by `PUBLISH_TO_PYPI` and Trusted Publisher configuration.
 
 ## P1 — Strengthen flagship engineering evidence
 
