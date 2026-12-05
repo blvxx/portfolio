@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-05
 
-This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is not recruiter optimization: it is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
+This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
 
 ## Portfolio scope
 
