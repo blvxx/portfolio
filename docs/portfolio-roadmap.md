@@ -18,8 +18,8 @@ This roadmap prioritizes making the existing public work coherent, verifiable an
 - [x] Refresh portfolio repository navigation and add a single visual-system guide.
 - [x] Add a shared personal-card insertion point to all 12 public root README files and three additional Russian-language README variants.
 - [x] Expand the career page with SmartStock, Fluxus Lima, Data Analytics and Python Backend case studies.
-- [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs and profile navigation.
-- [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs and the profile navigation.
+- [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs, GitHub profile and portfolio site.
+- [x] Add a responsive architecture gallery to the portfolio site, with accessible descriptions and direct SVG links.
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
 - [ ] Complete HookStorm 0.1.0a5 release preparation only after its full CI matrix is green.
 - [ ] Reconcile the profile, portfolio page, README and release notes with the actual published HookStorm version.
@@ -67,9 +67,9 @@ Current HookStorm release PR: [#122](https://github.com/blvxx/HookStorm/pull/122
 
 ## Visual rollout
 
-1. Approve one personal card and one filename: `assets/profile-card.png`.
-2. Add it to the profile repository and portfolio repository first.
-3. Copy the same approved asset into the remaining public repositories.
+1. Preserve the supplied 400 × 400 px original; the lossless WebP export is `assets/profile-card.webp` and has been pixel-compared with the PNG source.
+2. Commit the same binary asset to the profile repository and portfolio repository first, then propagate it to the remaining public repositories.
+3. Replace the insertion comments with a compact centered image block only after the binary path exists.
 4. Review the references for the main profile README before selecting animation style.
 5. Prefer a subtle, self-hosted animation with a static fallback; avoid flashing, excessive counters and unverified third-party widgets.
 6. Verify all images, links and layouts in GitHub light/dark themes and narrow mobile widths.
