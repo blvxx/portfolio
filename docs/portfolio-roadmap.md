@@ -23,6 +23,9 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
 - [x] Complete HookStorm 0.1.0a5 release preparation and merge PR #122 after the release-branch CI matrix passed.
 - [x] Reconcile the profile, portfolio page and repository README with the actual release state: 0.1.0a5 is prepared in `main`; 0.1.0a4 remains the latest published GitHub release.
+- [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.
+- [x] Expand portfolio CI to validate all public HTML pages, local links, anchors, metadata and sitemap entries.
+- [x] Add Now and Engineering Journal to `sitemap.xml`.
 - [ ] Wait for post-merge `main` CI to finish, then create the GitHub pre-release only if all required checks remain green.
 - [ ] Publish to PyPI only after Trusted Publisher configuration and the `PUBLISH_TO_PYPI` gate are verified.
 
