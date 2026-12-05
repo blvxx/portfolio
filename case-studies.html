@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c131e">
-<meta name="description" content="Инженерные разборы blvxx: HookStorm, SmartStock ERP Analytics и QA Engineering Labs — архитектура, решения, проверки и ограничения.">
+<meta name="description" content="Инженерные разборы blvxx: HookStorm, SmartStock, QA Engineering Labs, Application Support L2 и Python Backend Systems — архитектура, решения, проверки и ограничения.">
 <link rel="canonical" href="https://blvxx.github.io/portfolio/case-studies.html"><title>Engineering Case Studies — blvxx</title>
 <style>
 :root{color-scheme:dark;--bg:#0c131e;--panel:#131e2b;--text:#f2f6fb;--muted:#a9b7c8;--soft:#74869b;--line:#2b3b4e;--accent:#79e0c4;--blue:#9ac7ff;--max:1040px}
@@ -20,7 +20,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
 <header class="top"><div class="wrap bar"><a class="brand" href="index.html">blvxx<span>.</span></a><nav aria-label="Навигация"><a href="index.html">Лаборатория</a><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="#hookstorm">HookStorm</a><a href="#smartstock">SmartStock</a><a href="#qa">QA Labs</a><a href="#support">Support L2</a><a href="#backend">Backend</a><a href="https://github.com/blvxx">GitHub ↗</a></nav></div></header>
 <main class="wrap">
 <p class="eyebrow">BLVXX / ENGINEERING CASE STUDIES</p><h1>Не только что создано.<br><span>Почему устроено так.</span></h1>
-<p class="lead">Три проекта показывают разные стороны инженерной работы: надёжность интеграций, воспроизводимую аналитику данных и риск-ориентированное тестирование. Каждый разбор связывает задачу, архитектуру, проверяемые решения и границы того, что действительно реализовано.</p>
+<p class="lead">Пять инженерных направлений показывают разные стороны системной работы: надёжность интеграций, воспроизводимую аналитику данных и риск-ориентированное тестирование. Каждый разбор связывает задачу, архитектуру, проверяемые решения и границы того, что действительно реализовано.</p>
 <div class="principle">Это технические разборы собственных проектов и лабораторий. Синтетические данные, локальные стенды и результаты CI не выдаются за production-внедрения или клиентские результаты.</div>
 <section class="case" id="hookstorm"><div class="case-head"><div><p class="eyebrow-small">01 / Reliability engineering · Python</p><h2>HookStorm</h2><p class="summary">Инструмент для воспроизведения отказов webhook-интеграций. Вместо проверки одного успешного HTTP-ответа проект исследует поведение получателя при повторах, дублях, перестановке событий, проблемах подтверждения и проверке подписи.</p></div><span class="status">Flagship · Alpha</span></div>
 <figure><img src="https://raw.githubusercontent.com/blvxx/HookStorm/main/docs/webhook-test-lifecycle.svg" alt="Схема жизненного цикла webhook-теста HookStorm: сценарий, отправитель, модель отказов, получатель и отчёт"><figcaption>Текущий тестовый цикл HookStorm — от YAML-сценария до отчёта.</figcaption></figure>
