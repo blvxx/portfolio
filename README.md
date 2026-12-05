@@ -1,49 +1,48 @@
-# Артём Калинин — портфолио
+# Артём Калинин — инженерное портфолио
 
-**Application Support · Technical Support L1/L2 · Help Desk / Service Desk · IT Support**
+**Application Support · Technical Support L1/L2 · QA & Backend Engineering**
 
-Профессиональный опыт поддержки B2B-сервисов и пользователей, системного администрирования и диагностики приложений; 2 года 3 месяца по резюме.
+Практика диагностики B2B-сервисов, расследования инцидентов, API/SQL, Python-автоматизации, тестирования и подготовки воспроизводимых инженерных лабораторий. Опыт — 2 года 3 месяца по резюме.
 
-**[Открыть единое портфолио](https://blvxx.github.io/portfolio/)**
+**[Открыть единое портфолио](https://blvxx.github.io/portfolio/)** · [GitHub profile](https://github.com/blvxx)
 
-## Навыки
+<!-- PROFILE_CARD_START -->
+<!-- Personal visual card will be added here after the final image is supplied. Planned path: assets/profile-card.png -->
+<!-- PROFILE_CARD_END -->
 
-**Help Desk / Service Desk:** Windows · Active Directory · PowerShell · ticket triage · user support · Jira · escalation · handover
+## Профиль навыков
 
-**Systems & troubleshooting:** Windows · Linux · systemd · Nginx · DNS · TLS · TCP/IP · Docker · incident triage · log analysis
-
-**API & integrations:** HTTP · REST API · Postman · OpenAPI · webhook integrations
-
-**QA & testing:** API testing · integration testing · regression testing · pytest · Playwright
-
-**Python & automation:** Python · FastAPI · requests · Bash · Git · GitHub Actions · CI
-
-**Data:** SQL · PostgreSQL · SQLite · Redis · Excel · Google Sheets · data validation · reconciliation
-
-Этот репозиторий содержит карьерную страницу и навигационные материалы. Исходный код инженерных проектов находится в специализированных репозиториях.
+- **Support & operations:** Windows, Linux, Active Directory, PowerShell, systemd, Nginx, DNS, TLS, TCP/IP, ticket triage, escalation, RCA, runbooks.
+- **API & integrations:** HTTP, REST API, Postman, OpenAPI, webhooks, request tracing.
+- **QA & testing:** API, integration and regression testing, pytest, Playwright, test design, CI.
+- **Python & backend:** Python, FastAPI, Bash, GitHub Actions, PostgreSQL, SQLite, Redis.
+- **Data:** SQL, pandas, DuckDB, Excel, Google Sheets, validation and reconciliation.
 
 ## Инженерные проекты
 
 | Репозиторий | Что можно проверить |
 |---|---|
-| [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk ticket casebook, Windows diagnostics, Linux troubleshooting, incident investigation, SQL, runbooks и log triage |
-| [qa-engineering-labs](https://github.com/blvxx/qa-engineering-labs) | API, checkout, FinTech, DWH/data-quality, test strategy и evidence index |
+| [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk casebook, Windows/Linux diagnostics, incident investigation, SQL, runbooks и log triage |
+| [qa-engineering-labs](https://github.com/blvxx/qa-engineering-labs) | API, checkout, FinTech, DWH/data-quality, test strategy и evidence |
 | [E2E-Automation](https://github.com/blvxx/E2E-Automation) | Playwright, Workboard SPA, Vitest и browser regression |
-| [python-backend-projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и AI support tooling |
+| [python-backend-projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
 | [Data-Analytics-Projects-Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [public Alpha 0.1.0a1](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a1) |
+| [SmartStock-ERP-Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) | 1C-inspired ETL, inventory analytics, forecasting и Streamlit |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [последний опубликованный alpha — 0.1.0a4](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
+| [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
 ## Отдельно для заказчиков
 
-[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, digital-услуг и демонстрационных прототипов. Она отделена от карьерных материалов.
+[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, доработок и digital-услуг. Она отделена от карьерных материалов.
 
 ## Содержимое репозитория
 
 - `index.html` — карьерная страница GitHub Pages.
-- `engineering/index.html` — совместимый старый маршрут, перенаправляющий на корень.
+- `engineering/index.html` — совместимый старый маршрут.
 - `404.html`, `robots.txt`, `sitemap.xml` — страницы и настройки сайта.
-- `github-profile-readme.md` — исходная копия профильного README.
-- `docs/publish-github-profile-readme.md` — инструкция по обновлению профиля.
+- `github-profile-readme.md` — синхронизируемый исходник профильного README.
+- `docs/publish-github-profile-readme.md` — инструкция по публикации профильного README.
+- `docs/README-visual-system.md` — план единой визуальной системы README и графических материалов.
 
 ## Прозрачность
 
