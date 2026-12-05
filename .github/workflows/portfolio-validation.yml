@@ -13,9 +13,12 @@ on:
       - ".github/workflows/portfolio-validation.yml"
   pull_request:
     paths:
-      - "*.html"
+      - "**/*.html"
       - "scripts/validate_portfolio.py"
       - "sitemap.xml"
+      - "docs/**/*.svg"
+      - "docs/portfolio-roadmap.md"
+      - "README.md"
       - ".github/workflows/portfolio-validation.yml"
   workflow_dispatch:
 
