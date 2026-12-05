@@ -14,7 +14,7 @@ REQUIRED_IDS = {
     "index.html": {"focus", "projects", "architecture", "approach", "toolkit", "transparency", "contact"},
     "now.html": {"focus", "next"},
     "journal.html": {"log"},
-    "case-studies.html": {"hookstorm", "smartstock", "qa"},
+    "case-studies.html": {"hookstorm", "smartstock", "qa", "support", "backend"},
 }
 
 
