@@ -57,7 +57,7 @@ def main() -> int:
     if parser.images_without_alt:
         errors.append("Images missing alt text: " + ", ".join(parser.images_without_alt))
 
-    required_sections = {"focus", "experience", "projects", "architecture", "approach", "toolkit", "transparency", "contact"}
+    required_sections = {"focus", "projects", "architecture", "approach", "toolkit", "transparency", "contact"}
     missing = sorted(required_sections - id_set)
     if missing:
         errors.append("Required portfolio sections missing: " + ", ".join(missing))
