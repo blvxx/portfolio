@@ -7,7 +7,7 @@ This roadmap prioritizes making the existing public work coherent, verifiable an
 ## Portfolio scope
 
 - **12 public repositories** are included in the public-facing portfolio.
-- **3 private repositories** are intentionally excluded from public README rollout and employer-facing navigation.
+- **4 private repositories** are intentionally excluded from public README rollout and employer-facing navigation.
 - The canonical career entry point is [blvxx.github.io/portfolio](https://blvxx.github.io/portfolio/).
 - The canonical GitHub profile README is [blvxx/blvxx](https://github.com/blvxx/blvxx); its maintained source copy is `github-profile-readme.md` in this repository.
 - Product documentation stays in each product repository. The career page links to evidence rather than copying all technical detail.
