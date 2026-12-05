@@ -31,7 +31,13 @@
 | [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk casebook, Windows/Linux diagnostics, incident investigation, SQL, runbooks и log triage |
 | [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
-## Инженерные разборы\n\n- [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)\n- [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)\n- [QA Engineering Labs — риск-ориентированное тестирование](https://blvxx.github.io/portfolio/case-studies.html#qa)\n\n## Архитектурные схемы
+## Инженерные разборы
+
+- [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)
+- [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)
+- [QA Engineering Labs — риск-ориентированное тестирование](https://blvxx.github.io/portfolio/case-studies.html#qa)
+
+## Архитектурные схемы
 
 - [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
 - [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
@@ -44,7 +50,9 @@
 
 ## Содержимое репозитория
 
-- `index.html` — главная страница Independent Engineering.\n- `now.html` — текущий фокус, подтверждённый прогресс и следующие шаги.\n- `journal.html` — хронология изменений и проверок со ссылками на коммиты и CI.
+- `index.html` — главная страница Independent Engineering.
+- `now.html` — текущий фокус, подтверждённый прогресс и следующие шаги.
+- `journal.html` — хронология изменений и проверок со ссылками на коммиты и CI.
 - `engineering/index.html` — совместимый старый маршрут.
 - `404.html`, `robots.txt`, `sitemap.xml` — страницы и настройки сайта.
 - `github-profile-readme.md` — синхронизируемый исходник профильного README.
