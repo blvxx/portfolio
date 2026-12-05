@@ -4,18 +4,18 @@ This document defines the shared visual treatment for the public repositories. I
 
 ## 1. Shared personal card
 
-- Canonical planned filename in each repository: `assets/profile-card.png`.
-- Recommended source canvas: 1600 × 500 px (wide banner), export as optimized PNG or WebP.
+- Canonical planned filename in each repository: `assets/profile-card.webp`.
+- Keep the supplied source at 400 × 400 px. A lossless WebP export is acceptable only when decoded pixels are identical; do not crop, upscale, sharpen, recolor or add text.
 - Keep the subject, name and short role line readable at GitHub's narrow mobile width.
 - Use one consistent visual identity across repositories; do not make a different personal banner for every project.
 - Keep the card separate from project-specific product screenshots.
 - Add the image only after the final supplied asset is reviewed and committed. Do not leave a broken image URL or a placeholder image in a published README.
 
-Insertion point is marked by `PROFILE_CARD_START` / `PROFILE_CARD_END` comments in all 12 public root README files, including both profile and portfolio READMEs. The image rollout is intentionally pending the final approved asset. The eventual Markdown can be:
+Insertion point is marked by `PROFILE_CARD_START` / `PROFILE_CARD_END` comments in all 12 public root README files, including both profile and portfolio READMEs. The image rollout is intentionally pending the final approved asset. The eventual Markdown can be (centered and deliberately compact):
 
 ```md
 <p align="center">
-  <img src="assets/profile-card.png" alt="Artem Kalinin — Application Support, QA and Backend Engineering" width="100%">
+  <img src="assets/profile-card.webp" alt="Artem Kalinin — Application Support, QA and Backend Engineering" width="300">
 </p>
 ```
 
@@ -76,3 +76,15 @@ Project-specific images belong under `docs/images/` or the project's existing st
 - [ ] Select profile animation references and implement only elements supported by GitHub Markdown.
 - [ ] Check each README in light/dark mode and at mobile width.
 - [ ] Verify all image paths, links, badges and demo URLs.
+
+
+## Current diagram additions
+
+The following repository-specific SVG diagrams are now maintained alongside their README explanations:
+
+- `application-support-labs/docs/incident-investigation-flow.svg` — intake, diagnosis, correlation, recovery and RCA.
+- `qa-engineering-labs/docs/qa-quality-gates.svg` — risk-led QA and release decision flow.
+- `SmartStock-ERP-Analytics/docs/analytics-pipeline.svg` — source export through validation, ETL, SQL marts and dashboard.
+- `HookStorm/docs/webhook-test-lifecycle.svg` — scenario setup, deterministic faults, receiver assertions and reports.
+
+These diagrams are static, self-hosted SVGs with accessible titles and descriptions; they do not depend on third-party rendering services.
