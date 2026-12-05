@@ -2,22 +2,22 @@
 
 Last reviewed: 2026-12-05
 
-This roadmap prioritizes making the existing public work coherent, verifiable and easy to navigate before starting another large project.
+This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is not recruiter optimization: it is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
 
 ## Portfolio scope
 
 - **12 public repositories** are included in the public-facing portfolio.
 - **4 private repositories** are intentionally excluded from public README rollout and employer-facing navigation.
-- The canonical career entry point is [blvxx.github.io/portfolio](https://blvxx.github.io/portfolio/).
+- The canonical public entry point is [blvxx.github.io/portfolio](https://blvxx.github.io/portfolio/).
 - The canonical GitHub profile README is [blvxx/blvxx](https://github.com/blvxx/blvxx); its maintained source copy is `github-profile-readme.md` in this repository.
-- Product documentation stays in each product repository. The career page links to evidence rather than copying all technical detail.
+- Product documentation stays in each product repository. The main page connects the projects into one story without duplicating technical documentation.
 
 ## P0 — Finish the public entry points and release integrity
 
 - [x] Refresh the GitHub profile README and synchronize its maintained copy.
 - [x] Refresh portfolio repository navigation and add a single visual-system guide.
 - [x] Add a shared personal-card insertion point to all 12 public root README files and three additional Russian-language README variants.
-- [x] Expand the career page with SmartStock, Fluxus Lima, Data Analytics and Python Backend case studies.
+- [x] Expand the main engineering page with SmartStock, Fluxus Lima, Data Analytics and Python Backend case studies.
 - [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs, GitHub profile and portfolio site.
 - [x] Add a responsive architecture gallery to the portfolio site, with accessible descriptions and direct SVG links.
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
@@ -65,7 +65,7 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 ## P3 — Keep lower-priority work deliberately scoped
 
 - **Fluxus Lima:** development remains paused while the higher-priority portfolio and HookStorm work is completed. Preserve the existing stacked PR history; do not merge stacked changes out of order. Resume only after a focused review of the PR chain, current CI and product priorities.
-- **Web Development & SMM Services:** keep the client-facing showcase separate from the engineering career portfolio. Clearly label concept work and demo-only interactions.
+- **Web Development & SMM Services:** keep the client-facing showcase separate from the engineering engineering identity. Clearly label concept work and demo-only interactions.
 
 ## Visual rollout
 
@@ -82,8 +82,10 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 
 ## Definition of done
 
-- A recruiter can understand the profile and reach the strongest evidence in under two minutes.
-- Every featured project has a clear purpose, honest status, reproducible start instructions and meaningful validation evidence.
+- The public presence feels like one recognizable engineering identity, not a collection of job-targeted pages.
+- The strongest projects have a clear purpose, distinctive point of view, honest status, reproducible start instructions and meaningful validation evidence.
+- The main page communicates what is being built now, what has been learned and where the work is heading.
+- Architecture, source code, tests, release history and limitations reinforce one another.
 - All public README links, image paths, badges and demo URLs are verified.
 - Release claims match actual tags and completed CI.
 - Private repositories remain private and are not linked accidentally.
