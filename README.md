@@ -1,16 +1,16 @@
-# Артём Калинин — инженерное портфолио
+# blvxx — Independent Engineering
 
-**Application Support · Technical Support L1/L2 · QA & Backend Engineering**
+**Build · Investigate · Test · Automate**
 
-Практика диагностики B2B-сервисов, расследования инцидентов, API/SQL, Python-автоматизации, тестирования и подготовки воспроизводимых инженерных лабораторий. Опыт — 2 года 3 месяца по резюме.
+Личная инженерная лаборатория Артёма Калинина. Здесь развиваются собственные инструменты, исследуются надёжность интеграций, качество программных систем, автоматизация, backend и аналитика данных. Главный принцип — превращать идеи в понятные, воспроизводимые и проверяемые решения.
 
-**[Открыть единое портфолио](https://blvxx.github.io/portfolio/)** · [GitHub profile](https://github.com/blvxx)
+**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · [GitHub profile](https://github.com/blvxx)
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
 <!-- PROFILE_CARD_END -->
 
-## Профиль навыков
+## Инженерный инструментарий
 
 - **Support & operations:** Windows, Linux, Active Directory, PowerShell, systemd, Nginx, DNS, TLS, TCP/IP, ticket triage, escalation, RCA, runbooks.
 - **API & integrations:** HTTP, REST API, Postman, OpenAPI, webhooks, request tracing.
@@ -18,7 +18,7 @@
 - **Python & backend:** Python, FastAPI, Bash, GitHub Actions, PostgreSQL, SQLite, Redis.
 - **Data:** SQL, pandas, DuckDB, Excel, Google Sheets, validation and reconciliation.
 
-## Инженерные проекты
+## Проекты и исследовательские направления
 
 | Репозиторий | Что можно проверить |
 |---|---|
@@ -38,9 +38,9 @@
 - [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
 - [HookStorm — webhook test lifecycle](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg)
 
-## Отдельно для заказчиков
+## Другое направление
 
-[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, доработок и digital-услуг. Она отделена от карьерных материалов.
+[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, доработок и digital-услуг. Она отделена от инженерных материалов.
 
 ## Содержимое репозитория
 
