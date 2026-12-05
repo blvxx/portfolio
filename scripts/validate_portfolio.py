@@ -92,7 +92,9 @@ def main() -> int:
             if parsed.scheme or parsed.netloc or href.startswith("//"):
                 continue
             target_path = unquote(parsed.path)
-            if target_path in ("", "/"):
+            if target_path == "":
+                target = filename
+            elif target_path == "/":
                 target = "index.html"
             else:
                 target = target_path.lstrip("/")
