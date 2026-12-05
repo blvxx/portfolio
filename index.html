@@ -227,54 +227,7 @@
           <p class="section-intro">Это карта интересов: надёжность, качество, автоматизация, данные и инструменты для разработчиков. У каждого проекта — собственная задача, архитектура и проверяемые результаты.</p>
         </div>
         <div class="projects">
-          <article class="project">
-            <div class="project-top"><span>Application Support L2 / Production Support</span><span class="tag">Engineering lab</span></div>
-            <h3>Application Support L2 Engineering Lab</h3>
-            <p>Инженерный кейс по расследованию деградации платёжного API: от request ID и JSONL-логов до SQL-проверок целостности данных и безопасной эскалации.</p>
-            <ul>
-              <li>Python CLI: фильтрация по correlation ID, HTTP 5xx, latency и агрегация по endpoint.</li>
-              <li>9 unit-тестов, p95 latency и HTTP 5xx rate, обработка повреждённых строк и CI-проверки.</li>
-              <li>PostgreSQL read-only SQL: статусы платежей, дубли webhook, orphan events и audit timeline.</li>
-              <li>Runbook: impact, timeline, гипотезы, recovery и reconciliation.</li>
-            </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab">Открыть L2-лабораторию ↗</a></div>
-          </article>
-          <article class="project">
-            <div class="project-top"><span>Help Desk / Service Desk</span><span class="tag">Practice lab</span></div>
-            <h3>Help Desk & Service Desk Operations Lab</h3>
-            <p>Практическая лаборатория для L1/L2 IT Support: от первичного обращения до эскалации и подтверждения восстановления.</p>
-            <ul>
-              <li>8 кейсов: учётные записи, доступы, VPN, DNS, приложения, принтеры, почта и рабочие станции.</li>
-              <li>Шаблоны тикетов, внутренние заметки, ответы пользователям и handover.</li>
-              <li>PowerShell-скрипт локальной диагностики Windows без изменения настроек.</li>
-            </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/help-desk-operations-lab">Открыть лабораторию ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/help-desk-operations-lab/cases.md">8 практических кейсов ↗</a></div>
-          </article>
-          <article class="project">
-            <div class="project-top"><span>Support engineering / Linux</span><span class="tag">Practice lab</span></div>
-            <h3>Linux Support Engineering Lab</h3>
-            <p>Практическая лаборатория диагностики для Technical Support и Application Support L2. Включает десять сценариев с отказами сервисов и инфраструктурных зависимостей.</p>
-            <ul>
-              <li>systemd, Nginx 502/504, DNS, TLS, OOM и дисковое пространство.</li>
-              <li>PostgreSQL connection pool, permissions и port conflicts.</li>
-              <li>Python log-triage CLI с уровнем важности и ссылкой на строку-источник.</li>
-            </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/support-engineering-lab">Визуальный разбор ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/support-engineering-lab/README.md">Описание и запуск ↗</a></div>
-          </article>
-
-          <article class="project">
-            <div class="project-top"><span>Incident management / SQL</span><span class="tag">Simulated case</span></div>
-            <h3>Incident Investigation — Payment Webhook</h3>
-            <p>Смоделированный инцидент: платежи подтверждены провайдером, но часть заказов остаётся в pending_payment. Кейс проведён от первичного обращения до восстановления.</p>
-            <ul>
-              <li>Логи, HTTP-примеры, временная шкала и поиск причины.</li>
-              <li>SQL-сверка платежей и заказов, выявление повторных событий.</li>
-              <li>RCA, recovery runbook и reconciliation-инструкции.</li>
-            </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/incident-lab">Открыть кейс ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/incident-lab/README.md">Материалы и инструменты ↗</a></div>
-          </article>
-
-          <article class="project">
+<article class="project">
             <div class="project-top"><span>Python / Open Source</span><span class="tag">0.1.0a5 prepared · 0.1.0a4 published</span></div>
             <h3>HookStorm — Webhook Reliability CLI</h3>
             <p>Самостоятельный open-source CLI для проверки надёжности webhook-приёмников: повторы, дубликаты, порядок событий, подписи, таймауты и неоднозначные подтверждения.</p>
@@ -286,7 +239,19 @@
             <div class="project-foot"><a href="https://github.com/blvxx/HookStorm/releases">Публичный релиз ↗</a><a href="https://github.com/blvxx/HookStorm">Исходный код ↗</a></div>
           </article>
 
-          <article class="project">
+<article class="project">
+            <div class="project-top"><span>Python / Backend</span><span class="tag">Project collection</span></div>
+            <h3>Python Backend Projects</h3>
+            <p>Коллекция backend-проектов и интеграций с акцентом на API, автоматизацию и работу с данными.</p>
+            <ul>
+              <li>FastAPI и Telegram integrations.</li>
+              <li>PostgreSQL, Redis и автоматизированные проверки.</li>
+              <li>Исходники и отдельные инструкции по запуску.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/python-backend-projects">Исходный код ↗</a></div>
+          </article>
+
+<article class="project">
             <div class="project-top"><span>QA / API automation</span><span class="tag">Automated tests</span></div>
             <h3>API и Browser QA</h3>
             <p>Набор независимых QA-кейсов, показывающих тест-дизайн, проверку контрактов и автоматизацию пользовательских сценариев.</p>
@@ -297,7 +262,8 @@
             </ul>
             <div class="project-foot"><a href="https://github.com/blvxx/qa-engineering-labs/tree/main/qa-cases/api-contract-negative">Booking API case ↗</a><a href="https://github.com/blvxx/E2E-Automation">Playwright lab ↗</a></div>
           </article>
-          <article class="project">
+
+<article class="project">
             <div class="project-top"><span>ERP / Data Engineering</span><span class="tag">End-to-end case</span></div>
             <h3>SmartStock — 1C ERP Analytics</h3>
             <p>Воспроизводимый аналитический контур от синтетической выгрузки 1С до витрин, прогнозирования спроса и Streamlit dashboard.</p>
@@ -309,19 +275,7 @@
             <div class="project-foot"><a href="https://github.com/blvxx/SmartStock-ERP-Analytics">Исходный код ↗</a></div>
           </article>
 
-          <article class="project">
-            <div class="project-top"><span>E-commerce / Data Quality</span><span class="tag">Local-first product</span></div>
-            <h3>Fluxus Lima — Catalog Quality</h3>
-            <p>Локальный инструмент контроля CSV/XLSX-каталогов: проверка качества, сравнение выгрузок и предварительная проверка шаблонов маркетплейсов.</p>
-            <ul>
-              <li>CLI и локальный двуязычный интерфейс; JSON, Markdown и offline HTML reports.</li>
-              <li>Preview-first corrections с защитой исходного файла.</li>
-              <li>Ограниченная обработка файлов и privacy-aware reports.</li>
-            </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/Fluxus-Lima-Excel.CSV">Исходный код ↗</a></div>
-          </article>
-
-          <article class="project">
+<article class="project">
             <div class="project-top"><span>Python / SQL / BI</span><span class="tag">Analytics portfolio</span></div>
             <h3>Data Analytics & Dashboards</h3>
             <p>Пять воспроизводимых аналитических кейсов на открытых и синтетических данных с прозрачной методологией.</p>
@@ -333,16 +287,65 @@
             <div class="project-foot"><a href="https://blvxx.github.io/Data-Analytics-Projects-Dashboards/">Открыть дашборды ↗</a><a href="https://github.com/blvxx/Data-Analytics-Projects-Dashboards">Исходный код ↗</a></div>
           </article>
 
-          <article class="project">
-            <div class="project-top"><span>Python / Backend</span><span class="tag">Project collection</span></div>
-            <h3>Python Backend Projects</h3>
-            <p>Коллекция backend-проектов и интеграций с акцентом на API, автоматизацию и работу с данными.</p>
+<article class="project">
+            <div class="project-top"><span>E-commerce / Data Quality</span><span class="tag">Local-first product</span></div>
+            <h3>Fluxus Lima — Catalog Quality</h3>
+            <p>Локальный инструмент контроля CSV/XLSX-каталогов: проверка качества, сравнение выгрузок и предварительная проверка шаблонов маркетплейсов.</p>
             <ul>
-              <li>FastAPI и Telegram integrations.</li>
-              <li>PostgreSQL, Redis и автоматизированные проверки.</li>
-              <li>Исходники и отдельные инструкции по запуску.</li>
+              <li>CLI и локальный двуязычный интерфейс; JSON, Markdown и offline HTML reports.</li>
+              <li>Preview-first corrections с защитой исходного файла.</li>
+              <li>Ограниченная обработка файлов и privacy-aware reports.</li>
             </ul>
-            <div class="project-foot"><a href="https://github.com/blvxx/python-backend-projects">Исходный код ↗</a></div>
+            <div class="project-foot"><a href="https://github.com/blvxx/Fluxus-Lima-Excel.CSV">Исходный код ↗</a></div>
+          </article>
+
+<article class="project">
+            <div class="project-top"><span>Application Support L2 / Production Support</span><span class="tag">Engineering lab</span></div>
+            <h3>Application Support L2 Engineering Lab</h3>
+            <p>Инженерный кейс по расследованию деградации платёжного API: от request ID и JSONL-логов до SQL-проверок целостности данных и безопасной эскалации.</p>
+            <ul>
+              <li>Python CLI: фильтрация по correlation ID, HTTP 5xx, latency и агрегация по endpoint.</li>
+              <li>9 unit-тестов, p95 latency и HTTP 5xx rate, обработка повреждённых строк и CI-проверки.</li>
+              <li>PostgreSQL read-only SQL: статусы платежей, дубли webhook, orphan events и audit timeline.</li>
+              <li>Runbook: impact, timeline, гипотезы, recovery и reconciliation.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab">Открыть L2-лабораторию ↗</a></div>
+          </article>
+
+<article class="project">
+            <div class="project-top"><span>Incident management / SQL</span><span class="tag">Simulated case</span></div>
+            <h3>Incident Investigation — Payment Webhook</h3>
+            <p>Смоделированный инцидент: платежи подтверждены провайдером, но часть заказов остаётся в pending_payment. Кейс проведён от первичного обращения до восстановления.</p>
+            <ul>
+              <li>Логи, HTTP-примеры, временная шкала и поиск причины.</li>
+              <li>SQL-сверка платежей и заказов, выявление повторных событий.</li>
+              <li>RCA, recovery runbook и reconciliation-инструкции.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/incident-lab">Открыть кейс ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/incident-lab/README.md">Материалы и инструменты ↗</a></div>
+          </article>
+
+<article class="project">
+            <div class="project-top"><span>Support engineering / Linux</span><span class="tag">Practice lab</span></div>
+            <h3>Linux Support Engineering Lab</h3>
+            <p>Практическая лаборатория диагностики для Technical Support и Application Support L2. Включает десять сценариев с отказами сервисов и инфраструктурных зависимостей.</p>
+            <ul>
+              <li>systemd, Nginx 502/504, DNS, TLS, OOM и дисковое пространство.</li>
+              <li>PostgreSQL connection pool, permissions и port conflicts.</li>
+              <li>Python log-triage CLI с уровнем важности и ссылкой на строку-источник.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/support-engineering-lab">Визуальный разбор ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/support-engineering-lab/README.md">Описание и запуск ↗</a></div>
+          </article>
+
+<article class="project">
+            <div class="project-top"><span>Help Desk / Service Desk</span><span class="tag">Practice lab</span></div>
+            <h3>Help Desk & Service Desk Operations Lab</h3>
+            <p>Практическая лаборатория для L1/L2 IT Support: от первичного обращения до эскалации и подтверждения восстановления.</p>
+            <ul>
+              <li>8 кейсов: учётные записи, доступы, VPN, DNS, приложения, принтеры, почта и рабочие станции.</li>
+              <li>Шаблоны тикетов, внутренние заметки, ответы пользователям и handover.</li>
+              <li>PowerShell-скрипт локальной диагностики Windows без изменения настроек.</li>
+            </ul>
+            <div class="project-foot"><a href="https://github.com/blvxx/application-support-labs/tree/main/help-desk-operations-lab">Открыть лабораторию ↗</a><a href="https://github.com/blvxx/application-support-labs/blob/main/help-desk-operations-lab/cases.md">8 практических кейсов ↗</a></div>
           </article>
         </div>
       </div>
