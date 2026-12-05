@@ -23,10 +23,12 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
 - [x] Complete HookStorm 0.1.0a5 release preparation and merge PR #122 after the release-branch CI matrix passed.
 - [x] Reconcile the profile, portfolio page and repository README with the actual release state: 0.1.0a5 is prepared in `main`; 0.1.0a4 remains the latest published GitHub release.
-- [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.\n- [x] Publish Engineering Case Studies for HookStorm, SmartStock and QA Engineering Labs, with architecture, verified capabilities, CI evidence and explicit limitations.
+- [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.
+- [x] Publish Engineering Case Studies for HookStorm, SmartStock and QA Engineering Labs, with architecture, verified capabilities, CI evidence and explicit limitations.
 - [x] Expand portfolio CI to validate all public HTML pages, local links, anchors, metadata and sitemap entries.
 - [x] Add Now, Engineering Journal and Engineering Case Studies to `sitemap.xml`.
-- [x] Verify post-merge `main` CI and the HookStorm webhook scenario checks.\n- [ ] Create the GitHub pre-release only after the remaining release checklist and artifact state are re-verified.
+- [x] Verify post-merge `main` CI and the HookStorm webhook scenario checks.
+- [ ] Create the GitHub pre-release only after the remaining release checklist and artifact state are re-verified.
 - [ ] Publish to PyPI only after Trusted Publisher configuration and the `PUBLISH_TO_PYPI` gate are verified.
 
 HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was merged to `main` on 2026-12-05 as commit `258d46f42e86d6d83fbbae33261a410cb893c2a1`. The release-branch CI matrix passed, including Windows/Linux package smoke tests and MCP checks. Post-merge `main` CI and webhook scenario checks passed (runs [47507996663](https://github.com/blvxx/HookStorm/actions/runs/47507996663), [47507992554](https://github.com/blvxx/HookStorm/actions/runs/47507992554) and [47507924932](https://github.com/blvxx/HookStorm/actions/runs/47507924932)); the GitHub pre-release and PyPI publication have not been created. PyPI remains separately gated by `PUBLISH_TO_PYPI` and Trusted Publisher configuration.
