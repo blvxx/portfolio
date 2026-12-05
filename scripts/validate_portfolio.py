@@ -94,11 +94,11 @@ def main() -> int:
             target_path = unquote(parsed.path)
             if target_path == "":
                 target = filename
-            elif target_path == "/":
-                target = "index.html"
             else:
                 target = target_path.lstrip("/")
-                if target.startswith("portfolio/"):
+                if target == "portfolio" or target == "portfolio/":
+                    target = "index.html"
+                elif target.startswith("portfolio/"):
                     target = target[len("portfolio/"):]
             target_file = ROOT / target
             if target.endswith("/"):
