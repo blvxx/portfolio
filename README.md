@@ -4,7 +4,7 @@
 
 Личная инженерная лаборатория Артёма Калинина. Здесь развиваются собственные инструменты, исследуются надёжность интеграций, качество программных систем, автоматизация, backend и аналитика данных. Главный принцип — превращать идеи в понятные, воспроизводимые и проверяемые решения.
 
-**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · [GitHub profile](https://github.com/blvxx)
+**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · [GitHub profile](https://github.com/blvxx)
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
@@ -44,13 +44,13 @@
 
 ## Содержимое репозитория
 
-- `index.html` — карьерная страница GitHub Pages.
+- `index.html` — главная страница Independent Engineering.\n- `now.html` — текущий фокус, подтверждённый прогресс и следующие шаги.\n- `journal.html` — хронология изменений и проверок со ссылками на коммиты и CI.
 - `engineering/index.html` — совместимый старый маршрут.
 - `404.html`, `robots.txt`, `sitemap.xml` — страницы и настройки сайта.
 - `github-profile-readme.md` — синхронизируемый исходник профильного README.
 - `docs/publish-github-profile-readme.md` — инструкция по публикации профильного README.
 - `docs/README-visual-system.md` — план единой визуальной системы README и графических материалов.
-- `docs/portfolio-roadmap.md` — приоритеты модернизации всех публичных репозиториев и следующие этапы.
+- `docs/portfolio-roadmap.md` — приоритеты развития инженерной лаборатории и следующие этапы.
 
 
 
