@@ -55,7 +55,7 @@ For each repository that adopts the shared card:
 
 ```text
 assets/
-└── profile-card.png
+└── profile-card.webp
 ```
 
 Project-specific images belong under `docs/images/` or the project's existing static asset directory. Never overwrite an existing project screenshot with the personal card.
@@ -70,8 +70,8 @@ Project-specific images belong under `docs/images/` or the project's existing st
 
 ## 6. Rollout checklist
 
-- [ ] Review the final generated personal card.
-- [ ] Add it to the profile repository and portfolio repository first.
+- [x] Review the supplied original image and verify a lossless WebP export decodes to identical pixels.
+- [ ] Commit the lossless WebP binary to the profile repository and portfolio repository first.
 - [ ] Propagate the same asset and alt text to the remaining public project repositories.
 - [ ] Select profile animation references and implement only elements supported by GitHub Markdown.
 - [ ] Check each README in light/dark mode and at mobile width.
