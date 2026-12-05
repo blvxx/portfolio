@@ -31,6 +31,13 @@
 | [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [последний опубликованный alpha — 0.1.0a4](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
 | [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
+## Архитектурные схемы
+
+- [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
+- [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
+- [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
+- [HookStorm — webhook test lifecycle](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg)
+
 ## Отдельно для заказчиков
 
 [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, доработок и digital-услуг. Она отделена от карьерных материалов.
