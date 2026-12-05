@@ -56,7 +56,7 @@
 | Проект | Инженерное доказательство |
 |---|---|
 | [Application Support L2 Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab) | JSONL log triage, request-ID correlation, p95 latency, HTTP 5xx rate, read-only SQL, RCA и тесты |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для проверки retries, duplicates, ordering, signatures и webhook receiver behavior; [последний опубликованный alpha](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для проверки retries, duplicates, ordering, signatures и webhook receiver behavior; [последний опубликованный alpha (0.1.0a4); 0.1.0a5 подготовлен в main, публикация ещё не выполнена](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
 | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) | API, browser, integration, FinTech и DWH/data-quality testing |
 | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression, React + TypeScript Workboard, Vitest и ручные QA evidence |
 | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
