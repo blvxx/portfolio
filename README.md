@@ -36,6 +36,8 @@
 - [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)
 - [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)
 - [QA Engineering Labs — риск-ориентированное тестирование](https://blvxx.github.io/portfolio/case-studies.html#qa)
+- [Application Support L2 — incident investigation](https://blvxx.github.io/portfolio/case-studies.html#support)
+- [Python Backend Systems — Telegram outbox и AI triage](https://blvxx.github.io/portfolio/case-studies.html#backend)
 
 ## Архитектурные схемы
 
