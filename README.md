@@ -31,7 +31,11 @@
 | [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk casebook, Windows/Linux diagnostics, incident investigation, SQL, runbooks и log triage |
 | [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
-## Карта инженерной системы\n\n- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — общий цикл, пять направлений и индекс исходников, CI и ограничений.\n\n## Инженерные разборы
+## Карта инженерной системы
+
+- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — общий цикл, пять направлений и индекс исходников, CI и ограничений.
+
+## Инженерные разборы
 
 - [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)
 - [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)
