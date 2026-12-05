@@ -173,7 +173,7 @@ def main() -> int:
         try:
             sitemap_root = ET.parse(sitemap).getroot()
             sitemap_urls = {
-                node.text.strip()
+                child.text.strip()
                 for node in sitemap_root
                 if node.tag.rsplit("}", 1)[-1] == "url"
                 for child in node
