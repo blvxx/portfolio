@@ -24,7 +24,7 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - [x] Complete HookStorm 0.1.0a5 release preparation and merge PR #122 after the release-branch CI matrix passed.
 - [x] Reconcile the profile, portfolio page and repository README with the actual release state: 0.1.0a5 is prepared in `main`; 0.1.0a4 remains the latest published GitHub release.
 - [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.
-- [x] Publish Engineering Case Studies for HookStorm, SmartStock and QA Engineering Labs, with architecture, verified capabilities, CI evidence and explicit limitations.
+- [x] Publish Engineering Case Studies for HookStorm, SmartStock, QA Engineering Labs, Application Support L2 and Python Backend Systems, with architecture, verified capabilities, CI evidence and explicit limitations.
 - [x] Expand portfolio CI to validate all public HTML pages, local links, anchors, metadata and sitemap entries.
 - [x] Add Now, Engineering Journal and Engineering Case Studies to `sitemap.xml`.
 - [x] Verify post-merge `main` CI and the HookStorm webhook scenario checks.
@@ -34,6 +34,9 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was merged to `main` on 2026-12-05 as commit `258d46f42e86d6d83fbbae33261a410cb893c2a1`. The release-branch CI matrix passed, including Windows/Linux package smoke tests and MCP checks. Post-merge `main` CI and webhook scenario checks passed (runs [47507996663](https://github.com/blvxx/HookStorm/actions/runs/47507996663), [47507992554](https://github.com/blvxx/HookStorm/actions/runs/47507992554) and [47507924932](https://github.com/blvxx/HookStorm/actions/runs/47507924932)); the GitHub pre-release and PyPI publication have not been created. PyPI remains separately gated by `PUBLISH_TO_PYPI` and Trusted Publisher configuration.
 
 ## P1 — Strengthen flagship engineering evidence
+
+- [x] Add a focused Application Support L2 case study with local-only log triage, nine unit tests, read-only SQL investigation and synthetic incident boundaries.
+- [x] Add a Python Backend Systems case study covering Telegram consent/idempotency/outbox architecture and the separate human-reviewed AI support triage prototype.
 
 ### Application Support Labs
 
