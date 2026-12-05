@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c131e">
+  <meta name="description" content="Now — текущая работа blvxx: проекты, эксперименты, подтверждённый прогресс и следующие инженерные шаги.">
+  <link rel="canonical" href="https://blvxx.github.io/portfolio/now.html">
+  <title>Now — blvxx / Independent Engineering</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c131e;--panel:#131e2b;--panel2:#182637;--text:#f2f6fb;--muted:#a9b7c8;--soft:#74869b;--line:#2b3b4e;--accent:#79e0c4;--blue:#9ac7ff;--max:980px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -5%,rgba(56,116,141,.22),transparent 34rem),var(--bg);color:var(--text);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{border-bottom:1px solid var(--line);background:rgba(12,19,30,.86);position:sticky;top:0;backdrop-filter:blur(14px);z-index:5}
+    .bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand span,.eyebrow,.num{color:var(--accent)}nav{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+    main{padding:76px 0 90px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.17em;text-transform:uppercase;margin:0 0 15px}
+    h1{font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.07em;margin:0 0 22px;max-width:800px}h1 span{color:var(--accent)}
+    .lead{max-width:720px;color:#c4d1de;font-size:18px;margin:0}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.pill{border:1px solid #34485d;border-radius:999px;padding:5px 11px;color:#cbd8e4;font-size:11px}
+    section{padding:52px 0;border-top:1px solid rgba(55,73,94,.65)}.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.kicker{color:var(--accent);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850;margin:0 0 8px}h2{font-size:clamp(27px,4vw,39px);line-height:1.1;letter-spacing:-.05em;margin:0}.intro{max-width:420px;color:var(--muted);font-size:13px;margin:0}
+    .feature{padding:26px;border:1px solid #3b5b61;border-radius:16px;background:linear-gradient(145deg,#172d37,#111c29);display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}.feature h3{font-size:27px;letter-spacing:-.04em;margin:10px 0}.feature p{color:var(--muted);font-size:14px;margin:0;max-width:650px}.label{display:inline-flex;border:1px solid #416b68;border-radius:999px;padding:4px 9px;color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.links{display:flex;flex-wrap:wrap;gap:15px;margin-top:18px}.links a{color:var(--blue);font-size:12px;font-weight:750}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:21px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--panel),#101a26)}.card h3{font-size:17px;margin:0 0 8px}.card p{color:var(--muted);font-size:13px;margin:0}.state{display:inline-block;margin-bottom:12px;color:var(--soft);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.list{display:grid;gap:0}.item{display:grid;grid-template-columns:145px 1fr;gap:20px;padding:19px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.date{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);padding-top:4px}.item h3{margin:0 0 5px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:13px}.note{border-left:3px solid var(--accent);padding:17px 20px;background:rgba(19,31,45,.7);border-radius:0 10px 10px 0;color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    @media(max-width:650px){.wrap{width:calc(100% - 30px)}main{padding:55px 0}.bar{align-items:flex-start;padding:13px 0}nav{gap:9px 14px;font-size:11px}.head{display:block}.intro{margin-top:12px}.feature{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.item{grid-template-columns:1fr;gap:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap bar"><a class="brand" href="index.html">blvxx<span>.</span></a><nav aria-label="Навигация"><a href="index.html">Лаборатория</a><a href="#focus">Сейчас</a><a href="#next">Дальше</a><a href="https://github.com/blvxx">GitHub ↗</a></nav></div></header>
+  <main class="wrap">
+    <p class="eyebrow">BLVXX / NOW</p>
+    <h1>Что происходит<br><span>прямо сейчас.</span></h1>
+    <p class="lead">Живая заметка о текущей инженерной работе: что строю, что уже проверено, что поставлено на паузу и куда направляю следующие усилия. Это рабочий журнал, а не список обещаний.</p>
+    <div class="meta"><span class="pill">Обновлено: 5 декабря 2026</span><span class="pill">Independent Engineering</span><span class="pill">Open development</span></div>
+
+    <section id="focus">
+      <div class="head"><div><p class="kicker">01 / Главный фокус</p><h2>Строю продукты и инструменты</h2></div><p class="intro">Один основной продуктовый вектор и несколько поддерживающих направлений.</p></div>
+      <article class="feature">
+        <div><span class="label">Flagship / active</span><h3>HookStorm</h3><p>CLI для проверки надёжности webhook-интеграций: повторная доставка, дубли, порядок событий, подписи и поведение получателя. Сейчас приоритет — довести альфа-версию до устойчивого, понятного инструмента с хорошими сценариями, отчётами и документацией.</p><div class="links"><a href="https://github.com/blvxx/HookStorm">Исходный код ↗</a><a href="https://github.com/blvxx/HookStorm/pull/122">Release PR #122 ↗</a><a href="https://github.com/blvxx/HookStorm/actions">CI и проверки ↗</a><a href="https://github.com/blvxx/HookStorm/releases">Релизы ↗</a></div></div>
+        <span class="pill">0.1.0a5 prepared<br>not published</span>
+      </article>
+    </section>
+
+    <section>
+      <div class="head"><div><p class="kicker">02 / Другие направления</p><h2>Работающие ветви лаборатории</h2></div><p class="intro">Каждая ветвь усиливает общую инженерную практику, но не отвлекает от основного фокуса.</p></div>
+      <div class="grid">
+        <article class="card"><span class="state">Active / maintenance</span><h3>Engineering identity</h3><p>Собираю GitHub и сайт в единую инженерную экосистему: проекты, архитектура, принципы, журнал текущей работы и прозрачная история изменений.</p><div class="links"><a href="index.html">Главная лаборатории ↗</a><a href="https://github.com/blvxx/portfolio">Репозиторий ↗</a></div></article>
+        <article class="card"><span class="state">Research / practice</span><h3>QA & test engineering</h3><p>Развиваю проверяемые сценарии для API, браузера, интеграций и качества данных. Фокус — полезные проверки, воспроизводимость и ясные критерии.</p><div class="links"><a href="https://github.com/blvxx/qa-engineering-labs">QA Engineering Labs ↗</a><a href="https://github.com/blvxx/E2E-Automation">E2E Automation ↗</a></div></article>
+        <article class="card"><span class="state">Research / practice</span><h3>Backend & data systems</h3><p>Экспериментирую с API, интеграциями, хранилищами, ETL, аналитическими моделями и небольшими автоматизированными сервисами.</p><div class="links"><a href="https://github.com/blvxx/python-backend-projects">Backend projects ↗</a><a href="https://github.com/blvxx/SmartStock-ERP-Analytics">SmartStock ↗</a></div></article>
+        <article class="card"><span class="state">Paused intentionally</span><h3>Fluxus Lima</h3><p>Локальный инструмент для проверки и сравнения CSV/XLSX-каталогов. Разработка приостановлена, пока основной ресурс направлен на HookStorm и инженерную платформу.</p><div class="links"><a href="https://github.com/blvxx/Fluxus-Lima-Excel.CSV">Репозиторий ↗</a></div></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="head"><div><p class="kicker">03 / Подтверждённый прогресс</p><h2>Что уже произошло</h2></div><p class="intro">Факты, которые можно проверить по коммитам, PR, релизам и CI.</p></div>
+      <div class="list">
+        <article class="item"><div class="date">05 DEC 2026</div><div><h3>HookStorm: release PR #122 merged</h3><p>Изменения релизной ветки влиты в main. После merge успешно завершились основные CI-проверки и webhook scenario tests.</p><div class="links"><a href="https://github.com/blvxx/HookStorm/pull/122">PR #122 ↗</a><a href="https://github.com/blvxx/HookStorm/actions/runs/47507996663">CI success ↗</a><a href="https://github.com/blvxx/HookStorm/actions/runs/47507924932">Scenario tests ↗</a></div></div></article>
+        <article class="item"><div class="date">05 DEC 2026</div><div><h3>Portfolio: project-first direction</h3><p>Главная страница перепозиционирована как независимая инженерная лаборатория. HookStorm вынесен на первое место, добавлены принципы и отдельная Now-страница.</p></div></article>
+        <article class="item"><div class="date">05 DEC 2026</div><div><h3>Engineering repositories: evidence refresh</h3><p>Обновлены отдельные README и ссылки CI в QA, Application Support и E2E-проектах; статусы проверяются по конкретным workflow runs.</p></div></article>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="head"><div><p class="kicker">04 / Следующие шаги</p><h2>Куда направлена работа</h2></div><p class="intro">Это намерения и приоритеты, не заявления о завершённых функциях.</p></div>
+      <div class="grid">
+        <article class="card"><span class="state">Next / HookStorm</span><h3>Стабилизировать альфа-релиз</h3><p>Проверить финальные workflow после merge, подготовить release notes, убедиться в воспроизводимой установке и только затем публиковать следующую alpha-версию.</p></article>
+        <article class="card"><span class="state">Next / Product experience</span><h3>Упростить первый запуск</h3><p>Сделать quickstart и примеры сценариев понятными без необходимости читать весь исходный код. Позже — оценить настольную оболочку как отдельный слой над CLI.</p></article>
+        <article class="card"><span class="state">Next / Engineering platform</span><h3>Развить публичную лабораторию</h3><p>Добавить исследовательские заметки, технические решения, журнал релизов и понятные связи между проектами, не превращая сайт в перегруженную панель.</p></article>
+        <article class="card"><span class="state">Next / Quality</span><h3>Усилить доказательную базу</h3><p>Продолжать аудит ссылок, инструкций, тестов и CI; показывать границы проверок и не смешивать прототипы с готовыми продуктами.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="head"><div><p class="kicker">05 / Принцип</p><h2>Меньше обещаний. Больше проверяемой работы.</h2></div></div>
+      <div class="note">Статус «готово» означает, что есть проверяемый результат. «В работе» означает, что задача ещё выполняется. «План» не является обещанием даты. Учебные лаборатории, синтетические данные и прототипы обозначаются прямо.</div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© blvxx · Independent Engineering</span><span><a href="index.html">Главная лаборатории</a> · <a href="https://github.com/blvxx/portfolio">Исходники сайта</a> · <a href="https://github.com/blvxx">GitHub</a></span></div></footer>
+</body>
+</html>
