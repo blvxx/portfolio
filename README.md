@@ -4,7 +4,7 @@
 
 Личная инженерная лаборатория Артёма Калинина. Здесь развиваются собственные инструменты, исследуются надёжность интеграций, качество программных систем, автоматизация, backend и аналитика данных. Главный принцип — превращать идеи в понятные, воспроизводимые и проверяемые решения.
 
-**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · [GitHub profile](https://github.com/blvxx)
+**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx)
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
@@ -31,7 +31,7 @@
 | [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk casebook, Windows/Linux diagnostics, incident investigation, SQL, runbooks и log triage |
 | [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
 
-## Инженерные разборы
+## Карта инженерной системы\n\n- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — общий цикл, пять направлений и индекс исходников, CI и ограничений.\n\n## Инженерные разборы
 
 - [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)
 - [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)
