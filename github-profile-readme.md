@@ -1,10 +1,18 @@
 # Артём Калинин
 
-**Application Support · Technical Support L1/L2 · Help Desk / Service Desk**
+**Application Support Engineer · Technical Support L1/L2 · QA & Backend Engineering**
+
+Диагностика B2B-сервисов и инцидентов, Linux/Windows troubleshooting, API и SQL, Python-автоматизация, тестирование интеграций и инженерная документация. Опыт — 2 года 3 месяца по резюме.
 
 <p align="center">
-  <a href="https://blvxx.github.io/portfolio/"><strong>Портфолио и проекты →</strong></a>
+  <a href="https://blvxx.github.io/portfolio/"><strong>Открыть единое инженерное портфолио →</strong></a>
+  ·
+  <a href="https://github.com/blvxx?tab=repositories"><strong>Все репозитории</strong></a>
 </p>
+
+<!-- PROFILE_CARD_START -->
+<!-- Personal visual card will be added here after the final image is supplied. Planned path: assets/profile-card.png -->
+<!-- PROFILE_CARD_END -->
 
 <p align="center">
   <img src="https://img.shields.io/badge/Linux-111827?style=flat&logo=linux&logoColor=white" alt="Linux">
@@ -13,40 +21,45 @@
   <img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white" alt="pytest">
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" alt="Playwright">
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-## Навыки
+## Основные направления
 
-**Systems & troubleshooting:** Windows · Linux · Active Directory · PowerShell · systemd · journalctl · Nginx · DNS · TLS · TCP/IP · VPN · incident triage · log analysis
-
-**Help Desk / Service Desk:** ticket triage · user support · access management · Jira · Bitrix24 · escalation · handover
-
-**API & integrations:** HTTP · REST API · Postman · OpenAPI · webhook integrations · request tracing
-
-**QA & testing:** API testing · integration testing · regression testing · pytest · Playwright · test design
-
-**Python & automation:** Python · FastAPI · requests · Bash · Git · GitHub Actions · CI
-
-**Data:** SQL · PostgreSQL · SQLite · Redis · Excel · Google Sheets · data validation · reconciliation
-
-## Избранные проекты
-
-| Проект | Что можно проверить |
+| Направление | Практические навыки |
 |---|---|
-| [Help Desk & Service Desk Operations Lab](https://github.com/blvxx/application-support-labs/tree/main/help-desk-operations-lab) | 8 тикет-кейсов, Windows diagnostics PowerShell, triage, escalation и шаблоны обращений |
-| [Linux Support Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/support-engineering-lab) | Сценарии диагностики, incident playbooks и Python log-triage CLI |
-| [Incident Investigation Lab](https://github.com/blvxx/application-support-labs/tree/main/incident-lab) | Webhook-инцидент, логи, SQL reconciliation, RCA и recovery |
-| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для тестирования надёжности webhook-интеграций; [публичная Alpha 0.1.0a1](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
-| [QA Engineering Evidence](https://github.com/blvxx/qa-engineering-labs) | API, browser, integration и data-quality testing |
-| [Playwright QA Lab](https://github.com/blvxx/E2E-Automation) | E2E-сценарии и документированные ручные проверки |
-| [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram-интеграции, PostgreSQL, Redis и automation |
-| [Analytics Projects](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | SQL/Python-анализ открытых данных и интерактивные дашборды |
+| Application / Technical Support | Incident triage, ticket lifecycle, escalation, RCA, runbooks, Linux/Windows diagnostics, logs |
+| API & integrations | HTTP, REST, Postman, OpenAPI, webhooks, request tracing, signatures |
+| QA & test engineering | Test design, API/integration/regression testing, pytest, Playwright, CI quality gates |
+| Python & backend | Python, FastAPI, automation, CLI tools, PostgreSQL, SQLite, Redis |
+| Data & SQL | SQL investigation, data validation, reconciliation, pandas, DuckDB, Excel |
 
-## Сервисы и продукты
+## Избранные инженерные проекты
 
-- **[Web Development & SMM](https://blvxx.github.io/Web-Development-Services/)** — сайты, редизайн, доработки и digital-услуги.
-- **[HookStorm](https://github.com/blvxx/HookStorm)** — open-source инструмент для проверки webhook-интеграций.
+| Проект | Инженерное доказательство |
+|---|---|
+| [Application Support L2 Engineering Lab](https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab) | JSONL log triage, request-ID correlation, p95 latency, HTTP 5xx rate, read-only SQL, RCA и тесты |
+| [HookStorm](https://github.com/blvxx/HookStorm) | Open-source CLI для проверки retries, duplicates, ordering, signatures и webhook receiver behavior; [последний опубликованный alpha](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
+| [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) | API, browser, integration, FinTech и DWH/data-quality testing |
+| [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression, React + TypeScript Workboard, Vitest и ручные QA evidence |
+| [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
+| [SmartStock ERP Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) | 1C-inspired ETL, SQL analytics, inventory, ABC/XYZ, forecasting и Streamlit |
+| [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Воспроизводимые Python/SQL pipelines, RFM, cohorts и интерактивные dashboards |
+| [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Local-first CSV/XLSX catalog quality, comparison и marketplace template preflight |
+
+## Ещё проекты
+
+- [Input Assistant](https://github.com/blvxx/Input-Assistant) — экспериментальный userscript для облегчённого ввода текста.
+- [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина; не смешивается с инженерным портфолио.
+
+## Как читать это портфолио
+
+- В каждом проекте есть собственные инструкции, область применения и ограничения.
+- Учебные лаборатории, синтетические данные и прототипы явно обозначены и не выдаются за коммерческие внедрения.
+- Статусы CI и релизов указываются только по фактически завершённым проверкам и опубликованным версиям.
+- Начальная точка для рекрутера — [единое портфолио](https://blvxx.github.io/portfolio/), затем исходный код и тестовые доказательства в репозиториях.
 
 ## Контакты
 
