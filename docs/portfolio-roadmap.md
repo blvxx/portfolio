@@ -18,6 +18,7 @@ This roadmap prioritizes making the existing public work coherent, verifiable an
 - [x] Refresh portfolio repository navigation and add a single visual-system guide.
 - [x] Add a shared personal-card insertion point to all 12 public root README files and three additional Russian-language README variants.
 - [x] Expand the career page with SmartStock, Fluxus Lima, Data Analytics and Python Backend case studies.
+- [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs and profile navigation.
 - [x] Add four self-hosted SVG architecture / workflow diagrams to HookStorm, SmartStock, Application Support Labs and QA Engineering Labs; link them from their READMEs and the profile navigation.
 - [ ] Commit the supplied original image as a lossless `assets/profile-card.webp` in each public repository and replace the insertion comments with compact rendered image blocks. The pixel-preserving local WebP export is ready; GitHub binary upload remains pending.
 - [ ] Complete HookStorm 0.1.0a5 release preparation only after its full CI matrix is green.
