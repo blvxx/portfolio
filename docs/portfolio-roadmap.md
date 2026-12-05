@@ -7,7 +7,7 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 ## Portfolio scope
 
 - **12 public repositories** are included in the public-facing portfolio.
-- **4 private repositories** are intentionally excluded from public README rollout and employer-facing navigation.
+- **4 private repositories** are intentionally excluded from public README rollout and public portfolio navigation.
 - The canonical public entry point is [blvxx.github.io/portfolio](https://blvxx.github.io/portfolio/).
 - The canonical GitHub profile README is [blvxx/blvxx](https://github.com/blvxx/blvxx); its maintained source copy is `github-profile-readme.md` in this repository.
 - Product documentation stays in each product repository. The main page connects the projects into one story without duplicating technical documentation.
@@ -24,7 +24,7 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - [x] Complete HookStorm 0.1.0a5 release preparation and merge PR #122 after the release-branch CI matrix passed.
 - [x] Reconcile the profile, portfolio page and repository README with the actual release state: 0.1.0a5 is prepared in `main`; 0.1.0a4 remains the latest published GitHub release.
 - [x] Publish a Now page and evidence-based Engineering Journal, linked from the main page and repository README.
-- [x] Publish Engineering Case Studies for HookStorm, SmartStock, QA Engineering Labs, Application Support L2 and Python Backend Systems, with architecture, verified capabilities, CI evidence and explicit limitations.
+- [x] Publish Engineering Case Studies for HookStorm, SmartStock, QA Engineering Labs, Application Support L2 and Python Backend Systems, with architecture, verified capabilities, CI evidence and explicit limitations.\n- [x] Publish an Engineering System Map that connects the five domains, supporting projects, source modules, CI evidence and explicit boundaries.
 - [x] Expand portfolio CI to validate all public HTML pages, local links, anchors, metadata and sitemap entries.
 - [x] Add Now, Engineering Journal and Engineering Case Studies to `sitemap.xml`.
 - [x] Verify post-merge `main` CI and the HookStorm webhook scenario checks.
