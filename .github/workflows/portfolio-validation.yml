@@ -1,0 +1,32 @@
+name: Portfolio validation
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "index.html"
+      - "scripts/validate_portfolio.py"
+      - ".github/workflows/portfolio-validation.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "scripts/validate_portfolio.py"
+      - ".github/workflows/portfolio-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static portfolio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate HTML structure and navigation
+        run: python scripts/validate_portfolio.py
