@@ -2,7 +2,7 @@
 
 **Build · Investigate · Test · Automate**
 
-Личная инженерная лаборатория Артёма Калинина. Здесь развиваются собственные инструменты, исследуются надёжность интеграций, качество программных систем, автоматизация, backend и аналитика данных. Главный принцип — превращать идеи в понятные, воспроизводимые и проверяемые решения.
+Инженерная лаборатория Артёма Калинина: инструменты надёжности интеграций, backend-системы, автоматизация QA, ETL, аналитика данных и support engineering. В центре — проекты, которые можно открыть, запустить, проверить по исходникам и тестам.
 
 **[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx)
 
@@ -10,78 +10,73 @@
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
 <!-- PROFILE_CARD_END -->
 
-## Инженерный инструментарий
+## Сильнейшие проекты
 
-- **Support & operations:** Windows, Linux, Active Directory, PowerShell, systemd, Nginx, DNS, TLS, TCP/IP, ticket triage, escalation, RCA, runbooks.
-- **API & integrations:** HTTP, REST API, Postman, OpenAPI, webhooks, request tracing.
-- **QA & testing:** API, integration and regression testing, pytest, Playwright, test design, CI.
-- **Python & backend:** Python, FastAPI, Bash, GitHub Actions, PostgreSQL, SQLite, Redis.
-- **Data:** SQL, pandas, DuckDB, Excel, Google Sheets, validation and reconciliation.
+Сначала — наиболее глубокие и проверяемые реализации. Концепты, локальные прототипы и проекты на синтетических данных явно отделены от опубликованных продуктов и live-систем.
 
-## Проекты и исследовательские направления
+| # | Проект | Инженерная ценность и доказательства |
+|---|---|---|
+| **01** | [HookStorm](https://github.com/blvxx/HookStorm) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#hookstorm) | Flagship Python CLI для проверки webhook reliability: retries, duplicates, ordering, signatures, fault injection, ambiguous acknowledgements, read-only business-state verification, HTML/JSON/JUnit, SQLite history, pytest plugin, GitHub Actions и MCP. В main — 0.1.0a5; последний опубликованный GitHub alpha — [v0.1.0a4](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4). PyPI-публикация пока не включена. |
+| **02** | [SmartStock ERP Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#smartstock) | End-to-end ERP analytics: синтетические 1C-style CSV exports, Python ETL, data-quality gates, SHA-256 source archive, replay detection, checkpoints, SQLite/PostgreSQL, SQL marts, ABC/XYZ, procurement planning, rolling forecast backtesting и Streamlit. |
+| **03** | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#qa) | Набор исполняемых QA-кейсов: Python API Automation (62 теста), Booking API (31 тест), Checkout Regression (24 Playwright-сценария), FinTech Payment/Ledger integration sandbox и DWH Data Quality с PostgreSQL/Airflow. |
+| **04** | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#backend) | Telegram Business Assistant с PostgreSQL/Redis, идемпотентностью, transactional outbox и worker; AI Support Triage с проверкой источников и human approval; SME AI Business Assistant с deterministic FastAPI prototype и tenant-scoped synthetic data. Shared Telegram profile проверен в CI, но не развёрнут на публичном хосте. |
+| **05** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Local-first продукт для контроля качества Excel/CSV-каталогов: аудит SKU/баркодов/цен/остатков, сравнение выгрузок, preflight XLSX-шаблонов Wildberries/Ozon, TOML-правила, локальный web UI и preview-first корректировки. Alpha; не подключается к кабинетам продавцов. |
+| **06** | [Application Support Labs](https://github.com/blvxx/application-support-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#support) | Runnable L2 support labs: JSONL log triage, correlation IDs, p95/HTTP 5xx, PostgreSQL read-only diagnostics, RCA, Linux/Windows troubleshooting, runbooks, Help Desk и incident simulations. |
+| **07** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright UI regression и React + TypeScript Workboard SPA: Vitest domain tests, Chromium E2E, accessibility, browser persistence и GitHub Actions. |
+| **08** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов на открытых и синтетических данных: Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue. Python, SQL, pandas, DuckDB, PostgreSQL и Plotly. |
 
-| Репозиторий | Что можно проверить |
-|---|---|
-| [HookStorm](https://github.com/blvxx/HookStorm) | Webhook reliability testing CLI; [последний опубликованный alpha — 0.1.0a4; 0.1.0a5 подготовлен в main, публикация ещё не выполнена](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4) |
-| [python-backend-projects](https://github.com/blvxx/python-backend-projects) | FastAPI, Telegram integrations, PostgreSQL, Redis и automation |
-| [qa-engineering-labs](https://github.com/blvxx/qa-engineering-labs) | API, checkout, FinTech, DWH/data-quality, test strategy и evidence |
-| [E2E-Automation](https://github.com/blvxx/E2E-Automation) | Playwright, Workboard SPA, Vitest и browser regression |
-| [SmartStock-ERP-Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) | 1C-inspired ETL, inventory analytics, forecasting и Streamlit |
-| [Data-Analytics-Projects-Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue |
-| [application-support-labs](https://github.com/blvxx/application-support-labs) | Help Desk casebook, Windows/Linux diagnostics, incident investigation, SQL, runbooks и log triage |
-| [Fluxus-Lima-Excel.CSV](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | CSV/XLSX catalog audit, comparison и template preflight |
+## Инженерные компетенции
+
+- **Backend & integrations:** Python, FastAPI, REST, HTTP, OpenAPI, webhooks, aiogram, PostgreSQL, Redis.
+- **Quality engineering:** pytest, Playwright, API/contract/integration/regression testing, test design, CI quality gates.
+- **Data engineering:** SQL, ETL, pandas, DuckDB, data validation, reconciliation, forecasting, analytical marts.
+- **Support & operations:** Linux, Windows, PowerShell, systemd, Nginx, DNS, TLS, log analysis, incident response, RCA.
+- **Reliability:** idempotency, retries, fault injection, observability, runbooks, reproducible environments.
 
 ## Карта инженерной системы
 
-- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — общий цикл, пять направлений и индекс исходников, CI и ограничений.
-
-## Инженерные разборы
-
-- [HookStorm — надёжность webhook-интеграций](https://blvxx.github.io/portfolio/case-studies.html#hookstorm)
-- [SmartStock — воспроизводимая ERP-аналитика](https://blvxx.github.io/portfolio/case-studies.html#smartstock)
-- [QA Engineering Labs — риск-ориентированное тестирование](https://blvxx.github.io/portfolio/case-studies.html#qa)
-- [Application Support L2 — incident investigation](https://blvxx.github.io/portfolio/case-studies.html#support)
-- [Python Backend Systems — Telegram outbox и AI triage](https://blvxx.github.io/portfolio/case-studies.html#backend)
+- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — пять направлений, общий инженерный цикл и ссылки на исходники, CI и ограничения.
+- [Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html) — разборы HookStorm, SmartStock, QA Engineering, Application Support L2 и Python Backend Systems.
+- [Engineering Journal](https://blvxx.github.io/portfolio/journal.html) — изменения и подтверждённые результаты.
+- [Now](https://blvxx.github.io/portfolio/now.html) — текущий фокус и следующие шаги.
 
 ## Архитектурные схемы
 
-- [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
-- [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
-- [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
 - [HookStorm — webhook test lifecycle](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg)
+- [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
+- [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
+- [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
 
-## Другое направление
+## Другие направления
 
-[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — клиентская витрина сайтов, редизайна, доработок и digital-услуг. Она отделена от инженерных материалов.
+[Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина сайтов, редизайна, доработок и digital-услуг; не смешивается с инженерной лабораторией.
 
-## Содержимое репозитория
+[Input Assistant](https://github.com/blvxx/Input-Assistant) — экспериментальный userscript для повторного ввода текста.
 
-- `index.html` — главная страница Independent Engineering.
-- `now.html` — текущий фокус, подтверждённый прогресс и следующие шаги.
-- `journal.html` — хронология изменений и проверок со ссылками на коммиты и CI.
-- `engineering/index.html` — совместимый старый маршрут.
-- `404.html`, `robots.txt`, `sitemap.xml` — страницы и настройки сайта.
-- `github-profile-readme.md` — синхронизируемый исходник профильного README.
-- `docs/publish-github-profile-readme.md` — инструкция по публикации профильного README.
-- `docs/README-visual-system.md` — план единой визуальной системы README и графических материалов.
-- `docs/portfolio-roadmap.md` — приоритеты развития инженерной лаборатории и следующие этапы.
+## Структура репозитория
 
-
+- index.html — главная страница Independent Engineering.
+- now.html — текущая работа, подтверждённый прогресс и следующие шаги.
+- journal.html — журнал изменений со ссылками на commits и CI.
+- case-studies.html — подробные инженерные разборы.
+- engineering-map.html — карта направлений и исходников.
+- github-profile-readme.md — синхронизируемый исходник профильного README.
+- docs/ — roadmap, визуальная система и инструкции публикации.
 
 ## Проверка портфолио
 
-Для локальной проверки обязательных разделов, уникальности ID, внутренних якорей и наличия alt-текста у изображений:
+Для локальной проверки обязательных разделов, уникальности ID, внутренних якорей и alt-текста:
 
 ```bash
 python scripts/validate_portfolio.py
 ```
 
-GitHub Actions запускает эту проверку при изменении `index.html`, валидатора или самого workflow. Проверка не подменяет ручной просмотр адаптивности и внешних ссылок.
+GitHub Actions запускает валидатор при изменениях главной страницы, самого валидатора или workflow. Проверка не заменяет ручной просмотр адаптивности и внешних ссылок.
 
 ## Прозрачность
 
-Учебные лаборатории и симуляции обозначены в своих канонических репозиториях. Синтетические инциденты, клиенты, платежи и данные не выдаются за коммерческие внедрения или production-опыт. Результаты тестов относятся только к указанным тестовым наборам и окружениям.
+Учебные лаборатории, симуляции и synthetic datasets обозначены в канонических репозиториях. Успешные тесты доказывают только поведение в соответствующих тестовых окружениях. Проектные прототипы не выдаются за коммерческие внедрения; live-интеграции с 1С, Wildberries, банками и внешними AI-моделями заявляются только после фактического подключения и проверки.
 
 ---
 
-[Портфолио](https://blvxx.github.io/portfolio/) · [GitHub profile](https://github.com/blvxx) · [Client services](https://blvxx.github.io/Web-Development-Services/)
+**Артём Калинин** · [GitHub](https://github.com/blvxx) · [Email](mailto:blvx8x@gmail.com) · [Telegram](https://t.me/blvlxx)
