@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/profile-ae86-sharp.svg" width="100%" alt="White 1980s Japanese hatchback beneath a violet moon, cherry blossoms and city lights">
+<img src="./assets/ae86-violet-vector.svg" width="100%" alt="Illustrated white Japanese hatchback beneath a violet moon, cherry blossoms and city lights">
 
 </div>
 
