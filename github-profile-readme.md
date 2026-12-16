@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/car-still-v3.svg">
-  <img src="./assets/car-motion-v3.svg" width="100%" alt="White retro Japanese coupe in a quiet violet night scene">
-</picture>
-
+<img src="./assets/profile-ae86-v4.jpg" width="100%" alt="White 1980s Japanese hatchback beneath a violet moon, cherry blossoms and city lights">
 
 </div>
 
