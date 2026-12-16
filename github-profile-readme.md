@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/car-still-v2.svg">
-  <img src="./assets/car-motion-v2.svg" width="100%" alt="Top-down 2D Japanese coupe drifting around a neon-lit touge circuit">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/car-still-v3.svg">
+  <img src="./assets/car-motion-v3.svg" width="100%" alt="White retro Japanese coupe in a quiet violet night scene">
 </picture>
 
 
