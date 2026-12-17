@@ -28,7 +28,6 @@
 
 ## Избранные проекты
 
-Порядок — по глубине реализации, проверяемости и силе инженерных доказательств, а не по количеству используемых технологий.
 
 | Приоритет | Проект | Что можно проверить |
 |---|---|---|
@@ -36,10 +35,11 @@
 | **02 · Data Engineering** | [SmartStock ERP Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics) | Полный демонстрационный pipeline в стиле 1С: CSV → Python ETL → контроль качества → SQLite/PostgreSQL → SQL-витрины → Streamlit. Архив исходников с SHA-256, replay detection, checkpoints, ABC/XYZ, закупки и forecasting с rolling backtesting. |
 | **03 · Quality Engineering** | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) | Набор исполняемых QA-проектов: 62 API automation теста, 31 Booking API тест, 24 Playwright checkout-сценария, FinTech Payment/Ledger sandbox и PostgreSQL/Airflow DWH data-quality pipeline. |
 | **04 · Backend Systems** | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) | Telegram Business Assistant с PostgreSQL, Redis, идемпотентной обработкой и transactional outbox; AI Support Triage с retrieval, проверкой evidence и human review; детерминированный FastAPI-прототип AI Business Assistant. |
-| **05 · E-commerce Automation** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Локальный CLI и web UI для аудита CSV/XLSX-каталогов, сравнения выгрузок, проверки шаблонов Wildberries/Ozon, пользовательских правил, безопасного preview-first исправления и отчётов. Alpha; без подключения к кабинетам продавцов. |
-| **06 · Support Engineering** | [Application Support Labs](https://github.com/blvxx/application-support-labs) | L2 incident investigation, JSONL log triage, request-ID correlation, p95/5xx metrics, read-only SQL, Linux/Windows runbooks, Help Desk и синтетические incident simulations. |
-| **07 · Browser Automation** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression для Todo-приложения и React + TypeScript Workboard: 12 Vitest domain tests и 6 Chromium E2E-сценариев для SPA. |
-| **08 · Analytics** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов: UCI Online Shoppers, Online Retail II, World Bank indicators, Customer Retention и Subscription Revenue; SQL, pandas, DuckDB и dashboards. |
+| **05 · Marketplace Operations** | [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence) | Локальный MVP: CSV ingestion, SQLite, Streamlit/FastAPI, сверка складских движений и read-only WB API. Raw API pages сохраняются в SQLite staging с SHA-256 deduplication и provenance; нормализация в канонические таблицы и scheduled sync — следующий этап. |
+| **06 · E-commerce Data Quality** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Локальный CLI и web UI для аудита CSV/XLSX-каталогов, сравнения выгрузок, проверки шаблонов Wildberries/Ozon, пользовательских правил, безопасного preview-first исправления и отчётов. Alpha; без подключения к кабинетам продавцов. |
+| **07 · Support Engineering** | [Application Support Labs](https://github.com/blvxx/application-support-labs) | L2 incident investigation, JSONL log triage, request-ID correlation, p95/5xx metrics, read-only SQL, Linux/Windows runbooks, Help Desk и синтетические incident simulations. |
+| **08 · Browser Automation** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression: 19 Todo-сценариев × 3 браузера (57 browser executions) и Workboard: 20 Vitest domain tests + 8 Playwright-сценариев × 3 браузера (24 browser executions), npm lockfiles, accessibility и HTTP-security checks. |
+| **09 · Analytics** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять кейсов на UCI/World Bank и синтетических данных; Python, SQL, pandas, DuckDB, PostgreSQL, интерактивные dashboards, scheduled refresh и freshness manifest. Последний полный Docker pipeline: 17.12.2026. |
 
 ## Инженерные направления
 
@@ -61,7 +61,6 @@
 
 ## Другие проекты
 
-- [Input Assistant](https://github.com/blvxx/Input-Assistant) — ранний Tampermonkey userscript для облегчения повторного ввода текста.
 - [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина сайтов и digital-услуг.
 
 ## Принципы и прозрачность
