@@ -116,13 +116,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
       <ul>
         <li>Транзакционный импорт: некорректный набор не удаляет предыдущие данные.</li>
         <li>Сверка: opening stock + receipts + returns + transfer in − sales − transfer out − write-offs.</li>
-        <li>Полнота движения подтверждается явным manifest-флагом; иначе результат — not verifiable.</li>
+        <li>Полнота движения подтверждается явным manifest-флагом; иначе результат — not verifiable.</li><li>API разделяет status источниковой проверяемости и reconciliation_passed: discrepancy не маскируется статусом verified.</li>
         <li>Неизвестные SKU и недостающие opening/closing snapshots остаются видимыми как непроверяемые.</li>
       </ul>
     </article>
     <article class="panel">
       <h3>Проверки и границы</h3>
-      <p>CI запускает Ruff и 25 pytest-тестов на Python 3.11/3.12. Демо содержит синтетические записи для 10 SKU и 3 складов; одно контролируемое расхождение используется как тестовый сценарий. WB API raw pages можно сохранять в отдельной SQLite staging-таблице с SHA-256 deduplication; нормализация в канонические sales/orders/stocks и scheduled API sync ещё не реализованы.</p>
+      <p>CI запускает Ruff и 76 pytest-тестов на Python 3.11/3.12. Тесты покрывают stable raw-page identity, credential screening, bounded payloads, strict integer/date validation, duplicate source keys, WB request parameters, malformed provider responses и API endpoints. Демо содержит синтетические записи для 10 SKU и 3 складов; одно контролируемое расхождение используется как тестовый сценарий. WB API raw pages можно сохранять в отдельной SQLite staging-таблице с SHA-256 deduplication; нормализация в канонические sales/orders/stocks и scheduled API sync ещё не реализованы.</p>
     </article>
   </div>
   <div class="metrics">
@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
     <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/DATA_CONTRACT.md">Data contract ↗</a>
     <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/WILDBERRIES_API.md">WB API adapter ↗</a>
     <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/src/wbops/db.py">Analytics and reconciliation ↗</a>
-    <a href="https://github.com/blvxx/WB-Operations-Intelligence/actions">CI evidence ↗</a>
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50064293686">76-test CI evidence ↗</a>
   </div>
   <div class="caveat">Демо-данные полностью синтетические и не являются выгрузкой реального кабинета продавца. Main Reports Wildberries — предварительные операционные данные, а не финальный финансовый реестр. Для полноценной сверки выплат и автоматической синхронизации нужны отдельные отчёты, нормализация provider payloads, стабильные source IDs и контроль полноты истории.</div>
 </section>
