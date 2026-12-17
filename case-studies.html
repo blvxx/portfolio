@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c131e">
-<meta name="description" content="Инженерные разборы blvxx: HookStorm, SmartStock, QA Engineering Labs, Application Support L2 и Python Backend Systems — архитектура, решения, проверки и ограничения.">
+<meta name="description" content="Инженерные разборы blvxx: HookStorm, SmartStock, WB Operations Intelligence, QA Engineering Labs, Application Support L2 и Python Backend Systems — архитектура, решения, проверки и ограничения.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Engineering Case Studies — blvxx">
-<meta property="og:description" content="Пять инженерных направлений: архитектура, исходный код, CI-доказательства и явные ограничения.">
+<meta property="og:description" content="Шесть инженерных направлений: архитектура, исходный код, CI-доказательства и явные ограничения.">
 <meta property="og:url" content="https://blvxx.github.io/portfolio/case-studies.html">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary">
@@ -23,10 +23,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
 @media(max-width:680px){.wrap{width:calc(100% - 30px)}main{padding:55px 0}.bar{align-items:flex-start;padding:13px 0}nav{gap:9px 13px;font-size:11px}.case-head{display:block}.status{display:inline-block;margin-top:12px}.columns{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="top"><div class="wrap bar"><a class="brand" href="index.html">blvxx<span>.</span></a><nav aria-label="Навигация"><a href="index.html">Лаборатория</a><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="#hookstorm">HookStorm</a><a href="#smartstock">SmartStock</a><a href="#qa">QA Labs</a><a href="#support">Support L2</a><a href="#backend">Backend</a><a href="https://github.com/blvxx">GitHub ↗</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html">blvxx<span>.</span></a><nav aria-label="Навигация"><a href="index.html">Лаборатория</a><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="#hookstorm">HookStorm</a><a href="#smartstock">SmartStock</a><a href="#qa">QA Labs</a><a href="#support">Support L2</a><a href="#backend">Backend</a><a href="#wbops">WB Operations</a><a href="https://github.com/blvxx">GitHub ↗</a></nav></div></header>
 <main class="wrap">
 <p class="eyebrow">BLVXX / ENGINEERING CASE STUDIES</p><h1>Не только что создано.<br><span>Почему устроено так.</span></h1>
-<p class="lead">Пять инженерных направлений показывают разные стороны системной работы: надёжность интеграций, воспроизводимую аналитику данных и риск-ориентированное тестирование. Каждый разбор связывает задачу, архитектуру, проверяемые решения и границы того, что действительно реализовано.</p>
+<p class="lead">Шесть инженерных направлений показывают разные стороны системной работы: надёжность интеграций, воспроизводимую аналитику данных, операционную сверку маркетплейса и риск-ориентированное тестирование. Каждый разбор связывает задачу, архитектуру, проверяемые решения и границы того, что действительно реализовано.</p>
 <div class="principle">Это технические разборы собственных проектов и лабораторий. Синтетические данные, локальные стенды и результаты CI не выдаются за production-внедрения или клиентские результаты.</div>
 <section class="case" id="hookstorm"><div class="case-head"><div><p class="eyebrow-small">01 / Reliability engineering · Python</p><h2>HookStorm</h2><p class="summary">Инструмент для воспроизведения отказов webhook-интеграций. Вместо проверки одного успешного HTTP-ответа проект исследует поведение получателя при повторах, дублях, перестановке событий, проблемах подтверждения и проверке подписи.</p></div><span class="status">Flagship · Alpha</span></div>
 <figure><img src="https://raw.githubusercontent.com/blvxx/HookStorm/main/docs/webhook-test-lifecycle.svg" alt="Схема жизненного цикла webhook-теста HookStorm: сценарий, отправитель, модель отказов, получатель и отчёт"><figcaption>Текущий тестовый цикл HookStorm — от YAML-сценария до отчёта.</figcaption></figure>
@@ -83,5 +83,62 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
 <div class="caveat">Предыдущая Dada Cloud демонстрация на long polling выведена из эксплуатации. Текущий PostgreSQL/Redis/webhook профиль проходит проверки в CI, но ещё не подтверждён smoke-тестом на публичном хостинге. CI backup/restore проверяет процедуру на временной базе, а не наличие production backup schedule и host-level recovery.</div>
 <div class="panel" style="margin-top:22px"><h3>AI Support Triage Agent — отдельный прототип</h3><p>Retrieval-grounded LLM workflow для первичной L2-классификации. Локальная keyword-база выбирает runbook snippets; результат модели валидируется строгой Pydantic-схемой, evidence IDs сверяются с найденными источниками, state-changing рекомендации удаляются и вызывают эскалацию. Низкая уверенность, критическая severity или отсутствие подтверждённых источников также требуют human review.</p><div class="links"><a href="https://github.com/blvxx/python-backend-projects/tree/main/ai-support-triage-agent">Agent source ↗</a><a href="https://github.com/blvxx/python-backend-projects/blob/main/ai-support-triage-agent/src/agent.py">Triage guardrails ↗</a><a href="https://github.com/blvxx/python-backend-projects/blob/main/ai-support-triage-agent/src/knowledge.py">Runbook retrieval ↗</a><a href="https://github.com/blvxx/python-backend-projects/blob/main/ai-support-triage-agent/src/schemas.py">Pydantic schema ↗</a><a href="https://github.com/blvxx/python-backend-projects/actions/runs/47566853961">Offline CI · successful ↗</a></div><p style="margin-top:12px">Offline tests use a fake provider and do not require an API key. Live API evaluation requires credentials and is not claimed as completed; the evaluation set is small and not a statistically significant model benchmark. The agent does not execute tools or operational changes.</p></div>
 </section>
-</main><footer><div class="wrap foot"><span>© blvxx · Independent Engineering</span><span><a href="index.html">Лаборатория</a> · <a href="now.html">Now</a> · <a href="journal.html">Журнал</a> · <a href="engineering-map.html">Карта системы</a> · <a href="index.html">Лаборатория</a> · <a href="https://github.com/blvxx">GitHub</a></span></div></footer>
+
+<section class="case" id="wbops">
+  <div class="case-head">
+    <div>
+      <p class="eyebrow-small">06 / Marketplace operations · Data quality · Python</p>
+      <h2>WB Operations Intelligence</h2>
+      <p class="summary">Локальная система операционной аналитики маркетплейса: принимает нормализованные выгрузки заказов, продаж, возвратов, снимков остатков и складских движений, а затем строит метрики и проверяемую сверку.</p>
+    </div>
+    <span class="status">Runnable local MVP</span>
+  </div>
+  <figure>
+    <img src="https://raw.githubusercontent.com/blvxx/WB-Operations-Intelligence/main/docs/operations-pipeline.svg" alt="Архитектура WB Operations Intelligence: CSV и демо-данные проходят валидацию и SQLite, затем KPI, сверку, Streamlit и FastAPI">
+    <figcaption>Путь данных от исходных выгрузок до операционной аналитики. Read-only WB API адаптер пока экспортирует исходные страницы в JSON отдельно от SQLite ingestion.</figcaption>
+  </figure>
+  <div class="columns">
+    <article class="panel">
+      <h3>Инженерная задача</h3>
+      <p>Показать, как обнаруживать операционные проблемы в каталоге и запасах без ложных выводов: доступный остаток, продажи и полный журнал движений — разные сущности. Одних продаж и двух снимков недостаточно, чтобы доказать расхождение.</p>
+    </article>
+    <article class="panel">
+      <h3>Архитектурное решение</h3>
+      <ul>
+        <li>Канонический CSV-контракт для products, sales, orders, stock snapshots и inventory movements.</li>
+        <li>Проверка схемы, SKU-ссылок, дат, количеств и типов операций до замены данных.</li>
+        <li>SQLite persistence, provenance metadata, FastAPI read-only API и Streamlit dashboard.</li>
+        <li>Изолированный read-only клиент Wildberries для выгрузки страниц заказов, продаж и остатков.</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <h3>Data quality и reconciliation</h3>
+      <ul>
+        <li>Транзакционный импорт: некорректный набор не удаляет предыдущие данные.</li>
+        <li>Сверка: opening stock + receipts + returns + transfer in − sales − transfer out − write-offs.</li>
+        <li>Полнота движения подтверждается явным manifest-флагом; иначе результат — not verifiable.</li>
+        <li>Неизвестные SKU и недостающие opening/closing snapshots остаются видимыми как непроверяемые.</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <h3>Проверки и границы</h3>
+      <p>CI запускает Ruff и pytest на Python 3.11/3.12. Демо содержит синтетические записи для 10 SKU и 3 складов; одно контролируемое расхождение используется как тестовый сценарий. WB API клиент получает raw pages, но автоматический импорт этих ответов в SQLite и scheduled sync ещё не реализованы.</p>
+    </article>
+  </div>
+  <div class="metrics">
+    <span class="metric">Python 3.11+</span><span class="metric">FastAPI</span><span class="metric">Streamlit</span>
+    <span class="metric">SQLite</span><span class="metric">CSV contracts</span><span class="metric">pytest</span>
+    <span class="metric">Docker Compose</span><span class="metric">Wildberries API read-only</span>
+  </div>
+  <div class="links">
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence">Репозиторий ↗</a>
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/DATA_CONTRACT.md">Data contract ↗</a>
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/WILDBERRIES_API.md">WB API adapter ↗</a>
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/src/wbops/db.py">Analytics and reconciliation ↗</a>
+    <a href="https://github.com/blvxx/WB-Operations-Intelligence/actions">CI evidence ↗</a>
+  </div>
+  <div class="caveat">Демо-данные полностью синтетические и не являются выгрузкой реального кабинета продавца. Main Reports Wildberries — предварительные операционные данные, а не финальный финансовый реестр. Для полноценной сверки выплат и автоматической синхронизации нужны отдельные отчёты, нормализация provider payloads, стабильные source IDs и контроль полноты истории.</div>
+</section>
+
+</main><footer><div class="wrap foot"><span>© blvxx · Independent Engineering</span><span><a href="index.html">Лаборатория</a> · <a href="now.html">Now</a> · <a href="journal.html">Журнал</a> · <a href="engineering-map.html">Карта системы</a> · <a href="https://github.com/blvxx">GitHub</a></span></div></footer>
 </body></html>
