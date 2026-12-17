@@ -21,9 +21,10 @@
 | **03** | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#qa) | Набор исполняемых QA-кейсов: Python API Automation (62 теста), Booking API (31 тест), Checkout Regression (24 Playwright-сценария), FinTech Payment/Ledger integration sandbox и DWH Data Quality с PostgreSQL/Airflow. |
 | **04** | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#backend) | Telegram Business Assistant с PostgreSQL/Redis, идемпотентностью, transactional outbox и worker; AI Support Triage с проверкой источников и human approval; SME AI Business Assistant с deterministic FastAPI prototype и tenant-scoped synthetic data. Shared Telegram profile проверен в CI, но не развёрнут на публичном хосте. |
 | **05** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Local-first продукт для контроля качества Excel/CSV-каталогов: аудит SKU/баркодов/цен/остатков, сравнение выгрузок, preflight XLSX-шаблонов Wildberries/Ozon, TOML-правила, локальный web UI и preview-first корректировки. Alpha; не подключается к кабинетам продавцов. |
-| **06** | [Application Support Labs](https://github.com/blvxx/application-support-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#support) | Runnable L2 support labs: JSONL log triage, correlation IDs, p95/HTTP 5xx, PostgreSQL read-only diagnostics, RCA, Linux/Windows troubleshooting, runbooks, Help Desk и incident simulations. |
-| **07** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright UI regression и React + TypeScript Workboard SPA: Vitest domain tests, Chromium E2E, accessibility, browser persistence и GitHub Actions. |
-| **08** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов на открытых и синтетических данных: Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue. Python, SQL, pandas, DuckDB, PostgreSQL и Plotly. |
+| **06** | [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#wbops) | Запускаемый local-first MVP: нормализованный CSV import, quality validation, SQLite, KPI, stock-cover signals, ledger reconciliation, Streamlit/FastAPI и read-only выгрузки официального WB API. Demo-данные синтетические; автоматическая синхронизация raw API pages в SQLite пока не реализована. |
+| **07** | [Application Support Labs](https://github.com/blvxx/application-support-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#support) | Runnable L2 support labs: JSONL log triage, correlation IDs, p95/HTTP 5xx, PostgreSQL read-only diagnostics, RCA, Linux/Windows troubleshooting, runbooks, Help Desk и incident simulations. |
+| **08** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright UI regression и React + TypeScript Workboard SPA: Vitest domain tests, Chromium E2E, accessibility, browser persistence и GitHub Actions. |
+| **09** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов на открытых и синтетических данных: Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue. Python, SQL, pandas, DuckDB, PostgreSQL и Plotly. |
 
 ## Инженерные компетенции
 
@@ -35,8 +36,8 @@
 
 ## Карта инженерной системы
 
-- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — пять направлений, общий инженерный цикл и ссылки на исходники, CI и ограничения.
-- [Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html) — разборы HookStorm, SmartStock, QA Engineering, Application Support L2 и Python Backend Systems.
+- [Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html) — шесть направлений, общий инженерный цикл и ссылки на исходники, CI и ограничения.
+- [Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html) — разборы HookStorm, SmartStock, WB Operations, QA Engineering, Application Support L2 и Python Backend Systems.
 - [Engineering Journal](https://blvxx.github.io/portfolio/journal.html) — изменения и подтверждённые результаты.
 - [Now](https://blvxx.github.io/portfolio/now.html) — текущий фокус и следующие шаги.
 
@@ -44,6 +45,7 @@
 
 - [HookStorm — webhook test lifecycle](https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg)
 - [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
+- [WB Operations — data pipeline](https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/operations-pipeline.svg)
 - [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
 - [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
 
