@@ -28,7 +28,6 @@
 
 ## Избранные проекты
 
-
 | Приоритет | Проект | Что можно проверить |
 |---|---|---|
 | **01 · Flagship** | [HookStorm](https://github.com/blvxx/HookStorm) | Python CLI для тестирования webhook receiver: retries, дубликаты, порядок событий, подписи, потеря подтверждения, проверка бизнес-состояния, HTML/JSON/JUnit, SQLite history, pytest plugin, GitHub Actions и MCP. Исходная версия в main — 0.1.0a5; последняя опубликованная GitHub alpha — [v0.1.0a4](https://github.com/blvxx/HookStorm/releases/tag/v0.1.0a4). |
@@ -38,7 +37,7 @@
 | **05 · Marketplace Operations** | [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence) | Локальный MVP: CSV ingestion, SQLite, Streamlit/FastAPI, сверка складских движений и read-only WB API. Raw API pages сохраняются в SQLite staging с SHA-256 deduplication и provenance; нормализация в канонические таблицы и scheduled sync — следующий этап. |
 | **06 · E-commerce Data Quality** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Локальный CLI и web UI для аудита CSV/XLSX-каталогов, сравнения выгрузок, проверки шаблонов Wildberries/Ozon, пользовательских правил, безопасного preview-first исправления и отчётов. Alpha; без подключения к кабинетам продавцов. |
 | **07 · Support Engineering** | [Application Support Labs](https://github.com/blvxx/application-support-labs) | L2 incident investigation, JSONL log triage, request-ID correlation, p95/5xx metrics, read-only SQL, Linux/Windows runbooks, Help Desk и синтетические incident simulations. |
-| **08 · Browser Automation** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression: 19 Todo-сценариев × 3 браузера (57 browser executions) и Workboard: 20 Vitest domain tests + 8 Playwright-сценариев × 3 браузера (24 browser executions), npm lockfiles, accessibility и HTTP-security checks. |
+| **08 · Browser Automation** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright regression: 20 Todo-сценариев × 3 браузера (60 browser executions) и Workboard: 21 Vitest domain tests + 9 Playwright-сценариев × 3 браузера (27 browser executions), TypeScript checks, accessibility и HTTP-security regressions. |
 | **09 · Analytics** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять кейсов на UCI/World Bank и синтетических данных; Python, SQL, pandas, DuckDB, PostgreSQL, интерактивные dashboards, scheduled refresh и freshness manifest. Последний полный Docker pipeline: 17.12.2026. |
 
 ## Инженерные направления
@@ -61,6 +60,7 @@
 
 ## Другие проекты
 
+- [Input Assistant](https://github.com/blvxx/Input-Assistant) — userscript для последовательного ввода текста с поддержкой составных emoji, maxlength и Chromium regression tests.
 - [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина сайтов и digital-услуг.
 
 ## Принципы и прозрачность
