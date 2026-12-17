@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c131e">
-  <meta name="description" content="blvxx — Independent Engineering. Открытая инженерная лаборатория: собственные инструменты, надёжность интеграций, качество систем, автоматизация, backend и аналитика данных.">
+  <meta name="description" content="blvxx — Independent Engineering. Открытая инженерная лаборатория: надёжность интеграций, marketplace operations, качество систем, автоматизация, backend и аналитика данных.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="blvxx — Independent Engineering">
-  <meta property="og:description" content="Создаю инструменты. Проверяю системы. Разрабатываю проекты и документирую проверяемые инженерные решения.">
+  <meta property="og:description" content="Создаю инструменты. Проверяю системы. От локальной автоматизации и marketplace operations до backend и аналитики — с проверяемыми инженерными доказательствами.">
   <meta property="og:url" content="https://blvxx.github.io/portfolio/">
   <link rel="canonical" href="https://blvxx.github.io/portfolio/">
   <title>blvxx — Independent Engineering</title>
@@ -281,6 +281,18 @@
             <div class="project-foot"><a href="case-studies.html#smartstock">Инженерный разбор ↗</a><a href="https://github.com/blvxx/SmartStock-ERP-Analytics">Исходный код ↗</a></div>
           </article>
 
+          <article class="project">
+            <div class="project-top"><span>Marketplace Operations / Data Quality</span><span class="tag">Runnable local MVP</span></div>
+            <h3>WB Operations Intelligence</h3>
+            <p>Локальная система операционной аналитики маркетплейса: от проверяемой загрузки CSV-выгрузок до KPI, риска нехватки товара и сверки складских движений.</p>
+            <ul>
+              <li>Normalized CSV contract, data validation, SQLite provenance и transaction-safe imports.</li>
+              <li>Streamlit dashboard, FastAPI read-only API, stock-cover signals и inventory ledger reconciliation.</li>
+              <li>Read-only Wildberries API page exports; автоматическая синхронизация raw API pages в SQLite пока не реализована.</li>
+            </ul>
+            <div class="project-foot"><a href="case-studies.html#wbops">Инженерный разбор ↗</a><a href="https://github.com/blvxx/WB-Operations-Intelligence">Исходный код ↗</a><a href="https://github.com/blvxx/WB-Operations-Intelligence/actions">CI ↗</a></div>
+          </article>
+
 <article class="project">
             <div class="project-top"><span>Python / SQL / BI</span><span class="tag">Analytics portfolio</span></div>
             <h3>Data Analytics & Dashboards</h3>
@@ -368,6 +380,7 @@
           <article class="diagram-card"><img src="https://raw.githubusercontent.com/blvxx/qa-engineering-labs/main/docs/qa-quality-gates.svg" alt="Схема QA quality gates: требования, тест-дизайн, выполнение, доказательства и решение о выпуске" loading="lazy"><div><h3>QA — контроль качества</h3><p>От анализа рисков и критериев приёмки до решения о выпуске.</p><a href="https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg">Открыть SVG ↗</a></div></article>
           <article class="diagram-card"><img src="https://raw.githubusercontent.com/blvxx/SmartStock-ERP-Analytics/main/docs/analytics-pipeline.svg" alt="Схема аналитического pipeline SmartStock от ERP-выгрузки до дашборда" loading="lazy"><div><h3>SmartStock — ERP analytics pipeline</h3><p>От синтетической выгрузки до ETL, SQL-витрин, аналитики и дашборда.</p><a href="https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg">Открыть SVG ↗</a></div></article>
           <article class="diagram-card"><img src="https://raw.githubusercontent.com/blvxx/HookStorm/main/docs/webhook-test-lifecycle.svg" alt="Схема HookStorm: сценарий, отправитель, модель отказов, получатель, проверки и отчёт" loading="lazy"><div><h3>HookStorm — webhook test lifecycle</h3><p>Контролируемые отказы, повторы доставки, проверки состояния и отчёт.</p><a href="https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg">Открыть SVG ↗</a></div></article>
+          <article class="diagram-card"><img src="https://raw.githubusercontent.com/blvxx/WB-Operations-Intelligence/main/docs/operations-pipeline.svg" alt="Архитектура WB Operations Intelligence: входные данные, quality gate, SQLite, аналитика и интерфейсы" loading="lazy"><div><h3>WB Operations — data pipeline</h3><p>От нормализованных CSV-выгрузок и контроля качества до аналитики и сверки остатков.</p><a href="https://github.com/blvxx/WB-Operations-Intelligence/blob/main/docs/operations-pipeline.svg">Открыть SVG ↗</a></div></article>
         </div>
       </div>
     </section>
