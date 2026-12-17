@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
   </div>
   <figure>
     <img src="https://raw.githubusercontent.com/blvxx/WB-Operations-Intelligence/main/docs/operations-pipeline.svg" alt="Архитектура WB Operations Intelligence: CSV и демо-данные проходят валидацию и SQLite, затем KPI, сверку, Streamlit и FastAPI">
-    <figcaption>Путь данных от исходных выгрузок до операционной аналитики. Read-only WB API адаптер пока экспортирует исходные страницы в JSON отдельно от SQLite ingestion.</figcaption>
+    <figcaption>Путь данных от исходных выгрузок до операционной аналитики. Read-only WB API адаптер экспортирует страницы в JSON; `wbops stage-wb` сохраняет их в отдельной SQLite staging-таблице с SHA-256, временем получения и параметрами запроса. В канонические таблицы аналитики поля WB пока не нормализуются.</figcaption>
   </figure>
   <div class="columns">
     <article class="panel">
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
         <li>Канонический CSV-контракт для products, sales, orders, stock snapshots и inventory movements.</li>
         <li>Проверка схемы, SKU-ссылок, дат, количеств и типов операций до замены данных.</li>
         <li>SQLite persistence, provenance metadata, FastAPI read-only API и Streamlit dashboard.</li>
-        <li>Изолированный read-only клиент Wildberries для выгрузки страниц заказов, продаж и остатков.</li>
+        <li>Изолированный read-only клиент Wildberries для выгрузки страниц заказов, продаж и остатков; checksum-addressed raw staging сохраняет исходные ответы без преждевременной интерпретации полей.</li>
       </ul>
     </article>
     <article class="panel">
@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--soft);fo
     </article>
     <article class="panel">
       <h3>Проверки и границы</h3>
-      <p>CI запускает Ruff и pytest на Python 3.11/3.12. Демо содержит синтетические записи для 10 SKU и 3 складов; одно контролируемое расхождение используется как тестовый сценарий. WB API клиент получает raw pages, но автоматический импорт этих ответов в SQLite и scheduled sync ещё не реализованы.</p>
+      <p>CI запускает Ruff и 25 pytest-тестов на Python 3.11/3.12. Демо содержит синтетические записи для 10 SKU и 3 складов; одно контролируемое расхождение используется как тестовый сценарий. WB API raw pages можно сохранять в отдельной SQLite staging-таблице с SHA-256 deduplication; нормализация в канонические sales/orders/stocks и scheduled API sync ещё не реализованы.</p>
     </article>
   </div>
   <div class="metrics">
