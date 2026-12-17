@@ -1,6 +1,6 @@
 # GitHub Engineering Portfolio Roadmap
 
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-17
 
 This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
 
@@ -11,6 +11,15 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - The canonical public entry point is [blvxx.github.io/portfolio](https://blvxx.github.io/portfolio/).
 - The canonical GitHub profile README is [blvxx/blvxx](https://github.com/blvxx/blvxx); its maintained source copy is `github-profile-readme.md` in this repository.
 - Product documentation stays in each product repository. The main page connects the projects into one story without duplicating technical documentation.
+
+## 17 December 2026 — current evidence refresh
+
+- Prepared repository-specific `AGENTS.md`, `docs/PROJECT_AUDIT.md` and `docs/DEVELOPMENT_PLAN.md` proposals for all 19 public root repositories. Existing project instructions were preserved where present; aggregator repositories keep child-lab boundaries explicit. The documentation changes are isolated in per-repository review PRs and are not represented as merged.
+- HookStorm PR #279 adds a native browser save path for reports with a backward-compatible fallback. Windows Desktop Build and webhook scenario workflows passed; the Linux/Windows/MCP CI jobs passed, but the macOS matrix job was cancelled. The overall workflow is therefore not green.
+- SmartStock PR #3 adds CLI archive-restore and ETL transaction failure-injection coverage; Python CI passed.
+- Fluxus Lima PR #22 adds stale-source tests for both CSV and XLSX; all six OS/Python matrix jobs passed.
+- E2E-Automation PR #5 adds independent Todo/Workboard JSON reports and job summaries. Both verification workflows passed; the Workboard publish job was skipped on the PR event by design.
+- Next portfolio maintenance is to update the WB Operations and QA evidence from their own current PR/CI runs, then repeat cross-repository link and release-state review.
 
 ## P0 — Finish the public entry points and release integrity
 
