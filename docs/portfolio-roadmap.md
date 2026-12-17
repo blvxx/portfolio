@@ -19,7 +19,7 @@ This roadmap treats the public GitHub presence as one coherent engineering proje
 - SmartStock PR #3 adds CLI archive-restore and ETL transaction failure-injection coverage; Python CI passed.
 - Fluxus Lima PR #22 adds stale-source tests for both CSV and XLSX; all six OS/Python matrix jobs passed.
 - E2E-Automation PR #5 adds independent Todo/Workboard JSON reports and job summaries. Both verification workflows passed; the Workboard publish job was skipped on the PR event by design.
-- WB Operations PR #3 adds non-destructive SQLite online backup/restore with integrity checks and raw-staging preservation; Python 3.11/3.12 CI passed.
+- WB Operations PR #3 adds non-destructive SQLite online backup/restore with integrity checks and raw-staging preservation; Linux Python 3.11/3.12 and Windows Python 3.12 CI passed (including temp-file cleanup checks).
 - QA Engineering Labs PR #6 adds ambiguous Ledger acknowledgement and partial-write rollback tests; quality, Compose smoke and UI E2E passed.
 - Application Support Labs PR #11 adds the nine-lab root inventory and CI isolation gate; the validator and path/workflow/evidence checks passed, but child project suites remain independently owned.
 - Portfolio PR #38 refreshes Now, Journal and this roadmap; public-page validation passed. The PR remains unmerged.
