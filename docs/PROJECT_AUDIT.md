@@ -73,3 +73,24 @@ The public profile contains 12 repositories. The private repositories accessible
 - Resolve duplicate / stale PRs only after comparing their changes with current main. E2E Automation PR #5 is the more complete candidate for the duplicate test-summary task, but neither PR is merged at this snapshot.
 - Review missing repository descriptions, topics and license declarations without changing legal terms automatically.
 - Continue to distinguish code-level CI from inventory-only checks and manual acceptance.
+
+
+## Pull-request backlog triage — 18 December 2026
+
+The public repositories contained 32 open pull requests at the audit snapshot. The goal is to preserve useful work while preventing stale feature stacks from being mistaken for releasable changes.
+
+| Repository | PRs | Finding | Recommended disposition |
+|---|---:|---|---|
+| HookStorm | 20 | Several feature and documentation branches are 39 commits behind current main. PR #274 is based on the #272 desktop lifecycle branch rather than main. PR #279, #277 and #276 are stale relative to current main; #276 still represents a distinct managed local receiver feature. | Rebase active product work one PR at a time. Compare #279 with the native-save work now covered by main browser tests. Retain #276 for focused review. Rebuild docs from current main instead of merging stale docs wholesale. |
+| Fluxus Lima | 7 | PR #11 is the root of a stack: #12 is based on #11, #13 on #12, and #14 on #13. These historical branches are now 49 commits behind current main and contain overlapping revisions of the local assistant, profile builder, mapping and correction engine. PR #16 is based on a feature branch; #17 is based on PR #14. PR #23 is the newer consolidated Team API + desktop candidate against main, but remains 39 commits behind and changes 54 files. | Treat #23 as the primary current candidate, but review/rebase it as a new release-sized feature set. Compare #11–#17 for any unique changes before closing the old stack. Do not merge a 3,389-line Team/API/desktop change as one unreviewed unit. |
+| E2E Automation | 3 | PR #4 and #5 have the same title and goal. PR #5 is newer and adds the more complete split summary, including Vitest and Playwright result reporting plus artifacts. Their branches have diverged. | Keep #5 as the preferred candidate. Verify its tests on current main before merging; close #4 as superseded only after the selected implementation lands. |
+| Portfolio | 1 | PR #38 is a draft with a nine-commit branch based on an older main snapshot. The latest registry and audit updates have been added directly to main. | Compare the three changed files with current main and either port any unique content or close as superseded. |
+| QA Engineering Labs | 1 | PR #4 is an older API/ETL expansion branch based on a previous main SHA and is not currently mergeable. | Review only for unique tests or documentation not already in main; otherwise close as superseded after confirmation. |
+
+### PR handling rules
+
+- An open PR is not evidence that a feature is shipped.
+- A green PR run is not evidence that the current default branch contains that code.
+- Before merging, compare the PR head with current main, run the exact project tests, and re-check the diff after rebasing.
+- Do not close a PR only because it is old or behind. Close it only after confirming that its unique changes are either merged, deliberately rejected, or preserved elsewhere.
+- Keep large feature sets split by independently reviewable boundaries when doing so does not break their dependency sequence.
