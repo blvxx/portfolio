@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check public repositories and exact-main CI
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/check_project_registry.py --output project-registry-status.json
       - name: Upload machine-readable status report
         if: always()
