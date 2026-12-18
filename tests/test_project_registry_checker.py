@@ -105,6 +105,42 @@ class ProjectRegistryCheckerTests(unittest.TestCase):
 
         self.assertEqual(result["state"], "in_progress")
 
+    @patch.object(checker, "request_json")
+    def test_active_workflow_takes_precedence_over_another_successful_workflow(self, request_json) -> None:
+        request_json.side_effect = [
+            {"private": False, "default_branch": "main"},
+            {"commit": {"sha": self.sha}},
+            {
+                "workflow_runs": [
+                    {
+                        "head_sha": self.sha,
+                        "head_branch": "main",
+                        "event": "push",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "name": "Browser UI",
+                        "html_url": "https://github.com/blvxx/example/actions/runs/4",
+                        "created_at": "2026-12-18T10:00:00Z",
+                    },
+                    {
+                        "head_sha": self.sha,
+                        "head_branch": "main",
+                        "event": "push",
+                        "status": "queued",
+                        "conclusion": None,
+                        "name": "Cross-platform CI",
+                        "html_url": "https://github.com/blvxx/example/actions/runs/5",
+                        "created_at": "2026-12-18T10:01:00Z",
+                    },
+                ]
+            },
+        ]
+
+        result = checker.inspect_repository(self.entry, token=None)
+
+        self.assertEqual(result["state"], "in_progress")
+        self.assertEqual(result["matching_run"]["name"], "Cross-platform CI")
+
     @patch.object(checker, "request_json", side_effect=URLError("temporary outage"))
     def test_external_api_outage_is_a_warning_not_an_exception(self, _request_json) -> None:
         result = checker.inspect_repository(self.entry, token=None)
