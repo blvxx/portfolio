@@ -1,6 +1,12 @@
 name: Public project registry
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/project-registry.json"
+      - "scripts/check_project_registry.py"
+      - ".github/workflows/project-registry.yml"
   schedule:
     - cron: "23 7 * * 1"
   workflow_dispatch:
