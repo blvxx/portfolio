@@ -32,4 +32,6 @@
 - [x] Keep sitemap and robots consistent with the currently published routes.
 - [ ] Add lightweight visual regression only for stable layout components.
 
-**Audit status (18 December 2026):** The public profile was reviewed across 12 repositories; private repositories were excluded. The initial snapshot records main SHAs and verification boundaries. The live checker is scheduled weekly and can also be started manually; it reports stale source revisions and exact-SHA CI status without mutating repositories.\n\n**Definition of done:** every material claim has verifiable evidence, all navigation works, and the published site reflects actual repository state without implying unverified deployment, client or performance results.
+**Audit status (18 December 2026):** The public profile was reviewed across 12 repositories; private repositories were excluded. The initial snapshot records main SHAs and verification boundaries. The live checker is scheduled weekly and can also be started manually; it reports stale source revisions and exact-SHA CI status without mutating repositories.
+
+**Definition of done:** every material claim has verifiable evidence, all navigation works, and the published site reflects actual repository state without implying unverified deployment, client or performance results.
