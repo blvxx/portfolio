@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18",
+  "owner": "blvxx",
+  "scope": "Public repositories only. Private repositories are intentionally excluded.",
+  "freshness": "Snapshot captured from GitHub public repository, branch and Actions metadata. Run scripts/check_project_registry.py for a live read-only check.",
+  "repositories": [
+    {
+      "repository": "blvxx/HookStorm",
+      "name": "HookStorm",
+      "category": "reliability-tool",
+      "maturity": "alpha",
+      "description": "Local-first webhook reliability testing and evidence-bounded incident investigation for Python.",
+      "limitations": [
+        "PyPI publishing is not enabled; source checkout installation is required.",
+        "Independent user validation and manual desktop acceptance remain open.",
+        "No hosted SaaS, production billing or customer workspace service is released."
+      ],
+      "latest_main_sha": "5bc0d630679c9318036f069bd62323966ab0f058",
+      "verification": {
+        "tested_sha": "5bc0d630679c9318036f069bd62323966ab0f058",
+        "workflow": "CI",
+        "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50328868509",
+        "conclusion": "in_progress",
+        "scope": "Run targets the exact current main SHA. MCP and Ruff passed; platform test matrix is still running at snapshot time."
+      },
+      "open_pull_requests": 20,
+      "open_issues": 25,
+      "license": "MIT"
+    },
+    {
+      "repository": "blvxx/portfolio",
+      "name": "Independent Engineering Portfolio",
+      "category": "portfolio",
+      "maturity": "published",
+      "description": "Static public engineering portfolio with case studies, project map, Now page and engineering journal.",
+      "limitations": [
+        "External repository and CI freshness is not checked by the existing static HTML validator; the new live registry check is read-only.",
+        "Accessibility, real-device and Lighthouse reviews remain manual."
+      ],
+      "latest_main_sha": "9678a9e851dd8d465a58cb1417e3a7d3aa4b3df1",
+      "verification": {
+        "tested_sha": "9678a9e851dd8d465a58cb1417e3a7d3aa4b3df1",
+        "workflow": "Portfolio validation",
+        "run_url": "https://github.com/blvxx/portfolio/actions/runs/50289966690",
+        "conclusion": "success",
+        "scope": "Static page, navigation, metadata and sitemap validation; Pages deployment also succeeded."
+      },
+      "open_pull_requests": 1,
+      "open_issues": 1,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/blvxx",
+      "name": "GitHub Profile",
+      "category": "profile",
+      "maturity": "published",
+      "description": "Public GitHub profile README and original visual assets linking to the engineering portfolio.",
+      "limitations": [
+        "Latest profile asset build workflow predates the current main README revision.",
+        "No repository-specific test suite or declared license."
+      ],
+      "latest_main_sha": "1f54a9e810907603eee28156dd1e8b4a32bfa812",
+      "verification": {
+        "tested_sha": "bc6a5c4a894b3dc1259317ffe5db96ff2e721535",
+        "workflow": "Assemble profile hero image",
+        "run_url": "https://github.com/blvxx/blvxx/actions/runs/49768018353",
+        "conclusion": "success",
+        "scope": "Profile hero asset build only; not an exact-current-main content validation."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/python-backend-projects",
+      "name": "Python Backend Projects",
+      "category": "backend",
+      "maturity": "portfolio",
+      "description": "Python backend case studies: Telegram business assistant, AI support triage and deterministic business-assistant prototype.",
+      "limitations": [
+        "Telegram CI validates a shared runtime but no public hosted deployment is claimed.",
+        "Live model accuracy, latency and spend are not validated."
+      ],
+      "latest_main_sha": "abf8a59ee279b4eb387bc3f063294cfaecc7906d",
+      "verification": {
+        "tested_sha": "abf8a59ee279b4eb387bc3f063294cfaecc7906d",
+        "workflow": "Telegram Business Assistant",
+        "run_url": "https://github.com/blvxx/python-backend-projects/actions/runs/50280982892",
+        "conclusion": "success",
+        "scope": "Telegram shared runtime workflow on exact current main; AI Support Triage and business-assistant prototypes have separate workflows."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/qa-engineering-labs",
+      "name": "QA Engineering Labs",
+      "category": "quality-engineering",
+      "maturity": "portfolio",
+      "description": "Isolated QA labs for API, contract, checkout, FinTech integration and DWH data-quality testing.",
+      "limitations": [
+        "Root inventory workflow verifies manifest/path consistency, not all child suites.",
+        "Latest root inventory run is behind current main; child suite evidence uses separately recorded tested revisions."
+      ],
+      "latest_main_sha": "6e94539406515fbdcd04d464fc7b320bfeafe016",
+      "verification": {
+        "tested_sha": "d651b9569b78261e3ba59063f846afeaedab666d",
+        "workflow": "QA project inventory integrity",
+        "run_url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50294452006",
+        "conclusion": "success",
+        "scope": "Inventory-integrity workflow; separate API, Booking, Checkout, FinTech and DWH workflows have independent evidence."
+      },
+      "open_pull_requests": 1,
+      "open_issues": 1,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/Data-Analytics-Projects-Dashboards",
+      "name": "Data Analytics & Dashboards",
+      "category": "data-analytics",
+      "maturity": "portfolio",
+      "description": "Five reproducible analytics cases using public UCI/World Bank data and a synthetic subscription dataset.",
+      "limitations": [
+        "External datasets and APIs can change or become unavailable.",
+        "Python, SQL and dashboard KPI definitions need continued parity checks.",
+        "Public reports must remain aggregate-only."
+      ],
+      "latest_main_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
+      "verification": {
+        "tested_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
+        "workflow": "portfolio-ci",
+        "run_url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280092826",
+        "conclusion": "success",
+        "scope": "Root portfolio CI on exact current main; analytics and real-data workflows have separate runs."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "MIT_text_API_NOASSERTION"
+    },
+    {
+      "repository": "blvxx/E2E-Automation",
+      "name": "E2E Automation",
+      "category": "quality-engineering",
+      "maturity": "portfolio",
+      "description": "Playwright cross-browser regression for a Todo app and React/TypeScript Workboard SPA.",
+      "limitations": [
+        "The two open test-summary PRs overlap; PR #5 is the more complete candidate, but it is not merged.",
+        "Manual device and accessibility review remains distinct from automated browser coverage."
+      ],
+      "latest_main_sha": "01c51999049795f501e0859952db8af1e01cd8e2",
+      "verification": {
+        "tested_sha": "01c51999049795f501e0859952db8af1e01cd8e2",
+        "workflow": "Playwright Tests",
+        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50290096628",
+        "conclusion": "success",
+        "scope": "Cross-browser Playwright workflow on exact current main; Pages deployment also succeeded."
+      },
+      "open_pull_requests": 3,
+      "open_issues": 3,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/Web-Development-Services",
+      "name": "Web Development Services",
+      "category": "web-portfolio",
+      "maturity": "portfolio",
+      "description": "Client-facing website-development showcase with independent concept sites, demos and validation tests.",
+      "limitations": [
+        "Showcase sites are self-directed concepts, not claimed client deployments.",
+        "Demo forms and commerce interactions are explicitly non-production."
+      ],
+      "latest_main_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
+      "verification": {
+        "tested_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
+        "workflow": "Web Portfolio Validation",
+        "run_url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50285045503",
+        "conclusion": "success",
+        "scope": "Static content and browser regression validation on exact current main; Pages deployment also succeeded."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/application-support-labs",
+      "name": "Application Support Labs",
+      "category": "support-engineering",
+      "maturity": "portfolio",
+      "description": "Runnable and documented L1/L2 support labs for Linux, Windows, API, SQL, logs and incident investigation.",
+      "limitations": [
+        "Root inventory workflow does not execute all child test suites.",
+        "Latest inventory run is behind current main; child workflow evidence is tracked independently.",
+        "Sample metrics are illustrative and are not production SLOs."
+      ],
+      "latest_main_sha": "1f0c5c7883b12e5a605a7c9628b5fe1994c39d54",
+      "verification": {
+        "tested_sha": "6dac347480ac1657fdc7d78e7505fc346765c8c2",
+        "workflow": "Lab inventory integrity",
+        "run_url": "https://github.com/blvxx/application-support-labs/actions/runs/50293622798",
+        "conclusion": "success",
+        "scope": "Root inventory-integrity check; individual automated labs have separate workflows."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "not_declared"
+    },
+    {
+      "repository": "blvxx/WB-Operations-Intelligence",
+      "name": "WB Operations Intelligence",
+      "category": "marketplace-operations",
+      "maturity": "local_mvp",
+      "description": "Local-first Wildberries operations analytics MVP with CSV import, inventory reconciliation and raw API staging.",
+      "limitations": [
+        "Raw Wildberries API pages are not yet normalized into canonical sales, order and stock tables.",
+        "Pagination, rate-limit orchestration and scheduled synchronization are not implemented.",
+        "Demo data is synthetic; accounting totals are not fully modelled."
+      ],
+      "latest_main_sha": "7d92a641b127489ca2ec67ad347599e92258e316",
+      "verification": {
+        "tested_sha": "7d92a641b127489ca2ec67ad347599e92258e316",
+        "workflow": "CI",
+        "run_url": "https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50269223867",
+        "conclusion": "success",
+        "scope": "Linux CI on exact current main; includes storage, API and reconciliation tests."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "MIT"
+    },
+    {
+      "repository": "blvxx/Fluxus-Lima-Excel.CSV",
+      "name": "Fluxus Lima",
+      "category": "ecommerce-data-quality",
+      "maturity": "alpha",
+      "description": "Local-first CSV/XLSX catalog audit, snapshot comparison, marketplace-template preflight and preview-first correction.",
+      "limitations": [
+        "No live seller-account connection or marketplace upload integration.",
+        "Official marketplace template conformance is not claimed.",
+        "Desktop distribution and Team capabilities remain separate release work."
+      ],
+      "latest_main_sha": "f7ecf325fe6cb3d3fbabe7b28af7eb5e19cd023f",
+      "verification": {
+        "tested_sha": "f7ecf325fe6cb3d3fbabe7b28af7eb5e19cd023f",
+        "workflow": "CI",
+        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50297363403",
+        "conclusion": "success",
+        "scope": "Cross-platform Python CI on exact current main; desktop bundle workflow is separate."
+      },
+      "open_pull_requests": 7,
+      "open_issues": 8,
+      "license": "MIT"
+    },
+    {
+      "repository": "blvxx/SmartStock-ERP-Analytics",
+      "name": "SmartStock ERP Analytics",
+      "category": "erp-data-analytics",
+      "maturity": "demo",
+      "description": "Synthetic ERP analytics pipeline with Python ETL, SQLite/PostgreSQL, inventory planning, forecasting and Streamlit.",
+      "limitations": [
+        "No live adapter to a named 1C configuration; BSL files are adaptation templates.",
+        "Source data is synthetic and archive storage is portfolio-scale.",
+        "Checkpoint semantics are safe-replay, not exactly-once."
+      ],
+      "latest_main_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
+      "verification": {
+        "tested_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
+        "workflow": "Python CI",
+        "run_url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50311598896",
+        "conclusion": "success",
+        "scope": "Full CI on exact current main; 111 tests and SQLite/PostgreSQL ETL plus backup/restore smoke checks passed."
+      },
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "license": "not_declared"
+    }
+  ]
+}
