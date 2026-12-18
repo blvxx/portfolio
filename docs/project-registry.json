@@ -16,13 +16,13 @@
         "Independent user validation and manual desktop acceptance remain open.",
         "No hosted SaaS, production billing or customer workspace service is released."
       ],
-      "latest_main_sha": "5bc0d630679c9318036f069bd62323966ab0f058",
+      "latest_main_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
       "verification": {
-        "tested_sha": "5bc0d630679c9318036f069bd62323966ab0f058",
-        "workflow": "CI",
-        "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50328868509",
+        "tested_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
+        "workflow": "CI + Local UI browser tests",
+        "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50330400415",
         "conclusion": "in_progress",
-        "scope": "Run targets the exact current main SHA. MCP and Ruff passed; platform test matrix is still running at snapshot time."
+        "scope": "Exact current main SHA. Chromium real-browser report-save tests passed in run 50330400456. Main CI matrix: MCP, Windows/Python 3.12 and Linux/Python 3.11–3.14 passed; macOS/Python 3.12 is still queued."
       },
       "open_pull_requests": 20,
       "open_issues": 25,
@@ -38,13 +38,13 @@
         "External repository and CI freshness is not checked by the existing static HTML validator; the new live registry check is read-only.",
         "Accessibility, real-device and Lighthouse reviews remain manual."
       ],
-      "latest_main_sha": "9678a9e851dd8d465a58cb1417e3a7d3aa4b3df1",
+      "latest_main_sha": "e256a8f3dd3ce3f80e2ac62635322f5253e2d83a",
       "verification": {
-        "tested_sha": "9678a9e851dd8d465a58cb1417e3a7d3aa4b3df1",
-        "workflow": "Portfolio validation",
-        "run_url": "https://github.com/blvxx/portfolio/actions/runs/50289966690",
+        "tested_sha": "e256a8f3dd3ce3f80e2ac62635322f5253e2d83a",
+        "workflow": "Public project registry",
+        "run_url": "https://github.com/blvxx/portfolio/actions/runs/50330846360",
         "conclusion": "success",
-        "scope": "Static page, navigation, metadata and sitemap validation; Pages deployment also succeeded."
+        "scope": "Read-only external registry check completed successfully. The report artifact is from a previous portfolio head; this registry update will trigger a fresh run on the new main SHA."
       },
       "open_pull_requests": 1,
       "open_issues": 1,
