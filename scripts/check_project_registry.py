@@ -81,15 +81,15 @@ def inspect_repository(entry: dict, token: str | None) -> dict:
             if run.get("status") == "completed" and run.get("conclusion") not in {"success", "skipped"}
         ]
 
-        if successful:
-            ci_state = "success"
-            chosen = successful[0]
+        if failed:
+            ci_state = "failure"
+            chosen = failed[0]
         elif active:
             ci_state = "in_progress"
             chosen = active[0]
-        elif failed:
-            ci_state = "failure"
-            chosen = failed[0]
+        elif successful:
+            ci_state = "success"
+            chosen = successful[0]
         else:
             ci_state = "no_exact_sha_run"
             chosen = exact_runs[0] if exact_runs else None
@@ -112,12 +112,12 @@ def inspect_repository(entry: dict, token: str | None) -> dict:
                 "url": chosen.get("html_url"),
             } if chosen else None,
             "message": (
-                "A successful non-PR workflow run exists for the exact current default-branch SHA."
-                if successful
-                else "A workflow for the exact current SHA is still running."
-                if active
-                else "The exact current SHA has a failed workflow run."
+                "The exact current SHA has a failed workflow run."
                 if failed
+                else "At least one workflow for the exact current SHA is still running."
+                if active
+                else "All observed push, schedule and manual workflows for the exact current SHA completed successfully."
+                if successful
                 else "No completed successful push, schedule or manual workflow run was found for the exact current SHA."
             ),
         }
