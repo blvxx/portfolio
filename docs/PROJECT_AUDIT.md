@@ -48,3 +48,28 @@ QA Engineering Labs and Application Support Labs were also reviewed through thei
 2. Generate or validate repeated project summaries from that source rather than editing each page independently.
 3. Add a controlled external-evidence check in CI for repository URLs, selected workflow runs and release state. Keep the workflow read-only and avoid failing on transient third-party outages without a clear retry policy.
 4. Continue manual responsive and accessibility review. Publish performance scores only with dated raw reports and a recorded environment.
+
+
+## Public GitHub portfolio audit — 18 December 2026
+
+The public profile contains 12 repositories. The private repositories accessible to the connected GitHub account were excluded from this review.
+
+- A machine-readable snapshot is maintained in [project-registry.json](project-registry.json). It records project maturity, scope, known limitations, the observed default-branch SHA, verification SHA/run, and open PR/issue counts.
+- The [read-only registry checker](../scripts/check_project_registry.py) compares current public visibility and default-branch SHA with GitHub Actions runs on that exact SHA. A successful older run is not treated as verification of current main.
+- The [scheduled registry workflow](../.github/workflows/project-registry.yml) runs weekly and on manual dispatch. It uploads a JSON report and writes a GitHub Actions summary. API outages and rate limits are warnings, not portfolio-build failures.
+- Static portfolio CI validates the registry schema and exact expected public repository set; unit tests exercise the external checker without network access.
+
+### Portfolio-wide findings
+
+1. **32 open public PRs** were present in the snapshot: HookStorm 20, Fluxus Lima 7, E2E Automation 3, portfolio 1 and QA Engineering Labs 1. The count is a triage queue, not a recommendation to merge or close every PR.
+2. HookStorm's previous main CI was red due to a test referencing an undefined `urlopen` name and a missing `ui_server` fixture. The test was corrected on main to inspect the installed UI package resource; real-browser save-picker behavior remains covered in the dedicated Chromium suite. New main CI and Windows Desktop runs were pending at the time of this registry snapshot.
+3. Root inventory workflows in QA Engineering Labs and Application Support Labs do not run every child laboratory suite. Their evidence records explicitly identify this boundary.
+4. Several repositories still lack a declared license file. No license or copyright text was changed as part of this audit.
+5. The GitHub profile repository has a recent README update after its last recorded hero-image build; that older workflow does not verify the current main SHA.
+
+### Immediate follow-up
+
+- Finish the HookStorm cross-platform and Windows desktop CI verification.
+- Resolve duplicate / stale PRs only after comparing their changes with current main. E2E Automation PR #5 is the more complete candidate for the duplicate test-summary task, but neither PR is merged at this snapshot.
+- Review missing repository descriptions, topics and license declarations without changing legal terms automatically.
+- Continue to distinguish code-level CI from inventory-only checks and manual acceptance.
