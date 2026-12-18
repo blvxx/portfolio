@@ -1,0 +1,4 @@
+# Local validation artifacts
+project-registry-status.json
+__pycache__/
+*.py[cod]
