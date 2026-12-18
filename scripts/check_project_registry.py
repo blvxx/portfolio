@@ -187,7 +187,8 @@ def main() -> int:
         print("ERROR: cannot read project registry:", exc, file=sys.stderr)
         return 2
 
-    # All queried repositories are public; unauthenticated reads avoid cross-repository token scoping.\n    token = None
+    # All queried repositories are public; unauthenticated reads avoid cross-repository token scoping.
+    token = None
     generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
         futures = [executor.submit(inspect_repository, entry, token) for entry in entries]
