@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -12,6 +14,22 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "404.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
+EXPECTED_PUBLIC_REPOSITORIES = {
+    "blvxx/HookStorm",
+    "blvxx/portfolio",
+    "blvxx/blvxx",
+    "blvxx/python-backend-projects",
+    "blvxx/qa-engineering-labs",
+    "blvxx/Data-Analytics-Projects-Dashboards",
+    "blvxx/E2E-Automation",
+    "blvxx/Web-Development-Services",
+    "blvxx/application-support-labs",
+    "blvxx/WB-Operations-Intelligence",
+    "blvxx/Fluxus-Lima-Excel.CSV",
+    "blvxx/SmartStock-ERP-Analytics",
+}
+VALID_MATURITY = {"alpha", "local_mvp", "demo", "portfolio", "published"}
+
 REQUIRED_IDS = {
     "index.html": {"focus", "projects", "architecture", "approach", "toolkit", "transparency", "contact"},
     "now.html": {"focus", "next"},
@@ -19,6 +37,66 @@ REQUIRED_IDS = {
     "case-studies.html": {"hookstorm", "smartstock", "qa", "support", "backend", "wbops"},
     "engineering-map.html": {"model", "domains", "evidence", "supporting", "principles"},
 }
+
+
+def validate_project_registry(errors: list[str]) -> None:
+    path = ROOT / "docs" / "project-registry.json"
+    if not path.is_file():
+        errors.append("Missing docs/project-registry.json")
+        return
+    try:
+        registry = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        errors.append(f"docs/project-registry.json: cannot parse JSON: {exc}")
+        return
+
+    entries = registry.get("repositories")
+    if registry.get("schema_version") != 1 or not isinstance(entries, list):
+        errors.append("docs/project-registry.json: unsupported schema or missing repositories array")
+        return
+
+    names = [entry.get("repository") for entry in entries if isinstance(entry, dict)]
+    if len(names) != len(entries):
+        errors.append("docs/project-registry.json: every repository entry must be an object")
+        return
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        errors.append("docs/project-registry.json: duplicate repositories: " + ", ".join(duplicates))
+    if set(names) != EXPECTED_PUBLIC_REPOSITORIES:
+        missing = sorted(EXPECTED_PUBLIC_REPOSITORIES - set(names))
+        unexpected = sorted(set(names) - EXPECTED_PUBLIC_REPOSITORIES)
+        if missing:
+            errors.append("docs/project-registry.json: public repositories missing: " + ", ".join(missing))
+        if unexpected:
+            errors.append("docs/project-registry.json: unexpected repositories: " + ", ".join(unexpected))
+
+    for entry in entries:
+        name = entry.get("repository", "<unknown>")
+        required = ("name", "category", "maturity", "description", "limitations", "latest_main_sha", "verification")
+        for field in required:
+            if field not in entry:
+                errors.append(f"docs/project-registry.json: {name} missing {field}")
+        if entry.get("maturity") not in VALID_MATURITY:
+            errors.append(f"docs/project-registry.json: {name} has invalid maturity")
+        if not isinstance(entry.get("limitations"), list) or not entry.get("limitations"):
+            errors.append(f"docs/project-registry.json: {name} must disclose known limitations")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(entry.get("latest_main_sha", ""))):
+            errors.append(f"docs/project-registry.json: {name} has an invalid latest_main_sha")
+        verification = entry.get("verification")
+        if not isinstance(verification, dict):
+            errors.append(f"docs/project-registry.json: {name} verification must be an object")
+            continue
+        if not re.fullmatch(r"[0-9a-f]{40}", str(verification.get("tested_sha", ""))):
+            errors.append(f"docs/project-registry.json: {name} has an invalid verification.tested_sha")
+        if verification.get("conclusion") not in {"success", "in_progress"}:
+            errors.append(f"docs/project-registry.json: {name} has an invalid verification conclusion")
+        run_url = verification.get("run_url")
+        if not isinstance(run_url, str) or not run_url.startswith("https://github.com/blvxx/"):
+            errors.append(f"docs/project-registry.json: {name} has an invalid verification.run_url")
+        if type(entry.get("open_pull_requests")) is not int or entry["open_pull_requests"] < 0:
+            errors.append(f"docs/project-registry.json: {name} has an invalid open_pull_requests count")
+        if type(entry.get("open_issues")) is not int or entry["open_issues"] < 0:
+            errors.append(f"docs/project-registry.json: {name} has an invalid open_issues count")
 
 
 class PageParser(HTMLParser):
@@ -67,6 +145,7 @@ class PageParser(HTMLParser):
 def main() -> int:
     errors: list[str] = []
     pages: dict[str, PageParser] = {}
+    validate_project_registry(errors)
 
     for filename in HTML_FILES:
         path = ROOT / filename
