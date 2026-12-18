@@ -56,7 +56,7 @@
 - [SmartStock — analytics pipeline](https://github.com/blvxx/SmartStock-ERP-Analytics/blob/main/docs/analytics-pipeline.svg)
 - [QA — quality gates](https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg)
 - [Application Support — incident investigation](https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg)
-- [Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html) — архитектура, решения, доказательства и ограничения пяти инженерных направлений.
+- [Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html) — архитектура, решения, доказательства и ограничения шести инженерных направлений.
 
 ## Другие проекты
 
