@@ -1,0 +1,33 @@
+name: Public project registry
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-public-projects:
+    name: Inspect public repository and CI evidence
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out portfolio registry
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check public repositories and exact-main CI
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/check_project_registry.py --output project-registry-status.json
+      - name: Upload machine-readable status report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-project-registry-status
+          path: project-registry-status.json
+          if-no-files-found: warn
+          retention-days: 30
