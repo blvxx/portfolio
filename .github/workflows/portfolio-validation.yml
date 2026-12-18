@@ -6,6 +6,9 @@ on:
     paths:
       - "**/*.html"
       - "scripts/validate_portfolio.py"
+      - "scripts/check_project_registry.py"
+      - "docs/project-registry.json"
+      - "tests/test_project_registry_checker.py"
       - "sitemap.xml"
       - "docs/**/*.svg"
       - "docs/portfolio-roadmap.md"
@@ -15,6 +18,9 @@ on:
     paths:
       - "**/*.html"
       - "scripts/validate_portfolio.py"
+      - "scripts/check_project_registry.py"
+      - "docs/project-registry.json"
+      - "tests/test_project_registry_checker.py"
       - "sitemap.xml"
       - "docs/**/*.svg"
       - "docs/portfolio-roadmap.md"
@@ -36,5 +42,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate pages, navigation and sitemap
+      - name: Test external project evidence checker
+        run: python -m unittest discover -s tests -v
+      - name: Validate project registry, pages, navigation and sitemap
         run: python scripts/validate_portfolio.py
