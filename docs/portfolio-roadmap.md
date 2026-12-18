@@ -1,8 +1,17 @@
 # GitHub Engineering Portfolio Roadmap
 
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-18
 
 This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
+
+
+## Public repository evidence registry
+
+- [x] Add a machine-readable registry for all 12 public repositories with maturity, known limitations, current main SHA and the exact revision/run used as verification evidence.
+- [x] Add a read-only weekly/manual GitHub API check for public visibility, default-branch freshness and successful CI on the exact current SHA.
+- [x] Keep API outages and rate limits as warnings; the scheduled report must not mutate repositories or publish unverified claims.
+- [ ] Use the registry to generate or validate repeated summaries across the landing page, case studies, Now page and engineering map.
+- [ ] Verify remaining PR backlogs, releases, repository descriptions, topics and declared licenses.
 
 ## Portfolio scope
 
