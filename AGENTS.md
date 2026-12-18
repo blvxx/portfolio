@@ -11,6 +11,9 @@ Read `README.md`, `index.html`, `case-studies.html`, `engineering-map.html`, `no
 - Distinguish implemented, in-progress, planned and design-only functionality.
 - Do not invent clients, revenue, adoption, testimonials, production deployments or performance metrics.
 - Keep project status synchronized with each source repository's README and current main branch.
+- Treat `docs/project-registry.json` as the machine-readable snapshot of all public repositories; update it only from verified GitHub metadata.
+- `scripts/check_project_registry.py` is read-only. It must compare workflow results with the exact current default-branch SHA; a green run on an older commit is not current-main evidence.
+- Scheduled registry API failures or rate limits are warnings, not reasons to break the static portfolio build.
 - If a source PR is open but unmerged, label it as in progress; never present it as shipped.
 - Prefer one canonical case study per product and re-use links rather than copying long technical descriptions across pages.
 - Preserve Russian/English language consistency and existing URL anchors used by incoming links.
