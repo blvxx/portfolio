@@ -1,27 +1,50 @@
 # Engineering Portfolio — project audit
 
-**Audit date:** 2026-12-17
+**Audit date:** 2026-12-18
 
 ## Current shape
 
-A multi-page static engineering portfolio with a main landing page, case studies, project map, Now page, journal, GitHub profile README source and supporting service/engineering pages.
+A multi-page static engineering portfolio with a main landing page, six technical case studies, project map, Now page, engineering journal, GitHub profile README source and supporting service/engineering pages.
+
+The portfolio is a publishing surface, not the source of truth for application code. Technical details remain in their owning repositories; the site links to those implementations and to dated verification runs.
+
+## Verified public-repository review
+
+The following current public-main states and successful runs were checked before refreshing portfolio evidence:
+
+| Project | Main revision | Verified workflow |
+|---|---|---|
+| HookStorm | `3274d08b` | [CI](https://github.com/blvxx/HookStorm/actions/runs/50268403162) and [local UI browser tests](https://github.com/blvxx/HookStorm/actions/runs/50268403409) |
+| Python Backend Projects | `abf8a59e` | [Telegram Business Assistant CI](https://github.com/blvxx/python-backend-projects/actions/runs/50280982892) |
+| SmartStock ERP Analytics | `ce1e97b2` | [Python CI](https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50278011004) |
+| WB Operations Intelligence | `7d92a641` | [CI](https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50269223867) |
+| Data Analytics & Dashboards | `7c0c1733` | [Portfolio CI](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280092826), [Subscription Revenue CI](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074870), [real-data pipelines](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074971) |
+| E2E Automation | `b0830f76` | [Playwright](https://github.com/blvxx/E2E-Automation/actions/runs/50269714123) and [Workboard](https://github.com/blvxx/E2E-Automation/actions/runs/50269714102) |
+| Fluxus Lima | `39127910` | [CI](https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50270224844) |
+| Web Development Services | `0bb082df` | [Validation](https://github.com/blvxx/Web-Development-Services/actions/runs/50107482931) and [Pages deployment](https://github.com/blvxx/Web-Development-Services/actions/runs/50107479010) |
+
+QA Engineering Labs and Application Support Labs were also reviewed through their public READMEs, workflow definitions and most recent relevant runs. Their latest main commits are not all identical to the head revisions of the referenced test runs, so the portfolio uses workflow-history links where a dated run on the exact current main revision was not available.
 
 ## Strengths
 
-- Clear flagship project ordering and direct links to source repositories.
-- Case studies connect architecture, evidence and known limitations.
-- Portfolio language explicitly separates synthetic demos, concepts and actual deployments.
-- Site exposes current work and a project map rather than relying only on a long README.
-- Static hosting keeps the delivery model simple.
+- Clear flagship ordering and direct links to owning repositories.
+- Six case studies connect architecture, implementation, CI evidence and known limitations.
+- Synthetic demos, prototypes, alpha releases and real deployments are explicitly distinguished.
+- Now and Journal separate current focus, completed work and future plans.
+- The static validator checks required pages, duplicate/missing anchors, local links, image paths, metadata, accessible SVG structure and sitemap routes.
 
-## Gaps and risks
+## Findings and gaps
 
-1. **Status drift:** project descriptions can become stale when source branches, PRs or release states change.
-2. **Duplicated content:** the same stack, test counts and feature claims appear in the main page, case studies, Now page and GitHub profile source.
-3. **Evidence links:** deep links to CI runs and source lines may expire or point to old commits.
-4. **Release validation:** content and link checks need to run before Pages publication; accessibility/performance measurements must not be invented.
-5. **Search/SEO maintenance:** title, description, canonical URL, sitemap and internal anchors need consistent updates when pages move.
+1. **Content freshness drift:** the Now page and Journal still described work as of 5 December before this refresh, despite substantial verified changes through 18 December.
+2. **Duplicated test counts:** E2E figures differed across the portfolio, project map and profile README. The source repository now records 20 Todo scenarios, 21 Workboard Vitest tests and 10 Workboard Playwright scenarios.
+3. **Stale CI evidence:** several case-study and map links still pointed to early-December or November runs. Current successful run links have been refreshed where the exact run was verified.
+4. **No cross-repository status validation:** the static validator checks local site structure, but it does not verify external repository links, latest main SHAs, workflow conclusions, releases or project status claims.
+5. **Repeated project metadata:** names, statuses, metrics and evidence are still maintained in several HTML/Markdown pages. Manual synchronization can drift again.
+6. **Manual quality review remains:** automated structural tests do not replace real mobile-device, keyboard, screen-reader, contrast or reproducible Lighthouse review.
 
 ## Priority
 
-Establish a single source-of-truth project metadata file or disciplined manual update checklist, then automate link/anchor validation and publish only verified claims.
+1. Introduce a compact metadata source for each featured project: status, canonical repository, main SHA last checked, evidence workflow/run, limitations and verification date.
+2. Generate or validate repeated project summaries from that source rather than editing each page independently.
+3. Add a controlled external-evidence check in CI for repository URLs, selected workflow runs and release state. Keep the workflow read-only and avoid failing on transient third-party outages without a clear retry policy.
+4. Continue manual responsive and accessibility review. Publish performance scores only with dated raw reports and a recorded environment.
