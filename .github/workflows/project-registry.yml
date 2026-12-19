@@ -7,6 +7,9 @@ on:
       - "docs/project-registry.json"
       - "scripts/check_project_registry.py"
       - "tests/test_project_registry_checker.py"
+      - "scripts/collect_ci_test_metrics.py"
+      - "tests/test_ci_test_metrics.py"
+      - "scripts/validate_portfolio.py"
       - ".github/workflows/project-registry.yml"
   schedule:
     - cron: "23 7 * * 1"
@@ -58,7 +61,15 @@ jobs:
           --output repository-health-report.json
           --ci-status-output docs/ci-status.json
 
-      - name: Validate portfolio and freshly generated CI snapshot
+      - name: Collect public test report metrics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/collect_ci_test_metrics.py
+          --snapshot docs/ci-status.json
+          --output docs/ci-test-metrics.json
+
+      - name: Validate portfolio, CI and test-metrics snapshots
         run: python scripts/validate_portfolio.py
 
       - name: Upload machine-readable health report
@@ -66,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: public-repository-health
-          path: repository-health-report.json
+          path: |
+            repository-health-report.json
+            docs/ci-test-metrics.json
           if-no-files-found: warn
           retention-days: 30
 
@@ -76,7 +89,9 @@ jobs:
         run: |
           set -euo pipefail
           snapshot="$RUNNER_TEMP/ci-status.json"
+          metrics="$RUNNER_TEMP/ci-test-metrics.json"
           cp docs/ci-status.json "$snapshot"
+          cp docs/ci-test-metrics.json "$metrics"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -85,7 +100,8 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           cp "$snapshot" docs/ci-status.json
-          git add -- docs/ci-status.json
+          cp "$metrics" docs/ci-test-metrics.json
+          git add -- docs/ci-status.json docs/ci-test-metrics.json
           if git diff --cached --quiet; then
             echo "CI status snapshot is unchanged."
           else
@@ -95,7 +111,8 @@ jobs:
               git fetch origin main
               git reset --hard origin/main
               cp "$snapshot" docs/ci-status.json
-              git add -- docs/ci-status.json
+              cp "$metrics" docs/ci-test-metrics.json
+              git add -- docs/ci-status.json docs/ci-test-metrics.json
               if ! git diff --cached --quiet; then
                 git commit -m "docs(ci): refresh public verification matrix"
                 git push origin HEAD:main
