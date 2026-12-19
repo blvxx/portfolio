@@ -1,0 +1,208 @@
+from __future__ import annotations
+
+import importlib.util
+import io
+import json
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "collect_ci_test_metrics.py"
+SPEC = importlib.util.spec_from_file_location("ci_test_metrics", SCRIPT)
+assert SPEC is not None and SPEC.loader is not None
+metrics = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(metrics)
+
+
+class CITestMetricsTests(unittest.TestCase):
+    def test_junit_counts_passed_failed_errors_and_skipped(self) -> None:
+        report = b"""<?xml version="1.0"?>
+        <testsuites><testsuite tests="4" failures="1" errors="1" skipped="1">
+          <testcase classname="suite" name="passed"/>
+          <testcase classname="suite" name="failed"><failure/></testcase>
+          <testcase classname="suite" name="error"><error/></testcase>
+          <testcase classname="suite" name="skipped"><skipped/></testcase>
+        </testsuite></testsuites>"""
+        parsed = metrics.parse_junit_xml(report, "pytest.xml")
+        self.assertIsNotNone(parsed)
+        self.assertEqual(
+            parsed["counts"],
+            {"total": 4, "passed": 1, "failed": 1, "errors": 1, "skipped": 1, "flaky": 0},
+        )
+        self.assertEqual(len(parsed["case_keys"]), 4)
+
+    def test_coverage_xml_is_not_mistaken_for_junit(self) -> None:
+        self.assertIsNone(
+            metrics.parse_junit_xml(b'<coverage lines-valid="10" />', "coverage.xml")
+        )
+
+    def test_playwright_uses_final_attempt_and_marks_flaky(self) -> None:
+        payload = {
+            "stats": {"expected": 2, "unexpected": 1, "skipped": 1, "flaky": 1},
+            "suites": [{
+                "title": "checkout",
+                "file": "checkout.spec.ts",
+                "tests": [
+                    {
+                        "title": "passed",
+                        "projectName": "chromium",
+                        "expectedStatus": "passed",
+                        "location": {"file": "checkout.spec.ts"},
+                        "results": [{"status": "passed"}],
+                    },
+                    {
+                        "title": "flaky",
+                        "projectName": "chromium",
+                        "expectedStatus": "passed",
+                        "location": {"file": "checkout.spec.ts"},
+                        "results": [{"status": "failed"}, {"status": "passed"}],
+                    },
+                    {
+                        "title": "failed",
+                        "projectName": "chromium",
+                        "expectedStatus": "passed",
+                        "location": {"file": "checkout.spec.ts"},
+                        "results": [{"status": "failed"}],
+                    },
+                    {
+                        "title": "skipped",
+                        "projectName": "chromium",
+                        "expectedStatus": "passed",
+                        "location": {"file": "checkout.spec.ts"},
+                        "results": [{"status": "skipped"}],
+                    },
+                ],
+            }],
+        }
+        parsed = metrics.parse_playwright_json(
+            json.dumps(payload).encode("utf-8"), "test-results/playwright-results.json"
+        )
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["counts"]["total"], 4)
+        self.assertEqual(parsed["counts"]["passed"], 2)
+        self.assertEqual(parsed["counts"]["failed"], 1)
+        self.assertEqual(parsed["counts"]["skipped"], 1)
+        self.assertEqual(parsed["counts"]["flaky"], 1)
+
+    def test_vitest_reads_summary_and_unique_assertions(self) -> None:
+        payload = {
+            "numTotalTests": 3,
+            "numPassedTests": 2,
+            "numFailedTests": 0,
+            "numPendingTests": 1,
+            "numTodoTests": 0,
+            "testResults": [{
+                "name": "src/domain.test.ts",
+                "assertionResults": [
+                    {"fullName": "domain creates a task"},
+                    {"fullName": "domain rejects blank title"},
+                ],
+            }],
+        }
+        parsed = metrics.parse_vitest_json(
+            json.dumps(payload).encode("utf-8"), "unit-test-results/vitest-results.json"
+        )
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["counts"]["total"], 3)
+        self.assertEqual(parsed["counts"]["passed"], 2)
+        self.assertEqual(parsed["counts"]["skipped"], 1)
+        self.assertEqual(len(parsed["case_keys"]), 2)
+
+    def test_artifact_prefers_junit_over_duplicate_allure_results(self) -> None:
+        archive_buffer = io.BytesIO()
+        junit = b"""<testsuite tests="1" failures="0" errors="0" skipped="0">
+          <testcase classname="tests.test_api" name="test_health"/>
+        </testsuite>"""
+        allure = json.dumps({
+            "name": "test_health",
+            "fullName": "tests.test_api#test_health",
+            "status": "passed",
+        }).encode("utf-8")
+        with zipfile.ZipFile(archive_buffer, "w") as archive:
+            archive.writestr("reports/junit.xml", junit)
+            archive.writestr("allure-results/result-result.json", allure)
+        parsed = metrics.parse_artifact_zip(archive_buffer.getvalue())
+        self.assertEqual(parsed["counts"]["total"], 1)
+        self.assertEqual(parsed["frameworks"], ["junit"])
+
+    def test_non_public_snapshot_is_rejected(self) -> None:
+        with self.assertRaises(metrics.MetricsError):
+            metrics.collect_metrics({
+                "schema_version": 1,
+                "owner": "blvxx",
+                "scope": "public_repositories_only",
+                "private_repositories_included": True,
+                "repository_count": 1,
+                "repositories": [{"repository": "blvxx/example", "verification_targets": []}],
+            })
+
+    def test_missing_artifact_is_not_reported_as_zero_tests(self) -> None:
+        snapshot = {
+            "schema_version": 1,
+            "owner": "blvxx",
+            "scope": "public_repositories_only",
+            "private_repositories_included": False,
+            "repository_count": 1,
+            "repositories": [{
+                "repository": "blvxx/example",
+                "verification_targets": [{
+                    "id": "unit-tests",
+                    "purpose": "quality",
+                    "current_sha_run": {
+                        "run_id": 123,
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_sha": "a" * 40,
+                        "exact_sha": True,
+                    },
+                }],
+            }],
+        }
+        with patch.object(metrics, "list_repository_artifacts", return_value=({123: []}, None)):
+            result = metrics.collect_metrics(snapshot)
+        target = result["repositories"][0]["targets"][0]
+        self.assertEqual(target["status"], "no_artifacts")
+        self.assertIsNone(target["metrics"])
+        self.assertEqual(result["summary"]["targets_with_reports"], 0)
+        self.assertEqual(result["summary"]["total_test_executions"], 0)
+
+    def test_report_artifact_is_matched_to_run_and_aggregated(self) -> None:
+        archive_buffer = io.BytesIO()
+        junit = b"""<testsuite tests="2" failures="0" errors="0" skipped="1">
+          <testcase classname="suite" name="passed"/>
+          <testcase classname="suite" name="skipped"><skipped/></testcase>
+        </testsuite>"""
+        with zipfile.ZipFile(archive_buffer, "w") as archive:
+            archive.writestr("pytest.xml", junit)
+        target = {
+            "id": "unit-tests",
+            "purpose": "quality",
+            "current_sha_run": {
+                "run_id": 123,
+                "status": "completed",
+                "conclusion": "success",
+                "head_sha": "a" * 40,
+                "exact_sha": True,
+            },
+        }
+        artifact = {
+            "id": 456,
+            "name": "pytest-report",
+            "expired": False,
+            "size_in_bytes": 1000,
+            "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/456/zip",
+        }
+        with patch.object(metrics, "request_bytes", return_value=archive_buffer.getvalue()):
+            result = metrics.collect_target_metrics(
+                "blvxx/example", target, {123: [artifact]}, token=None
+            )
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["metrics"]["total"], 2)
+        self.assertEqual(result["metrics"]["passed"], 1)
+        self.assertEqual(result["metrics"]["skipped"], 1)
+        self.assertEqual(result["metrics"]["unique_test_cases"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
