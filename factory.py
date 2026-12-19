@@ -164,6 +164,74 @@ def command_list(_: argparse.Namespace) -> int:
     return 0
 
 
+def ask_yes_no(question: str, default: bool = False) -> bool:
+    suffix = "Y/n" if default else "y/N"
+    answer = input(f"{question} [{suffix}]: ").strip().lower()
+    if not answer:
+        return default
+    if answer in {"y", "yes", "д", "да"}:
+        return True
+    if answer in {"n", "no", "н", "нет"}:
+        return False
+    raise FactoryError("Please answer yes or no (y/n).")
+
+
+def command_wizard(_: argparse.Namespace) -> int:
+    templates = list_templates()
+    print("\nBLVXX PROJECT FACTORY")
+    print("=====================")
+    print("Choose a starter template:")
+    for index, item in enumerate(templates, start=1):
+        print(f"  {index}. {item['id']:<18} {item['description']}")
+
+    selection = input("Template number or ID: ").strip()
+    if selection.isdigit():
+        index = int(selection)
+        if index < 1 or index > len(templates):
+            raise FactoryError("Template number is out of range.")
+        template_id = templates[index - 1]["id"]
+    else:
+        template_id = selection
+
+    slug = validate_slug(input("Project name (lowercase, use hyphens): "))
+    description = input("Short description (optional): ").strip()
+    default_output = Path.cwd().parent / slug
+    output_text = input(f"Output directory [{default_output}]: ").strip()
+    output = Path(output_text).expanduser() if output_text else default_output
+
+    initialize = ask_yes_no("Initialize a local Git repository?", default=False)
+    create_remote = ask_yes_no("Create a GitHub repository and push main?", default=False)
+    visibility = "public"
+    if create_remote:
+        visibility_text = input("GitHub visibility (public/private) [public]: ").strip().lower()
+        visibility = visibility_text or "public"
+        if visibility not in {"public", "private"}:
+            raise FactoryError("Visibility must be 'public' or 'private'.")
+        if not shutil.which("gh"):
+            raise FactoryError("GitHub CLI 'gh' was not found. Install it before creating a remote.")
+        run_checked(["gh", "auth", "status"], ROOT)
+
+    destination = generate_project(
+        template_id=template_id,
+        name=slug,
+        description=description,
+        output=output,
+    )
+    if initialize or create_remote:
+        initialize_git(destination)
+    if create_remote:
+        result = create_github_repository(destination, slug, description, visibility)
+        if result:
+            print(result)
+        owner = load_config().get("default_owner", "blvxx")
+        print(f"GitHub repository: https://github.com/{owner}/{slug}")
+
+    print(f"\nProject created: {destination}")
+    if not initialize and not create_remote:
+        print("No Git repository or remote was created.")
+    return 0
+
+
 def command_new(args: argparse.Namespace) -> int:
     slug = validate_slug(args.name)
     output = args.output or (Path.cwd().parent / slug)
@@ -197,6 +265,9 @@ def build_parser() -> argparse.ArgumentParser:
     list_parser = subparsers.add_parser("list", help="List available starter templates.")
     list_parser.set_defaults(handler=command_list)
 
+    wizard_parser = subparsers.add_parser("wizard", help="Interactively create a project.")
+    wizard_parser.set_defaults(handler=command_wizard)
+
     new_parser = subparsers.add_parser("new", help="Generate a new project.")
     new_parser.add_argument("--template", required=True, help="Template ID from 'list'.")
     new_parser.add_argument("--name", required=True, help="Lowercase project slug, e.g. stock-api.")
@@ -214,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.handler(args)
-    except (FactoryError, OSError, subprocess.SubprocessError) as exc:
+    except (FactoryError, OSError, EOFError, subprocess.SubprocessError) as exc:
         print(f"Project factory error: {exc}", file=sys.stderr)
         return 1
 
