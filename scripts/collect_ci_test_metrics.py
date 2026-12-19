@@ -277,7 +277,7 @@ def parse_vitest_json(payload: bytes, report_path: str) -> dict[str, Any] | None
 def parse_allure_results(files: list[tuple[str, bytes]]) -> dict[str, Any] | None:
     results: list[tuple[str, str]] = []
     for path, payload in files:
-        if not path.startswith("allure-results/") or not path.endswith("-result.json"):
+        if "/allure-results/" not in "/" + path or not path.endswith("-result.json"):
             continue
         try:
             item = json.loads(payload.decode("utf-8"))
