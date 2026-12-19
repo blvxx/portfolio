@@ -547,7 +547,8 @@ def collect_target_metrics(
             parsed = parse_artifact_zip(archive_bytes)
         except urllib.error.HTTPError as exc:
             failed_downloads += 1
-            download_errors[f"http_{exc.code}"] += 1
+            error_host = urllib.parse.urlsplit(exc.url or "").hostname or "unknown"
+            download_errors[f"http_{exc.code}@{error_host}"] += 1
             continue
         except urllib.error.URLError:
             failed_downloads += 1
@@ -635,6 +636,9 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
     artifact_download_attempts = 0
     successful_artifact_downloads = 0
     aggregate_download_errors: Counter[str] = Counter()
+    artifact_metadata_attempts = 0
+    artifact_metadata_failures = 0
+    aggregate_metadata_errors: Counter[str] = Counter()
     for repo_data in repositories:
         repo = repo_data["repository"]
         targets = repo_data.get("verification_targets")
@@ -646,6 +650,11 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
             if isinstance(run, dict) and isinstance(run.get("run_id"), int):
                 target_runs[run["run_id"]] = run
         artifact_map, listing_error = list_repository_artifacts(repo, target_runs, token=token)
+        if target_runs:
+            artifact_metadata_attempts += 1
+            if listing_error:
+                artifact_metadata_failures += 1
+                aggregate_metadata_errors[listing_error] += 1
         output_targets = []
         for target in targets:
             result = collect_target_metrics(repo, target, artifact_map, token)
@@ -666,6 +675,13 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
             "repository": repo,
             "targets": output_targets,
         })
+
+    if artifact_metadata_attempts > 0 and artifact_metadata_failures == artifact_metadata_attempts:
+        raise MetricsError(
+            "Artifact metadata listing failed for every public repository with eligible runs; "
+            "refusing to publish an incomplete test-metrics snapshot. "
+            f"Observed listing errors: {dict(sorted(aggregate_metadata_errors.items()))}."
+        )
 
     if artifact_download_attempts > 0 and successful_artifact_downloads == 0:
         raise MetricsError(
