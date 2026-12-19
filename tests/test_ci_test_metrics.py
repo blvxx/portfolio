@@ -197,6 +197,71 @@ class CITestMetricsTests(unittest.TestCase):
             url, token="test-token", limit=5 * 1024 * 1024
         )
 
+    def test_collector_fails_closed_when_all_artifact_metadata_requests_fail(self) -> None:
+        snapshot = {
+            "schema_version": 1,
+            "owner": "blvxx",
+            "scope": "public_repositories_only",
+            "private_repositories_included": False,
+            "repository_count": 1,
+            "repositories": [{
+                "repository": "blvxx/example",
+                "verification_targets": [{
+                    "id": "unit-tests",
+                    "purpose": "quality",
+                    "current_sha_run": {
+                        "run_id": 321,
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_sha": "d" * 40,
+                        "exact_sha": True,
+                    },
+                }],
+            }],
+        }
+        with patch.object(
+            metrics,
+            "list_repository_artifacts",
+            return_value=({321: []}, "artifact metadata unavailable (HTTP 403)"),
+        ):
+            with self.assertRaisesRegex(
+                metrics.MetricsError, "Artifact metadata listing failed for every public repository"
+            ):
+                metrics.collect_metrics(snapshot, token="test-token")
+
+    def test_download_errors_include_redirect_host_without_url_or_query(self) -> None:
+        artifact = {
+            "id": 654,
+            "name": "pytest-report",
+            "expired": False,
+            "size_in_bytes": 1000,
+            "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip",
+        }
+        redirected_url = "https://pipelines.actions.githubusercontent.com/signed/path?token=do-not-log"
+        denied = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            redirected_url, 401, "Unauthorized", {}, None
+        )
+        target = {
+            "id": "unit-tests",
+            "purpose": "quality",
+            "current_sha_run": {
+                "run_id": 321,
+                "status": "completed",
+                "conclusion": "success",
+                "head_sha": "e" * 40,
+                "exact_sha": True,
+            },
+        }
+        with patch.object(metrics, "request_bytes", side_effect=denied):
+            result = metrics.collect_target_metrics(
+                "blvxx/example", target, {321: [artifact]}, token="test-token"
+            )
+        self.assertEqual(
+            result["download_errors"],
+            {"http_401@pipelines.actions.githubusercontent.com": 1},
+        )
+        self.assertNotIn("do-not-log", json.dumps(result))
+
     def test_collector_fails_closed_when_all_artifact_downloads_are_denied(self) -> None:
         snapshot = {
             "schema_version": 1,
