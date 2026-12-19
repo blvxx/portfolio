@@ -63,6 +63,13 @@
 - github-profile-readme.md — синхронизируемый исходник профильного README.
 - docs/ — roadmap, визуальная система и инструкции публикации.
 
+## Создание проектов и AI-разработка
+
+- [Project Factory](docs/PROJECT_FACTORY.md) — шесть готовых стартовых профилей: Python package, FastAPI, ETL, Playwright, static web и Support Lab.
+- [Reusable GitHub Actions](docs/GITHUB_AUTOMATION.md) — единые CI/release workflow для новых проектов и постепенного подключения существующих.
+- [AI Development Toolkit](docs/AI_DEVELOPMENT_TOOLKIT.md) — Copilot instructions, prompt-файлы и роли Architect/Developer/QA/Reviewer.
+- [Engineering Board](docs/GITHUB_PROJECT_BOARD.md) — скрипт создания общей доски, её полей и привязки публичных репозиториев.
+- Быстрый старт: `python factory.py list`, затем `python factory.py new --template fastapi-service --name inventory-api`.
 ## Управление репозиториями и автоматизация
 
 - [Операционная модель репозиториев](docs/REPOSITORY_OPERATING_SYSTEM.md) — правила работы, CI/evidence и Definition of Done.
