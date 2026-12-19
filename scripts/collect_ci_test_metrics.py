@@ -638,6 +638,7 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
     summary = Counter()
     artifact_download_attempts = 0
     successful_artifact_downloads = 0
+    aggregate_download_errors: Counter[str] = Counter()
     for repo_data in repositories:
         repo = repo_data["repository"]
         targets = repo_data.get("verification_targets")
@@ -654,6 +655,8 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
             result = collect_target_metrics(repo, target, artifact_map, token)
             artifact_download_attempts += int(result.get("download_attempts", 0))
             successful_artifact_downloads += int(result.get("downloaded_artifacts", 0))
+            if isinstance(result.get("download_errors"), dict):
+                aggregate_download_errors.update(result["download_errors"])
             if listing_error and target.get("purpose") == "quality" and result.get("status") in {"no_artifacts", "no_supported_report"}:
                 result["status"] = "artifacts_unavailable"
                 result["detail"] = listing_error
@@ -671,7 +674,8 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
     if artifact_download_attempts > 0 and successful_artifact_downloads == 0:
         raise MetricsError(
             "All eligible public artifact ZIP downloads failed; refusing to publish an empty test-metrics snapshot. "
-            "Check the Actions: read scope of PUBLIC_REPO_ACTIONS_READ_TOKEN and the target repository selection."
+            "Check the Actions: read scope of PUBLIC_REPO_ACTIONS_READ_TOKEN and the target repository selection. "
+            f"Observed download errors: {dict(sorted(aggregate_download_errors.items())) or {'unknown': 1}}."
         )
 
     return {
