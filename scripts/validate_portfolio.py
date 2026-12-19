@@ -103,6 +103,40 @@ def validate_project_registry(errors: list[str]) -> None:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("last_reviewed_at", ""))):
             errors.append(f"docs/project-registry.json: {name} has an invalid last_reviewed_at date")
 
+        targets = entry.get("verification_targets")
+        if not isinstance(targets, list) or not targets:
+            errors.append(f"docs/project-registry.json: {name} must declare verification_targets")
+        else:
+            target_ids: set[str] = set()
+            valid_modes = {"every_main_push", "path_scoped", "scheduled_or_manual", "path_scoped_or_scheduled"}
+            valid_purposes = {"quality", "inventory", "deployment_smoke", "data_refresh", "asset_generation"}
+            for target in targets:
+                if not isinstance(target, dict):
+                    errors.append(f"docs/project-registry.json: {name} has a non-object verification target")
+                    continue
+                target_id = target.get("id")
+                target_name = target.get("name")
+                workflow_path = target.get("workflow_path")
+                if not isinstance(target_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", target_id):
+                    errors.append(f"docs/project-registry.json: {name} has an invalid verification target id")
+                elif target_id in target_ids:
+                    errors.append(f"docs/project-registry.json: {name} has duplicate verification target id {target_id}")
+                else:
+                    target_ids.add(target_id)
+                if not isinstance(target_name, str) or not target_name.strip():
+                    errors.append(f"docs/project-registry.json: {name} has a verification target without a name")
+                if not isinstance(workflow_path, str) or not re.fullmatch(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", workflow_path):
+                    errors.append(f"docs/project-registry.json: {name} has an invalid verification workflow_path")
+                if not isinstance(target.get("scope"), str) or not target["scope"].strip():
+                    errors.append(f"docs/project-registry.json: {name} has a verification target without a scope")
+                if target.get("mode") not in valid_modes:
+                    errors.append(f"docs/project-registry.json: {name} has an invalid verification target mode")
+                if target.get("purpose") not in valid_purposes:
+                    errors.append(f"docs/project-registry.json: {name} has an invalid verification target purpose")
+        gaps = entry.get("verification_gaps", [])
+        if not isinstance(gaps, list) or not all(isinstance(item, str) and item.strip() for item in gaps):
+            errors.append(f"docs/project-registry.json: {name} verification_gaps must be an array of non-empty strings")
+
 
 class PageParser(HTMLParser):
     def __init__(self) -> None:
