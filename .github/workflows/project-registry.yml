@@ -23,6 +23,7 @@ on:
           - never
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -99,6 +100,11 @@ jobs:
               fi
             fi
           fi
+
+      - name: Dispatch portfolio validation for the new CI snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run portfolio-validation.yml --ref main
 
       - name: Enforce requested audit severity after snapshot publication
         if: steps.audit.outcome == 'success'
