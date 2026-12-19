@@ -180,10 +180,12 @@
           "падений: " + (m.failed ?? 0),
           "пропущено: " + (m.skipped ?? 0),
           "flaky: " + (m.flaky ?? 0),
-          frameworks ? "форматы: " + frameworks : ""
+          frameworks ? "форматы: " + frameworks : "",
+          item.detail || ""
         ].filter(Boolean).join(" · ");
       }
-      return stalePrefix + (metricStatusLabels[status] || "Метрики недоступны: " + status);
+      const label = stalePrefix + (metricStatusLabels[status] || "Метрики недоступны: " + status);
+      return label + (item.detail ? " · " + item.detail : "");
     }
 
     function render(snapshot, metricsSnapshot) {
