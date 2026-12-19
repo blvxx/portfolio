@@ -53,6 +53,14 @@ class ProjectFactoryTests(unittest.TestCase):
                 self.assertIn("A generated test project", rendered)
                 self.assertIn("Test Author", (output / "LICENSE").read_text(encoding="utf-8"))
 
+    def test_rejects_unknown_template(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir, self.assertRaisesRegex(
+            factory.FactoryError, "Unknown template"
+        ):
+            factory.generate_project(
+                "not-a-template", "demo-project", "desc", Path(temp_dir) / "demo"
+            )
+
     def test_rejects_invalid_project_slug(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir, self.assertRaisesRegex(
             factory.FactoryError, "lowercase slug"
