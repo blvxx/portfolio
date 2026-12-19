@@ -56,7 +56,8 @@ def render_text(text: str, values: dict[str, str]) -> str:
 
 def copy_scaffold(source: Path, destination: Path, values: dict[str, str]) -> None:
     for item in sorted(source.rglob("*")):
-        target = destination / item.relative_to(source)
+        relative_path = render_text(item.relative_to(source).as_posix(), values)
+        target = destination / Path(relative_path)
         if item.is_dir():
             target.mkdir(parents=True, exist_ok=True)
             continue
