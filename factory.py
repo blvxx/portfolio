@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Create consistent, testable project skeletons from the portfolio factory."""
 from __future__ import annotations
 
