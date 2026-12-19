@@ -1,3 +1,4 @@
+[CmdletBinding()]
 param(
     [string]$Owner = "blvxx",
     [string]$Title = "Blvxx Engineering Board"
@@ -5,40 +6,61 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+function Invoke-Gh {
+    param([string[]]$Arguments, [string]$FailureMessage)
+
+    $output = & gh @Arguments 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $detail = ($output | Out-String).Trim()
+        if ($detail) {
+            throw ($FailureMessage + [Environment]::NewLine + $detail)
+        }
+        throw $FailureMessage
+    }
+    return $output
+}
+
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     throw "GitHub CLI 'gh' was not found. Install it first: https://cli.github.com/"
 }
 
-gh auth status
-if ($LASTEXITCODE -ne 0) {
-    throw "GitHub CLI is not authenticated. Run: gh auth login"
+Invoke-Gh -Arguments @("auth", "status") -FailureMessage "GitHub CLI is not authenticated. Run: gh auth login" | Out-Null
+
+# gh project commands require the project scope; this list operation verifies it.
+$projectsRaw = Invoke-Gh -Arguments @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot list projects. Run: gh auth refresh -s project"
+try {
+    $projects = @($projectsRaw | ConvertFrom-Json)
+}
+catch {
+    throw "GitHub CLI returned invalid JSON while listing Projects: $($_.Exception.Message)"
 }
 
-$projectsRaw = gh project list --owner $Owner --format json
-if ($LASTEXITCODE -ne 0) {
-    throw "Cannot list projects. Ensure the token has the project scope: gh auth refresh -s project"
-}
-
-$projects = @($projectsRaw | ConvertFrom-Json)
 $existing = $projects | Where-Object { $_.title -eq $Title } | Select-Object -First 1
+$projectWasCreated = $false
 
 if ($null -ne $existing) {
     $projectNumber = [int]$existing.number
     Write-Host "Reusing existing project #$projectNumber"
 }
 else {
-    $createdRaw = gh project create --owner $Owner --title $Title --format json
-    if ($LASTEXITCODE -ne 0) {
-        throw "Project creation failed. Check the project scope with: gh auth refresh -s project"
+    $createdRaw = Invoke-Gh -Arguments @("project", "create", "--owner", $Owner, "--title", $Title, "--format", "json") -FailureMessage "Project creation failed. Check the project scope with: gh auth refresh -s project"
+    try {
+        $created = $createdRaw | ConvertFrom-Json
     }
-    $created = $createdRaw | ConvertFrom-Json
+    catch {
+        throw "GitHub CLI returned invalid JSON while creating the Project: $($_.Exception.Message)"
+    }
     $projectNumber = [int]$created.number
+    if ($projectNumber -le 0) {
+        throw "GitHub CLI did not return a valid Project number."
+    }
+    $projectWasCreated = $true
     Write-Host "Created project #$projectNumber"
 }
 
-$existingFields = gh project field-list $projectNumber --owner $Owner
-if ($LASTEXITCODE -ne 0) {
-    throw "Cannot read project fields."
+if ($projectWasCreated) {
+    $description = "Cross-repository engineering backlog for public blvxx projects. Issues remain in their owning repositories; this Project tracks priority, status and effort."
+    Invoke-Gh -Arguments @("project", "edit", "$projectNumber", "--owner", $Owner, "--description", $description) -FailureMessage "Could not set the Project description." | Out-Null
 }
 
 $fieldSpecs = @(
@@ -48,33 +70,70 @@ $fieldSpecs = @(
     @{ Name = "Estimate"; Type = "NUMBER"; Options = $null }
 )
 
+$existingFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot read project fields."
+try {
+    $existingFields = @($existingFieldsRaw | ConvertFrom-Json)
+}
+catch {
+    throw "GitHub CLI returned invalid JSON while listing Project fields: $($_.Exception.Message)"
+}
+$existingFieldNames = @($existingFields | ForEach-Object { $_.name })
+
 foreach ($field in $fieldSpecs) {
-    if ($existingFields -notmatch [regex]::Escape($field.Name)) {
+    if ($existingFieldNames -notcontains $field.Name) {
         $command = @("project", "field-create", "$projectNumber", "--owner", $Owner, "--name", $field.Name, "--data-type", $field.Type)
         if ($field.Options) {
             $command += @("--single-select-options", $field.Options)
         }
-        gh @command
-        if ($LASTEXITCODE -ne 0) {
-            throw "Could not create project field '$($field.Name)'."
-        }
+        Invoke-Gh -Arguments $command -FailureMessage "Could not create project field '$($field.Name)'." | Out-Null
+        Write-Host "Created field: $($field.Name)"
+    }
+    else {
+        Write-Host "Field already exists: $($field.Name)"
     }
 }
 
-$publicReposRaw = gh repo list $Owner --limit 100 --json name,isPrivate --jq '.[] | select(.isPrivate == false) | .name'
-if ($LASTEXITCODE -ne 0) {
-    throw "Cannot discover public repositories for $Owner."
+# Query the public-only inventory directly. Private repository names are never listed.
+$publicReposRaw = Invoke-Gh -Arguments @("repo", "list", $Owner, "--visibility", "public", "--limit", "1000", "--json", "name", "--jq", ".[].name") -FailureMessage "Cannot list public repositories for $Owner."
+$publicRepos = @($publicReposRaw | ForEach-Object { "$_".Trim() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+
+if ($publicRepos.Count -eq 0) {
+    throw "No public repositories were returned for $Owner. Nothing was linked."
 }
 
-$publicRepos = @($publicReposRaw | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+$linkedCount = 0
+$alreadyLinkedCount = 0
 foreach ($repository in $publicRepos) {
-    gh project link $projectNumber --owner $Owner --repo $repository
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Could not link $Owner/$repository. It may already be linked; check the project manually."
+    $linkOutput = & gh project link $projectNumber --owner $Owner --repo $repository 2>&1
+    if ($LASTEXITCODE -eq 0) {
+        $linkedCount++
+        Write-Host "Linked: $Owner/$repository"
+        continue
     }
+
+    $message = ($linkOutput | Out-String).Trim()
+    if ($message -match "(?i)already linked|is already linked|already exists") {
+        $alreadyLinkedCount++
+        Write-Host "Already linked: $Owner/$repository"
+        continue
+    }
+
+    throw "Could not link $Owner/$repository to Project #$projectNumber." + [Environment]::NewLine + $message
+}
+
+# Read back the configured fields so the bootstrapper cannot report success on a partial setup.
+$verifiedFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Could not verify project fields."
+$verifiedFields = @($verifiedFieldsRaw | ConvertFrom-Json)
+$verifiedNames = @($verifiedFields | ForEach-Object { $_.name })
+$missingFields = @($fieldSpecs | Where-Object { $verifiedNames -notcontains $_.Name } | ForEach-Object { $_.Name })
+if ($missingFields.Count -gt 0) {
+    throw "Project setup is incomplete. Missing fields: $($missingFields -join ', ')"
 }
 
 Write-Host ""
 Write-Host "Engineering board: https://github.com/users/$Owner/projects/$projectNumber"
-Write-Host "Linked public repositories: $($publicRepos.Count)"
-Write-Host "Next: configure issue auto-add rules in the Project Automations settings."
+Write-Host "Public repositories discovered: $($publicRepos.Count)"
+Write-Host "New links created: $linkedCount"
+Write-Host "Already linked: $alreadyLinkedCount"
+Write-Host "Custom fields verified: $($fieldSpecs.Count)"
+Write-Host "Next: configure the Project's Auto-add workflow according to your GitHub plan limits."

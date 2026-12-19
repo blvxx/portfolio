@@ -1,43 +1,53 @@
 # Blvxx Engineering Board
 
-The board is designed as one cross-repository task view, not a second source of truth. Issues remain in their owning repositories; the Project tracks status and prioritization.
+Общая GitHub Project-доска для задач из публичных репозиториев. Исходные issues и pull requests остаются в своих репозиториях — доска нужна для общей приоритизации и статуса.
 
-## Bootstrap
+## Создание
 
-On Windows with GitHub CLI installed and authenticated as blvxx:
+Требуется GitHub CLI и аутентификация владельца аккаунта.
 
-    gh auth status
-    gh auth refresh -s project
-    .\scripts\create_engineering_board.ps1
+~~~powershell
+gh auth login
+gh auth refresh -s project
+gh repo clone blvxx/portfolio
+Set-Location portfolio
+.\scripts\create_engineering_board.ps1
+~~~
 
-The script creates or reuses the Blvxx Engineering Board project, adds Priority, Project, Type and Estimate fields, and links every currently public repository discovered for owner blvxx. It filters private repositories out before linking.
+Скрипт идемпотентен: повторно использует доску с названием Blvxx Engineering Board, добавляет только отсутствующие поля, связывает публичные репозитории и проверяет результат чтением. Репозитории находятся через команду gh repo list с параметром --visibility public; имена приватных репозиториев не запрашиваются и не используются.
 
-The first run requires the GitHub CLI project scope. The script does not read or change private repository contents, settings, permissions or secrets.
+Поддерживаемые команды и флаги сверены с текущим руководством GitHub CLI: [Projects](https://cli.github.com/manual/gh_project), [project field-create](https://cli.github.com/manual/gh_project_field-create), [reference](https://cli.github.com/manual/gh_help_reference).
 
-## Field model
+## Поля доски
 
-| Field | Type | Values / use |
+| Поле | Тип | Значения / назначение |
 |---|---|---|
-| Status | Built-in project status | Todo, In Progress, Done |
+| Status | Встроенное поле | Todo, In Progress, Done |
 | Priority | Single select | P0, P1, P2, P3 |
-| Project | Text | Owning repository or product area |
+| Project | Text | Имя репозитория или продуктовой области |
 | Type | Single select | Feature, Bug, Tech Debt, Documentation, Automation |
-| Estimate | Number | Relative effort, in points |
+| Estimate | Number | Относительная оценка |
 
-## Useful views
+## Рекомендуемые представления
 
-- Board: Todo → In Progress → Done.
-- P0 / P1: work that blocks reliability, releases or project creation.
-- By project: one product at a time.
-- Automation: workflow, tooling and generator work.
+- **Board:** Todo → In Progress → Done.
+- **P0 / P1:** приоритетные задачи по надёжности, релизам и автоматизации.
+- **By project:** группировка по репозиторию.
+- **Automation:** задачи по инструментарию, CI и генератору.
 
-## Auto-add new work
+После создания настрой представления в интерфейсе GitHub Projects. Сам bootstrapper создаёт поля и связи, но не перестраивает пользовательские views.
 
-After bootstrap, open the Project Automations settings and add repository issue rules for linked repositories. Keep status updates and auto-archive as the initial automatic behaviors. Do not automatically close issues, merge PRs or change repository code.
+## Автоматическое добавление issues
 
-## Operating cadence
+Открой Project → меню справа сверху → Workflows → **Auto-add to project** → Edit. Выбери репозиторий и фильтр, например is:issue,pr или более узкий фильтр по labels. Сохрани и включи workflow.
 
-- Capture actionable work as an issue in its owning repository.
-- Set Priority, Type and Estimate when adding it to the board.
-- Review P0/P1 weekly and update the next action in the portfolio registry after completing a material fix.
-- Archive completed board items only after the owning issue is closed and evidence is recorded.
+GitHub ограничивает количество Auto-add workflows тарифом: на Free — 1, Pro и Team — 5, Enterprise — 20. Поэтому сначала проверь лимит своего тарифа; если одного workflow недостаточно для всех репозиториев, используй приоритетные проекты и ручное добавление для остальных. Auto-add применяется к новым или обновлённым совпадающим элементам, а не заполняет автоматически весь исторический backlog. См. [официальную документацию GitHub](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically).
+
+## Рабочие правила
+
+1. Новая задача создаётся как issue в исходном репозитории.
+2. Ставь Priority, Type и Estimate при добавлении на доску.
+3. Раз в неделю просматривай P0/P1 и обновляй следующий шаг в реестре портфолио.
+4. Закрывай задачу только после проверки результата и evidence в исходном репозитории.
+5. Не включай автоматическое закрытие issues, слияние PR или изменения кода.
+
