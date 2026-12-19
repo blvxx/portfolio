@@ -18,14 +18,14 @@ The health workflow inspects other repositories with read-only requests. Its onl
 
 **Cross-repository artifact download permission:** GitHub's built-in `GITHUB_TOKEN` is scoped to the portfolio repository, so it cannot download Actions artifacts from the other public repositories. Automatic refresh uses the portfolio Actions secret `PUBLIC_REPO_ACTIONS_READ_TOKEN`, containing a fine-grained PAT with **Actions: read-only** access to all 12 registered public repositories.
 
-**Credential verification — 19 December 2026:** the secret is present and the collection step starts, but GitHub returned `HTTP 401` for all 24 artifact ZIP download attempts. This means the credential was rejected by the artifact download endpoint, not that the workflow skipped collection. Recreate or re-copy the fine-grained PAT, confirm it is active and created under the `blvxx` account, select all 12 public repositories, grant `Actions: read-only`, and paste only the raw token value into the exact secret name above (no quotes and no `Bearer ` prefix). Never paste the token into chat or commit it to the repository. GitHub documents that fine-grained PATs need the repository `Actions: read` permission for the download endpoint.
+**Credential verification — 19 December 2026:** `PUBLIC_REPO_ACTIONS_READ_TOKEN` is confirmed by the workflow preflight as an active credential for `blvxx`. Artifact metadata requests and ZIP downloads are authenticated. The collector handles GitHub's signed-storage redirect without forwarding the GitHub bearer token to the external storage host. The end-to-end public health audit now succeeds; the token is never logged and remains outside the repository.
 
-The collector now fails closed if every ZIP download fails, preserving the last validated snapshot. It does not publish empty counters when access is denied.
+The collector fails closed if metadata listing or every eligible ZIP download fails, preserving the last validated snapshot. It does not publish empty counters when access is denied.
 
 ## Current operational updates — 19 December 2026
 
 - Four governance-aware path-filter updates are live in Python Backend Projects, QA Engineering Labs, Web Development Services and Application Support Labs. Their workflow scopes remain deliberately distinct: full child-project checks versus root inventory integrity are not conflated.
-- The current public health audit confirmed exactly 12 public repositories and no private repository exposure. Its compact snapshot tracks 38 named workflow targets; at the 14:24 UTC snapshot, 14 targets had a successful exact-SHA run, 22 had only a previous-main run, and 2 were still in progress. The portfolio control-plane's own workflows were running during the scan.
+- The current public health audit confirmed exactly 12 public repositories and no private repository exposure. Its snapshot tracks 38 workflow targets. The 19 December 2026 report-ingestion rollout reached 31 targets with machine-readable report data (7,811 executions; 7,544 passed; 267 skipped; no failures/errors/flaky). One portfolio-validation target was still in progress at snapshot time; its workflow subsequently passed. Six targets are intentionally non-test inventory, deployment, asset-generation or data-refresh workflows.
 - Four superseded PRs were closed only after their contents were verified on main in a newer form: E2E Automation #3/#4/#5 and QA Engineering Labs #4. Two profile Dependabot action updates were merged after successful PR validation.
 - HookStorm current main has 8/8 full CI jobs and Chromium UI regression green; seven feature/dependency PRs remain for deliberate dependency-aware review.
 - A free, idempotent Windows Engineering Board bootstrapper is prepared in the portfolio repo. It requests GitHub CLI Projects permission through the user's own browser login and discovers only public repositories. It is not yet executed and does not create resources until the owner runs it.
@@ -41,6 +41,8 @@ The collector now fails closed if every ZIP download fails, preserving the last 
 - [x] Add actual test-result counts from JUnit XML, Playwright JSON, Vitest JSON and Allure result artifacts, with explicit missing/unsupported/unavailable states.
 - [x] Validate the public-only test metrics snapshot against the CI source timestamp, exact repository/target set, report formats and reconciled counters before publishing.
 - [x] Display total test executions and per-target unique-case counts alongside CI workflow state. A multi-OS/Python matrix is shown as total executions plus deduplicated unique cases.
+- [x] Instrument every registered quality target with a machine-readable JUnit, Playwright, Vitest or Allure report, and verify that the owning workflow uploads the report artifact. Non-test inventory, deployment, asset-generation and data-refresh targets remain explicitly separate.
+- [x] Add JUnit reporting for aggregate real-data and SQL quality gates where the pipeline does not use a unit-test framework; each such report intentionally represents one gate case, not an invented count of SQL assertions.
 
 **State semantics:** `success` / `failure` / `in_progress` / `cancelled` / `skipped` / `unknown` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit. Snapshot generation fails closed unless the public inventory is complete and every registered repository has a confirmed public visibility and main SHA; a failed/limited API response never replaces the last valid snapshot.
 
@@ -61,7 +63,7 @@ A passing child workflow verifies only the code paths and acceptance scope exerc
 ## Recommended next automation phases
 
 ### Phase A — evidence generation
-- Extend report coverage to child workflows that do not yet upload a structured JUnit/Playwright/Vitest/Allure report; keep missing evidence explicit rather than inferring totals from job logs.
+- [x] Extend structured JUnit/Playwright/Vitest/Allure report coverage to every registered quality workflow; preserve explicit non-test target states rather than inferring counts from job logs.
 - Generate project status cards from the central registry rather than manually repeating project names and statuses in several HTML pages.
 - Add a manifest of project-owned workflows and what each one does or does not verify.
 
