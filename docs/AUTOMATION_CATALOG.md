@@ -8,12 +8,13 @@ This catalogue separates automation already in place from proposed follow-up wor
 |---|---|---|---|
 | Static portfolio validation | Push/PR/manual | HTML pages, local links, anchors, metadata, assets and registry schema | Workflow result |
 | Public repository health audit | Weekly Monday; push to registry/checker; manual dispatch | All public repos in the registry | Job summary + 30-day JSON artifact |
-| Exact-SHA CI check | Inside repository health audit | Latest push/schedule/manual run per workflow on current default branch SHA | CI state per repository |
+| Exact-SHA CI check | Inside repository health audit | Latest push/schedule/manual run per workflow on current default branch SHA | CI state per target and repository |
+| Test report metrics | Inside repository health audit | Public JUnit XML, Playwright JSON, Vitest JSON and Allure result artifacts attached to declared quality workflow runs | Aggregate counts in `docs/ci-test-metrics.json` and CI Evidence dashboard |
 | PR hygiene check | Inside repository health audit | Open PRs not updated for 14 days | Count, titles, links and age |
 | Repository inventory drift | Inside repository health audit | Public repos owned by blvxx compared with central registry | Missing/unregistered public repository finding |
 | Metadata hygiene | Inside repository health audit | Description, topics, detected license and branch protection state | Findings in report |
 
-The health workflow inspects other repositories with read-only requests. Its only write is the compact CI snapshot in this portfolio repository; it never pushes to, merges, closes PRs in, or changes settings on the other repositories.
+The health workflow inspects other repositories with read-only requests. Its only writes are the compact CI and test-metrics snapshots in this portfolio repository; it never pushes to, merges, closes PRs in, or changes settings on the other repositories. The metrics collector reads only repositories confirmed public by the source snapshot, matches artifacts by exact workflow run ID, uses bounded ZIP sizes/file counts, and publishes aggregate counters only. Missing artifacts and unsupported reports remain explicit unavailable states, never zero-test claims.
 
 ## Current operational updates — 19 December 2026
 
@@ -31,7 +32,9 @@ The health workflow inspects other repositories with read-only requests. Its onl
 - [x] Publish the [CI Evidence dashboard](https://blvxx.github.io/portfolio/ci-status.html); it renders the central JSON snapshot and links back to each workflow/run.
 - [x] Have the weekly/manual public health audit refresh the snapshot on `main`; run the static portfolio validator in the same job against the freshly generated file before publishing.
 - [x] Keep child-lab coverage distinct from inventory integrity. In particular, QA Engineering Labs and Application Support Labs display inventory checks separately from the tests of each child suite.
-- [ ] Add actual test-result counts from JUnit/Playwright/Vitest/pytest artifacts. The current matrix confirms workflow execution and conclusion, not the number of cases passed or skipped.
+- [x] Add actual test-result counts from JUnit XML, Playwright JSON, Vitest JSON and Allure result artifacts, with explicit missing/unsupported/unavailable states.
+- [x] Validate the public-only test metrics snapshot against the CI source timestamp, exact repository/target set, report formats and reconciled counters before publishing.
+- [x] Display total test executions and per-target unique-case counts alongside CI workflow state. A multi-OS/Python matrix is shown as total executions plus deduplicated unique cases.
 
 **State semantics:** `success` / `failure` / `in_progress` / `cancelled` / `skipped` / `unknown` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit. Snapshot generation fails closed unless the public inventory is complete and every registered repository has a confirmed public visibility and main SHA; a failed/limited API response never replaces the last valid snapshot.
 
@@ -52,7 +55,7 @@ A passing child workflow verifies only the code paths and acceptance scope exerc
 ## Recommended next automation phases
 
 ### Phase A — evidence generation
-- Derive test counts from JUnit/Playwright/Vitest/pytest reports and publish one machine-readable summary per child application.
+- Extend report coverage to child workflows that do not yet upload a structured JUnit/Playwright/Vitest/Allure report; keep missing evidence explicit rather than inferring totals from job logs.
 - Generate project status cards from the central registry rather than manually repeating project names and statuses in several HTML pages.
 - Add a manifest of project-owned workflows and what each one does or does not verify.
 
