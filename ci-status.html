@@ -26,7 +26,7 @@
     .meta{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 36px}.pill{border:1px solid var(--line);background:rgba(19,30,43,.75);border-radius:999px;padding:5px 11px;color:var(--muted);font-size:12px}
     .panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,38,55,.9),rgba(19,30,43,.94));border-radius:18px;padding:22px;margin:18px 0}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:42px 0 16px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.035em}.section-head p{margin:0;color:var(--muted);max-width:560px;font-size:13px}
-    .summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.stat{background:rgba(12,19,30,.6);border:1px solid var(--line);border-radius:13px;padding:14px}.stat strong{display:block;font-size:29px;line-height:1.15;letter-spacing:-.05em}.stat span{font-size:12px;color:var(--muted)}
+    .summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.stat{background:rgba(12,19,30,.6);border:1px solid var(--line);border-radius:13px;padding:14px}.stat strong{display:block;font-size:29px;line-height:1.15;letter-spacing:-.05em}.stat span{font-size:12px;color:var(--muted)}
     .repo{border:1px solid var(--line);background:rgba(19,30,43,.78);border-radius:17px;margin:14px 0;overflow:hidden}
     .repo-head{padding:17px 19px;background:rgba(24,38,55,.75);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
     .repo-title{font-size:16px;font-weight:800}.repo-sub{color:var(--muted);font-size:12px;margin-top:3px}.repo-body{padding:8px 18px 16px}
@@ -57,13 +57,24 @@
         </div>
       </div>
     </section>
+    <section id="test-results">
+      <div class="section-head"><div><p class="eyebrow">01 / TEST RESULTS</p><h2>Фактические результаты тестов</h2></div><p>Счётчики берутся из JUnit XML, Playwright JSON, Vitest JSON и Allure results. Суммарные запуски включают разные ОС и версии Python; «уникальные» — дедупликация тест-кейсов внутри одного workflow target.</p></div>
+      <div class="panel">
+        <div class="summary" id="test-summary" aria-live="polite">
+          <div class="stat"><strong>—</strong><span>Проверок с отчётами</span></div><div class="stat"><strong>—</strong><span>Всего запусков тестов</span></div><div class="stat"><strong>—</strong><span>Успешно</span></div><div class="stat"><strong>—</strong><span>Ошибки / падения</span></div><div class="stat"><strong>—</strong><span>Пропущено</span></div><div class="stat"><strong>—</strong><span>Flaky</span></div>
+        </div>
+        <p class="target-meta" id="metrics-generated">Загрузка времени сбора метрик…</p>
+        <p class="muted">Отсутствующий или нечитаемый артефакт не считается нулём тестов. Для таких запусков ниже показано отдельное состояние без вымышленных чисел.</p>
+      </div>
+    </section>
     <section id="matrix">
-      <div class="section-head"><div><p class="eyebrow">01 / MATRIX</p><h2>Матрица проверки</h2></div><p>«Успешно» означает запуск workflow на точном SHA текущего main. «Устарело» означает, что последний запуск успешен или завершён на более раннем SHA. Это не ошибка само по себе, но и не актуальное доказательство.</p></div>
+      <div class="section-head"><div><p class="eyebrow">02 / MATRIX</p><h2>Матрица проверки</h2></div><p>«Успешно» означает запуск workflow на точном SHA текущего main. «Устарело» означает, что последний запуск успешен или завершён на более раннем SHA. Это не ошибка само по себе, но и не актуальное доказательство.</p></div>
       <div id="repositories" aria-live="polite"><p class="muted">Загружаю публичный CI snapshot…</p></div>
     </section>
     <section id="notes">
-      <div class="section-head"><div><p class="eyebrow">02 / INTERPRETATION</p><h2>Как читать отчёт</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">03 / INTERPRETATION</p><h2>Как читать отчёт</h2></div></div>
       <div class="panel">
+        <p><strong>Тестовые счётчики:</strong> берутся только из валидных отчётов. Для матриц показаны и суммарные исполнения, и уникальные кейсы; повтор одного теста на нескольких ОС не считается новым уникальным кейсом.</p>
         <p><strong>Текущий SHA:</strong> конкретная версия основной ветки репозитория, для которой ищется запуск.</p>
         <p><strong>Запуск по путям:</strong> workflow срабатывает только при изменении принадлежащих ему файлов. Если изменились только документы другого проекта, отсутствие нового запуска ожидаемо, но последний тестовый SHA остаётся видимым.</p>
         <p><strong>Inventory:</strong> проверяет каталог, пути и привязки workflow, но не заменяет выполнение тестов дочерних приложений.</p>
@@ -134,10 +145,54 @@
       return result;
     }
 
-    function render(snapshot) {
+    const metricStatusLabels = {
+      not_applicable: "Метрики не применяются к этому workflow",
+      no_run: "Нет запуска, из которого можно получить отчёт",
+      in_progress: "Ожидает завершения workflow",
+      no_artifacts: "Отчётный артефакт не был опубликован",
+      no_supported_report: "Артефакт найден, но поддерживаемый отчёт не найден",
+      download_unavailable: "Не удалось скачать отчётный артефакт",
+      artifacts_unavailable: "Метаданные артефактов временно недоступны",
+      not_collected: "Метрики ещё не собраны",
+      available: "Метрики извлечены",
+      partial: "Метрики извлечены частично"
+    };
+
+    function metricDetail(item) {
+      if (!item) return "Метрики не найдены в снимке.";
+      const status = item.status || "no_supported_report";
+      if (status === "available" || status === "partial") {
+        const m = item.metrics || {};
+        const prefix = status === "partial" ? "Частичный отчёт. " : "";
+        const frameworks = Array.isArray(m.frameworks) ? m.frameworks.join(", ") : "";
+        return prefix + [
+          "Запусков тестов: " + (m.total ?? "—"),
+          "уникальных: " + (m.unique_test_cases ?? "—"),
+          "успешно: " + (m.passed ?? "—"),
+          "ошибок: " + (m.errors ?? 0),
+          "падений: " + (m.failed ?? 0),
+          "пропущено: " + (m.skipped ?? 0),
+          "flaky: " + (m.flaky ?? 0),
+          frameworks ? "форматы: " + frameworks : ""
+        ].filter(Boolean).join(" · ");
+      }
+      return metricStatusLabels[status] || "Метрики недоступны: " + status;
+    }
+
+    function render(snapshot, metricsSnapshot) {
       if (!snapshot || snapshot.schema_version !== 1 || snapshot.scope !== "public_repositories_only" || snapshot.private_repositories_included !== false) {
         throw new Error("Снимок CI не прошёл проверку публичного scope.");
       }
+      if (!metricsSnapshot || metricsSnapshot.schema_version !== 1 || metricsSnapshot.scope !== "public_repositories_only" || metricsSnapshot.private_repositories_included !== false) {
+        throw new Error("Снимок тестовых метрик не прошёл проверку публичного scope.");
+      }
+      if (metricsSnapshot.source_snapshot_generated_at !== snapshot.generated_at) {
+        throw new Error("Снимки CI и тестовых метрик относятся к разным обновлениям.");
+      }
+      const metricRepos = new Map((metricsSnapshot.repositories || []).map(repo => [
+        repo.repository,
+        new Map((repo.targets || []).map(target => [target.target_id, target]))
+      ]));
       const repos = Array.isArray(snapshot.repositories) ? snapshot.repositories : [];
       const targets = repos.flatMap(repo => Array.isArray(repo.verification_targets) ? repo.verification_targets : []);
       const counts = snapshot.verification_counts || {};
@@ -157,6 +212,26 @@
         card.append(node("strong", "", value), node("span", "", label));
         summary.append(card);
       }
+
+      const testSummary = metricsSnapshot.summary || {};
+      const testSummaryNode = document.getElementById("test-summary");
+      testSummaryNode.replaceChildren();
+      const testStats = [
+        [testSummary.targets_with_reports || 0, "Workflow с отчётами"],
+        [Number(testSummary.total_test_executions || 0).toLocaleString("ru-RU"), "Запусков тестов"],
+        [Number(testSummary.passed || 0).toLocaleString("ru-RU"), "Успешно"],
+        [Number((testSummary.failed || 0) + (testSummary.errors || 0)).toLocaleString("ru-RU"), "Ошибки / падения"],
+        [Number(testSummary.skipped || 0).toLocaleString("ru-RU"), "Пропущено"],
+        [Number(testSummary.flaky || 0).toLocaleString("ru-RU"), "Flaky"]
+      ];
+      for (const [value, label] of testStats) {
+        const stat = node("div", "stat");
+        stat.append(node("strong", "", value), node("span", "", label));
+        testSummaryNode.append(stat);
+      }
+      document.getElementById("metrics-generated").textContent =
+        "Метрики собраны: " + (metricsSnapshot.generated_at ? new Date(metricsSnapshot.generated_at).toLocaleString("ru-RU") : "дата не указана") +
+        " · отчётов по target: " + (testSummary.targets_with_reports || 0);
 
       const container = document.getElementById("repositories");
       container.replaceChildren();
@@ -198,6 +273,10 @@
           detail.append(node("span", "state " + state, stateLabels[state] || state));
           const run = target.current_sha_run || target.last_main_run;
           detail.append(runDetail(run, repo.current_sha));
+          const metricTarget = metricRepos.get(repo.repository)?.get(target.id);
+          if (target.purpose === "quality") {
+            detail.append(node("div", "target-meta", metricDetail(metricTarget)));
+          }
           row.append(nameCol, scopeCol, detail);
           body.append(row);
         }
@@ -220,9 +299,14 @@
     async function load() {
       const container = document.getElementById("repositories");
       try {
-        const response = await fetch("https://raw.githubusercontent.com/blvxx/portfolio/main/docs/ci-status.json", {cache:"no-store"});
+        const [response, metricsResponse] = await Promise.all([
+          fetch("https://raw.githubusercontent.com/blvxx/portfolio/main/docs/ci-status.json", {cache:"no-store"}),
+          fetch("https://raw.githubusercontent.com/blvxx/portfolio/main/docs/ci-test-metrics.json", {cache:"no-store"})
+        ]);
         if (!response.ok) throw new Error("CI snapshot HTTP " + response.status);
-        render(await response.json());
+        if (!metricsResponse.ok) throw new Error("CI test metrics HTTP " + metricsResponse.status);
+        const [snapshot, metricsSnapshot] = await Promise.all([response.json(), metricsResponse.json()]);
+        render(snapshot, metricsSnapshot);
       } catch (error) {
         container.replaceChildren(node("p", "error", "Не удалось загрузить актуальный CI snapshot: " + error.message));
       }
