@@ -442,7 +442,10 @@ class RepositoryHealthTests(unittest.TestCase):
             "repositories": [
                 {
                     "repository": "blvxx/example",
+                    "visibility": "public",
                     "state": "unknown",
+                    "current_sha": self.sha,
+                    "verification_matrix": [],
                     "findings": [],
                 }
             ] * 12,
