@@ -139,6 +139,63 @@ def validate_project_registry(errors: list[str]) -> None:
             errors.append(f"docs/project-registry.json: {name} verification_gaps must be an array of non-empty strings")
 
 
+def validate_ci_status_snapshot(errors: list[str]) -> None:
+    path = ROOT / "docs" / "ci-status.json"
+    if not path.is_file():
+        errors.append("Missing public CI snapshot: docs/ci-status.json")
+        return
+    try:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        errors.append(f"docs/ci-status.json: cannot parse JSON: {exc}")
+        return
+    if not isinstance(snapshot, dict) or snapshot.get("schema_version") != 1:
+        errors.append("docs/ci-status.json: expected schema_version 1 object")
+        return
+    if snapshot.get("scope") != "public_repositories_only" or snapshot.get("private_repositories_included") is not False:
+        errors.append("docs/ci-status.json: snapshot must explicitly be public-only")
+    repositories = snapshot.get("repositories")
+    if not isinstance(repositories, list):
+        errors.append("docs/ci-status.json: repositories must be an array")
+        return
+    if snapshot.get("repository_count") != len(repositories):
+        errors.append("docs/ci-status.json: repository_count must match the public repository array")
+    for repo in repositories:
+        if not isinstance(repo, dict):
+            errors.append("docs/ci-status.json: every repository must be an object")
+            continue
+        name = repo.get("repository")
+        if not isinstance(name, str) or not re.fullmatch(r"blvxx/[A-Za-z0-9._-]+", name):
+            errors.append("docs/ci-status.json: invalid public repository name")
+        targets = repo.get("verification_targets")
+        if not isinstance(targets, list):
+            errors.append(f"docs/ci-status.json: {name} verification_targets must be an array")
+            continue
+        for target in targets:
+            if not isinstance(target, dict):
+                errors.append(f"docs/ci-status.json: {name} contains a non-object verification target")
+                continue
+            if not isinstance(target.get("workflow_path"), str) or not target["workflow_path"].startswith(".github/workflows/"):
+                errors.append(f"docs/ci-status.json: {name} contains an invalid workflow path")
+            if target.get("state") not in {"success", "failure", "in_progress", "cancelled", "stale", "never_run"}:
+                errors.append(f"docs/ci-status.json: {name} contains an invalid workflow state")
+            for run_key in ("current_sha_run", "last_main_run"):
+                run = target.get(run_key)
+                if run is not None and not isinstance(run, dict):
+                    errors.append(f"docs/ci-status.json: {name} {run_key} must be an object or null")
+                    continue
+                if isinstance(run, dict):
+                    if run.get("url") and not str(run["url"]).startswith(f"https://github.com/{name}/actions/runs/"):
+                        errors.append(f"docs/ci-status.json: {name} contains a non-repository workflow URL")
+                    if run.get("head_sha") and not re.fullmatch(r"[0-9a-f]{40}", str(run["head_sha"])):
+                        errors.append(f"docs/ci-status.json: {name} contains an invalid workflow SHA")
+    forbidden_keys = {"stale_pull_requests", "stale_issues", "issue_body", "pull_request_body"}
+    if forbidden_keys.intersection(snapshot.keys()):
+        errors.append("docs/ci-status.json: snapshot must not include issue/PR detail")
+
+
+
+
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -186,6 +243,7 @@ def main() -> int:
     errors: list[str] = []
     pages: dict[str, PageParser] = {}
     validate_project_registry(errors)
+    validate_ci_status_snapshot(errors)
 
     for filename in HTML_FILES:
         path = ROOT / filename
