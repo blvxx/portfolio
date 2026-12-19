@@ -238,7 +238,7 @@ class RepositoryHealthTests(unittest.TestCase):
             timezone.utc,
         )
 
-    def test_public_inventory_uses_anonymous_listing_and_filters_private_entries(self) -> None:
+    def test_public_inventory_uses_authenticated_public_only_listing_and_filters_private_entries(self) -> None:
         payload = [
             {"full_name": "blvxx/public-one", "private": False},
             {"full_name": "blvxx/private-one", "private": True},
@@ -247,7 +247,8 @@ class RepositoryHealthTests(unittest.TestCase):
         with patch.object(health, "request_json", return_value=payload) as request:
             names = health.list_public_repository_names("blvxx", token="must-not-be-used")
         self.assertEqual(names, {"blvxx/public-one"})
-        self.assertIsNone(request.call_args.args[1])
+        self.assertEqual(request.call_args.args[1], "must-not-be-used")
+        self.assertIn("type=public", request.call_args.args[0])
 
     def test_registered_repository_not_in_public_inventory_is_not_inspected(self) -> None:
         registry = {
