@@ -29,7 +29,8 @@ Invoke-Gh -Arguments @("auth", "status") -FailureMessage "GitHub CLI is not auth
 # gh project commands require the project scope; this list operation verifies it.
 $projectsRaw = Invoke-Gh -Arguments @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot list projects. Run: gh auth refresh -s project"
 try {
-    $projects = @($projectsRaw | ConvertFrom-Json)
+    $projectsJson = $projectsRaw -join [Environment]::NewLine
+    $projects = @(ConvertFrom-Json -InputObject $projectsJson)
 }
 catch {
     throw "GitHub CLI returned invalid JSON while listing Projects: $($_.Exception.Message)"
@@ -45,7 +46,8 @@ if ($null -ne $existing) {
 else {
     $createdRaw = Invoke-Gh -Arguments @("project", "create", "--owner", $Owner, "--title", $Title, "--format", "json") -FailureMessage "Project creation failed. Check the project scope with: gh auth refresh -s project"
     try {
-        $created = $createdRaw | ConvertFrom-Json
+        $createdJson = $createdRaw -join [Environment]::NewLine
+        $created = ConvertFrom-Json -InputObject $createdJson
     }
     catch {
         throw "GitHub CLI returned invalid JSON while creating the Project: $($_.Exception.Message)"
@@ -72,7 +74,8 @@ $fieldSpecs = @(
 
 $existingFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot read project fields."
 try {
-    $existingFields = @($existingFieldsRaw | ConvertFrom-Json)
+    $existingFieldsJson = $existingFieldsRaw -join [Environment]::NewLine
+    $existingFields = @(ConvertFrom-Json -InputObject $existingFieldsJson)
 }
 catch {
     throw "GitHub CLI returned invalid JSON while listing Project fields: $($_.Exception.Message)"
@@ -123,7 +126,8 @@ foreach ($repository in $publicRepos) {
 
 # Read back the configured fields so the bootstrapper cannot report success on a partial setup.
 $verifiedFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Could not verify project fields."
-$verifiedFields = @($verifiedFieldsRaw | ConvertFrom-Json)
+$verifiedFieldsJson = $verifiedFieldsRaw -join [Environment]::NewLine
+$verifiedFields = @(ConvertFrom-Json -InputObject $verifiedFieldsJson)
 $verifiedNames = @($verifiedFields | ForEach-Object { $_.name })
 $missingFields = @($fieldSpecs | Where-Object { $verifiedNames -notcontains $_.Name } | ForEach-Object { $_.Name })
 if ($missingFields.Count -gt 0) {
