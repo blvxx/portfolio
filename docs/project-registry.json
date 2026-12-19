@@ -18,14 +18,14 @@
       ],
       "license": "MIT",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8",
+      "last_reviewed_sha": "bfb51463ae703f4dc23d9cdc1e800174786527cb",
       "automation_profile": "python-package-and-desktop",
       "remediation_priority": "P1",
       "next_actions": [
         "Disposition stale and duplicate PRs; split oversized MCP/UI/history modules; complete manual accessibility and clean-machine desktop acceptance; decide PyPI release gate.",
         "Review active PR dependencies before merging; require a clean rebase and current-main CI."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: action pins and upload/download artifact round-trip smoke were checked; the release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; the PR triage record was updated. Full CI on the previous code-equivalent commit 291fbc432cd3733f3c82d50ece91c3582939f424 passed all eight jobs, and Chromium on current main SHA bfb51463ae703f4dc23d9cdc1e800174786527cb passed. Full CI on the current SHA was still running when this record was written. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/portfolio",
