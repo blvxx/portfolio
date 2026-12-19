@@ -23,7 +23,6 @@ on:
           - never
 
 permissions:
-  actions: write
   contents: write
 
 concurrency:
@@ -58,6 +57,9 @@ jobs:
           --fail-on never
           --output repository-health-report.json
           --ci-status-output docs/ci-status.json
+
+      - name: Validate portfolio and freshly generated CI snapshot
+        run: python scripts/validate_portfolio.py
 
       - name: Upload machine-readable health report
         if: always()
@@ -100,11 +102,6 @@ jobs:
               fi
             fi
           fi
-
-      - name: Dispatch portfolio validation for the new CI snapshot
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run portfolio-validation.yml --ref main
 
       - name: Enforce requested audit severity after snapshot publication
         if: steps.audit.outcome == 'success'
