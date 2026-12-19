@@ -44,6 +44,16 @@ class ProjectFactoryTests(unittest.TestCase):
                 )
                 self.assertEqual(metadata["template"], template_id)
                 self.assertEqual(metadata["name"], "demo-project")
+                if template_id in {
+                    "python-package",
+                    "fastapi-service",
+                    "data-pipeline",
+                    "support-lab",
+                }:
+                    package_dir = output / "src" / "demo_project"
+                    self.assertTrue(package_dir.is_dir())
+                    self.assertTrue(any(package_dir.glob("*.py")))
+                    self.assertFalse((output / "src" / "{{package_name}}").exists())
                 text_files = [path for path in output.rglob("*") if path.is_file()]
                 rendered = "\n".join(
                     path.read_text(encoding="utf-8") for path in text_files
