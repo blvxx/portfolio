@@ -64,6 +64,7 @@
           <div class="stat"><strong>—</strong><span>Проверок с отчётами</span></div><div class="stat"><strong>—</strong><span>Всего запусков тестов</span></div><div class="stat"><strong>—</strong><span>Успешно</span></div><div class="stat"><strong>—</strong><span>Ошибки / падения</span></div><div class="stat"><strong>—</strong><span>Пропущено</span></div><div class="stat"><strong>—</strong><span>Flaky</span></div>
         </div>
         <p class="target-meta" id="metrics-generated">Загрузка времени сбора метрик…</p>
+        <p class="target-meta" id="metrics-freshness"></p>
         <p class="muted">Отсутствующий или нечитаемый артефакт не считается нулём тестов. Для таких запусков ниже показано отдельное состояние без вымышленных чисел.</p>
       </div>
     </section>
@@ -158,14 +159,19 @@
       partial: "Метрики извлечены частично"
     };
 
-    function metricDetail(item) {
+    function metricDetail(item, latestRun) {
       if (!item) return "Метрики не найдены в снимке.";
       const status = item.status || "no_supported_report";
+      const metricRunId = item.run && item.run.run_id;
+      const latestRunId = latestRun && latestRun.run_id;
+      const stalePrefix = metricRunId && latestRunId && String(metricRunId) !== String(latestRunId)
+        ? "Исторический отчёт run #" + metricRunId + "; последний запуск — #" + latestRunId + ". "
+        : "";
       if (status === "available" || status === "partial") {
         const m = item.metrics || {};
         const prefix = status === "partial" ? "Частичный отчёт. " : "";
         const frameworks = Array.isArray(m.frameworks) ? m.frameworks.join(", ") : "";
-        return prefix + [
+        return stalePrefix + prefix + [
           "Запусков тестов: " + (m.total ?? "—"),
           "уникальных: " + (m.unique_test_cases ?? "—"),
           "успешно: " + (m.passed ?? "—"),
@@ -176,7 +182,7 @@
           frameworks ? "форматы: " + frameworks : ""
         ].filter(Boolean).join(" · ");
       }
-      return metricStatusLabels[status] || "Метрики недоступны: " + status;
+      return stalePrefix + (metricStatusLabels[status] || "Метрики недоступны: " + status);
     }
 
     function render(snapshot, metricsSnapshot) {
@@ -232,6 +238,12 @@
       document.getElementById("metrics-generated").textContent =
         "Метрики собраны: " + (metricsSnapshot.generated_at ? new Date(metricsSnapshot.generated_at).toLocaleString("ru-RU") : "дата не указана") +
         " · отчётов по target: " + (testSummary.targets_with_reports || 0);
+      const freshness = document.getElementById("metrics-freshness");
+      freshness.textContent = metricsSnapshot.source_snapshot_generated_at === snapshot.generated_at
+        ? "Метрики относятся к текущему CI snapshot."
+        : "Внимание: метрики получены из CI snapshot от " +
+          (metricsSnapshot.source_snapshot_generated_at ? new Date(metricsSnapshot.source_snapshot_generated_at).toLocaleString("ru-RU") : "неизвестной даты") +
+          ". Для каждого target ниже отдельно проверяется совпадение ID запуска.";
 
       const container = document.getElementById("repositories");
       container.replaceChildren();
@@ -275,7 +287,8 @@
           detail.append(runDetail(run, repo.current_sha));
           const metricTarget = metricRepos.get(repo.repository)?.get(target.id);
           if (target.purpose === "quality") {
-            detail.append(node("div", "target-meta", metricDetail(metricTarget)));
+            const latestRun = target.current_sha_run || target.last_main_run;
+            detail.append(node("div", "target-meta", metricDetail(metricTarget, latestRun)));
           }
           row.append(nameCol, scopeCol, detail);
           body.append(row);
