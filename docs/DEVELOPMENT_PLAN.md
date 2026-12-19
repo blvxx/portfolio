@@ -56,18 +56,14 @@
 **Resume rule:** begin at the latest Public repository health workflow report, then work P0 before P1 in docs/REMEDIATION_BACKLOG.md. After each material fix, update the owning repository audit/plan and its next_actions entry in docs/project-registry.json. Do not mark a task complete based only on a successful documentation commit.
 
 
-## Developer Hub foundation — 19 December 2026
+## Developer tooling separation — 19 December 2026
 
-- [x] Add a local-first project generator with six runnable starter profiles: Python package, FastAPI, ETL, Playwright, static web and Support Lab.
-- [x] Add shared project conventions: AGENTS.md, Copilot instructions, issue forms, pull-request template, contribution and security guidance, development plan and MIT license.
-- [x] Add reusable Python, Node, Playwright and release GitHub Actions with least-privilege permissions.
-- [x] Add a generator validation workflow with Ruff, pytest and CLI smoke coverage.
-- [x] Add AI prompt files and role agents for architecture, implementation, QA and review.
-- [x] Add a PowerShell bootstrapper for the cross-repository Engineering Board; it filters private repositories before linking.
-- [ ] Verify the new factory workflow on the final main SHA and fix any failures before using the templates for flagship projects.
-- [ ] Run the local board bootstrap once, configure repository issue auto-add rules and verify the resulting Project URL.
-- [ ] Create separate public repositories for project-factory and github-automation after browser wallet access is restored; until then the working implementations live under blvxx/portfolio.
-- [ ] Migrate existing public repositories to reusable workflows one at a time after preserving each repository's specific CI matrix and delivery requirements.
-- [ ] Pin release-critical reusable workflow references to a reviewed commit SHA or controlled tag after the initial rollout.
+- [x] Вынести генератор проектов, шесть шаблонов и AI-инструкции из публичного портфолио в отдельный закрытый toolkit.
+- [x] Вынести reusable GitHub Actions в отдельную закрытую библиотеку workflow.
+- [x] Оставить CI публичных starter templates автономным, чтобы публичные проекты не зависели от доступа к закрытым reusable workflows.
+- [x] Сохранить публичный portfolio как dashboard, реестр, read-only health audit и точку навигации.
+- [ ] Запустить bootstrap Engineering Board через GitHub CLI с scope project, затем настроить правила auto-add в интерфейсе GitHub Projects.
+- [ ] Подключать общие workflow к существующим проектам по одному, после сравнения матриц ОС, сервисов, deployment и artifact requirements.
+- [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
 
-**Resume rule:** validate the generator first, then bootstrap the Project board, then migrate one repository at a time. Never mass-replace existing CI configuration.
+**Resume rule:** начать с первого запуска Engineering Board. После этого улучшать CI каждого публичного проекта отдельно, не заменять project-specific конфигурации массово.

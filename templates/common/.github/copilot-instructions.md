@@ -1,1 +1,0 @@
-Follow AGENTS.md and README.md. Inspect existing code before editing. Keep changes small and testable. Preserve public interfaces unless the task explicitly changes them. Add regression tests, run documented checks and report exact evidence. Never commit secrets, customer data or generated artifacts. Separate domain logic from UI and network code.

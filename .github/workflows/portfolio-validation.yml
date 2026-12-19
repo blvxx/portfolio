@@ -9,7 +9,6 @@ on:
       - "scripts/check_project_registry.py"
       - "docs/project-registry.json"
       - "tests/test_project_registry_checker.py"
-      - "tests/test_factory.py"
       - "sitemap.xml"
       - "docs/**/*.svg"
       - "docs/portfolio-roadmap.md"
