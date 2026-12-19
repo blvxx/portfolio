@@ -101,11 +101,7 @@ def _empty_metrics() -> dict[str, Any]:
 def _normalise_junit_case(testcase: ET.Element, index: int, report_path: str) -> str:
     classname = testcase.attrib.get("classname", "").strip()
     name = testcase.attrib.get("name", "").strip()
-    if classname:
-        return "junit::" + classname + "::" + name
-    if name:
-        return "junit::" + report_path + "::" + name
-    return "junit::" + report_path + "::" + str(index)
+    return "junit::" + report_path + "::" + classname + "::" + (name or str(index))
 
 
 def parse_junit_xml(payload: bytes, report_path: str) -> dict[str, Any] | None:
@@ -497,7 +493,6 @@ def collect_target_metrics(
     artifacts = [
         item for item in artifact_map.get(run["run_id"], [])
         if item.get("expired") is False
-        and _artifact_is_report_like(item)
         and isinstance(item.get("size_in_bytes"), int)
         and 0 < item["size_in_bytes"] <= MAX_ARTIFACT_SIZE
     ]
