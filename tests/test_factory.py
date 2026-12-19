@@ -5,8 +5,8 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from unittest.mock import patch
 from pathlib import Path
+from unittest.mock import patch
 
 import factory
 
@@ -25,9 +25,10 @@ class ProjectFactoryTests(unittest.TestCase):
                     "n",
                 ]
             )
-            with patch("builtins.input", side_effect=lambda _: next(answers)):
-                with redirect_stdout(io.StringIO()):
-                    result = factory.main(["wizard"])
+            with patch("builtins.input", side_effect=lambda _: next(answers)), redirect_stdout(
+                io.StringIO()
+            ):
+                result = factory.main(["wizard"])
             self.assertEqual(result, 0)
             self.assertTrue((destination / "README.md").is_file())
             self.assertTrue((destination / "src" / "wizard_demo").is_dir())
