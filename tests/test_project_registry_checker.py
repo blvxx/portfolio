@@ -317,5 +317,137 @@ class RepositoryHealthTests(unittest.TestCase):
             self.assertEqual(summary.read_text(encoding="utf-8"), "Repository audit result\n")
 
 
+    def test_verification_matrix_distinguishes_current_and_stale_runs_by_workflow_path(self) -> None:
+        target = {
+            "id": "api-tests",
+            "name": "API tests",
+            "workflow_path": ".github/workflows/api.yml",
+            "scope": "API contract tests",
+            "mode": "path_scoped",
+            "purpose": "quality",
+        }
+        old_run = {
+            "workflow_id": 7,
+            "id": 70,
+            "path": ".github/workflows/api.yml",
+            "name": "API CI",
+            "head_branch": "main",
+            "head_sha": "b" * 40,
+            "status": "completed",
+            "conclusion": "success",
+            "event": "push",
+            "created_at": "2026-12-18T10:00:00Z",
+            "html_url": "https://github.com/blvxx/example/actions/runs/70",
+        }
+        stale = health.build_verification_matrix(
+            [target],
+            current_sha=self.sha,
+            exact_sha_runs=[],
+            main_branch_runs=[old_run],
+        )
+        self.assertEqual(stale[0]["state"], "stale")
+        self.assertFalse(stale[0]["last_main_run"]["exact_sha"])
+        self.assertEqual(stale[0]["last_main_run"]["head_sha"], "b" * 40)
+        current = {**old_run, "head_sha": self.sha, "id": 71, "conclusion": "success"}
+        fresh = health.build_verification_matrix(
+            [target],
+            current_sha=self.sha,
+            exact_sha_runs=[current],
+            main_branch_runs=[old_run, current],
+        )
+        self.assertEqual(fresh[0]["state"], "success")
+        self.assertTrue(fresh[0]["current_sha_run"]["exact_sha"])
+
+    def test_verification_target_without_a_historical_run_is_never_run(self) -> None:
+        target = {
+            "id": "not-configured-yet",
+            "name": "Missing workflow evidence",
+            "workflow_path": ".github/workflows/missing.yml",
+            "scope": "A declared but not yet observed test suite",
+            "mode": "path_scoped",
+            "purpose": "quality",
+        }
+        matrix = health.build_verification_matrix(
+            [target],
+            current_sha=self.sha,
+            exact_sha_runs=[],
+            main_branch_runs=[],
+        )
+        self.assertEqual(matrix[0]["state"], "never_run")
+        self.assertIsNone(matrix[0]["last_main_run"])
+
+    def test_public_ci_status_payload_excludes_issue_and_pull_request_details(self) -> None:
+        report = {
+            "generated_at": "2026-12-19T12:00:00+00:00",
+            "owner": "blvxx",
+            "scope": "public_repositories_only",
+            "private_repositories_included": False,
+            "repository_count": 1,
+            "ci_counts": {"success": 1},
+            "verification_counts": {"success": 1},
+            "repositories": [{
+                "repository": "blvxx/example",
+                "visibility": "public",
+                "default_branch": "main",
+                "current_sha": self.sha,
+                "ci_state": "success",
+                "stale_pull_requests": [{"title": "private context must not appear"}],
+                "stale_issues": [{"title": "issue body must not appear"}],
+                "verification_matrix": [{
+                    "id": "api-tests",
+                    "name": "API tests",
+                    "workflow_path": ".github/workflows/api.yml",
+                    "scope": "API contract tests",
+                    "mode": "path_scoped",
+                    "purpose": "quality",
+                    "state": "success",
+                    "current_sha_run": {
+                        "run_id": 9,
+                        "head_sha": self.sha,
+                        "exact_sha": True,
+                        "url": "https://github.com/blvxx/example/actions/runs/9",
+                    },
+                    "last_main_run": None,
+                }],
+            }],
+        }
+        payload = health.build_ci_status_payload(report)
+        encoded = str(payload)
+        self.assertFalse(payload["private_repositories_included"])
+        self.assertIn("api-tests", encoded)
+        self.assertNotIn("stale_pull_requests", encoded)
+        self.assertNotIn("stale_issues", encoded)
+        self.assertNotIn("private context", encoded)
+        self.assertNotIn("issue body", encoded)
+        with self.assertRaisesRegex(ValueError, "public-only"):
+            health.build_ci_status_payload({**report, "private_repositories_included": True})
+
+    def test_markdown_exposes_per_project_verification_counts_and_stale_state(self) -> None:
+        markdown = health.render_markdown({
+            "generated_at": "2026-12-19T12:00:00+00:00",
+            "repository_count": 1,
+            "finding_counts": {"error": 0, "warning": 0, "info": 0},
+            "verification_counts": {"success": 1, "stale": 1},
+            "repositories": [{
+                "repository": "blvxx/example",
+                "current_sha": self.sha,
+                "ci_state": "success",
+                "open_pull_request_count": 0,
+                "stale_pull_request_count": 0,
+                "license": "MIT",
+                "findings": [],
+                "verification_matrix": [
+                    {"name": "Root CI", "state": "success", "last_main_run": {"conclusion": "success", "head_sha": self.sha, "url": "https://github.com/blvxx/example/actions/runs/1"}},
+                    {"name": "Child API tests", "state": "stale", "last_main_run": {"conclusion": "success", "head_sha": "b" * 40, "url": "https://github.com/blvxx/example/actions/runs/2"}},
+                ],
+            }],
+            "inventory_findings": [],
+        })
+        self.assertIn("Per-project verification targets", markdown)
+        self.assertIn("Older-main evidence", markdown)
+        self.assertIn("Child API tests", markdown)
+        self.assertIn("stale", markdown)
+
+
 if __name__ == "__main__":
     unittest.main()
