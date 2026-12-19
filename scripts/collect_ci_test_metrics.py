@@ -522,27 +522,48 @@ def collect_target_metrics(
     downloaded = 0
     parsed_artifacts = 0
     failed_downloads = 0
+    download_errors: Counter[str] = Counter()
     parse_warnings = 0
     for artifact in artifacts:
         url = _safe_download_url(repo, artifact)
         if not url:
             failed_downloads += 1
+            download_errors["invalid_artifact_download_url"] += 1
             continue
         try:
             try:
-                # Public report artifacts are read anonymously first. A supplied
-                # token is only a fallback; a repo-scoped GITHUB_TOKEN can be
-                # narrower than the public repositories being inspected.
-                archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
+                # Use the configured read-only token first. Public artifact
+                # metadata can be visible anonymously while the ZIP endpoint
+                # still requires Actions: read; unauthenticated requests may
+                # return 404 instead of 401/403.
+                if token:
+                    archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+                else:
+                    archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
             except urllib.error.HTTPError as exc:
                 if token and exc.code in {401, 403}:
-                    archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+                    # Public artifact download may still be allowed anonymously
+                    # when the PAT does not have access to this repository.
+                    archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
                 else:
                     raise
             downloaded += 1
             parsed = parse_artifact_zip(archive_bytes)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, MetricsError) as exc:
+        except urllib.error.HTTPError as exc:
             failed_downloads += 1
+            download_errors[f"http_{exc.code}"] += 1
+            continue
+        except urllib.error.URLError:
+            failed_downloads += 1
+            download_errors["network_error"] += 1
+            continue
+        except TimeoutError:
+            failed_downloads += 1
+            download_errors["timeout"] += 1
+            continue
+        except MetricsError:
+            failed_downloads += 1
+            download_errors["invalid_or_oversized_zip"] += 1
             continue
         if parsed["supported_reports"]:
             parsed_artifacts += 1
@@ -561,6 +582,8 @@ def collect_target_metrics(
             "artifact_count": len(all_artifacts),
             "oversized_artifacts": oversized_artifacts,
             "downloaded_artifacts": downloaded,
+            "failed_downloads": failed_downloads,
+            "download_errors": dict(sorted(download_errors.items())),
             "parse_warnings": parse_warnings,
             "metrics": None,
         }
@@ -583,6 +606,8 @@ def collect_target_metrics(
         "artifact_count": len(all_artifacts),
         "oversized_artifacts": oversized_artifacts,
         "downloaded_artifacts": downloaded,
+        "failed_downloads": failed_downloads,
+        "download_errors": dict(sorted(download_errors.items())),
         "parsed_artifacts": parsed_artifacts,
         "parse_warnings": parse_warnings,
         "report_files": sorted(report_files)[:30],
