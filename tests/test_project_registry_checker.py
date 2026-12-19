@@ -294,6 +294,22 @@ class RepositoryHealthTests(unittest.TestCase):
         self.assertIn("license_spdx_unrecognized", codes)
         self.assertNotIn("license_not_declared", codes)
 
+    def test_registry_declared_license_prevents_false_positive_for_github_noassertion(self) -> None:
+        metadata = {**self.metadata, "license": {"spdx_id": "NOASSERTION"}}
+        entry = {**self.entry, "license": "MIT"}
+        result = self.inspect_with(
+            [],
+            entry=entry,
+            metadata=metadata,
+            root_entries=[{"name": "LICENSE", "type": "file"}],
+        )
+        self.assertEqual(result["license"], "MIT")
+        self.assertEqual(result["license_api"], "NOASSERTION")
+        codes = {item["code"] for item in result["findings"]}
+        self.assertIn("license_spdx_metadata_unrecognized", codes)
+        self.assertNotIn("license_spdx_unrecognized", codes)
+        self.assertNotIn("license_not_declared", codes)
+
     def test_append_summary_writes_to_a_filesystem_path(self) -> None:
         with TemporaryDirectory() as directory:
             summary = Path(directory) / "summary.md"

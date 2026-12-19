@@ -182,6 +182,8 @@ def inspect_repository(
 
         repo_license = metadata.get("license")
         license_id = repo_license.get("spdx_id") if isinstance(repo_license, dict) else None
+        declared_license = str(entry.get("license") or "").strip()
+        display_license = license_id if license_id and license_id != "NOASSERTION" else None
         license_file_present: bool | None = None
         if not license_id or license_id == "NOASSERTION":
             root_items = request_json(
@@ -207,8 +209,11 @@ def inspect_repository(
             findings.append(finding("warning", "missing_description", "Add a concise repository description in GitHub settings."))
         if not topics:
             findings.append(finding("info", "missing_topics", "Add a small set of relevant GitHub topics for discoverability."))
-        if license_file_present:
-            findings.append(finding("warning", "license_spdx_unrecognized", "A LICENSE/COPYING file exists, but GitHub did not identify an SPDX license; verify its terms and repository metadata."))
+        if license_file_present and declared_license and declared_license.lower() not in {"not_declared", "noassertion"}:
+            display_license = declared_license
+            findings.append(finding("info", "license_spdx_metadata_unrecognized", "The central registry records the declared license and a root LICENSE/COPYING file exists, but GitHub did not classify its SPDX identifier."))
+        elif license_file_present:
+            findings.append(finding("warning", "license_spdx_unrecognized", "A LICENSE/COPYING file exists, but neither GitHub nor the central registry identifies its SPDX license; verify the terms and repository metadata."))
         elif not license_id or license_id == "NOASSERTION":
             findings.append(finding("warning", "license_not_declared", "No recognized license metadata or license file was detected; declare a license or explicitly document why the repository is not licensed."))
         if not protected:
@@ -263,7 +268,8 @@ def inspect_repository(
             "stale_issues": stale_issues,
             "description_present": bool(str(metadata.get("description") or "").strip()),
             "topics": topics,
-            "license": license_id,
+            "license": display_license or declared_license or None,
+            "license_api": license_id,
             "license_file_present": license_file_present,
             "default_branch_protected": protected,
             "pushed_at": metadata.get("pushed_at"),
