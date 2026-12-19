@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "owner": "blvxx",
   "scope": "Public repositories only. Private repositories are intentionally excluded.",
   "freshness": "Snapshot captured from GitHub public repository, branch and Actions metadata. Run scripts/check_project_registry.py for a live read-only check.",
@@ -238,18 +238,20 @@
       "limitations": [
         "No live seller-account connection or marketplace upload integration.",
         "Official marketplace template conformance is not claimed.",
-        "Desktop distribution and Team capabilities remain separate release work."
+        "Native desktop shell is implemented; Windows/macOS CI bundle builds pass, but artifacts are unsigned and not notarized, and clean-OS launch acceptance is still required.",
+        "Local history is optional and disabled by default; it stores only metadata and numeric summaries, not source files, filenames, SKUs, or cell values.",
+        "The optional Team API remains outside main in PR #23; it is an alpha backend candidate, not a hosted service, and requires workspace-delete response/test fixes plus independent security review."
       ],
-      "latest_main_sha": "f7ecf325fe6cb3d3fbabe7b28af7eb5e19cd023f",
+      "latest_main_sha": "bf75a9a07bf64ea87fb90f5f7974243d957c502a",
       "verification": {
-        "tested_sha": "f7ecf325fe6cb3d3fbabe7b28af7eb5e19cd023f",
+        "tested_sha": "bf75a9a07bf64ea87fb90f5f7974243d957c502a",
         "workflow": "CI",
-        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50297363403",
+        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50454478396",
         "conclusion": "success",
-        "scope": "Cross-platform Python CI on exact current main; desktop bundle workflow is separate."
+        "scope": "Exact current main SHA. All six Python CI matrix jobs passed; full tests recorded 235 passed. Desktop Windows/macOS builds passed on code SHA e5efdfec in run 50454338334. These unsigned pilot bundles are not public installers."
       },
       "open_pull_requests": 7,
-      "open_issues": 8,
+      "open_issues": 1,
       "license": "MIT"
     },
     {
