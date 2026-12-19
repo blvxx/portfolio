@@ -68,3 +68,16 @@
 - [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
 
 **Resume rule:** начать с первого запуска Engineering Board. После этого улучшать CI каждого публичного проекта отдельно, не заменять project-specific конфигурации массово.
+
+
+## Public software repository governance baseline — 19 December 2026
+
+- [x] Confirm all 12 public repositories retain a project-specific AGENTS.md; private repositories were excluded from discovery and edits.
+- [x] Fill missing contributor guidance, security policy, Copilot instructions, PR templates and issue forms across public software repositories.
+- [x] Tailor guidance for each domain: frontend/E2E, backend/AI, support diagnostics, QA, analytics, ERP/ETL, marketplace staging and webhook reliability.
+- [x] Preserve lean profile-repository governance without adding software-project templates to the profile README repository.
+- [x] Confirm relevant push-triggered CI remains green for documentation-only governance changes where workflows run.
+- [ ] Complete the one-time Engineering Board creation using local GitHub CLI project scope and configure Auto-add within plan limits.
+- [ ] Review each software repository's Actions evidence on its exact current main SHA during the next public health audit.
+
+**Resume rule:** continue from the latest public repository health report. Do not treat documentation-only CI success as proof that child application suites were retested; use each project's own workflow on its current main SHA.

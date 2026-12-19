@@ -56,3 +56,32 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate project registry, pages, navigation and sitemap
         run: python scripts/validate_portfolio.py
+
+  validate-board-bootstrap:
+    name: Validate PowerShell board bootstrapper
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Parse script and enforce public-only discovery
+        shell: pwsh
+        run: |
+          $path = "scripts/create_engineering_board.ps1"
+          $tokens = $null
+          $parseErrors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$parseErrors)
+          if ($parseErrors.Count -gt 0) {
+            $parseErrors | ForEach-Object { Write-Error $_.Message }
+            throw "PowerShell parsing failed."
+          }
+
+          $source = Get-Content -Raw -Path $path
+          if ($source -notmatch 'repo",\s*"list",\s*\$Owner,\s*"--visibility",\s*"public"') {
+            throw "Board bootstrapper must query public repositories directly."
+          }
+          if ($source -match 'isPrivate|visibility.*private') {
+            throw "Board bootstrapper must not enumerate or filter private repository inventory."
+          }
+          if ($source -notmatch 'project",\s*"field-list"') {
+            throw "Board bootstrapper must verify project fields after setup."
+          }

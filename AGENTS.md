@@ -31,6 +31,7 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 ## Verification
 - Run python -m unittest discover -s tests -v.
 - Run python scripts/validate_portfolio.py.
+- If the board bootstrapper changes, ensure the Windows PowerShell parse and public-only inventory check passes in `validate-board-bootstrap`.
 - For the public repository health workflow, run python scripts/check_project_registry.py --fail-on errors with a GitHub token available through the environment; never put the token in a command, file or log.
 - Manually inspect navigation, mobile layout, accessibility and changed internal links in a browser.
 - Record exact tested SHA and workflow URL when updating project evidence.
