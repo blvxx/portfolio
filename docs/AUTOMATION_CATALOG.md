@@ -16,6 +16,8 @@ This catalogue separates automation already in place from proposed follow-up wor
 
 The health workflow inspects other repositories with read-only requests. Its only writes are the compact CI and test-metrics snapshots in this portfolio repository; it never pushes to, merges, closes PRs in, or changes settings on the other repositories. The metrics collector reads only repositories confirmed public by the source snapshot, matches artifacts by exact workflow run ID, uses bounded ZIP sizes/file counts, and publishes aggregate counters only. Missing artifacts and unsupported reports remain explicit unavailable states, never zero-test claims.
 
+**Cross-repository artifact download permission:** GitHub's built-in `GITHUB_TOKEN` is scoped to the portfolio repository, so it cannot download Actions artifacts from the other public repositories. To enable automatic artifact refresh, add a fine-grained PAT as the portfolio repository Actions secret `PUBLIC_REPO_ACTIONS_READ_TOKEN`. Grant it **Actions: read-only** access to the 12 registered public repositories. The scheduled health audit preserves the last validated metrics snapshot when this secret is absent; it does not overwrite real counts with empty data. The token is read-only and is used only by the artifact collector.
+
 ## Current operational updates — 19 December 2026
 
 - Four governance-aware path-filter updates are live in Python Backend Projects, QA Engineering Labs, Web Development Services and Application Support Labs. Their workflow scopes remain deliberately distinct: full child-project checks versus root inventory integrity are not conflated.
