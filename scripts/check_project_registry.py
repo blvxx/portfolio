@@ -462,15 +462,18 @@ def inspect_repository(
 
 
 def list_public_repository_names(owner: str, token: str | None = None) -> set[str]:
-    """Discover public repositories anonymously so private repositories are not exposed."""
-    del token
+    """Discover only public repositories with authenticated rate limits.
+
+    The API query is constrained to type=public. The returned list is still
+    filtered by private=False before any repository-specific endpoint is called.
+    """
     names: set[str] = set()
     for page in range(1, MAX_PUBLIC_REPOSITORY_PAGES + 1):
         url = (
             f"{API}/users/{quote(owner, safe='')}/repos"
-            f"?type=owner&per_page=100&page={page}&sort=updated"
+            f"?type=public&per_page=100&page={page}&sort=updated"
         )
-        payload = request_json(url, None)
+        payload = request_json(url, token)
         if not isinstance(payload, list):
             raise ValueError("Public repository discovery did not return a list")
         for item in payload:
@@ -508,8 +511,8 @@ def audit_registry(
 
     inventory_findings: list[dict[str, str]] = []
     try:
-        # Discovery is anonymous and returns public repositories only. Do not query
-        # branch, Actions, PR or issue endpoints until a name is confirmed public.
+        # Discovery uses GitHub's public-only repository filter. Do not query
+        # branch, Actions, PR or issue endpoints until private=False is confirmed.
         discovered = list_public_repository_names(owner, token)
     except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
         inventory_findings.append(finding("warning", "public_inventory_unavailable", f"Public repository inventory could not be compared ({type(exc).__name__})."))
