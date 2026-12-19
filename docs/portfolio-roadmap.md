@@ -122,4 +122,19 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 - [x] Complete focused follow-up reviews for the documentation-only main changes in Data Analytics, WB Operations, Fluxus Lima and SmartStock; update each registry SHA/scope without claiming a full code audit.
 - [ ] Complete clean-machine Windows acceptance for HookStorm and manual keyboard/screen-reader review across the strongest browser demos.
 
+
+### Unified CI evidence matrix — 19 December 2026
+
+- [x] Add per-workflow verification targets to the central registry for all 12 public repositories (38 declared workflow targets).
+- [x] Match each target to the exact current default-branch SHA and separately retain the latest prior-main run; distinguish success, failure, in-progress, skipped, unknown, stale and never-run states.
+- [x] Publish a compact public-only `docs/ci-status.json` snapshot and a responsive [CI Evidence dashboard](https://blvxx.github.io/portfolio/ci-status.html).
+- [x] Include explicit coverage gaps so inventory checks are not mistaken for child-suite execution; identify areas without dedicated workflow coverage.
+- [x] Make snapshot generation fail closed when the public-only inventory is incomplete, a registered repository cannot be confirmed public, or a main SHA / verification matrix is unavailable.
+- [x] Run the portfolio HTML/registry/snapshot validator against the freshly generated file in the same health workflow before publication.
+- [x] Use authenticated GitHub API requests constrained to `type=public` to avoid anonymous rate-limit failures without listing private repositories.
+- [ ] Add actual passed/failed/flaky/skipped test counts from JUnit, Playwright, Vitest and pytest artifacts. Current status proves workflow execution and conclusion, not test-case totals.
+- [ ] Add test-report links and per-target evidence retention for child workflows where JUnit/Playwright/Vitest reports are already uploaded.
+
+**Snapshot at 2026-12-19 14:24 UTC:** 12 public repositories, 38 verification targets, 14 successful exact-SHA runs, 22 older-main runs and 2 in-progress runs. These are point-in-time results and will change on the next scheduled or manual audit. The control-plane's own portfolio workflows were active during that scan.
+
 **Resume rule:** use the latest public repository health report and open-PR inventory as the starting point. Keep all changes on public repositories only. Close PRs only after proving their changes are already present or intentionally abandoned; never delete branches as part of routine cleanup. Engineering Board remains pending until the local launcher is run.
