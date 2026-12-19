@@ -252,7 +252,7 @@ def parse_vitest_json(payload: bytes, report_path: str) -> dict[str, Any] | None
     for suite in data.get("testResults", []) if isinstance(data.get("testResults"), list) else []:
         if not isinstance(suite, dict):
             continue
-        file_name = str(suite.get("name") or suite.get("assertionResults") or "")
+        file_name = str(suite.get("name") or suite.get("url") or suite.get("fileName") or "")
         assertions = suite.get("assertionResults")
         if isinstance(assertions, list):
             for assertion in assertions:
@@ -504,7 +504,16 @@ def collect_target_metrics(
             failed_downloads += 1
             continue
         try:
-            archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+            try:
+                # Public report artifacts are read anonymously first. A supplied
+                # token is only a fallback; a repo-scoped GITHUB_TOKEN can be
+                # narrower than the public repositories being inspected.
+                archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
+            except urllib.error.HTTPError as exc:
+                if token and exc.code in {401, 403}:
+                    archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+                else:
+                    raise
             downloaded += 1
             parsed = parse_artifact_zip(archive_bytes)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, MetricsError) as exc:
