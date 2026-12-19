@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T15:59:30+00:00",
-  "source_snapshot_generated_at": "2026-12-19T15:27:22+00:00",
+  "generated_at": "2026-12-19T17:03:01+00:00",
+  "source_snapshot_generated_at": "2026-12-19T17:02:42+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "target_count": 38,
   "summary": {
-    "targets_with_reports": 8,
-    "total_test_executions": 5288,
-    "passed": 5021,
+    "targets_with_reports": 9,
+    "total_test_executions": 5320,
+    "passed": 5053,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -33,8 +33,15 @@
           },
           "artifact_count": 7,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 6,
+          "download_attempts": 7,
+          "downloaded_artifacts": 7,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 6,
           "parse_warnings": 0,
+          "report_files": [
+            "pytest.xml"
+          ],
           "metrics": {
             "total": 4998,
             "passed": 4731,
@@ -46,16 +53,11 @@
             "frameworks": [
               "junit"
             ]
-          },
-          "parsed_artifacts": 6,
-          "report_files": [
-            "pytest.xml"
-          ],
-          "detail": "Исторический ручной разбор шести JUnit отчётов матрицы OS/Python: 833 уникальных кейса на каждую среду."
+          }
         },
         {
           "target_id": "ui-browser",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50496006965,
             "head_sha": "ea9ff9f451682e77db88d8c6963ec29ad58d22a1",
@@ -66,8 +68,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "pages-build",
@@ -87,8 +88,27 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
+          "download_attempts": 1,
           "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
+          "report_files": [
+            "commit-then-drop.xml",
+            "deterministic-fault-injection.xml",
+            "duplicate-delivery.xml",
+            "github-signature.xml",
+            "idempotency-verification.xml",
+            "invalid-signature.xml",
+            "out-of-order.xml",
+            "payment-retry.xml",
+            "scheduled-events.xml",
+            "shopify-signature.xml",
+            "standard-webhooks-stale-timestamp.xml",
+            "standard-webhooks.xml",
+            "stripe-signature.xml"
+          ],
           "metrics": {
             "total": 24,
             "passed": 24,
@@ -100,16 +120,11 @@
             "frameworks": [
               "junit"
             ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "13 JUnit scenario XML files"
-          ],
-          "detail": "Исторический ручной разбор 13 JUnit файлов сценарных проверок."
+          }
         },
         {
           "target_id": "windows-desktop",
-          "status": "in_progress",
+          "status": "artifact_too_large",
           "run": {
             "run_id": 50464704907,
             "head_sha": "3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8",
@@ -120,8 +135,7 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 1,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     },
@@ -132,15 +146,14 @@
           "target_id": "portfolio-validation",
           "status": "in_progress",
           "run": {
-            "run_id": 50507584009,
-            "head_sha": "52c632f93bcfb330c42aa07dc5bdbe68650d92fd",
+            "run_id": 50514664832,
+            "head_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
             "exact_sha": true,
-            "created_at": "2026-12-19T15:53:56Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50507584009",
+            "created_at": "2026-12-19T17:02:32Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50514664832",
             "conclusion": null
           },
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "public-repository-health",
@@ -154,7 +167,7 @@
       "targets": [
         {
           "target_id": "profile-readme",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50494898052,
             "head_sha": "00435618d83d7d0d78e748276797f41763851a48",
@@ -165,8 +178,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "profile-hero",
@@ -180,7 +192,7 @@
       "targets": [
         {
           "target_id": "telegram-business-assistant",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388895,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -191,12 +203,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "ai-support-triage",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388942,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -207,12 +218,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "ai-business-assistant",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388926,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -223,8 +233,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     },
@@ -249,8 +258,15 @@
           },
           "artifact_count": 2,
           "oversized_artifacts": 0,
+          "download_attempts": 2,
           "downloaded_artifacts": 2,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 2,
           "parse_warnings": 0,
+          "report_files": [
+            "reports/junit.xml"
+          ],
           "metrics": {
             "total": 80,
             "passed": 80,
@@ -262,16 +278,11 @@
             "frameworks": [
               "junit"
             ]
-          },
-          "parsed_artifacts": 2,
-          "report_files": [
-            "reports/junit.xml"
-          ],
-          "detail": "Исторический ручной разбор матрицы Python 3.10/3.12: 40 кейсов выполнено в двух средах."
+          }
         },
         {
           "target_id": "dwh-data-quality",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50456528067,
             "head_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
@@ -282,8 +293,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "fintech-qa-platform",
@@ -298,8 +308,16 @@
           },
           "artifact_count": 3,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 2,
+          "download_attempts": 3,
+          "downloaded_artifacts": 3,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 2,
           "parse_warnings": 0,
+          "report_files": [
+            "allure-results/",
+            "junit.xml"
+          ],
           "metrics": {
             "total": 20,
             "passed": 20,
@@ -312,13 +330,7 @@
               "allure",
               "junit"
             ]
-          },
-          "parsed_artifacts": 2,
-          "report_files": [
-            "junit.xml",
-            "allure-results/"
-          ],
-          "detail": "Исторический ручной разбор отдельных API/unit и UI/E2E отчётов."
+          }
         },
         {
           "target_id": "booking-api-qa",
@@ -333,8 +345,15 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
+          "download_attempts": 1,
           "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
+          "report_files": [
+            "pytest-report.xml"
+          ],
           "metrics": {
             "total": 31,
             "passed": 31,
@@ -346,12 +365,7 @@
             "frameworks": [
               "junit"
             ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "pytest-report.xml"
-          ],
-          "detail": "Исторический ручной разбор JUnit; coverage.xml не включён в тестовые счётчики."
+          }
         },
         {
           "target_id": "checkout-playwright",
@@ -366,8 +380,15 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
+          "download_attempts": 1,
           "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
+          "report_files": [
+            "pytest-report.xml"
+          ],
           "metrics": {
             "total": 24,
             "passed": 24,
@@ -379,12 +400,7 @@
             "frameworks": [
               "junit"
             ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "pytest-report.xml"
-          ],
-          "detail": "Исторический ручной разбор JUnit отчёта браузерной регрессии."
+          }
         }
       ]
     },
@@ -393,7 +409,7 @@
       "targets": [
         {
           "target_id": "analytics-root-ci",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481848561,
             "head_sha": "ba8bae6046b685ac248c96c25acd0d3aef6ecbb2",
@@ -404,12 +420,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "customer-retention",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50279199729,
             "head_sha": "b01560794da90a3a54b5ecf53b9925da33deb58f",
@@ -420,12 +435,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "real-data-pipelines",
-          "status": "in_progress",
+          "status": "no_supported_report",
           "run": {
             "run_id": 50280074971,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -436,14 +450,16 @@
           },
           "artifact_count": 4,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 0,
+          "download_attempts": 4,
+          "downloaded_artifacts": 4,
+          "failed_downloads": 0,
+          "download_errors": {},
           "parse_warnings": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "subscription-revenue",
-          "status": "in_progress",
+          "status": "no_supported_report",
           "run": {
             "run_id": 50280074870,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -454,10 +470,12 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 0,
+          "download_attempts": 1,
+          "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
           "parse_warnings": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "retail-data-refresh",
@@ -482,8 +500,15 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
+          "download_attempts": 1,
           "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
+          "report_files": [
+            "test-results/playwright-results.json"
+          ],
           "metrics": {
             "total": 60,
             "passed": 60,
@@ -495,12 +520,7 @@
             "frameworks": [
               "playwright"
             ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "test-results/playwright-results.json"
-          ],
-          "detail": "Исторический ручной разбор: 20 сценариев выполнены в Chromium, Firefox и WebKit."
+          }
         },
         {
           "target_id": "workboard-spa",
@@ -515,8 +535,16 @@
           },
           "artifact_count": 2,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 1,
+          "download_attempts": 2,
+          "downloaded_artifacts": 2,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
+          "report_files": [
+            "test-results/playwright-results.json",
+            "unit-test-results/vitest-results.json"
+          ],
           "metrics": {
             "total": 51,
             "passed": 51,
@@ -529,13 +557,7 @@
               "playwright",
               "vitest"
             ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "test-results/playwright-results.json",
-            "unit-test-results/vitest-results.json"
-          ],
-          "detail": "Исторический ручной разбор: Playwright по трём браузерам плюс Vitest unit tests."
+          }
         }
       ]
     },
@@ -544,7 +566,7 @@
       "targets": [
         {
           "target_id": "web-portfolio",
-          "status": "in_progress",
+          "status": "available",
           "run": {
             "run_id": 50490436931,
             "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
@@ -555,10 +577,27 @@
           },
           "artifact_count": 1,
           "oversized_artifacts": 0,
-          "downloaded_artifacts": 0,
+          "download_attempts": 1,
+          "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "report_files": [
+            "browser-junit.xml"
+          ],
+          "metrics": {
+            "total": 32,
+            "passed": 32,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 32,
+            "frameworks": [
+              "junit"
+            ]
+          }
         }
       ]
     },
@@ -572,7 +611,7 @@
         },
         {
           "target_id": "application-support-l2",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 47507971226,
             "head_sha": "699c10fff126115c4d2459f727c89e4bf67bf296",
@@ -583,12 +622,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "support-data-analytics",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 49512834041,
             "head_sha": "b07d4073e807c3195fca29e6877c3d53a936e02c",
@@ -599,12 +637,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "fintech-support-qa",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372156347,
             "head_sha": "f183cc2d478d7601a1a3881ba95f6427ca467467",
@@ -615,12 +652,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "help-desk-windows",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 47179421798,
             "head_sha": "436fd446e91ff22d13b97869934ad56282396365",
@@ -631,12 +667,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "incident-log-analyzer",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372813738,
             "head_sha": "22b75561440a28ed971b58b9d48c88c735144eb5",
@@ -647,12 +682,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "incident-operations",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 46150423733,
             "head_sha": "07fd7aee6ffe8ee11facaf9a9ee5747c34d1bf29",
@@ -663,12 +697,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "production-incident-simulator",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45414896197,
             "head_sha": "ad54796a0fd905a8bd7b53bc2ceb52c3ec9299d4",
@@ -679,12 +712,11 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         },
         {
           "target_id": "support-engineering-lab",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372156454,
             "head_sha": "f183cc2d478d7601a1a3881ba95f6427ca467467",
@@ -695,8 +727,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     },
@@ -705,7 +736,7 @@
       "targets": [
         {
           "target_id": "wb-operations-ci",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481995071,
             "head_sha": "8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d",
@@ -716,8 +747,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     },
@@ -726,7 +756,7 @@
       "targets": [
         {
           "target_id": "fluxus-ci",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50482135787,
             "head_sha": "7c68f100aa857cdfd330a1a566625eaddaaf1b91",
@@ -737,8 +767,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     },
@@ -747,7 +776,7 @@
       "targets": [
         {
           "target_id": "smartstock-python-ci",
-          "status": "in_progress",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481946155,
             "head_sha": "2bbfb8268a6b1ec890c349854495c46843cd833e",
@@ -758,8 +787,7 @@
           },
           "artifact_count": 0,
           "oversized_artifacts": 0,
-          "metrics": null,
-          "detail": "На момент последнего успешного сбора workflow ещё выполнялся."
+          "metrics": null
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T16:53:28+00:00",
+  "generated_at": "2026-12-19T17:02:42+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -11,8 +11,8 @@
   },
   "verification_counts": {
     "success": 14,
-    "stale": 23,
-    "in_progress": 1
+    "stale": 22,
+    "in_progress": 2
   },
   "repositories": [
     {
@@ -173,7 +173,7 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "55b468e1be1b63dc45305d64fd917742b7d752b6",
+      "current_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
       "ci_state": "in_progress",
       "verification_targets": [
         {
@@ -183,21 +183,34 @@
           "scope": "HTML pages, links, metadata, assets, registry integrity and PowerShell board bootstrap tests.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "in_progress",
+          "current_sha_run": {
+            "workflow_id": 441585718,
+            "workflow_path": ".github/workflows/portfolio-validation.yml",
+            "workflow_name": "Portfolio validation",
+            "run_id": 50514664832,
+            "run_number": 222,
+            "status": "queued",
+            "conclusion": null,
+            "event": "push",
+            "head_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
+            "exact_sha": true,
+            "created_at": "2026-12-19T17:02:32Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50514664832"
+          },
           "last_main_run": {
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 50508341991,
-            "run_number": 215,
-            "status": "completed",
-            "conclusion": "success",
+            "run_id": 50514664832,
+            "run_number": 222,
+            "status": "queued",
+            "conclusion": null,
             "event": "push",
-            "head_sha": "d832aca8e9d19437d8ca741c9017b7b157651e2a",
-            "exact_sha": false,
-            "created_at": "2026-12-19T16:01:22Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50508341991"
+            "head_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
+            "exact_sha": true,
+            "created_at": "2026-12-19T17:02:32Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50514664832"
           }
         },
         {
@@ -212,29 +225,29 @@
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50513685059,
-            "run_number": 57,
+            "run_id": 50514664842,
+            "run_number": 63,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "55b468e1be1b63dc45305d64fd917742b7d752b6",
+            "head_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
             "exact_sha": true,
-            "created_at": "2026-12-19T16:53:03Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50513685059"
+            "created_at": "2026-12-19T17:02:32Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50514664842"
           },
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50513685059,
-            "run_number": 57,
+            "run_id": 50514664842,
+            "run_number": 63,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "55b468e1be1b63dc45305d64fd917742b7d752b6",
+            "head_sha": "e1e8fa479ae3708664c73836fa63eea89a01f686",
             "exact_sha": true,
-            "created_at": "2026-12-19T16:53:03Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50513685059"
+            "created_at": "2026-12-19T17:02:32Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50514664842"
           }
         }
       ],
