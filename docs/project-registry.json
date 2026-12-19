@@ -122,13 +122,13 @@
       ],
       "license": "MIT",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
+      "last_reviewed_sha": "ba8bae6046b685ac248c96c25acd0d3aef6ecbb2",
       "automation_profile": "multi-project-data-analytics",
       "remediation_priority": "P2",
       "next_actions": [
         "Add data-source version/freshness manifests and Python-SQL-dashboard KPI parity checks; maintain aggregate-only public report contracts."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused follow-up review on current main ba8bae6046b685ac248c96c25acd0d3aef6ecbb2: the only changes since the previous review add issue/PR templates, contributing and security guidance, and Copilot instructions. Reviewed dataset provenance, privacy boundaries, KPI semantics, synthetic-data constraints and per-project verification guidance; no runtime or dataset changes were present. Current project CI passed (run 50481848561). This does not claim a full review of every analytics notebook or dashboard."
     },
     {
       "repository": "blvxx/E2E-Automation",
@@ -204,14 +204,14 @@
       ],
       "license": "MIT",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "a82bc428256c0bc11980dc42ddba520669f807a2",
+      "last_reviewed_sha": "8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d",
       "automation_profile": "python-local-first-operations-mvp",
       "remediation_priority": "P1",
       "next_actions": [
         "Complete fixture-backed source-to-canonical mappings and source-specific quality checks; refresh audit/README metrics; keep sync scheduling blocked until semantics and recovery are safe.",
         "Add duplicate-ID, identifier-conflict, stock-anomaly and cross-source checks before canonical promotion."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused follow-up review on current main 8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d: the only changes since the previous review add issue templates/config, PR checklist and Copilot instructions. Reviewed the local-first/read-only API boundaries, token and seller-data handling, immutable raw staging, typed landing versus canonical data, bounded collection, and fail-closed reconciliation rules. Current Python/Windows CI passed (run 50481995071). This is a governance/docs review, not a full implementation or live Wildberries integration audit."
     },
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
@@ -228,14 +228,14 @@
       ],
       "license": "MIT",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "2fb8bb846ff5591d9159322c57f58724bffb91d2",
+      "last_reviewed_sha": "7c68f100aa857cdfd330a1a566625eaddaaf1b91",
       "automation_profile": "python-desktop-alpha",
       "remediation_priority": "P1",
       "next_actions": [
         "Modularise the browser UI; complete cached-formula/workbook compatibility checks; gate desktop distribution; keep Team API behind pre-production security gates.",
         "Do not enable real customer Team workspaces until independent tenant-isolation and backup/restore review passes."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused follow-up review on current main 7c68f100aa857cdfd330a1a566625eaddaaf1b91: the only changes since the previous review add issue-template configuration and a feature-request form. Reviewed the local-first source/preview workflow, synthetic-example and privacy wording, developer-guide/security links; no runtime changes were present. Current Python CI passed (run 50482135787). This does not replace a full XLSX/CSV parsing or stale-source safety code review."
     },
     {
       "repository": "blvxx/SmartStock-ERP-Analytics",
@@ -250,13 +250,13 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
+      "last_reviewed_sha": "2bbfb8268a6b1ec890c349854495c46843cd833e",
       "automation_profile": "python-etl-and-streamlit",
       "remediation_priority": "P2",
       "next_actions": [
         "Add a named 1C configuration export contract and reconciliation fixture; separate Streamlit UI from storage; keep source-batch recovery and forecast validation reproducible."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused follow-up review on current main 2bbfb8268a6b1ec890c349854495c46843cd833e: the only changes since the previous review add issue templates/config, a PR checklist and Copilot instructions. Reviewed synthetic-data-only scope, immutable source batch/archive provenance, replay/idempotency and checkpoint semantics, transactional refresh, signed-return rules, migration review and parameterized SQL requirements. Current Python CI passed (run 50481946155). This is a governance/docs review, not a full ETL/warehouse implementation review."
     }
   ],
   "policy": {
