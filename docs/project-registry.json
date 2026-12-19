@@ -80,13 +80,13 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "6bc2e16c0a35672d6f573472979b6fa26b2291a0",
+      "last_reviewed_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
       "automation_profile": "multi-project-python-backend",
       "remediation_priority": "P2",
       "next_actions": [
         "Add an independent verification matrix for each child project; preserve AI evaluation limitations; package and document Telegram deployment/rollback."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: root-level workflow filters now include governance changes; Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype CI all passed on the recorded SHA. The full Telegram workflow includes lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build. This does not evidence a hosted deployment or live AI accuracy/latency/cost. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/qa-engineering-labs",
@@ -100,14 +100,14 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
+      "last_reviewed_sha": "3eefb9a05421ce077943dbf37bf54bdda17327c3",
       "automation_profile": "multi-lab-quality-engineering",
       "remediation_priority": "P1",
       "next_actions": [
         "Reconcile API test-count claims; expose last exact-SHA run per child suite; disposition stale PRs; keep design-only mobile work clearly labelled.",
         "Derive test counts from actual collection/report output, not copied README numbers."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: inventory workflow now runs for repository governance changes and passed its validator tests plus project-path/workflow/evidence checks on the recorded SHA. This is inventory integrity evidence only; child API, Booking, Checkout, FinTech and DWH suites retain their own CI workflows and must be reviewed independently. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
@@ -164,13 +164,13 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
+      "last_reviewed_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
       "automation_profile": "static-web-showcase",
       "remediation_priority": "P3",
       "next_actions": [
         "Reduce the showcase to three to five strongest concepts; split global CSS/large HTML; add documented keyboard/accessibility and dated performance evidence."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: portfolio validation now runs for repository governance changes and passed content/local-link checks plus Chromium Playwright browser regression on the recorded SHA. Showcase concepts remain distinct from claimed client deployments; demo forms are not production services. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/application-support-labs",
@@ -184,13 +184,13 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "1f0c5c7883b12e5a605a7c9628b5fe1994c39d54",
+      "last_reviewed_sha": "82e2b22222d27b5179334ba4a95e48f2c9ed0ef7",
       "automation_profile": "multi-lab-support-engineering",
       "remediation_priority": "P2",
       "next_actions": [
         "Focus the L2 and incident-response labs; standardise runbook evidence; strengthen safe read-only diagnostics and child-lab CI inventory freshness."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: lab-inventory workflow now runs for repository governance changes and passed inventory validator tests and child path/workflow/evidence checks on the recorded SHA. This validates catalogue integrity, not the execution of every child lab workflow. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/WB-Operations-Intelligence",
