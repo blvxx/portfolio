@@ -15,6 +15,14 @@ This catalogue separates automation already in place from proposed follow-up wor
 
 The health workflow uses read-only permissions. It never writes to the other repositories.
 
+## Current operational updates — 19 December 2026
+
+- Four governance-aware path-filter updates are live in Python Backend Projects, QA Engineering Labs, Web Development Services and Application Support Labs. Their workflow scopes remain deliberately distinct: full child-project checks versus root inventory integrity are not conflated.
+- The public health report on 19 Dec recorded 12 public repositories, zero inventory errors and no private repository exposure. The snapshot had 11 repositories with successful exact-SHA CI and the portfolio's own push workflows still running at scan time.
+- Four superseded PRs were closed only after their contents were verified on main in a newer form: E2E Automation #3/#4/#5 and QA Engineering Labs #4. Two profile Dependabot action updates were merged after successful PR validation.
+- HookStorm current main has 8/8 full CI jobs and Chromium UI regression green; seven feature/dependency PRs remain for deliberate dependency-aware review.
+- A free, idempotent Windows Engineering Board bootstrapper is prepared in the portfolio repo. It requests GitHub CLI Projects permission through the user's own browser login and discovers only public repositories. It is not yet executed and does not create resources until the owner runs it.
+
 ## Existing project-level automation to preserve
 
 - HookStorm: cross-platform Python CI, UI tests, scenario tests, MCP checks and Windows desktop build.
