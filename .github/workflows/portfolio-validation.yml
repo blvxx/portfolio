@@ -8,6 +8,7 @@ on:
       - "scripts/validate_portfolio.py"
       - "scripts/check_project_registry.py"
       - "docs/project-registry.json"
+      - "docs/ci-status.json"
       - "tests/test_project_registry_checker.py"
       - "scripts/create_engineering_board.ps1"
       - "tests/test_board_bootstrap.ps1"
