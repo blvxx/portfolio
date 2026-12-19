@@ -77,6 +77,54 @@ def request_bytes(url: str, *, token: str | None = None, limit: int = MAX_ARCHIV
     return payload
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Expose the signed artifact URL so credentials never cross hosts."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def request_artifact_bytes(
+    url: str, *, token: str | None = None, limit: int = MAX_ARCHIVE_SIZE
+) -> bytes:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = "Bearer " + token
+
+    request = urllib.request.Request(url, headers=headers)
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+    try:
+        with opener.open(request, timeout=40) as response:
+            payload = response.read(limit + 1)
+    except urllib.error.HTTPError as redirect:
+        if redirect.code not in {301, 302, 303, 307, 308}:
+            raise
+        location = redirect.headers.get("Location") if redirect.headers else None
+        if not location:
+            raise MetricsError("artifact download redirect did not include a destination")
+        signed_url = urllib.parse.urljoin(url, location)
+        parsed = urllib.parse.urlsplit(signed_url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise MetricsError("artifact download redirect used an unsafe destination")
+
+        # GitHub's redirect is a short-lived signed URL. Do not forward the
+        # GitHub bearer token or API headers to the external storage host.
+        storage_request = urllib.request.Request(
+            signed_url,
+            headers={"Accept": "*/*", "User-Agent": USER_AGENT},
+        )
+        with urllib.request.urlopen(storage_request, timeout=40) as response:
+            payload = response.read(limit + 1)
+
+    if len(payload) > limit:
+        raise MetricsError("download exceeded configured size limit")
+    return payload
+
+
 def request_json(url: str, *, token: str | None = None) -> Any:
     payload = request_bytes(url, token=token, limit=5 * 1024 * 1024)
     try:
@@ -540,9 +588,9 @@ def collect_target_metrics(
             # Do not retry anonymously after an authentication/permission
             # failure: preserve the last validated metrics instead.
             if token:
-                archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+                archive_bytes = request_artifact_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
             else:
-                archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
+                archive_bytes = request_artifact_bytes(url, limit=MAX_ARCHIVE_SIZE)
             downloaded += 1
             parsed = parse_artifact_zip(archive_bytes)
         except urllib.error.HTTPError as exc:
