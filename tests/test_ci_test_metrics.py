@@ -32,6 +32,14 @@ class CITestMetricsTests(unittest.TestCase):
         )
         self.assertEqual(len(parsed["case_keys"]), 4)
 
+    def test_junit_unique_keys_keep_separate_report_files_distinct(self) -> None:
+        xml = b'<testsuite tests="1"><testcase name="test_same_name"/></testsuite>'
+        first = metrics.parse_junit_xml(xml, "scenario-a.xml")
+        second = metrics.parse_junit_xml(xml, "scenario-b.xml")
+        self.assertIsNotNone(first)
+        self.assertIsNotNone(second)
+        self.assertNotEqual(first["case_keys"], second["case_keys"])
+
     def test_coverage_xml_is_not_mistaken_for_junit(self) -> None:
         self.assertIsNone(
             metrics.parse_junit_xml(b'<coverage lines-valid="10" />', "coverage.xml")
