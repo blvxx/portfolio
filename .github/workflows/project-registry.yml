@@ -65,6 +65,42 @@ jobs:
 
       # The token may cover extra repositories; collection remains restricted to
       # the public repositories explicitly listed in docs/project-registry.json.
+      - name: Verify public Actions token authentication
+        if: env.PUBLIC_REPO_ACTIONS_READ_TOKEN != ''
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("PUBLIC_REPO_ACTIONS_READ_TOKEN", "")
+          request = urllib.request.Request(
+              "https://api.github.com/user",
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": "Bearer " + token,
+                  "User-Agent": "blvxx-public-ci-token-preflight/1.0",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              },
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  account = json.loads(response.read().decode("utf-8")).get("login")
+          except urllib.error.HTTPError as error:
+              print(f"ERROR: GitHub did not accept the Actions token (HTTP {error.code}).")
+              sys.exit(1)
+          except Exception as error:
+              print(f"ERROR: Token preflight failed ({type(error).__name__}); secret value was not logged.")
+              sys.exit(1)
+
+          if account != "blvxx":
+              print(f"ERROR: Token authenticates as {account!r}, expected 'blvxx'.")
+              sys.exit(1)
+          print("OK: GitHub accepts the token and identifies it as blvxx.")
+          PY
+
       - name: Collect public test report metrics
         if: env.PUBLIC_REPO_ACTIONS_READ_TOKEN != ''
         env:
