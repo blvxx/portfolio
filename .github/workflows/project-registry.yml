@@ -63,6 +63,8 @@ jobs:
           --output repository-health-report.json
           --ci-status-output docs/ci-status.json
 
+      # The token may cover extra repositories; collection remains restricted to
+      # the public repositories explicitly listed in docs/project-registry.json.
       - name: Collect public test report metrics
         if: env.PUBLIC_REPO_ACTIONS_READ_TOKEN != ''
         env:
