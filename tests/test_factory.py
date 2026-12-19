@@ -1,14 +1,38 @@
 from __future__ import annotations
 
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
 
 import factory
 
 
 class ProjectFactoryTests(unittest.TestCase):
+    def test_interactive_wizard_creates_a_local_project(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            destination = Path(temp_dir) / "wizard-project"
+            answers = iter(
+                [
+                    "python-package",
+                    "wizard-demo",
+                    "Generated through the wizard",
+                    str(destination),
+                    "n",
+                    "n",
+                ]
+            )
+            with patch("builtins.input", side_effect=lambda _: next(answers)):
+                with redirect_stdout(io.StringIO()):
+                    result = factory.main(["wizard"])
+            self.assertEqual(result, 0)
+            self.assertTrue((destination / "README.md").is_file())
+            self.assertTrue((destination / "src" / "wizard_demo").is_dir())
+            self.assertFalse((destination / ".git").exists())
+
     def test_manifest_contains_six_distinct_templates(self) -> None:
         templates = factory.list_templates()
         self.assertEqual(len(templates), 6)
