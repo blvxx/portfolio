@@ -80,6 +80,135 @@ def _latest_workflow_runs(runs: list[dict[str, Any]], current_sha: str, branch: 
     return sorted(latest.values(), key=lambda run: str(run.get("name", "")).casefold())
 
 
+def _run_summary(run: dict[str, Any] | None, current_sha: str) -> dict[str, Any] | None:
+    if not isinstance(run, dict):
+        return None
+    return {
+        "workflow_id": run.get("workflow_id"),
+        "workflow_path": run.get("path"),
+        "workflow_name": str(run.get("name") or "Unnamed workflow"),
+        "run_id": run.get("id"),
+        "run_number": run.get("run_number"),
+        "status": run.get("status"),
+        "conclusion": run.get("conclusion"),
+        "event": run.get("event"),
+        "head_sha": run.get("head_sha"),
+        "exact_sha": run.get("head_sha") == current_sha,
+        "created_at": run.get("created_at"),
+        "url": run.get("html_url"),
+    }
+
+
+def _run_display_state(run: dict[str, Any] | None) -> str:
+    if not isinstance(run, dict):
+        return "never_run"
+    if run.get("status") in ACTIVE_STATUSES:
+        return "in_progress"
+    conclusion = run.get("conclusion")
+    if conclusion == "success":
+        return "success"
+    if conclusion in FAILED_CONCLUSIONS:
+        return "failure"
+    if conclusion == "cancelled":
+        return "cancelled"
+    return str(conclusion or run.get("status") or "unknown")
+
+
+def build_verification_matrix(
+    targets: Any,
+    *,
+    current_sha: str,
+    exact_sha_runs: list[dict[str, Any]],
+    main_branch_runs: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Match declared project checks to workflow runs by workflow file path."""
+    if targets is None:
+        return []
+    if not isinstance(targets, list):
+        raise ValueError("verification_targets must be an array.")
+
+    exact_by_path: dict[str, dict[str, Any]] = {}
+    latest_by_path: dict[str, dict[str, Any]] = {}
+    for run in exact_sha_runs:
+        path = run.get("path")
+        if isinstance(path, str) and path:
+            exact_by_path[path] = run
+    ordered_main_runs = sorted(
+        main_branch_runs,
+        key=lambda run: str(run.get("created_at") or ""),
+        reverse=True,
+    )
+    for run in ordered_main_runs:
+        path = run.get("path")
+        if isinstance(path, str) and path:
+            latest_by_path.setdefault(path, run)
+
+    matrix: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for target in targets:
+        if not isinstance(target, dict):
+            raise ValueError("Each verification target must be an object.")
+        target_id = str(target.get("id") or "").strip()
+        label = str(target.get("name") or "").strip()
+        workflow_path = str(target.get("workflow_path") or "").strip()
+        scope = str(target.get("scope") or "").strip()
+        mode = str(target.get("mode") or "").strip()
+        purpose = str(target.get("purpose") or "quality").strip()
+        if not all((target_id, label, workflow_path, scope, mode)):
+            raise ValueError("Each verification target needs id, name, workflow_path, scope and mode.")
+        if target_id in seen_ids:
+            raise ValueError(f"Duplicate verification target id: {target_id}")
+        if not workflow_path.startswith(".github/workflows/"):
+            raise ValueError(f"Invalid verification workflow path: {workflow_path}")
+        seen_ids.add(target_id)
+
+        current_run = exact_by_path.get(workflow_path)
+        latest_run = latest_by_path.get(workflow_path)
+        state = _run_display_state(current_run) if current_run else (
+            "stale" if latest_run else "never_run"
+        )
+        matrix.append({
+            "id": target_id,
+            "name": label,
+            "workflow_path": workflow_path,
+            "scope": scope,
+            "mode": mode,
+            "purpose": purpose,
+            "state": state,
+            "current_sha_run": _run_summary(current_run, current_sha),
+            "last_main_run": _run_summary(latest_run, current_sha),
+        })
+    return matrix
+
+
+def build_ci_status_payload(report: dict[str, Any]) -> dict[str, Any]:
+    """Return a compact public-only CI snapshot without issue/PR detail."""
+    if report.get("scope") != "public_repositories_only" or report.get("private_repositories_included") is not False:
+        raise ValueError("CI status snapshots must be explicitly public-only.")
+    repositories: list[dict[str, Any]] = []
+    for item in report.get("repositories", []):
+        if not isinstance(item, dict) or item.get("visibility") != "public":
+            continue
+        repositories.append({
+            "repository": item.get("repository"),
+            "default_branch": item.get("default_branch"),
+            "current_sha": item.get("current_sha"),
+            "ci_state": item.get("ci_state") or item.get("state") or "unknown",
+            "verification_targets": item.get("verification_matrix", []),
+        })
+    return {
+        "schema_version": 1,
+        "generated_at": report.get("generated_at"),
+        "owner": report.get("owner"),
+        "scope": "public_repositories_only",
+        "private_repositories_included": False,
+        "repository_count": len(repositories),
+        "ci_counts": report.get("ci_counts", {}),
+        "verification_counts": report.get("verification_counts", {}),
+        "repositories": repositories,
+    }
+
+
 def _workflow_state(latest_runs: list[dict[str, Any]]) -> str:
     if any(run.get("conclusion") in FAILED_CONCLUSIONS for run in latest_runs):
         return "failure"
@@ -155,6 +284,12 @@ def inspect_repository(
         if not isinstance(runs, list):
             raise ValueError("GitHub Actions response did not contain a workflow_runs list")
         latest_runs = _latest_workflow_runs(runs, current_sha, branch)
+        main_branch_runs = [
+            run for run in runs
+            if isinstance(run, dict)
+            and run.get("head_branch") == branch
+            and run.get("event") in ACTIVE_EVENTS
+        ]
         ci_state = _workflow_state(latest_runs)
 
         prs_data = request_json(f"{API}/repos/{full_name}/pulls?state=open&per_page=100", token)
@@ -241,15 +376,25 @@ def inspect_repository(
 
         workflow_evidence = [
             {
+                "workflow_id": run.get("workflow_id"),
+                "workflow_path": run.get("path"),
+                "run_id": run.get("id"),
                 "name": str(run.get("name") or "Unnamed workflow"),
                 "status": run.get("status"),
                 "conclusion": run.get("conclusion"),
                 "event": run.get("event"),
+                "head_sha": run.get("head_sha"),
                 "created_at": run.get("created_at"),
                 "url": run.get("html_url"),
             }
             for run in latest_runs
         ]
+        verification_matrix = build_verification_matrix(
+            entry.get("verification_targets"),
+            current_sha=current_sha,
+            exact_sha_runs=latest_runs,
+            main_branch_runs=main_branch_runs,
+        )
         return {
             "repository": full_name,
             "visibility": "public",
@@ -260,6 +405,7 @@ def inspect_repository(
             "ci_state": ci_state,
             "workflow_count": len(latest_runs),
             "workflows": workflow_evidence,
+            "verification_matrix": verification_matrix,
             "open_pull_request_count": len(open_prs),
             "stale_pull_request_count": len(stale_prs),
             "stale_pull_requests": stale_prs,
@@ -393,9 +539,13 @@ def audit_registry(
         for severity in ("error", "warning", "info")
     }
     ci_counts: dict[str, int] = {}
+    verification_counts: dict[str, int] = {}
     for result in results:
         state = str(result.get("ci_state") or result.get("state") or "unknown")
         ci_counts[state] = ci_counts.get(state, 0) + 1
+        for target in result.get("verification_matrix", []):
+            target_state = str(target.get("state") or "unknown")
+            verification_counts[target_state] = verification_counts.get(target_state, 0) + 1
 
     return {
         "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
@@ -405,6 +555,7 @@ def audit_registry(
         "repository_count": len(results),
         "discovered_public_repository_count": discovered_count,
         "ci_counts": ci_counts,
+        "verification_counts": verification_counts,
         "finding_counts": severity_counts,
         "inventory_findings": inventory_findings,
         "repositories": results,
@@ -439,6 +590,34 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{result.get('open_pull_request_count', '—')} | "
             f"{result.get('stale_pull_request_count', '—')} | {license_id} |"
         )
+
+    verification_counts = report.get("verification_counts") if isinstance(report.get("verification_counts"), dict) else {}
+    if verification_counts:
+        lines.extend([
+            "",
+            "### Per-project verification targets",
+            "",
+            f"Current-SHA successes: **{verification_counts.get('success', 0)}** · "
+            f"Failures: **{verification_counts.get('failure', 0)}** · "
+            f"In progress: **{verification_counts.get('in_progress', 0)}** · "
+            f"Older-main evidence: **{verification_counts.get('stale', 0)}** · "
+            f"No recorded run: **{verification_counts.get('never_run', 0)}**",
+            "",
+            "| Repository | Verification target | Current main evidence | Last main run |",
+            "|---|---|---|---|",
+        ])
+        for result in report.get("repositories", []):
+            for target in result.get("verification_matrix", []):
+                last_run = target.get("last_main_run") or {}
+                last_state = "—"
+                if last_run:
+                    last_state = f"{last_run.get('conclusion') or last_run.get('status')} · {str(last_run.get('head_sha') or '')[:8]}"
+                last_url = last_run.get("url")
+                last_display = f"[{last_state}]({last_url})" if last_url else last_state
+                lines.append(
+                    f"| {result.get('repository', 'unknown')} | {target.get('name', 'unnamed')} | "
+                    f"{target.get('state', 'unknown')} | {last_display} |"
+                )
 
     lines.extend(["", "### Findings", ""])
     emitted = False
@@ -482,6 +661,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY, help="Path to the public repository registry.")
     parser.add_argument("--output", type=Path, default=Path("repository-health-report.json"), help="Path for the machine-readable report.")
+    parser.add_argument("--ci-status-output", type=Path, default=None, help="Optional compact public-only CI matrix snapshot for the portfolio site.")
     parser.add_argument("--stale-pr-days", type=int, default=None, help="Override the registry's stale PR threshold.")
     parser.add_argument("--stale-issue-days", type=int, default=None, help="Override the registry's stale issue threshold.")
     parser.add_argument("--fail-on", choices=("errors", "warnings", "never"), default="errors", help="Exit non-zero when the selected severity is present.")
@@ -503,6 +683,13 @@ def main() -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.ci_status_output:
+        payload = build_ci_status_payload(report)
+        args.ci_status_output.parent.mkdir(parents=True, exist_ok=True)
+        args.ci_status_output.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     markdown = render_markdown(report)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
