@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T15:15:54Z",
-  "source_snapshot_generated_at": "2026-12-19T14:24:44+00:00",
+  "generated_at": "2026-12-19T15:16:33+00:00",
+  "source_snapshot_generated_at": "2026-12-19T15:16:17+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -22,7 +22,7 @@
       "targets": [
         {
           "target_id": "package-ci",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50496006999,
             "head_sha": "ea9ff9f451682e77db88d8c6963ec29ad58d22a1",
@@ -31,12 +31,14 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50496006999",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 6,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "ui-browser",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50496006965,
             "head_sha": "ea9ff9f451682e77db88d8c6963ec29ad58d22a1",
@@ -45,26 +47,16 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50496006965",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "pages-build",
           "status": "not_applicable",
-          "run": {
-            "run_id": 50495623924,
-            "head_sha": "d1f3eedb3456b1ee7e864c6a2cc27097a2619ecd",
-            "exact_sha": false,
-            "created_at": "2026-12-19T13:54:46Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50495623924",
-            "conclusion": "success"
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         },
         {
           "target_id": "webhook-scenarios",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50490783398,
             "head_sha": "8d05c73d8f2e380bbbb6666798712b904dfef979",
@@ -73,12 +65,14 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50490783398",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 1,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "windows-desktop",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50464704907,
             "head_sha": "3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8",
@@ -87,8 +81,7 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50464704907",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -97,31 +90,21 @@
       "targets": [
         {
           "target_id": "portfolio-validation",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
-            "run_id": 50498593601,
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593601",
-            "conclusion": null
+            "run_id": 50503707439,
+            "head_sha": "c88bee46c9574a0f69631bb0d32411b90f8745a4",
+            "exact_sha": false,
+            "created_at": "2026-12-19T15:15:50Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50503707439",
+            "conclusion": "failure"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "public-repository-health",
           "status": "not_applicable",
-          "run": {
-            "run_id": 50498593573,
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593573",
-            "conclusion": null
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         }
       ]
     },
@@ -130,7 +113,7 @@
       "targets": [
         {
           "target_id": "profile-readme",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50494898052,
             "head_sha": "00435618d83d7d0d78e748276797f41763851a48",
@@ -139,22 +122,12 @@
             "url": "https://github.com/blvxx/blvxx/actions/runs/50494898052",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "profile-hero",
           "status": "not_applicable",
-          "run": {
-            "run_id": 49768018353,
-            "head_sha": "bc6a5c4a894b3dc1259317ffe5db96ff2e721535",
-            "exact_sha": false,
-            "created_at": "2026-12-16T09:49:20Z",
-            "url": "https://github.com/blvxx/blvxx/actions/runs/49768018353",
-            "conclusion": "success"
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         }
       ]
     },
@@ -163,7 +136,7 @@
       "targets": [
         {
           "target_id": "telegram-business-assistant",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388895,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -172,12 +145,11 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388895",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "ai-support-triage",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388942,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -186,12 +158,11 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388942",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "ai-business-assistant",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490388926,
             "head_sha": "5c2e63221071f9b1723df7c607fa159423dcb7fe",
@@ -200,8 +171,7 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388926",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -211,20 +181,11 @@
         {
           "target_id": "qa-inventory",
           "status": "not_applicable",
-          "run": {
-            "run_id": 50490412841,
-            "head_sha": "3eefb9a05421ce077943dbf37bf54bdda17327c3",
-            "exact_sha": true,
-            "created_at": "2026-12-19T13:00:32Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50490412841",
-            "conclusion": "success"
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         },
         {
           "target_id": "api-automation",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50456528060,
             "head_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
@@ -233,12 +194,11 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50456528060",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "dwh-data-quality",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50456528067,
             "head_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
@@ -247,12 +207,11 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50456528067",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "fintech-qa-platform",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50286194666,
             "head_sha": "69837cd0c306808e2195b1fd36f23e82ac1c51e8",
@@ -261,12 +220,14 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50286194666",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 3,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "booking-api-qa",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 49512737140,
             "head_sha": "bb0d216c4f6535893adfb0a2b243f47f670e0d30",
@@ -275,12 +236,14 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/49512737140",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 1,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "checkout-playwright",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 49512745508,
             "head_sha": "41dedc281f7075b57c4e806f771d9002cffa301b",
@@ -289,8 +252,10 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/49512745508",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 1,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         }
       ]
     },
@@ -299,7 +264,7 @@
       "targets": [
         {
           "target_id": "analytics-root-ci",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481848561,
             "head_sha": "ba8bae6046b685ac248c96c25acd0d3aef6ecbb2",
@@ -308,12 +273,11 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50481848561",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "customer-retention",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50279199729,
             "head_sha": "b01560794da90a3a54b5ecf53b9925da33deb58f",
@@ -322,12 +286,11 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50279199729",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "real-data-pipelines",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50280074971,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -336,12 +299,14 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074971",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 3,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "subscription-revenue",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50280074870,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -350,22 +315,12 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074870",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "retail-data-refresh",
           "status": "not_applicable",
-          "run": {
-            "run_id": 50279173054,
-            "head_sha": "78a2d1b2f54872488ac59a28fb15d6ad2f8f27d2",
-            "exact_sha": false,
-            "created_at": "2026-12-18T10:46:35Z",
-            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50279173054",
-            "conclusion": "success"
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         }
       ]
     },
@@ -374,7 +329,7 @@
       "targets": [
         {
           "target_id": "todo-playwright",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50481643068,
             "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
@@ -383,12 +338,14 @@
             "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50481643068",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 1,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "workboard-spa",
-          "status": "not_collected",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50455651725,
             "head_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
@@ -397,8 +354,10 @@
             "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455651725",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "artifact_count": 1,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         }
       ]
     },
@@ -407,7 +366,7 @@
       "targets": [
         {
           "target_id": "web-portfolio",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50490436931,
             "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
@@ -416,8 +375,7 @@
             "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -427,20 +385,11 @@
         {
           "target_id": "support-lab-inventory",
           "status": "not_applicable",
-          "run": {
-            "run_id": 50490458294,
-            "head_sha": "82e2b22222d27b5179334ba4a95e48f2c9ed0ef7",
-            "exact_sha": true,
-            "created_at": "2026-12-19T13:00:55Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50490458294",
-            "conclusion": "success"
-          },
-          "metrics": null,
-          "detail": null
+          "metrics": null
         },
         {
           "target_id": "application-support-l2",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 47507971226,
             "head_sha": "699c10fff126115c4d2459f727c89e4bf67bf296",
@@ -449,12 +398,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/47507971226",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "support-data-analytics",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 49512834041,
             "head_sha": "b07d4073e807c3195fca29e6877c3d53a936e02c",
@@ -463,12 +411,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/49512834041",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "fintech-support-qa",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372156347,
             "head_sha": "f183cc2d478d7601a1a3881ba95f6427ca467467",
@@ -477,12 +424,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372156347",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "help-desk-windows",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 47179421798,
             "head_sha": "436fd446e91ff22d13b97869934ad56282396365",
@@ -491,12 +437,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/47179421798",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "incident-log-analyzer",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372813738,
             "head_sha": "22b75561440a28ed971b58b9d48c88c735144eb5",
@@ -505,12 +450,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372813738",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "incident-operations",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 46150423733,
             "head_sha": "07fd7aee6ffe8ee11facaf9a9ee5747c34d1bf29",
@@ -519,12 +463,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/46150423733",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "production-incident-simulator",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45414896197,
             "head_sha": "ad54796a0fd905a8bd7b53bc2ceb52c3ec9299d4",
@@ -533,12 +476,11 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45414896197",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         },
         {
           "target_id": "support-engineering-lab",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 45372156454,
             "head_sha": "f183cc2d478d7601a1a3881ba95f6427ca467467",
@@ -547,8 +489,7 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372156454",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -557,7 +498,7 @@
       "targets": [
         {
           "target_id": "wb-operations-ci",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481995071,
             "head_sha": "8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d",
@@ -566,8 +507,7 @@
             "url": "https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50481995071",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -576,7 +516,7 @@
       "targets": [
         {
           "target_id": "fluxus-ci",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50482135787,
             "head_sha": "7c68f100aa857cdfd330a1a566625eaddaaf1b91",
@@ -585,8 +525,7 @@
             "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50482135787",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     },
@@ -595,7 +534,7 @@
       "targets": [
         {
           "target_id": "smartstock-python-ci",
-          "status": "not_collected",
+          "status": "no_artifacts",
           "run": {
             "run_id": 50481946155,
             "head_sha": "2bbfb8268a6b1ec890c349854495c46843cd833e",
@@ -604,8 +543,7 @@
             "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50481946155",
             "conclusion": "success"
           },
-          "metrics": null,
-          "detail": "Initial seed; first automated artifact scan is pending."
+          "metrics": null
         }
       ]
     }

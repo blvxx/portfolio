@@ -1,18 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T14:24:44+00:00",
+  "generated_at": "2026-12-19T15:16:17+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "ci_counts": {
     "success": 11,
-    "in_progress": 1
+    "no_exact_sha_run": 1
   },
   "verification_counts": {
     "success": 14,
-    "stale": 22,
-    "in_progress": 2
+    "stale": 24
   },
   "repositories": [
     {
@@ -173,8 +172,8 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-      "ci_state": "in_progress",
+      "current_sha": "540adfc627e4c1ed6a3e4008138ca2e2bc3fda7f",
+      "ci_state": "no_exact_sha_run",
       "verification_targets": [
         {
           "id": "portfolio-validation",
@@ -183,34 +182,21 @@
           "scope": "HTML pages, links, metadata, assets, registry integrity and PowerShell board bootstrap tests.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "in_progress",
-          "current_sha_run": {
-            "workflow_id": 441585718,
-            "workflow_path": ".github/workflows/portfolio-validation.yml",
-            "workflow_name": "Portfolio validation",
-            "run_id": 50498593601,
-            "run_number": 182,
-            "status": "queued",
-            "conclusion": null,
-            "event": "push",
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593601"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 50498593601,
-            "run_number": 182,
-            "status": "queued",
-            "conclusion": null,
+            "run_id": 50503707439,
+            "run_number": 186,
+            "status": "completed",
+            "conclusion": "failure",
             "event": "push",
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593601"
+            "head_sha": "c88bee46c9574a0f69631bb0d32411b90f8745a4",
+            "exact_sha": false,
+            "created_at": "2026-12-19T15:15:50Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50503707439"
           }
         },
         {
@@ -220,34 +206,21 @@
           "scope": "Read-only public inventory, exact-SHA CI, PR hygiene and metadata health report.",
           "mode": "scheduled_or_manual",
           "purpose": "inventory",
-          "state": "in_progress",
-          "current_sha_run": {
-            "workflow_id": 459423145,
-            "workflow_path": ".github/workflows/project-registry.yml",
-            "workflow_name": "Public repository health",
-            "run_id": 50498593573,
-            "run_number": 38,
-            "status": "in_progress",
-            "conclusion": null,
-            "event": "push",
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593573"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50498593573,
-            "run_number": 38,
+            "run_id": 50503737940,
+            "run_number": 39,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "a391c017fdbce2dfc340992c58be0526bcc42a8f",
-            "exact_sha": true,
-            "created_at": "2026-12-19T14:24:33Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50498593573"
+            "head_sha": "a5a96da3642eac0604aefd472b41176e23174c5a",
+            "exact_sha": false,
+            "created_at": "2026-12-19T15:16:08Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50503737940"
           }
         }
       ],
