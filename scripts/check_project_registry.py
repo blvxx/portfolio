@@ -195,6 +195,7 @@ def build_ci_status_payload(report: dict[str, Any]) -> dict[str, Any]:
             "current_sha": item.get("current_sha"),
             "ci_state": item.get("ci_state") or item.get("state") or "unknown",
             "verification_targets": item.get("verification_matrix", []),
+            "verification_gaps": item.get("verification_gaps", []),
         })
     return {
         "schema_version": 1,
