@@ -1,4 +1,5 @@
 name: Public repository health
+# Cross-repository collection is restricted to public repositories in docs/project-registry.json.
 
 on:
   push:
