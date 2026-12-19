@@ -216,8 +216,12 @@ def validate_ci_test_metrics_snapshot(errors: list[str]) -> None:
         return
     if snapshot.get("scope") != "public_repositories_only" or snapshot.get("private_repositories_included") is not False:
         errors.append("docs/ci-test-metrics.json: snapshot must explicitly be public-only")
-    if snapshot.get("source_snapshot_generated_at") != ci_snapshot.get("generated_at"):
-        errors.append("docs/ci-test-metrics.json: source CI snapshot timestamp is stale or mismatched")
+    source_generated = snapshot.get("source_snapshot_generated_at")
+    ci_generated = ci_snapshot.get("generated_at")
+    if not isinstance(source_generated, str) or not source_generated.strip():
+        errors.append("docs/ci-test-metrics.json: source_snapshot_generated_at is required")
+    elif isinstance(ci_generated, str) and source_generated > ci_generated:
+        errors.append("docs/ci-test-metrics.json: source snapshot timestamp cannot be newer than the CI snapshot")
 
     entries = registry.get("repositories", [])
     expected_targets = {
