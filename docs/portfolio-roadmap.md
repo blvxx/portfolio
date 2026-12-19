@@ -119,6 +119,7 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 - [ ] Review remaining open PRs by dependency order and rebase distance; do not merge stacked HookStorm UI/debug branches independently.
 - [ ] Generate a reliable per-child CI evidence index for QA Engineering Labs, Application Support Labs and Python Backend Projects. Keep root inventory checks distinct from execution of child suites.
 - [ ] Generate repeated portfolio summaries from the canonical project registry, starting with the Now page and project cards; retain hand-authored case-study detail where it adds technical context.
+- [x] Complete focused follow-up reviews for the documentation-only main changes in Data Analytics, WB Operations, Fluxus Lima and SmartStock; update each registry SHA/scope without claiming a full code audit.
 - [ ] Complete clean-machine Windows acceptance for HookStorm and manual keyboard/screen-reader review across the strongest browser demos.
 
 **Resume rule:** use the latest public repository health report and open-PR inventory as the starting point. Keep all changes on public repositories only. Close PRs only after proving their changes are already present or intentionally abandoned; never delete branches as part of routine cleanup. Engineering Board remains pending until the local launcher is run.
