@@ -132,8 +132,11 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 - [x] Make snapshot generation fail closed when the public-only inventory is incomplete, a registered repository cannot be confirmed public, or a main SHA / verification matrix is unavailable.
 - [x] Run the portfolio HTML/registry/snapshot validator against the freshly generated file in the same health workflow before publication.
 - [x] Use authenticated GitHub API requests constrained to `type=public` to avoid anonymous rate-limit failures without listing private repositories.
-- [ ] Add actual passed/failed/flaky/skipped test counts from JUnit, Playwright, Vitest and pytest artifacts. Current status proves workflow execution and conclusion, not test-case totals.
-- [ ] Add test-report links and per-target evidence retention for child workflows where JUnit/Playwright/Vitest reports are already uploaded.
+- [x] Add actual passed/failed/flaky/skipped test counts from JUnit XML, Playwright JSON, Vitest JSON and Allure artifacts. Reports are matched to the workflow run ID and current/stale SHA evidence.
+- [x] Publish `docs/ci-test-metrics.json` as a separate public-only snapshot validated against the CI snapshot generation, repository/target set and counter reconciliation.
+- [x] Extend the CI Evidence dashboard with suite totals, passed/failed/errors/skipped/flaky counts and per-target unique test cases.
+- [x] Treat missing, expired, unreadable and unsupported artifacts as explicit states; never report missing data as zero tests.
+- [ ] Expand child workflow report generation where a quality workflow still does not upload machine-readable test results.
 
 **Snapshot at 2026-12-19 14:24 UTC:** 12 public repositories, 38 verification targets, 14 successful exact-SHA runs, 22 older-main runs and 2 in-progress runs. These are point-in-time results and will change on the next scheduled or manual audit. The control-plane's own portfolio workflows were active during that scan.
 
