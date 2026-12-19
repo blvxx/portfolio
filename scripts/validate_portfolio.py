@@ -196,6 +196,140 @@ def validate_ci_status_snapshot(errors: list[str]) -> None:
 
 
 
+
+
+def validate_ci_test_metrics_snapshot(errors: list[str]) -> None:
+    path = ROOT / "docs" / "ci-test-metrics.json"
+    if not path.is_file():
+        errors.append("Missing public CI test metrics: docs/ci-test-metrics.json")
+        return
+    try:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        ci_snapshot = json.loads((ROOT / "docs" / "ci-status.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "docs" / "project-registry.json").read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        errors.append(f"docs/ci-test-metrics.json: cannot parse related snapshot data: {exc}")
+        return
+
+    if not isinstance(snapshot, dict) or snapshot.get("schema_version") != 1:
+        errors.append("docs/ci-test-metrics.json: expected schema_version 1 object")
+        return
+    if snapshot.get("scope") != "public_repositories_only" or snapshot.get("private_repositories_included") is not False:
+        errors.append("docs/ci-test-metrics.json: snapshot must explicitly be public-only")
+    if snapshot.get("source_snapshot_generated_at") != ci_snapshot.get("generated_at"):
+        errors.append("docs/ci-test-metrics.json: source CI snapshot timestamp is stale or mismatched")
+
+    entries = registry.get("repositories", [])
+    expected_targets = {
+        item.get("repository"): {
+            target.get("id"): target.get("purpose")
+            for target in item.get("verification_targets", [])
+            if isinstance(target, dict)
+        }
+        for item in entries if isinstance(item, dict)
+    }
+    expected_names = set(EXPECTED_PUBLIC_REPOSITORIES)
+    repositories = snapshot.get("repositories")
+    if not isinstance(repositories, list):
+        errors.append("docs/ci-test-metrics.json: repositories must be an array")
+        return
+    names = [item.get("repository") for item in repositories if isinstance(item, dict)]
+    if snapshot.get("repository_count") != len(repositories):
+        errors.append("docs/ci-test-metrics.json: repository_count must match repositories")
+    if len(names) != len(repositories) or set(names) != expected_names or len(set(names)) != len(names):
+        errors.append("docs/ci-test-metrics.json: repository set must exactly match the public registry")
+
+    allowed_statuses = {
+        "not_applicable", "no_run", "in_progress", "no_artifacts",
+        "no_supported_report", "download_unavailable", "artifacts_unavailable",
+        "available", "partial",
+    }
+    totals = {
+        "targets_with_reports": 0,
+        "total_test_executions": 0,
+        "passed": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "flaky": 0,
+    }
+    target_count = 0
+
+    for repo in repositories:
+        if not isinstance(repo, dict):
+            continue
+        name = repo.get("repository")
+        targets = repo.get("targets")
+        if not isinstance(targets, list):
+            errors.append(f"docs/ci-test-metrics.json: {name} targets must be an array")
+            continue
+        expected = expected_targets.get(name, {})
+        ids = [target.get("target_id") for target in targets if isinstance(target, dict)]
+        if len(ids) != len(targets) or set(ids) != set(expected) or len(set(ids)) != len(ids):
+            errors.append(f"docs/ci-test-metrics.json: {name} target ids do not match the project registry")
+        for target in targets:
+            if not isinstance(target, dict):
+                continue
+            target_count += 1
+            target_id = target.get("target_id")
+            status = target.get("status")
+            purpose = expected.get(target_id)
+            if status not in allowed_statuses:
+                errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} has invalid status")
+                continue
+            if purpose != "quality" and status != "not_applicable":
+                errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} is not a quality target")
+            if purpose == "quality" and status == "not_applicable":
+                errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} cannot be not_applicable")
+            run = target.get("run")
+            if run is not None:
+                if not isinstance(run, dict):
+                    errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} run must be an object or null")
+                else:
+                    if run.get("head_sha") and not re.fullmatch(r"[0-9a-f]{40}", str(run["head_sha"])):
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} has an invalid run SHA")
+                    if run.get("url") and not str(run["url"]).startswith(f"https://github.com/{name}/actions/runs/"):
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} has a non-repository run URL")
+
+            metric_data = target.get("metrics")
+            if status in {"available", "partial"}:
+                if not isinstance(metric_data, dict):
+                    errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} is missing metric totals")
+                    continue
+                required_counts = ("total", "passed", "failed", "errors", "skipped", "flaky", "unique_test_cases")
+                for key in required_counts:
+                    value = metric_data.get(key)
+                    if not isinstance(value, int) or value < 0:
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} has invalid {key}")
+                if all(isinstance(metric_data.get(key), int) and metric_data[key] >= 0 for key in required_counts):
+                    observed = metric_data["passed"] + metric_data["failed"] + metric_data["errors"] + metric_data["skipped"]
+                    if observed != metric_data["total"]:
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} test totals do not reconcile")
+                    if metric_data["unique_test_cases"] > metric_data["total"]:
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} unique tests exceed executions")
+                    if metric_data["flaky"] > metric_data["passed"]:
+                        errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} flaky count exceeds passed tests")
+                    totals["targets_with_reports"] += 1
+                    totals["total_test_executions"] += metric_data["total"]
+                    for key in ("passed", "failed", "errors", "skipped", "flaky"):
+                        totals[key] += metric_data[key]
+                frameworks = metric_data.get("frameworks")
+                if not isinstance(frameworks, list) or not all(item in {"junit", "playwright", "vitest", "allure"} for item in frameworks):
+                    errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} has invalid report frameworks")
+            elif metric_data is not None:
+                errors.append(f"docs/ci-test-metrics.json: {name}/{target_id} must not present unavailable metrics as zero")
+
+    if snapshot.get("target_count") != target_count:
+        errors.append("docs/ci-test-metrics.json: target_count must match the target matrix")
+    summary = snapshot.get("summary")
+    if not isinstance(summary, dict):
+        errors.append("docs/ci-test-metrics.json: summary must be an object")
+    else:
+        for key, expected_value in totals.items():
+            if summary.get(key) != expected_value:
+                errors.append(f"docs/ci-test-metrics.json: summary {key} does not match target metrics")
+
+
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -244,6 +378,7 @@ def main() -> int:
     pages: dict[str, PageParser] = {}
     validate_project_registry(errors)
     validate_ci_status_snapshot(errors)
+    validate_ci_test_metrics_snapshot(errors)
 
     for filename in HTML_FILES:
         path = ROOT / filename
