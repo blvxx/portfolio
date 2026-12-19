@@ -79,6 +79,8 @@
       failure: "Ошибка на текущем SHA",
       in_progress: "Выполняется на текущем SHA",
       cancelled: "Отменено на текущем SHA",
+      skipped: "Пропущено на текущем SHA",
+      unknown: "Неизвестный статус",
       stale: "Последний запуск на старом SHA",
       never_run: "Запуск не найден"
     };
@@ -95,7 +97,7 @@
       data_refresh: "обновление данных",
       asset_generation: "генерация ассета"
     };
-    const statusRank = ["failure", "in_progress", "success", "stale", "never_run", "cancelled"];
+    const statusRank = ["failure", "in_progress", "success", "stale", "never_run", "cancelled", "skipped", "unknown"];
 
     function node(tag, className, value) {
       const item = document.createElement(tag);
