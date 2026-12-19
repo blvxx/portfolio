@@ -50,7 +50,7 @@ QA Engineering Labs and Application Support Labs were also reviewed through thei
 4. Continue manual responsive and accessibility review. Publish performance scores only with dated raw reports and a recorded environment.
 
 
-## Public GitHub portfolio audit — 18 December 2026
+## Public GitHub portfolio audit — 19 December 2026
 
 The public profile contains 12 repositories. The private repositories accessible to the connected GitHub account were excluded from this review.
 
@@ -66,10 +66,12 @@ The public profile contains 12 repositories. The private repositories accessible
 3. Root inventory workflows in QA Engineering Labs and Application Support Labs do not run every child laboratory suite. Their evidence records explicitly identify this boundary.
 4. Several repositories still lack a declared license file. No license or copyright text was changed as part of this audit.
 5. The GitHub profile repository has a recent README update after its last recorded hero-image build; that older workflow does not verify the current main SHA.
+6. Fluxus Lima has advanced on main: an optional native desktop shell and privacy-preserving local history were added, with cross-platform CI evidence. The Team API candidate remains separate and has not been merged.
 
 ### Immediate follow-up
 
 - Finish the HookStorm cross-platform and Windows desktop CI verification.
+- Keep Fluxus Lima PR #23 isolated until its workspace-delete response and tests are corrected and its Team-specific security/deployment gates are independently reviewed.
 - Resolve duplicate / stale PRs only after comparing their changes with current main. E2E Automation PR #5 is the more complete candidate for the duplicate test-summary task, but neither PR is merged at this snapshot.
 - Review missing repository descriptions, topics and license declarations without changing legal terms automatically.
 - Continue to distinguish code-level CI from inventory-only checks and manual acceptance.
@@ -82,7 +84,7 @@ The public repositories contained 32 open pull requests at the audit snapshot. T
 | Repository | PRs | Finding | Recommended disposition |
 |---|---:|---|---|
 | HookStorm | 20 | Several feature and documentation branches are 39 commits behind current main. PR #274 is based on the #272 desktop lifecycle branch rather than main. PR #279, #277 and #276 are stale relative to current main; #276 still represents a distinct managed local receiver feature. | Rebase active product work one PR at a time. Compare #279 with the native-save work now covered by main browser tests. Retain #276 for focused review. Rebuild docs from current main instead of merging stale docs wholesale. |
-| Fluxus Lima | 7 | PR #11 is the root of a stack: #12 is based on #11, #13 on #12, and #14 on #13. These historical branches are now 49 commits behind current main and contain overlapping revisions of the local assistant, profile builder, mapping and correction engine. PR #16 is based on a feature branch; #17 is based on PR #14. PR #23 is the newer consolidated Team API + desktop candidate against main, but remains 39 commits behind and changes 54 files. | Treat #23 as the primary current candidate, but review/rebase it as a new release-sized feature set. Compare #11–#17 for any unique changes before closing the old stack. Do not merge a 3,389-line Team/API/desktop change as one unreviewed unit. |
+| Fluxus Lima | 7 | The code from #11–#14 is already present in main; PR #16's desktop wrapper is now superseded by a smaller main implementation; PR #17's optional local SQLite history has been ported with privacy and HTTP integration tests. PR #23 is now 43 commits behind and 19 ahead with 54 changed files; its desktop portion overlaps with main, leaving the Team API as the main unique feature. Review found its workspace DELETE endpoint promises 204 but returns JSON content=None, and there is no workspace-delete regression test. Compose DB password interpolation also requires URL-safe credential guidance. | Keep #23 open but do not merge. Fix the 204 response and add owner/forbidden/empty-body tests, document safe PostgreSQL password generation or URL encoding, then rebase and run the complete Team API/migration/Docker matrix plus independent tenant-isolation review. Do not close old PRs until their unique code is confirmed preserved. |
 | E2E Automation | 3 | PR #4 and #5 have the same title and goal. PR #5 is newer and adds the more complete split summary, including Vitest and Playwright result reporting plus artifacts. Their branches have diverged. | Keep #5 as the preferred candidate. Verify its tests on current main before merging; close #4 as superseded only after the selected implementation lands. |
 | Portfolio | 1 | PR #38 is a draft with a nine-commit branch based on an older main snapshot. The latest registry and audit updates have been added directly to main. | Compare the three changed files with current main and either port any unique content or close as superseded. |
 | QA Engineering Labs | 1 | PR #4 is an older API/ETL expansion branch based on a previous main SHA and is not currently mergeable. | Review only for unique tests or documentation not already in main; otherwise close as superseded after confirmation. |
@@ -94,3 +96,16 @@ The public repositories contained 32 open pull requests at the audit snapshot. T
 - Before merging, compare the PR head with current main, run the exact project tests, and re-check the diff after rebasing.
 - Do not close a PR only because it is old or behind. Close it only after confirming that its unique changes are either merged, deliberately rejected, or preserved elsewhere.
 - Keep large feature sets split by independently reviewable boundaries when doing so does not break their dependency sequence.
+
+
+## Fluxus Lima delivery update — 19 December 2026
+
+The public [Fluxus Lima main branch](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) now includes two independent local-first additions:
+
+- The optional native desktop shell wraps the existing authenticated loopback server without adding file sync, cloud upload or marketplace connectivity. The Windows and macOS PyInstaller artifacts were built successfully in [Desktop bundles run 50454338334](https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50454338334) at code revision `e5efdfec`. They are unsigned pilot artifacts, not public installers.
+- Optional local run history is disabled by default and creates its SQLite database only after an explicit user choice. It stores a bounded set of timestamps, file extensions and numeric summary metadata, never uploaded files, filenames, SKUs or cell values. Disabling storage stops new writes; clearing records requires a separate explicit action.
+- Full main CI passed in [run 50454338271](https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50454338271): all six Python matrix jobs succeeded across Python 3.11–3.14 on Linux plus Windows and macOS on Python 3.12; the Python 3.11 job ran 235 tests and package/wheel smoke checks. The exact current main documentation revision also passed all six jobs in [run 50454478396](https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50454478396).
+- The old local assistant feature stack (#11–#14) is already covered by main. The unique desktop and local history features from #16/#17 have been ported to main; the PRs remain open pending deliberate stale-PR disposition.
+- PR #23 remains unmerged. Its 3,389-line Team API work is not required for local desktop/history; it must stay a separate release decision. A review identified a broken `204 No Content` contract and missing workspace-deletion tests. Hosted deployment, rate limiting, invitation email, backups, independent security review and signed desktop binaries remain release gates.
+
+The registry snapshot above points to Fluxus Lima's exact current main SHA and verified CI run. The issue count was refreshed from GitHub at the same time: seven open PRs and one open issue.
