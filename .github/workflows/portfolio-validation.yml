@@ -10,6 +10,7 @@ on:
       - "docs/project-registry.json"
       - "tests/test_project_registry_checker.py"
       - "scripts/create_engineering_board.ps1"
+      - "tests/test_board_bootstrap.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
       - "docs/**/*.svg"
@@ -82,6 +83,9 @@ jobs:
           if ($source -match 'isPrivate|visibility.*private') {
             throw "Board bootstrapper must not enumerate or filter private repository inventory."
           }
-          if ($source -notmatch 'project",\s*"field-list"') {
-            throw "Board bootstrapper must verify project fields after setup."
+          if ($source -notmatch 'project",\s*"field-list".*--jq.*\.fields') {
+            throw "Board bootstrapper must extract field objects from the CLI JSON envelope."
           }
+      - name: Test creation and idempotent rerun with a mocked GitHub CLI
+        shell: pwsh
+        run: ./tests/test_board_bootstrap.ps1

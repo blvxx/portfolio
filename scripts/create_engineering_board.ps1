@@ -27,7 +27,7 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 Invoke-Gh -Arguments @("auth", "status") -FailureMessage "GitHub CLI is not authenticated. Run: gh auth login" | Out-Null
 
 # gh project commands require the project scope; this list operation verifies it.
-$projectsRaw = Invoke-Gh -Arguments @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot list projects. Run: gh auth refresh -s project"
+$projectsRaw = Invoke-Gh -Arguments @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".projects") -FailureMessage "Cannot list projects. Run: gh auth refresh -s project"
 try {
     $projectsJson = $projectsRaw -join [Environment]::NewLine
     $projects = @(ConvertFrom-Json -InputObject $projectsJson)
@@ -72,7 +72,7 @@ $fieldSpecs = @(
     @{ Name = "Estimate"; Type = "NUMBER"; Options = $null }
 )
 
-$existingFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Cannot read project fields."
+$existingFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".fields") -FailureMessage "Cannot read project fields."
 try {
     $existingFieldsJson = $existingFieldsRaw -join [Environment]::NewLine
     $existingFields = @(ConvertFrom-Json -InputObject $existingFieldsJson)
