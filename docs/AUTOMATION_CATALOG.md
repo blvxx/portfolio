@@ -23,6 +23,18 @@ The health workflow uses read-only permissions. It never writes to the other rep
 - HookStorm current main has 8/8 full CI jobs and Chromium UI regression green; seven feature/dependency PRs remain for deliberate dependency-aware review.
 - A free, idempotent Windows Engineering Board bootstrapper is prepared in the portfolio repo. It requests GitHub CLI Projects permission through the user's own browser login and discovers only public repositories. It is not yet executed and does not create resources until the owner runs it.
 
+## Unified CI evidence matrix — implemented 19 December 2026
+
+- [x] Add an explicit workflow manifest to the central registry for all 12 public repositories. Each target records its workflow file, tested scope, trigger mode and purpose.
+- [x] Match each declared target to its latest run on the default branch and separately identify a run on the exact current SHA. Older successful runs are labelled **stale**, never presented as current evidence.
+- [x] Add aggregate target counts and a compact public-only JSON snapshot at `docs/ci-status.json`. Issue titles, PR titles, private repository names and source/customer data are excluded from this snapshot.
+- [x] Publish the [CI Evidence dashboard](https://blvxx.github.io/portfolio/ci-status.html); it renders the central JSON snapshot and links back to each workflow/run.
+- [x] Have the weekly/manual public health audit refresh the snapshot on `main`, then dispatch the static portfolio validator against the newly published file.
+- [x] Keep child-lab coverage distinct from inventory integrity. In particular, QA Engineering Labs and Application Support Labs display inventory checks separately from the tests of each child suite.
+- [ ] Add actual test-result counts from JUnit/Playwright/Vitest/pytest artifacts. The current matrix confirms workflow execution and conclusion, not the number of cases passed or skipped.
+
+**State semantics:** `success` / `failure` / `in_progress` / `cancelled` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit.
+
 ## Existing project-level automation to preserve
 
 - HookStorm: cross-platform Python CI, UI tests, scenario tests, MCP checks and Windows desktop build.
