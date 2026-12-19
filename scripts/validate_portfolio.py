@@ -244,7 +244,7 @@ def validate_ci_test_metrics_snapshot(errors: list[str]) -> None:
         errors.append("docs/ci-test-metrics.json: repository set must exactly match the public registry")
 
     allowed_statuses = {
-        "not_applicable", "no_run", "in_progress", "no_artifacts",
+        "not_applicable", "no_run", "in_progress", "no_artifacts", "artifact_too_large",
         "no_supported_report", "download_unavailable", "artifacts_unavailable",
         "not_collected", "available", "partial",
     }
