@@ -120,7 +120,7 @@
         "Python, SQL and dashboard KPI definitions need continued parity checks.",
         "Public reports must remain aggregate-only."
       ],
-      "license": "NOASSERTION",
+      "license": "MIT",
       "last_reviewed_at": "2026-12-19",
       "last_reviewed_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
       "automation_profile": "multi-project-data-analytics",

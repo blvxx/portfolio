@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
+from tempfile import TemporaryDirectory
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -32,7 +33,7 @@ class RepositoryHealthTests(unittest.TestCase):
         }
         self.branch = {"commit": {"sha": self.sha}, "protected": True}
 
-    def inspect_with(self, runs, prs=None, issues=None, *, entry=None, metadata=None, branch=None):
+    def inspect_with(self, runs, prs=None, issues=None, *, entry=None, metadata=None, branch=None, root_entries=None):
         with patch.object(
             health,
             "request_json",
@@ -42,6 +43,7 @@ class RepositoryHealthTests(unittest.TestCase):
                 {"workflow_runs": runs},
                 prs if prs is not None else [],
                 issues if issues is not None else [],
+                root_entries if root_entries is not None else [],
             ],
         ):
             return health.inspect_repository(
@@ -153,7 +155,7 @@ class RepositoryHealthTests(unittest.TestCase):
         metadata = {**self.metadata, "description": "", "topics": [], "license": None}
         result = self.inspect_with([], metadata=metadata, branch={**self.branch, "protected": False})
         codes = {item["code"] for item in result["findings"]}
-        self.assertTrue({"missing_description", "missing_topics", "license_not_detected", "default_branch_unprotected"} <= codes)
+        self.assertTrue({"missing_description", "missing_topics", "license_not_declared", "default_branch_unprotected"} <= codes)
 
     def test_review_required_when_default_branch_moves(self) -> None:
         result = self.inspect_with([], branch={"commit": {"sha": "c" * 40}, "protected": True})
@@ -279,6 +281,24 @@ class RepositoryHealthTests(unittest.TestCase):
         self.assertEqual(report["repositories"][0]["state"], "unknown")
         self.assertEqual(report["inventory_findings"][0]["code"], "public_inventory_unavailable")
         self.assertIsNone(report["discovered_public_repository_count"])
+
+    def test_existing_license_file_is_not_misreported_as_missing(self) -> None:
+        metadata = {**self.metadata, "license": {"spdx_id": "NOASSERTION"}}
+        result = self.inspect_with(
+            [],
+            metadata=metadata,
+            root_entries=[{"name": "LICENSE", "type": "file"}],
+        )
+        self.assertTrue(result["license_file_present"])
+        codes = {item["code"] for item in result["findings"]}
+        self.assertIn("license_spdx_unrecognized", codes)
+        self.assertNotIn("license_not_declared", codes)
+
+    def test_append_summary_writes_to_a_filesystem_path(self) -> None:
+        with TemporaryDirectory() as directory:
+            summary = Path(directory) / "summary.md"
+            health.append_summary(summary, "Repository audit result")
+            self.assertEqual(summary.read_text(encoding="utf-8"), "Repository audit result\n")
 
 
 if __name__ == "__main__":
