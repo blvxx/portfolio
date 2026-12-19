@@ -77,8 +77,8 @@ def request_bytes(url: str, *, token: str | None = None, limit: int = MAX_ARCHIV
     return payload
 
 
-def request_json(url: str) -> Any:
-    payload = request_bytes(url, limit=5 * 1024 * 1024)
+def request_json(url: str, *, token: str | None = None) -> Any:
+    payload = request_bytes(url, token=token, limit=5 * 1024 * 1024)
     try:
         return json.loads(payload.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -404,7 +404,12 @@ def parse_artifact_zip(payload: bytes) -> dict[str, Any]:
     }
 
 
-def list_repository_artifacts(repo: str, target_runs: dict[int, dict[str, Any]]) -> tuple[dict[int, list[dict[str, Any]]], str | None]:
+def list_repository_artifacts(
+    repo: str,
+    target_runs: dict[int, dict[str, Any]],
+    *,
+    token: str | None = None,
+) -> tuple[dict[int, list[dict[str, Any]]], str | None]:
     wanted = set(target_runs)
     found: dict[int, list[dict[str, Any]]] = {run_id: [] for run_id in wanted}
     if not wanted:
@@ -418,7 +423,7 @@ def list_repository_artifacts(repo: str, target_runs: dict[int, dict[str, Any]])
     for page in range(1, MAX_PAGES_PER_REPOSITORY + 1):
         url = f"{API}/repos/{repo}/actions/artifacts?per_page={PAGE_SIZE}&page={page}"
         try:
-            data = request_json(url)
+            data = request_json(url, token=token)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, MetricsError) as exc:
             code = getattr(exc, "code", None)
             reason = f"HTTP {code}" if code else type(exc).__name__
@@ -640,7 +645,7 @@ def collect_metrics(snapshot: dict[str, Any], *, token: str | None = None) -> di
             run = target.get("current_sha_run") or target.get("last_main_run")
             if isinstance(run, dict) and isinstance(run.get("run_id"), int):
                 target_runs[run["run_id"]] = run
-        artifact_map, listing_error = list_repository_artifacts(repo, target_runs)
+        artifact_map, listing_error = list_repository_artifacts(repo, target_runs, token=token)
         output_targets = []
         for target in targets:
             result = collect_target_metrics(repo, target, artifact_map, token)
