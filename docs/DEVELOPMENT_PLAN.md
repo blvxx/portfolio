@@ -62,6 +62,7 @@
 - [x] Вынести reusable GitHub Actions в отдельную закрытую библиотеку workflow.
 - [x] Оставить CI публичных starter templates автономным, чтобы публичные проекты не зависели от доступа к закрытым reusable workflows.
 - [x] Сохранить публичный portfolio как dashboard, реестр, read-only health audit и точку навигации.
+- [x] Сделать bootstrapper Engineering Board повторно запускаемым, с чтением только публичного inventory, проверкой полей и без работы с приватными репозиториями.
 - [ ] Запустить bootstrap Engineering Board через GitHub CLI с scope project, затем настроить правила auto-add в интерфейсе GitHub Projects.
 - [ ] Подключать общие workflow к существующим проектам по одному, после сравнения матриц ОС, сервисов, deployment и artifact requirements.
 - [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
