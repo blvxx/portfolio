@@ -21,8 +21,8 @@
         "tested_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
         "workflow": "CI + Local UI browser tests",
         "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50330400415",
-        "conclusion": "failure",
-        "scope": "Exact current main SHA. The CI workflow finished with an overall failure because the macOS/Python 3.12 job was cancelled; the other six matrix jobs passed. Chromium browser tests passed separately in run 50330400456. Windows Desktop Build passed on the immediately preceding main revision 5bc0d630 in run 50328868516."
+        "conclusion": "success",
+        "scope": "Exact current main SHA. All seven CI jobs passed after rerunning the cancelled macOS/Python 3.12 job. The Chromium browser suite passed all 9 tests in run 50330400456. Windows Desktop Build passed on the immediately preceding code revision 5bc0d630 in run 50328868516."
       },
       "open_pull_requests": 20,
       "open_issues": 25,
@@ -147,16 +147,17 @@
       "description": "Playwright cross-browser regression for a Todo app and React/TypeScript Workboard SPA.",
       "limitations": [
         "The duplicate summary PRs #4 and #5 remain open although the implementation is now independently present on main; do not merge them without comparing against the new implementation.",
+        "PR #3's documentation was reviewed: docs/PROJECT_AUDIT.md and docs/DEVELOPMENT_PLAN.md have been ported in current form; the existing main AGENTS.md is more complete. Keep it open until intentionally dispositioned.",
         "Manual device and accessibility review remains distinct from automated browser coverage.",
         "Workboard is a static frontend-only demo with no backend, authentication or multi-device sync."
       ],
-      "latest_main_sha": "8eb652a865e4fa4dee3caff30224ab2ba19a5e49",
+      "latest_main_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
       "verification": {
-        "tested_sha": "8eb652a865e4fa4dee3caff30224ab2ba19a5e49",
+        "tested_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
         "workflow": "Playwright Tests + Taskboard SPA",
-        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455283149",
+        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455651759",
         "conclusion": "success",
-        "scope": "Exact current main SHA. Todo Playwright: 60/60 browser executions. Workboard: 21/21 Vitest domain tests and 30/30 Playwright browser executions. The shared summary helper passed 5/5 unit tests. Workboard verification and Pages publication succeeded. Report artifacts were uploaded for both suites."
+        "scope": "Exact current main SHA. Todo Playwright: 60/60 browser executions. Workboard: 21/21 Vitest domain tests and 30/30 Playwright browser executions. The shared summary helper passed 5/5 unit tests. Workboard verification and Pages publication succeeded on the same SHA; HTML/JSON reports and traces were uploaded."
       },
       "open_pull_requests": 3,
       "open_issues": 0,
