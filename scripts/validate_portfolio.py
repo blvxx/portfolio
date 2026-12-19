@@ -177,7 +177,7 @@ def validate_ci_status_snapshot(errors: list[str]) -> None:
                 continue
             if not isinstance(target.get("workflow_path"), str) or not target["workflow_path"].startswith(".github/workflows/"):
                 errors.append(f"docs/ci-status.json: {name} contains an invalid workflow path")
-            if target.get("state") not in {"success", "failure", "in_progress", "cancelled", "stale", "never_run"}:
+            if target.get("state") not in {"success", "failure", "in_progress", "cancelled", "skipped", "unknown", "stale", "never_run"}:
                 errors.append(f"docs/ci-status.json: {name} contains an invalid workflow state")
             for run_key in ("current_sha_run", "last_main_run"):
                 run = target.get(run_key)
