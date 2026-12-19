@@ -101,8 +101,10 @@ def _empty_metrics() -> dict[str, Any]:
 def _normalise_junit_case(testcase: ET.Element, index: int, report_path: str) -> str:
     classname = testcase.attrib.get("classname", "").strip()
     name = testcase.attrib.get("name", "").strip()
-    if classname or name:
+    if classname:
         return "junit::" + classname + "::" + name
+    if name:
+        return "junit::" + report_path + "::" + name
     return "junit::" + report_path + "::" + str(index)
 
 
