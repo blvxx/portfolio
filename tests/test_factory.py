@@ -54,11 +54,12 @@ class ProjectFactoryTests(unittest.TestCase):
                 self.assertIn("Test Author", (output / "LICENSE").read_text(encoding="utf-8"))
 
     def test_rejects_invalid_project_slug(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            with self.assertRaisesRegex(factory.FactoryError, "lowercase slug"):
-                factory.generate_project(
-                    "python-package", "Bad Project!", "desc", Path(temp_dir) / "bad"
-                )
+        with tempfile.TemporaryDirectory() as temp_dir, self.assertRaisesRegex(
+            factory.FactoryError, "lowercase slug"
+        ):
+            factory.generate_project(
+                "python-package", "Bad Project!", "desc", Path(temp_dir) / "bad"
+            )
 
     def test_does_not_overwrite_non_empty_output(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
