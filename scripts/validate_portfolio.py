@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "404.html")
+HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "404.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
@@ -36,6 +36,7 @@ REQUIRED_IDS = {
     "journal.html": {"log"},
     "case-studies.html": {"hookstorm", "smartstock", "qa", "support", "backend", "wbops"},
     "engineering-map.html": {"model", "domains", "evidence", "supporting", "principles"},
+    "ci-status.html": {"overview", "matrix", "notes"},
 }
 
 
