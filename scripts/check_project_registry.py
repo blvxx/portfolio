@@ -189,16 +189,35 @@ def build_ci_status_payload(report: dict[str, Any]) -> dict[str, Any]:
     """Return a compact public-only CI snapshot without issue/PR detail."""
     if report.get("scope") != "public_repositories_only" or report.get("private_repositories_included") is not False:
         raise ValueError("CI status snapshots must be explicitly public-only.")
+
+    items = report.get("repositories")
+    declared_count = report.get("repository_count")
+    discovered_count = report.get("discovered_public_repository_count")
+    if not isinstance(items, list) or not isinstance(declared_count, int) or declared_count < 1:
+        raise ValueError("Refusing to publish an incomplete public repository inventory.")
+    if not isinstance(discovered_count, int) or discovered_count != declared_count or len(items) != declared_count:
+        raise ValueError(
+            "Refusing to publish an incomplete CI snapshot: anonymous public inventory "
+            "does not match the declared repository set."
+        )
+
     repositories: list[dict[str, Any]] = []
-    for item in report.get("repositories", []):
+    for item in items:
         if not isinstance(item, dict) or item.get("visibility") != "public":
-            continue
+            raise ValueError("Refusing to publish CI snapshot: a repository was not confirmed public.")
+        if item.get("state") == "unknown" or item.get("state") == "visibility_mismatch":
+            raise ValueError("Refusing to publish CI snapshot: repository details are incomplete.")
+        if not isinstance(item.get("current_sha"), str) or not re.fullmatch(r"[0-9a-f]{40}", item["current_sha"]):
+            raise ValueError("Refusing to publish CI snapshot: repository main SHA is unavailable.")
+        targets = item.get("verification_matrix")
+        if not isinstance(targets, list) or not targets:
+            raise ValueError("Refusing to publish CI snapshot: verification target evidence is missing.")
         repositories.append({
             "repository": item.get("repository"),
             "default_branch": item.get("default_branch"),
             "current_sha": item.get("current_sha"),
             "ci_state": item.get("ci_state") or item.get("state") or "unknown",
-            "verification_targets": item.get("verification_matrix", []),
+            "verification_targets": targets,
             "verification_gaps": item.get("verification_gaps", []),
         })
     return {
