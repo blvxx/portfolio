@@ -44,3 +44,39 @@ jobs:
           python factory.py list
           python factory.py new --template python-package --name ci-smoke --output "$RUNNER_TEMP/ci-smoke"
           test -f "$RUNNER_TEMP/ci-smoke/README.md"
+
+  python-template-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Generate and test all Python templates
+        run: |
+          for template in python-package fastapi-service data-pipeline support-lab; do
+            python factory.py new --template "$template" --name "smoke-$template" --description "CI generated template smoke test" --output "$RUNNER_TEMP/$template"
+            python -m pip install -e "$RUNNER_TEMP/$template[dev]"
+            python -m pytest -q "$RUNNER_TEMP/$template/tests"
+          done
+
+  node-template-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Generate and test static web template
+        run: |
+          python factory.py new --template static-web --name static-web-smoke --output "$RUNNER_TEMP/static-web-smoke"
+          cd "$RUNNER_TEMP/static-web-smoke"
+          npm install
+          npm test
+      - name: Generate and test Playwright template
+        run: |
+          python "$GITHUB_WORKSPACE/factory.py" new --template playwright-e2e --name playwright-smoke --output "$RUNNER_TEMP/playwright-smoke"
+          cd "$RUNNER_TEMP/playwright-smoke"
+          npm install
+          npx playwright install --with-deps chromium
+          npm test
