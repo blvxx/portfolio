@@ -137,7 +137,7 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 - [x] Extend the CI Evidence dashboard with suite totals, passed/failed/errors/skipped/flaky counts and per-target unique test cases.
 - [x] Treat missing, expired, unreadable and unsupported artifacts as explicit states; never report missing data as zero tests.
 - [x] Keep the last validated metrics snapshot when cross-repository artifact permissions are unavailable; do not overwrite it with an empty scan.
-- [ ] Add the portfolio repository Actions secret `PUBLIC_REPO_ACTIONS_READ_TOKEN` with fine-grained **Actions: read-only** permission on the 12 registered public repositories to enable automatic artifact refresh.
+- [ ] Repair the configured `PUBLIC_REPO_ACTIONS_READ_TOKEN`: the Actions job received HTTP 401 on all artifact ZIP requests. Recreate/re-copy an active fine-grained PAT, select the 12 registered public repositories and grant **Actions: read-only**. The workflow preserves historical metrics while downloads are rejected.
 - [ ] Expand child workflow report generation where a quality workflow still does not upload machine-readable test results.
 
 **Snapshot at 2026-12-19 14:24 UTC:** 12 public repositories, 38 verification targets, 14 successful exact-SHA runs, 22 older-main runs and 2 in-progress runs. These are point-in-time results and will change on the next scheduled or manual audit. The control-plane's own portfolio workflows were active during that scan.
