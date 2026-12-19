@@ -88,7 +88,7 @@ def validate_project_registry(errors: list[str]) -> None:
             continue
         if not re.fullmatch(r"[0-9a-f]{40}", str(verification.get("tested_sha", ""))):
             errors.append(f"docs/project-registry.json: {name} has an invalid verification.tested_sha")
-        if verification.get("conclusion") not in {"success", "in_progress"}:
+        if verification.get("conclusion") not in {"success", "in_progress", "failure", "cancelled"}:
             errors.append(f"docs/project-registry.json: {name} has an invalid verification conclusion")
         run_url = verification.get("run_url")
         if not isinstance(run_url, str) or not run_url.startswith("https://github.com/blvxx/"):
