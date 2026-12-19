@@ -22,10 +22,10 @@
       "automation_profile": "python-package-and-desktop",
       "remediation_priority": "P1",
       "next_actions": [
-        "Disposition stale and duplicate PRs; split oversized MCP/UI/history modules; complete manual accessibility and clean-machine desktop acceptance; decide PyPI release gate.",
-        "Review active PR dependencies before merging; require a clean rebase and current-main CI."
+        "Complete manual accessibility and clean-machine Windows acceptance; decide the PyPI release gate before publishing.",
+        "Review the seven retained open PRs by dependency order; require a clean rebase and current-main CI before any merge."
       ],
-      "review_scope": "Focused review on current main: action pins and upload/download artifact round-trip smoke were checked; the release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; the PR triage record was updated. Full CI on the previous code-equivalent commit 291fbc432cd3733f3c82d50ece91c3582939f424 passed all eight jobs, and Chromium on current main SHA bfb51463ae703f4dc23d9cdc1e800174786527cb passed. Full CI on the current SHA was still running when this record was written. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main bfb51463ae703f4dc23d9cdc1e800174786527cb: action pins and upload/download artifact round-trip smoke were checked; release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; PR triage record was updated. Full CI on current main completed successfully across all eight jobs (Linux/Python 3.11–3.14, Windows/Python 3.12, macOS/Python 3.12, MCP and artifact round-trip); Chromium UI regression also passed. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/portfolio",
@@ -60,13 +60,13 @@
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "e4d87e51e0b433d3982ba20f892f33c845d79f2c",
+      "last_reviewed_sha": "00435618d83d7d0d78e748276797f41763851a48",
       "automation_profile": "profile-readme-and-assets",
       "remediation_priority": "P3",
       "next_actions": [
         "Remove unused visual variants after reference checks; add profile topics and declared asset licences; retain one canonical project summary source."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main 00435618d83d7d0d78e748276797f41763851a48: Dependabot updates for actions/setup-python v7 and actions/checkout v7 were reviewed and squash-merged after PR validation; final Profile README validation succeeded on the resulting main SHA (run 50494898052). The independent hero-image assembly workflow remains separate from README validation. This is not a full line-by-line code review or image-licensing certification."
     },
     {
       "repository": "blvxx/python-backend-projects",
@@ -104,10 +104,10 @@
       "automation_profile": "multi-lab-quality-engineering",
       "remediation_priority": "P1",
       "next_actions": [
-        "Reconcile API test-count claims; expose last exact-SHA run per child suite; disposition stale PRs; keep design-only mobile work clearly labelled.",
-        "Derive test counts from actual collection/report output, not copied README numbers."
+        "Expose exact-SHA evidence separately for API, Booking, Checkout, FinTech and DWH child workflows; root inventory CI is not child-suite execution evidence.",
+        "Keep deterministic API checks offline by default and live external/API or PostgreSQL integration checks explicitly opt-in or service-backed."
       ],
-      "review_scope": "Focused review on current main: inventory workflow now runs for repository governance changes and passed its validator tests plus project-path/workflow/evidence checks on the recorded SHA. This is inventory integrity evidence only; child API, Booking, Checkout, FinTech and DWH suites retain their own CI workflows and must be reviewed independently. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
@@ -137,20 +137,19 @@
       "maturity": "portfolio",
       "description": "Playwright cross-browser regression for a Todo app and React/TypeScript Workboard SPA.",
       "limitations": [
-        "The duplicate summary PRs #4 and #5 remain open although the implementation is now independently present on main; do not merge them without comparing against the new implementation.",
-        "PR #3's documentation was reviewed: docs/PROJECT_AUDIT.md and docs/DEVELOPMENT_PLAN.md have been ported in current form; the existing main AGENTS.md is more complete. Keep it open until intentionally dispositioned.",
         "Manual device and accessibility review remains distinct from automated browser coverage.",
         "Workboard is a static frontend-only demo with no backend, authentication or multi-device sync."
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
+      "last_reviewed_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
       "automation_profile": "node-playwright-and-react",
       "remediation_priority": "P1",
       "next_actions": [
-        "Close or merge duplicate summary PRs deliberately; add repeatable keyboard/screen-reader manual acceptance; retain frontend-only scope disclosure."
+        "Add repeatable keyboard-only, focus-order and screen-reader acceptance evidence for both applications.",
+        "Keep each app's CI evidence independently traceable and preserve frontend-only scope disclosure."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main a272e2c1eb6c561c384d04c91f3a3c000b1b2080: the shared tested CI-summary library, separate Todo and Workboard Playwright/Vitest reports, workflow artifact retention and clean-install verification were checked; the current main Playwright workflow run 50481643068 succeeded. Three stale documentation/reporting PRs (#3, #4, #5) were closed after confirming their contents were already present in a newer form on main; no branches were deleted. Manual device and accessibility acceptance remains open. Workboard remains frontend-only. This is not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Web-Development-Services",
