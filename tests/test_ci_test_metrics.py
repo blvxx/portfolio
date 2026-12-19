@@ -6,7 +6,7 @@ import json
 import unittest
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "collect_ci_test_metrics.py"
 SPEC = importlib.util.spec_from_file_location("ci_test_metrics", SCRIPT)
@@ -197,6 +197,30 @@ class CITestMetricsTests(unittest.TestCase):
             url, token="test-token", limit=5 * 1024 * 1024
         )
 
+    def test_artifact_redirect_does_not_forward_github_token_to_storage(self) -> None:
+        api_url = "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip"
+        signed_url = "https://productionresultssa1.blob.core.windows.net/actions-results/archive?sig=private"
+        redirect = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            api_url, 302, "Found", {"Location": signed_url}, None
+        )
+        opener = Mock()
+        opener.open.side_effect = redirect
+
+        with (
+            patch.object(metrics.urllib.request, "build_opener", return_value=opener),
+            patch.object(
+                metrics.urllib.request, "urlopen", return_value=io.BytesIO(b"archive")
+            ) as storage_open,
+        ):
+            payload = metrics.request_artifact_bytes(api_url, token="test-token")
+
+        self.assertEqual(payload, b"archive")
+        initial_request = opener.open.call_args.args[0]
+        self.assertEqual(initial_request.headers["Authorization"], "Bearer test-token")
+        storage_request = storage_open.call_args.args[0]
+        self.assertNotIn("Authorization", storage_request.headers)
+        self.assertNotIn("sig=private", json.dumps(storage_request.headers))
+
     def test_collector_fails_closed_when_all_artifact_metadata_requests_fail(self) -> None:
         snapshot = {
             "schema_version": 1,
@@ -252,7 +276,7 @@ class CITestMetricsTests(unittest.TestCase):
                 "exact_sha": True,
             },
         }
-        with patch.object(metrics, "request_bytes", side_effect=denied):
+        with patch.object(metrics, "request_artifact_bytes", side_effect=denied):
             result = metrics.collect_target_metrics(
                 "blvxx/example", target, {321: [artifact]}, token="test-token"
             )
@@ -296,7 +320,7 @@ class CITestMetricsTests(unittest.TestCase):
         )
         with (
             patch.object(metrics, "list_repository_artifacts", return_value=({321: [artifact]}, None)),
-            patch.object(metrics, "request_bytes", side_effect=denied),
+            patch.object(metrics, "request_artifact_bytes", side_effect=denied),
         ):
             with self.assertRaisesRegex(metrics.MetricsError, "All eligible public artifact ZIP downloads failed"):
                 metrics.collect_metrics(snapshot, token="test-token")
@@ -350,7 +374,7 @@ class CITestMetricsTests(unittest.TestCase):
             "size_in_bytes": metrics.MAX_ARTIFACT_SIZE + 1,
             "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip",
         }
-        with patch.object(metrics, "request_bytes") as download:
+        with patch.object(metrics, "request_artifact_bytes") as download:
             result = metrics.collect_target_metrics(
                 "blvxx/example", target, {321: [artifact]}, token="test-token"
             )
@@ -386,7 +410,7 @@ class CITestMetricsTests(unittest.TestCase):
             "size_in_bytes": 1000,
             "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/456/zip",
         }
-        with patch.object(metrics, "request_bytes", return_value=archive_buffer.getvalue()) as download:
+        with patch.object(metrics, "request_artifact_bytes", return_value=archive_buffer.getvalue()) as download:
             result = metrics.collect_target_metrics(
                 "blvxx/example", target, {123: [artifact]}, token="test-token"
             )
