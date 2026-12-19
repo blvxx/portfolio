@@ -37,6 +37,8 @@ jobs:
     name: Audit public repository health
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      PUBLIC_REPO_ACTIONS_READ_TOKEN: ${{ secrets.PUBLIC_REPO_ACTIONS_READ_TOKEN }}
     permissions:
       contents: write
     steps:
@@ -62,12 +64,18 @@ jobs:
           --ci-status-output docs/ci-status.json
 
       - name: Collect public test report metrics
+        if: env.PUBLIC_REPO_ACTIONS_READ_TOKEN != ''
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ env.PUBLIC_REPO_ACTIONS_READ_TOKEN }}
         run: >-
           python scripts/collect_ci_test_metrics.py
           --snapshot docs/ci-status.json
           --output docs/ci-test-metrics.json
+
+      - name: Preserve prior test metrics when cross-repository Actions access is not configured
+        if: env.PUBLIC_REPO_ACTIONS_READ_TOKEN == ''
+        run: |
+          echo "::notice title=Test metrics collection paused::Configure the PUBLIC_REPO_ACTIONS_READ_TOKEN repository secret with Actions: read on all registered public repositories to refresh report artifacts. The last validated metrics snapshot is preserved."
 
       - name: Validate portfolio, CI and test-metrics snapshots
         run: python scripts/validate_portfolio.py
