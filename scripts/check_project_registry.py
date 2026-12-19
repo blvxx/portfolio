@@ -268,7 +268,7 @@ def inspect_repository(
 def list_public_repository_names(owner: str, token: str | None = None) -> set[str]:
     """Discover public repositories anonymously so private repositories are not exposed."""
     del token
-    names: set[str] = []
+    names: set[str] = set()
     for page in range(1, MAX_PUBLIC_REPOSITORY_PAGES + 1):
         url = (
             f"{API}/users/{quote(owner, safe='')}/repos"
