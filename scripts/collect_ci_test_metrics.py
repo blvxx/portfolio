@@ -490,19 +490,28 @@ def collect_target_metrics(
             "metrics": None,
         }
 
-    artifacts = [
+    all_artifacts = [
         item for item in artifact_map.get(run["run_id"], [])
         if item.get("expired") is False
         and isinstance(item.get("size_in_bytes"), int)
-        and 0 < item["size_in_bytes"] <= MAX_ARTIFACT_SIZE
+        and item["size_in_bytes"] > 0
+    ]
+    oversized_artifacts = sum(
+        1 for item in all_artifacts if item["size_in_bytes"] > MAX_ARTIFACT_SIZE
+    )
+    artifacts = [
+        item for item in all_artifacts
+        if item["size_in_bytes"] <= MAX_ARTIFACT_SIZE
     ]
     artifacts.sort(key=lambda item: str(item.get("created_at") or ""))
     artifacts = artifacts[-MAX_ARTIFACTS_PER_TARGET:]
     if not artifacts:
         return {
             "target_id": target_id,
-            "status": "no_artifacts",
+            "status": "artifact_too_large" if oversized_artifacts else "no_artifacts",
             "run": run_summary,
+            "artifact_count": len(all_artifacts),
+            "oversized_artifacts": oversized_artifacts,
             "metrics": None,
         }
 
@@ -549,7 +558,8 @@ def collect_target_metrics(
             "target_id": target_id,
             "status": status,
             "run": run_summary,
-            "artifact_count": len(artifacts),
+            "artifact_count": len(all_artifacts),
+            "oversized_artifacts": oversized_artifacts,
             "downloaded_artifacts": downloaded,
             "parse_warnings": parse_warnings,
             "metrics": None,
@@ -570,7 +580,8 @@ def collect_target_metrics(
         "target_id": target_id,
         "status": status,
         "run": run_summary,
-        "artifact_count": len(artifacts),
+        "artifact_count": len(all_artifacts),
+        "oversized_artifacts": oversized_artifacts,
         "downloaded_artifacts": downloaded,
         "parsed_artifacts": parsed_artifacts,
         "parse_warnings": parse_warnings,
