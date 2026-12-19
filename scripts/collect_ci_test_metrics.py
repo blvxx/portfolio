@@ -581,6 +581,7 @@ def collect_target_metrics(
             "run": run_summary,
             "artifact_count": len(all_artifacts),
             "oversized_artifacts": oversized_artifacts,
+            "download_attempts": len(artifacts),
             "downloaded_artifacts": downloaded,
             "failed_downloads": failed_downloads,
             "download_errors": dict(sorted(download_errors.items())),
