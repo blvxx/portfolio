@@ -21,8 +21,8 @@
         "tested_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
         "workflow": "CI + Local UI browser tests",
         "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50330400415",
-        "conclusion": "in_progress",
-        "scope": "Exact current main SHA. Chromium real-browser report-save tests passed in run 50330400456. Main CI matrix: MCP, Windows/Python 3.12 and Linux/Python 3.11–3.14 passed; macOS/Python 3.12 is still queued."
+        "conclusion": "failure",
+        "scope": "Exact current main SHA. The CI workflow finished with an overall failure because the macOS/Python 3.12 job was cancelled; the other six matrix jobs passed. Chromium browser tests passed separately in run 50330400456. Windows Desktop Build passed on the immediately preceding main revision 5bc0d630 in run 50328868516."
       },
       "open_pull_requests": 20,
       "open_issues": 25,
