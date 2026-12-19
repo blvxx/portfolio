@@ -172,6 +172,31 @@ class CITestMetricsTests(unittest.TestCase):
                 "repositories": [{"repository": "blvxx/example", "verification_targets": []}],
             })
 
+    def test_artifact_listing_uses_the_configured_token(self) -> None:
+        artifact = {
+            "id": 654,
+            "name": "pytest-report",
+            "expired": False,
+            "size_in_bytes": 1000,
+            "created_at": "2026-12-19T12:00:00Z",
+            "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip",
+            "workflow_run": {"id": 321},
+        }
+        payload = json.dumps({"artifacts": [artifact]}).encode("utf-8")
+        target_runs = {321: {"created_at": "2026-12-19T11:00:00Z"}}
+        url = "https://api.github.com/repos/blvxx/example/actions/artifacts?per_page=100&page=1"
+
+        with patch.object(metrics, "request_bytes", return_value=payload) as request:
+            found, error = metrics.list_repository_artifacts(
+                "blvxx/example", target_runs, token="test-token"
+            )
+
+        self.assertIsNone(error)
+        self.assertEqual(found[321], [artifact])
+        request.assert_called_once_with(
+            url, token="test-token", limit=5 * 1024 * 1024
+        )
+
     def test_collector_fails_closed_when_all_artifact_downloads_are_denied(self) -> None:
         snapshot = {
             "schema_version": 1,
