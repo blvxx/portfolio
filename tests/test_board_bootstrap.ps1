@@ -1,13 +1,13 @@
 $ErrorActionPreference = "Stop"
 
-$script:Mode = "new"
-$script:FieldListCount = 0
-$script:Calls = [System.Collections.Generic.List[string]]::new()
-$script:LinkedMessage = "already linked to this project"
+$global:BoardTestMode = "new"
+$global:BoardTestFieldListCount = 0
+$global:BoardTestCalls = [System.Collections.Generic.List[string]]::new()
+$global:BoardTestLinkedMessage = "already linked to this project"
 
 function gh {
     $arguments = @($args)
-    $script:Calls.Add(($arguments -join " "))
+    $global:BoardTestCalls.Add(($arguments -join " "))
     $global:LASTEXITCODE = 0
 
     if ($arguments.Count -lt 2) {
@@ -20,7 +20,7 @@ function gh {
             return
         }
         "project list" {
-            if ($script:Mode -eq "new") {
+            if ($global:BoardTestMode -eq "new") {
                 Write-Output "[]"
             }
             else {
@@ -36,14 +36,14 @@ function gh {
             return
         }
         "project field-list" {
-            $script:FieldListCount++
+            $global:BoardTestFieldListCount++
             $fields = @(
                 @{ name = "Priority" },
                 @{ name = "Project" },
                 @{ name = "Type" },
                 @{ name = "Estimate" }
             )
-            if ($script:Mode -eq "new" -and $script:FieldListCount -eq 1) {
+            if ($global:BoardTestMode -eq "new" -and $global:BoardTestFieldListCount -eq 1) {
                 Write-Output "[]"
             }
             else {
@@ -60,9 +60,9 @@ function gh {
             return
         }
         "project link" {
-            if ($script:Mode -eq "existing") {
+            if ($global:BoardTestMode -eq "existing") {
                 $global:LASTEXITCODE = 1
-                Write-Output $script:LinkedMessage
+                Write-Output $global:BoardTestLinkedMessage
             }
             return
         }
@@ -82,12 +82,12 @@ function Assert-Check {
 $bootstrapPath = Join-Path $PSScriptRoot "..\scripts\create_engineering_board.ps1"
 
 # First run: create the board, missing fields and links.
-$script:Mode = "new"
-$script:FieldListCount = 0
-$script:Calls.Clear()
+$global:BoardTestMode = "new"
+$global:BoardTestFieldListCount = 0
+$global:BoardTestCalls.Clear()
 & $bootstrapPath -Owner "blvxx" -Title "Blvxx Engineering Board"
 
-$firstCalls = @($script:Calls)
+$firstCalls = @($global:BoardTestCalls)
 Assert-Check ($firstCalls -match "^project create ") "a missing board should be created"
 Assert-Check (@($firstCalls | Where-Object { $_ -match "^project field-create " }).Count -eq 4) "four custom fields should be created"
 Assert-Check ($firstCalls -match '^repo list blvxx --visibility public ') "repository discovery must be public-only"
@@ -96,12 +96,12 @@ Assert-Check ($firstCalls -match '^project link 17 --owner blvxx --repo public-b
 Assert-Check (($firstCalls -join "`n") -notmatch "isPrivate|private-repo") "private repository inventory must never be enumerated"
 
 # Second run: reuse the board, retain fields and tolerate links that already exist.
-$script:Mode = "existing"
-$script:FieldListCount = 0
-$script:Calls.Clear()
+$global:BoardTestMode = "existing"
+$global:BoardTestFieldListCount = 0
+$global:BoardTestCalls.Clear()
 & $bootstrapPath -Owner "blvxx" -Title "Blvxx Engineering Board"
 
-$secondCalls = @($script:Calls)
+$secondCalls = @($global:BoardTestCalls)
 Assert-Check (-not ($secondCalls -match "^project create ")) "rerun must reuse the existing board"
 Assert-Check (@($secondCalls | Where-Object { $_ -match "^project field-create " }).Count -eq 0) "rerun must not recreate existing fields"
 Assert-Check (@($secondCalls | Where-Object { $_ -match "^project link " }).Count -eq 2) "rerun should re-check only the public repository links"
