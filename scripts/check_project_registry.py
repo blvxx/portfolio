@@ -477,7 +477,7 @@ def main() -> int:
     markdown = render_markdown(report)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with summary_path.open("a", encoding="utf-8") as summary:
+        with Path(summary_path).open("a", encoding="utf-8") as summary:
             summary.write(markdown + "\n")
     else:
         print(markdown)
