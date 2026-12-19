@@ -146,19 +146,20 @@
       "maturity": "portfolio",
       "description": "Playwright cross-browser regression for a Todo app and React/TypeScript Workboard SPA.",
       "limitations": [
-        "The two open test-summary PRs overlap; PR #5 is the more complete candidate, but it is not merged.",
-        "Manual device and accessibility review remains distinct from automated browser coverage."
+        "The duplicate summary PRs #4 and #5 remain open although the implementation is now independently present on main; do not merge them without comparing against the new implementation.",
+        "Manual device and accessibility review remains distinct from automated browser coverage.",
+        "Workboard is a static frontend-only demo with no backend, authentication or multi-device sync."
       ],
-      "latest_main_sha": "01c51999049795f501e0859952db8af1e01cd8e2",
+      "latest_main_sha": "8eb652a865e4fa4dee3caff30224ab2ba19a5e49",
       "verification": {
-        "tested_sha": "01c51999049795f501e0859952db8af1e01cd8e2",
-        "workflow": "Playwright Tests",
-        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50290096628",
+        "tested_sha": "8eb652a865e4fa4dee3caff30224ab2ba19a5e49",
+        "workflow": "Playwright Tests + Taskboard SPA",
+        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455283149",
         "conclusion": "success",
-        "scope": "Cross-browser Playwright workflow on exact current main; Pages deployment also succeeded."
+        "scope": "Exact current main SHA. Todo Playwright: 60/60 browser executions. Workboard: 21/21 Vitest domain tests and 30/30 Playwright browser executions. The shared summary helper passed 5/5 unit tests. Workboard verification and Pages publication succeeded. Report artifacts were uploaded for both suites."
       },
       "open_pull_requests": 3,
-      "open_issues": 3,
+      "open_issues": 0,
       "license": "not_declared"
     },
     {
