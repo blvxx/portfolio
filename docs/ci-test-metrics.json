@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T15:29:04.737Z",
-  "source_snapshot_generated_at": "2026-12-19T15:27:22+00:00",
+  "generated_at": "2026-12-19T15:54:24+00:00",
+  "source_snapshot_generated_at": "2026-12-19T15:54:06+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "target_count": 38,
   "summary": {
-    "targets_with_reports": 8,
-    "total_test_executions": 5288,
-    "passed": 5021,
+    "targets_with_reports": 0,
+    "total_test_executions": 0,
+    "passed": 0,
     "failed": 0,
     "errors": 0,
-    "skipped": 267,
+    "skipped": 0,
     "flaky": 0
   },
   "repositories": [
@@ -22,7 +22,7 @@
       "targets": [
         {
           "target_id": "package-ci",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50496006999,
             "head_sha": "ea9ff9f451682e77db88d8c6963ec29ad58d22a1",
@@ -32,25 +32,10 @@
             "conclusion": "success"
           },
           "artifact_count": 7,
-          "downloaded_artifacts": 6,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 4998,
-            "passed": 4731,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 267,
-            "flaky": 0,
-            "unique_test_cases": 833,
-            "frameworks": [
-              "junit"
-            ]
-          },
-          "parsed_artifacts": 6,
-          "report_files": [
-            "pytest.xml"
-          ],
-          "detail": "Шесть JUnit-отчётов матрицы OS/Python: 833 уникальных кейса на каждую среду. В одной Windows-среде 47 skipped, в остальных — 44."
+          "metrics": null
         },
         {
           "target_id": "ui-browser",
@@ -63,6 +48,8 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50496006965",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -72,7 +59,7 @@
         },
         {
           "target_id": "webhook-scenarios",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50490783398,
             "head_sha": "8d05c73d8f2e380bbbb6666798712b904dfef979",
@@ -82,37 +69,10 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 1,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 24,
-            "passed": 24,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 24,
-            "frameworks": [
-              "junit"
-            ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "commit-then-drop.xml",
-            "deterministic-fault-injection.xml",
-            "duplicate-delivery.xml",
-            "github-signature.xml",
-            "idempotency-verification.xml",
-            "invalid-signature.xml",
-            "out-of-order.xml",
-            "payment-retry.xml",
-            "scheduled-events.xml",
-            "shopify-signature.xml",
-            "standard-webhooks-stale-timestamp.xml",
-            "standard-webhooks.xml",
-            "stripe-signature.xml"
-          ],
-          "detail": "Один архив содержит 13 JUnit XML файлов сценарных проверок."
+          "metrics": null
         },
         {
           "target_id": "windows-desktop",
@@ -125,10 +85,9 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50464704907",
             "conclusion": "success"
           },
-          "metrics": null,
           "artifact_count": 1,
           "oversized_artifacts": 1,
-          "detail": "Опубликован Windows build bundle (331.7 MB), а не тестовый отчёт; лимит сканирования — 25 MB."
+          "metrics": null
         }
       ]
     },
@@ -137,14 +96,14 @@
       "targets": [
         {
           "target_id": "portfolio-validation",
-          "status": "no_artifacts",
+          "status": "in_progress",
           "run": {
-            "run_id": 50503707439,
-            "head_sha": "c88bee46c9574a0f69631bb0d32411b90f8745a4",
-            "exact_sha": false,
-            "created_at": "2026-12-19T15:15:50Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50503707439",
-            "conclusion": "failure"
+            "run_id": 50507584009,
+            "head_sha": "52c632f93bcfb330c42aa07dc5bdbe68650d92fd",
+            "exact_sha": true,
+            "created_at": "2026-12-19T15:53:56Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50507584009",
+            "conclusion": null
           },
           "metrics": null
         },
@@ -169,6 +128,8 @@
             "url": "https://github.com/blvxx/blvxx/actions/runs/50494898052",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -192,6 +153,8 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388895",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -205,6 +168,8 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388942",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -218,6 +183,8 @@
             "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50490388926",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         }
       ]
@@ -232,7 +199,7 @@
         },
         {
           "target_id": "api-automation",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50456528060,
             "head_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
@@ -241,25 +208,11 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50456528060",
             "conclusion": "success"
           },
-          "metrics": {
-            "total": 80,
-            "passed": 80,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 40,
-            "frameworks": [
-              "junit"
-            ]
-          },
           "artifact_count": 2,
-          "downloaded_artifacts": 2,
-          "parsed_artifacts": 2,
-          "report_files": [
-            "reports/junit.xml"
-          ],
-          "detail": "Матрица Python 3.10/3.12: 40 уникальных тестов выполнено в двух средах."
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "dwh-data-quality",
@@ -272,11 +225,13 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50456528067",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
           "target_id": "fintech-qa-platform",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50286194666,
             "head_sha": "69837cd0c306808e2195b1fd36f23e82ac1c51e8",
@@ -286,31 +241,14 @@
             "conclusion": "success"
           },
           "artifact_count": 3,
-          "downloaded_artifacts": 2,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 20,
-            "passed": 20,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 20,
-            "frameworks": [
-              "allure",
-              "junit"
-            ]
-          },
-          "parsed_artifacts": 2,
-          "report_files": [
-            "junit.xml",
-            "allure-results/"
-          ],
-          "detail": "Отдельные отчёты API/unit и UI/E2E: 18 JUnit + 2 Allure."
+          "metrics": null
         },
         {
           "target_id": "booking-api-qa",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 49512737140,
             "head_sha": "bb0d216c4f6535893adfb0a2b243f47f670e0d30",
@@ -320,29 +258,14 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 1,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 31,
-            "passed": 31,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 31,
-            "frameworks": [
-              "junit"
-            ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "pytest-report.xml"
-          ],
-          "detail": "31 JUnit test case; coverage.xml исключён из счётчиков тестов."
+          "metrics": null
         },
         {
           "target_id": "checkout-playwright",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 49512745508,
             "head_sha": "41dedc281f7075b57c4e806f771d9002cffa301b",
@@ -352,25 +275,10 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 1,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 24,
-            "passed": 24,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 24,
-            "frameworks": [
-              "junit"
-            ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "pytest-report.xml"
-          ],
-          "detail": "В приложенном CI evidence ZIP найден и разобран JUnit отчёт браузерной регрессии."
+          "metrics": null
         }
       ]
     },
@@ -388,6 +296,8 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50481848561",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -401,11 +311,13 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50279199729",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
           "target_id": "real-data-pipelines",
-          "status": "no_supported_report",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50280074971,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -415,15 +327,14 @@
             "conclusion": "success"
           },
           "artifact_count": 4,
-          "downloaded_artifacts": 4,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": null,
-          "parsed_artifacts": 0,
-          "detail": "В артефактах находятся data exports, dashboard HTML и quality/reconciliation JSON, но нет JUnit/Playwright/Vitest/Allure test cases."
+          "metrics": null
         },
         {
           "target_id": "subscription-revenue",
-          "status": "no_supported_report",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50280074870,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -432,11 +343,11 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074870",
             "conclusion": "success"
           },
-          "metrics": null,
           "artifact_count": 1,
-          "downloaded_artifacts": 1,
-          "parsed_artifacts": 0,
-          "detail": "Артефакт содержит CSV-экспорты аналитики, не отчёт тестового набора."
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
+          "metrics": null
         },
         {
           "target_id": "retail-data-refresh",
@@ -450,7 +361,7 @@
       "targets": [
         {
           "target_id": "todo-playwright",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50481643068,
             "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
@@ -460,29 +371,14 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 1,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 60,
-            "passed": 60,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 20,
-            "frameworks": [
-              "playwright"
-            ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "test-results/playwright-results.json"
-          ],
-          "detail": "20 сценариев выполнены в Chromium, Firefox и WebKit: 60 browser executions."
+          "metrics": null
         },
         {
           "target_id": "workboard-spa",
-          "status": "available",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50455651725,
             "head_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
@@ -491,28 +387,11 @@
             "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455651725",
             "conclusion": "success"
           },
-          "artifact_count": 1,
-          "downloaded_artifacts": 1,
+          "artifact_count": 2,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
           "parse_warnings": 0,
-          "metrics": {
-            "total": 51,
-            "passed": 51,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 31,
-            "frameworks": [
-              "playwright",
-              "vitest"
-            ]
-          },
-          "parsed_artifacts": 1,
-          "report_files": [
-            "test-results/playwright-results.json",
-            "unit-test-results/vitest-results.json"
-          ],
-          "detail": "10 Playwright сценариев в трёх браузерах (30 запусков) + 21 Vitest unit test."
+          "metrics": null
         }
       ]
     },
@@ -521,7 +400,7 @@
       "targets": [
         {
           "target_id": "web-portfolio",
-          "status": "no_artifacts",
+          "status": "download_unavailable",
           "run": {
             "run_id": 50490436931,
             "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
@@ -530,6 +409,10 @@
             "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931",
             "conclusion": "success"
           },
+          "artifact_count": 1,
+          "oversized_artifacts": 0,
+          "downloaded_artifacts": 0,
+          "parse_warnings": 0,
           "metrics": null
         }
       ]
@@ -553,6 +436,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/47507971226",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -566,6 +451,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/49512834041",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -579,6 +466,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372156347",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -592,6 +481,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/47179421798",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -605,6 +496,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372813738",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -618,6 +511,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/46150423733",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -631,6 +526,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45414896197",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         },
         {
@@ -644,6 +541,8 @@
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/45372156454",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         }
       ]
@@ -662,6 +561,8 @@
             "url": "https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50481995071",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         }
       ]
@@ -680,6 +581,8 @@
             "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50482135787",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         }
       ]
@@ -698,6 +601,8 @@
             "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50481946155",
             "conclusion": "success"
           },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
           "metrics": null
         }
       ]
