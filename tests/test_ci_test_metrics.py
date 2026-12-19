@@ -202,6 +202,35 @@ class CITestMetricsTests(unittest.TestCase):
         self.assertEqual(result["summary"]["targets_with_reports"], 0)
         self.assertEqual(result["summary"]["total_test_executions"], 0)
 
+    def test_oversized_artifact_is_not_treated_as_missing_or_downloaded(self) -> None:
+        target = {
+            "id": "windows-build",
+            "purpose": "quality",
+            "current_sha_run": {
+                "run_id": 321,
+                "status": "completed",
+                "conclusion": "success",
+                "head_sha": "b" * 40,
+                "exact_sha": True,
+            },
+        }
+        artifact = {
+            "id": 654,
+            "name": "large-build-and-test-evidence",
+            "expired": False,
+            "size_in_bytes": metrics.MAX_ARTIFACT_SIZE + 1,
+            "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip",
+        }
+        with patch.object(metrics, "request_bytes") as download:
+            result = metrics.collect_target_metrics(
+                "blvxx/example", target, {321: [artifact]}, token="test-token"
+            )
+        self.assertEqual(result["status"], "artifact_too_large")
+        self.assertEqual(result["artifact_count"], 1)
+        self.assertEqual(result["oversized_artifacts"], 1)
+        self.assertIsNone(result["metrics"])
+        download.assert_not_called()
+
     def test_report_artifact_is_matched_to_run_and_aggregated(self) -> None:
         archive_buffer = io.BytesIO()
         junit = b"""<testsuite tests="2" failures="0" errors="0" skipped="1">
