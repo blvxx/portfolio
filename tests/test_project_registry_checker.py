@@ -433,7 +433,7 @@ class RepositoryHealthTests(unittest.TestCase):
                 {"repository": "blvxx/example", "state": "unknown", "findings": []}
             ],
         }
-        with self.assertRaisesRegex(ValueError, "incomplete public repository inventory"):
+        with self.assertRaisesRegex(ValueError, "does not match the declared repository set"):
             health.build_ci_status_payload(incomplete)
 
         partial = {
