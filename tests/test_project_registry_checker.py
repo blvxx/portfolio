@@ -383,6 +383,7 @@ class RepositoryHealthTests(unittest.TestCase):
             "scope": "public_repositories_only",
             "private_repositories_included": False,
             "repository_count": 1,
+            "discovered_public_repository_count": 1,
             "ci_counts": {"success": 1},
             "verification_counts": {"success": 1},
             "repositories": [{
@@ -421,6 +422,33 @@ class RepositoryHealthTests(unittest.TestCase):
         self.assertNotIn("issue body", encoded)
         with self.assertRaisesRegex(ValueError, "public-only"):
             health.build_ci_status_payload({**report, "private_repositories_included": True})
+
+    def test_ci_status_payload_refuses_incomplete_public_inventory(self) -> None:
+        incomplete = {
+            "scope": "public_repositories_only",
+            "private_repositories_included": False,
+            "repository_count": 12,
+            "discovered_public_repository_count": None,
+            "repositories": [
+                {"repository": "blvxx/example", "state": "unknown", "findings": []}
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "incomplete public repository inventory"):
+            health.build_ci_status_payload(incomplete)
+
+        partial = {
+            **incomplete,
+            "discovered_public_repository_count": 12,
+            "repositories": [
+                {
+                    "repository": "blvxx/example",
+                    "state": "unknown",
+                    "findings": [],
+                }
+            ] * 12,
+        }
+        with self.assertRaisesRegex(ValueError, "details are incomplete"):
+            health.build_ci_status_payload(partial)
 
     def test_markdown_exposes_per_project_verification_counts_and_stale_state(self) -> None:
         markdown = health.render_markdown({
