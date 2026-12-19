@@ -1,6 +1,6 @@
 # GitHub Engineering Portfolio Roadmap
 
-Last reviewed: 2026-12-18
+Last reviewed: 2026-12-19
 
 This roadmap treats the public GitHub presence as one coherent engineering project and personal identity. The goal is to make the work, thinking, products, experiments and engineering standards visible as a living body of work.
 
@@ -108,3 +108,17 @@ HookStorm release PR [#122](https://github.com/blvxx/HookStorm/pull/122) was mer
 - All public README links, image paths, badges and demo URLs are verified.
 - Release claims match actual tags and completed CI.
 - Private repositories remain private and are not linked accidentally.
+
+## Verified maintenance update — 19 December 2026
+
+- [x] Expand workflow path filters in Python Backend Projects, QA Engineering Labs, Web Development Services and Application Support Labs so root-level governance changes trigger the intended validation. The three Python Backend workflows passed on the updated main SHA; Web Development Services browser/content validation passed; QA and Application Support inventory workflows passed their catalogue checks. The latter two do not claim to execute every child lab suite.
+- [x] Complete HookStorm's current-main CI matrix: all 8 jobs passed, including macOS/Python 3.12, Windows/Python 3.12, Linux/Python 3.11–3.14, MCP and artifact round-trip. Chromium UI regression also passed. Manual owner-led Windows acceptance remains open.
+- [x] Close four redundant PRs after confirming their changes already exist on main in a newer or more complete form: E2E Automation #3/#4/#5 and QA Engineering Labs #4. Explanatory comments were added; branches were not deleted and no code was re-merged.
+- [x] Merge GitHub Profile Dependabot updates for actions/setup-python v7 and actions/checkout v7; final profile README validation passed on the resulting main commit.
+- [x] Add an idempotent Windows bootstrap launcher for Engineering Board setup, with direct GitHub CLI browser authentication and explicit public-only repository discovery. The local execution and board creation are deliberately deferred; no board resource has been created.
+- [ ] Review remaining open PRs by dependency order and rebase distance; do not merge stacked HookStorm UI/debug branches independently.
+- [ ] Generate a reliable per-child CI evidence index for QA Engineering Labs, Application Support Labs and Python Backend Projects. Keep root inventory checks distinct from execution of child suites.
+- [ ] Generate repeated portfolio summaries from the canonical project registry, starting with the Now page and project cards; retain hand-authored case-study detail where it adds technical context.
+- [ ] Complete clean-machine Windows acceptance for HookStorm and manual keyboard/screen-reader review across the strongest browser demos.
+
+**Resume rule:** use the latest public repository health report and open-PR inventory as the starting point. Keep all changes on public repositories only. Close PRs only after proving their changes are already present or intentionally abandoned; never delete branches as part of routine cleanup. Engineering Board remains pending until the local launcher is run.
