@@ -69,7 +69,7 @@
 - [Reusable GitHub Actions](docs/GITHUB_AUTOMATION.md) — единые CI/release workflow для новых проектов и постепенного подключения существующих.
 - [AI Development Toolkit](docs/AI_DEVELOPMENT_TOOLKIT.md) — Copilot instructions, prompt-файлы и роли Architect/Developer/QA/Reviewer.
 - [Engineering Board](docs/GITHUB_PROJECT_BOARD.md) — скрипт создания общей доски, её полей и привязки публичных репозиториев.
-- Быстрый старт: `python factory.py list`, затем `python factory.py new --template fastapi-service --name inventory-api`.
+- Быстрый старт: `python factory.py wizard` — интерактивный мастер; для CLI: `python factory.py list`, затем `python factory.py new --template fastapi-service --name inventory-api`.
 ## Управление репозиториями и автоматизация
 
 - [Операционная модель репозиториев](docs/REPOSITORY_OPERATING_SYSTEM.md) — правила работы, CI/evidence и Definition of Done.
