@@ -13,12 +13,12 @@ This catalogue separates automation already in place from proposed follow-up wor
 | Repository inventory drift | Inside repository health audit | Public repos owned by blvxx compared with central registry | Missing/unregistered public repository finding |
 | Metadata hygiene | Inside repository health audit | Description, topics, detected license and branch protection state | Findings in report |
 
-The health workflow uses read-only permissions. It never writes to the other repositories.
+The health workflow inspects other repositories with read-only requests. Its only write is the compact CI snapshot in this portfolio repository; it never pushes to, merges, closes PRs in, or changes settings on the other repositories.
 
 ## Current operational updates — 19 December 2026
 
 - Four governance-aware path-filter updates are live in Python Backend Projects, QA Engineering Labs, Web Development Services and Application Support Labs. Their workflow scopes remain deliberately distinct: full child-project checks versus root inventory integrity are not conflated.
-- The public health report on 19 Dec recorded 12 public repositories, zero inventory errors and no private repository exposure. The snapshot had 11 repositories with successful exact-SHA CI and the portfolio's own push workflows still running at scan time.
+- The current public health audit confirmed exactly 12 public repositories and no private repository exposure. Its compact snapshot tracks 38 named workflow targets; at the 14:24 UTC snapshot, 14 targets had a successful exact-SHA run, 22 had only a previous-main run, and 2 were still in progress. The portfolio control-plane's own workflows were running during the scan.
 - Four superseded PRs were closed only after their contents were verified on main in a newer form: E2E Automation #3/#4/#5 and QA Engineering Labs #4. Two profile Dependabot action updates were merged after successful PR validation.
 - HookStorm current main has 8/8 full CI jobs and Chromium UI regression green; seven feature/dependency PRs remain for deliberate dependency-aware review.
 - A free, idempotent Windows Engineering Board bootstrapper is prepared in the portfolio repo. It requests GitHub CLI Projects permission through the user's own browser login and discovers only public repositories. It is not yet executed and does not create resources until the owner runs it.
@@ -29,11 +29,11 @@ The health workflow uses read-only permissions. It never writes to the other rep
 - [x] Match each declared target to its latest run on the default branch and separately identify a run on the exact current SHA. Older successful runs are labelled **stale**, never presented as current evidence.
 - [x] Add aggregate target counts and a compact public-only JSON snapshot at `docs/ci-status.json`. Issue titles, PR titles, private repository names and source/customer data are excluded from this snapshot.
 - [x] Publish the [CI Evidence dashboard](https://blvxx.github.io/portfolio/ci-status.html); it renders the central JSON snapshot and links back to each workflow/run.
-- [x] Have the weekly/manual public health audit refresh the snapshot on `main`, then dispatch the static portfolio validator against the newly published file.
+- [x] Have the weekly/manual public health audit refresh the snapshot on `main`; run the static portfolio validator in the same job against the freshly generated file before publishing.
 - [x] Keep child-lab coverage distinct from inventory integrity. In particular, QA Engineering Labs and Application Support Labs display inventory checks separately from the tests of each child suite.
 - [ ] Add actual test-result counts from JUnit/Playwright/Vitest/pytest artifacts. The current matrix confirms workflow execution and conclusion, not the number of cases passed or skipped.
 
-**State semantics:** `success` / `failure` / `in_progress` / `cancelled` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit.
+**State semantics:** `success` / `failure` / `in_progress` / `cancelled` / `skipped` / `unknown` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit. Snapshot generation fails closed unless the public inventory is complete and every registered repository has a confirmed public visibility and main SHA; a failed/limited API response never replaces the last valid snapshot.
 
 ## Existing project-level automation to preserve
 
