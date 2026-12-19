@@ -51,3 +51,18 @@ A passing child workflow verifies only the code paths and acceptance scope exerc
 ## Explicit non-goals
 
 Do not automate merging, force-pushing, deleting branches, deleting repositories, changing permissions, rotating secrets, publishing releases, closing PRs or changing customer data. Those operations require an explicit, scoped human decision.
+
+
+## Developer Hub — 19 December 2026
+
+| Automation | Trigger | Scope | Output |
+|---|---|---|---|
+| Project factory validation | Push/PR/manual | Six project templates, generator safety, generated file rendering | Ruff, pytest and CLI smoke test |
+| Reusable Python CI | Called by project workflow | Python install, lint and tests | Shared quality job |
+| Reusable Node CI | Called by project workflow | Node install, optional lint and tests | Shared quality job |
+| Reusable Playwright CI | Called by project workflow | Dependency install, Chromium and browser tests | Shared browser-test job |
+| Reusable release workflow | Called with an existing tag | GitHub Release creation | Generated release notes |
+
+The factory is hosted in this portfolio repository until separate repository creation is available. The reusable workflows are public and callable by other repositories. Existing projects are not mass-migrated automatically: each one must be checked for platform matrices, services, deployment and artifact requirements first.
+
+The Engineering Board bootstrap script is ready, but the live board still requires a one-time local GitHub CLI run with the project scope. Auto-add rules are then configured in the GitHub Project Automations UI.
