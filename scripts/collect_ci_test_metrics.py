@@ -531,22 +531,13 @@ def collect_target_metrics(
             download_errors["invalid_artifact_download_url"] += 1
             continue
         try:
-            try:
-                # Use the configured read-only token first. Public artifact
-                # metadata can be visible anonymously while the ZIP endpoint
-                # still requires Actions: read; unauthenticated requests may
-                # return 404 instead of 401/403.
-                if token:
-                    archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
-                else:
-                    archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
-            except urllib.error.HTTPError as exc:
-                if token and exc.code in {401, 403}:
-                    # Public artifact download may still be allowed anonymously
-                    # when the PAT does not have access to this repository.
-                    archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
-                else:
-                    raise
+            # The ZIP endpoint requires Actions: read for fine-grained PATs.
+            # Do not retry anonymously after an authentication/permission
+            # failure: preserve the last validated metrics instead.
+            if token:
+                archive_bytes = request_bytes(url, token=token, limit=MAX_ARCHIVE_SIZE)
+            else:
+                archive_bytes = request_bytes(url, limit=MAX_ARCHIVE_SIZE)
             downloaded += 1
             parsed = parse_artifact_zip(archive_bytes)
         except urllib.error.HTTPError as exc:
