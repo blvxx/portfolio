@@ -111,7 +111,11 @@ def _run_display_state(run: dict[str, Any] | None) -> str:
         return "failure"
     if conclusion == "cancelled":
         return "cancelled"
-    return str(conclusion or run.get("status") or "unknown")
+    if conclusion == "skipped":
+        return "skipped"
+    if run.get("status") == "completed":
+        return "unknown"
+    return "unknown"
 
 
 def build_verification_matrix(
