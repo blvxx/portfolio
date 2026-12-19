@@ -73,8 +73,22 @@ function gh {
 }
 
 function Assert-Check {
-    param([bool]$Condition, [string]$Message)
-    if (-not $Condition) {
+    param([object]$Condition, [string]$Message)
+
+    if ($Condition -is [bool]) {
+        $passed = $Condition
+    }
+    elseif ($null -eq $Condition) {
+        $passed = $false
+    }
+    elseif ($Condition -is [System.Array]) {
+        $passed = ($Condition.Count -gt 0)
+    }
+    else {
+        $passed = [bool]$Condition
+    }
+
+    if (-not $passed) {
         throw "Assertion failed: $Message"
     }
 }
