@@ -431,6 +431,7 @@ def inspect_repository(
             "workflow_count": len(latest_runs),
             "workflows": workflow_evidence,
             "verification_matrix": verification_matrix,
+            "verification_gaps": entry.get("verification_gaps", []),
             "open_pull_request_count": len(open_prs),
             "stale_pull_request_count": len(stale_prs),
             "stale_pull_requests": stale_prs,
