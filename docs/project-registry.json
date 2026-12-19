@@ -56,11 +56,11 @@
       "description": "Public GitHub profile README and original visual assets linking to the engineering portfolio.",
       "limitations": [
         "Latest profile asset build workflow predates the current main README revision.",
-        "No repository-specific test suite or declared license."
+        "No declared license; automated README checks validate local references and image alt text, not external links or project status claims."
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-19",
-      "last_reviewed_sha": "fc29c4ae8c7eb52f5b74f7720971372649bc7448",
+      "last_reviewed_sha": "e4d87e51e0b433d3982ba20f892f33c845d79f2c",
       "automation_profile": "profile-readme-and-assets",
       "remediation_priority": "P3",
       "next_actions": [
