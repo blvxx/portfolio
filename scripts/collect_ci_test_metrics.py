@@ -156,19 +156,43 @@ def parse_junit_xml(payload: bytes, report_path: str) -> dict[str, Any] | None:
     }
 
 
-def _playwright_test_nodes(value: Any):
+def _playwright_test_nodes(
+    value: Any,
+    *,
+    inherited_file: str = "",
+    inherited_titles: tuple[str, ...] = (),
+):
+    """Yield Playwright test executions with their parent spec title/file."""
     if isinstance(value, dict):
+        location = value.get("location") if isinstance(value.get("location"), dict) else {}
+        file_name = str(value.get("file") or location.get("file") or inherited_file)
+        title = str(value.get("title") or "").strip()
+        titles = inherited_titles + ((title,) if title and (not inherited_titles or inherited_titles[-1] != title) else ())
+
         tests = value.get("tests")
         if isinstance(tests, list):
             for test in tests:
                 if isinstance(test, dict) and isinstance(test.get("results"), list):
-                    yield test
-        for child in value.values():
-            if isinstance(child, (dict, list)):
-                yield from _playwright_test_nodes(child)
+                    test_location = test.get("location") if isinstance(test.get("location"), dict) else {}
+                    test_file = str(test_location.get("file") or file_name)
+                    test_title = str(test.get("title") or "").strip()
+                    final_titles = titles + ((test_title,) if test_title and (not titles or titles[-1] != test_title) else ())
+                    yield test, test_file, " › ".join(final_titles)
+
+        for key, child in value.items():
+            if key != "tests" and isinstance(child, (dict, list)):
+                yield from _playwright_test_nodes(
+                    child,
+                    inherited_file=file_name,
+                    inherited_titles=titles,
+                )
     elif isinstance(value, list):
         for child in value:
-            yield from _playwright_test_nodes(child)
+            yield from _playwright_test_nodes(
+                child,
+                inherited_file=inherited_file,
+                inherited_titles=inherited_titles,
+            )
 
 
 def parse_playwright_json(payload: bytes, report_path: str) -> dict[str, Any] | None:
@@ -183,16 +207,11 @@ def parse_playwright_json(payload: bytes, report_path: str) -> dict[str, Any] | 
     counts = Counter()
     keys: set[str] = set()
     if cases:
-        seen: set[str] = set()
-        for case in cases:
-            location = case.get("location") if isinstance(case.get("location"), dict) else {}
-            file_name = str(location.get("file") or "")
-            title = str(case.get("title") or "")
-            project = str(case.get("projectName") or "")
-            key = "playwright::" + project + "::" + file_name + "::" + title
-            if key in seen:
-                continue
-            seen.add(key)
+        for case, file_name, title_path in cases:
+            # One logical spec can execute in Chromium, Firefox and WebKit.
+            # Count every browser execution, but deduplicate the unique spec
+            # identity without including the browser project name.
+            key = "playwright::" + file_name + "::" + title_path
             keys.add(key)
             results = case.get("results") or []
             final_status = str(results[-1].get("status") or "") if results and isinstance(results[-1], dict) else ""
