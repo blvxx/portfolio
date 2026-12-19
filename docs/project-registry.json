@@ -236,23 +236,23 @@
       "name": "Fluxus Lima",
       "category": "ecommerce-data-quality",
       "maturity": "alpha",
-      "description": "Local-first CSV/XLSX catalog audit, snapshot comparison, marketplace-template preflight and preview-first correction.",
+      "description": "Local-first CSV/XLSX catalog audit, snapshot comparison, marketplace preflight and preview-first correction, with optional local history, desktop shell and a self-managed Team API alpha.",
       "limitations": [
         "No live seller-account connection or marketplace upload integration.",
         "Official marketplace template conformance is not claimed.",
-        "Native desktop shell is implemented; Windows/macOS CI bundle builds pass, but artifacts are unsigned and not notarized, and clean-OS launch acceptance is still required.",
-        "Local history is optional and disabled by default; it stores only metadata and numeric summaries, not source files, filenames, SKUs, or cell values.",
-        "The optional Team API remains outside main in PR #23; it is an alpha backend candidate, not a hosted service, and requires workspace-delete response/test fixes plus independent security review."
+        "Native desktop bundles are unsigned and not notarized; clean-OS launch acceptance and update delivery remain open.",
+        "Local run history is opt-in and disabled by default; it stores bounded metadata and numeric summaries, not source files, filenames, SKUs or cell values. This does not describe the separate Team API, which records sanitized source names.",
+        "The optional Team API is a self-managed alpha, not a hosted service; it has no browser frontend or invitation email delivery. Independent multi-tenant review, rate limiting, monitored retention cleanup and tested PostgreSQL backups remain prerequisites before real customer data."
       ],
-      "latest_main_sha": "bf75a9a07bf64ea87fb90f5f7974243d957c502a",
+      "latest_main_sha": "4d5f95a6cabd706eced919d25ad52eae87754b42",
       "verification": {
-        "tested_sha": "bf75a9a07bf64ea87fb90f5f7974243d957c502a",
+        "tested_sha": "4d5f95a6cabd706eced919d25ad52eae87754b42",
         "workflow": "CI",
-        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50454478396",
+        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50462437320",
         "conclusion": "success",
-        "scope": "Exact current main SHA. All six Python CI matrix jobs passed; full tests recorded 235 passed. Desktop Windows/macOS builds passed on code SHA e5efdfec in run 50454338334. These unsigned pilot bundles are not public installers."
+        "scope": "Exact current main SHA. All six Python/OS matrix jobs passed (Linux Python 3.11–3.14; Windows and macOS Python 3.12), including wheel build/metadata and Team-extra migration smoke checks, Docker Compose validation and Team image build. Windows/macOS desktop bundles passed in run 50462200705 on the immediately preceding code SHA 7595b46; 4d5f95a adds the tagged desktop release workflow and docs. No release tag has been pushed and no public desktop release exists."
       },
-      "open_pull_requests": 7,
+      "open_pull_requests": 4,
       "open_issues": 1,
       "license": "MIT"
     },
