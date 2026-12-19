@@ -242,7 +242,7 @@ def validate_ci_test_metrics_snapshot(errors: list[str]) -> None:
     allowed_statuses = {
         "not_applicable", "no_run", "in_progress", "no_artifacts",
         "no_supported_report", "download_unavailable", "artifacts_unavailable",
-        "available", "partial",
+        "not_collected", "available", "partial",
     }
     totals = {
         "targets_with_reports": 0,
