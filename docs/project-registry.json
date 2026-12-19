@@ -25,7 +25,49 @@
         "Complete manual accessibility and clean-machine Windows acceptance; decide the PyPI release gate before publishing.",
         "Review the seven retained open PRs by dependency order; require a clean rebase and current-main CI before any merge."
       ],
-      "review_scope": "Focused review on current main bfb51463ae703f4dc23d9cdc1e800174786527cb: action pins and upload/download artifact round-trip smoke were checked; release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; PR triage record was updated. Full CI on current main completed successfully across all eight jobs (Linux/Python 3.11–3.14, Windows/Python 3.12, macOS/Python 3.12, MCP and artifact round-trip); Chromium UI regression also passed. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main bfb51463ae703f4dc23d9cdc1e800174786527cb: action pins and upload/download artifact round-trip smoke were checked; release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; PR triage record was updated. Full CI on current main completed successfully across all eight jobs (Linux/Python 3.11–3.14, Windows/Python 3.12, macOS/Python 3.12, MCP and artifact round-trip); Chromium UI regression also passed. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "package-ci",
+          "name": "Python cross-platform CI",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Lint, Python 3.11–3.14 tests, Windows/macOS, MCP and artifact round-trip.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        },
+        {
+          "id": "ui-browser",
+          "name": "Local UI browser regression",
+          "workflow_path": ".github/workflows/ui-browser.yml",
+          "scope": "Chromium browser regression for the local desktop/web UI.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        },
+        {
+          "id": "pages-build",
+          "name": "Demo Pages build and artifact smoke",
+          "workflow_path": ".github/workflows/demo-pages.yml",
+          "scope": "Build the local demo report and upload a Pages artifact; deployment remains manual-only.",
+          "mode": "path_scoped",
+          "purpose": "deployment_smoke"
+        },
+        {
+          "id": "webhook-scenarios",
+          "name": "Webhook scenario tests",
+          "workflow_path": ".github/workflows/webhook-scenarios.yml",
+          "scope": "Deterministic webhook delivery, retry and failure scenario checks.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "windows-desktop",
+          "name": "Windows desktop build and lifecycle",
+          "workflow_path": ".github/workflows/windows-desktop.yml",
+          "scope": "Windows desktop packaging, installer and lifecycle smoke checks.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/portfolio",
@@ -46,7 +88,25 @@
         "Keep the public repository registry and weekly health report accurate; generate project status from live metadata; make summary metrics traceable to owning CI.",
         "Keep this registry as the central source of project scope, maturity, limitations and remediation tasks."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "portfolio-validation",
+          "name": "Portfolio static validation",
+          "workflow_path": ".github/workflows/portfolio-validation.yml",
+          "scope": "HTML pages, links, metadata, assets, registry integrity and PowerShell board bootstrap tests.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "public-repository-health",
+          "name": "Public repository health audit",
+          "workflow_path": ".github/workflows/project-registry.yml",
+          "scope": "Read-only public inventory, exact-SHA CI, PR hygiene and metadata health report.",
+          "mode": "scheduled_or_manual",
+          "purpose": "inventory"
+        }
+      ]
     },
     {
       "repository": "blvxx/blvxx",
@@ -66,7 +126,25 @@
       "next_actions": [
         "Remove unused visual variants after reference checks; add profile topics and declared asset licences; retain one canonical project summary source."
       ],
-      "review_scope": "Focused review on current main 00435618d83d7d0d78e748276797f41763851a48: Dependabot updates for actions/setup-python v7 and actions/checkout v7 were reviewed and squash-merged after PR validation; final Profile README validation succeeded on the resulting main SHA (run 50494898052). The independent hero-image assembly workflow remains separate from README validation. This is not a full line-by-line code review or image-licensing certification."
+      "review_scope": "Focused review on current main 00435618d83d7d0d78e748276797f41763851a48: Dependabot updates for actions/setup-python v7 and actions/checkout v7 were reviewed and squash-merged after PR validation; final Profile README validation succeeded on the resulting main SHA (run 50494898052). The independent hero-image assembly workflow remains separate from README validation. This is not a full line-by-line code review or image-licensing certification.",
+      "verification_targets": [
+        {
+          "id": "profile-readme",
+          "name": "Profile README validation",
+          "workflow_path": ".github/workflows/profile-readme-validation.yml",
+          "scope": "Local README links, referenced assets and image alt text.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "profile-hero",
+          "name": "Profile hero asset assembly",
+          "workflow_path": ".github/workflows/build-profile-hero.yml",
+          "scope": "Checksum-verified assembly of the uploaded profile hero asset.",
+          "mode": "path_scoped",
+          "purpose": "asset_generation"
+        }
+      ]
     },
     {
       "repository": "blvxx/python-backend-projects",
@@ -86,7 +164,33 @@
       "next_actions": [
         "Add an independent verification matrix for each child project; preserve AI evaluation limitations; package and document Telegram deployment/rollback."
       ],
-      "review_scope": "Focused review on current main: root-level workflow filters now include governance changes; Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype CI all passed on the recorded SHA. The full Telegram workflow includes lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build. This does not evidence a hosted deployment or live AI accuracy/latency/cost. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: root-level workflow filters now include governance changes; Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype CI all passed on the recorded SHA. The full Telegram workflow includes lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build. This does not evidence a hosted deployment or live AI accuracy/latency/cost. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "telegram-business-assistant",
+          "name": "Telegram Business Assistant",
+          "workflow_path": ".github/workflows/telegram-business-assistant.yml",
+          "scope": "Telegram assistant lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "ai-support-triage",
+          "name": "AI Support Triage Agent",
+          "workflow_path": ".github/workflows/ai-support-triage-agent.yml",
+          "scope": "Support triage agent tests and static/runtime checks; not live model quality or spend.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "ai-business-assistant",
+          "name": "AI Business Assistant Prototype",
+          "workflow_path": ".github/workflows/ai-business-assistant.yml",
+          "scope": "Deterministic AI business-assistant prototype tests and validation.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/qa-engineering-labs",
@@ -107,7 +211,60 @@
         "Expose exact-SHA evidence separately for API, Booking, Checkout, FinTech and DWH child workflows; root inventory CI is not child-suite execution evidence.",
         "Keep deterministic API checks offline by default and live external/API or PostgreSQL integration checks explicitly opt-in or service-backed."
       ],
-      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "qa-inventory",
+          "name": "QA lab inventory integrity",
+          "workflow_path": ".github/workflows/qa-inventory.yml",
+          "scope": "Catalogue, paths, workflow ownership and evidence references only; does not execute every child suite.",
+          "mode": "path_scoped",
+          "purpose": "inventory"
+        },
+        {
+          "id": "api-automation",
+          "name": "Python API Automation",
+          "workflow_path": ".github/workflows/api-automation.yml",
+          "scope": "Offline deterministic API contract tests and Python matrix; live JSONPlaceholder checks are opt-in.",
+          "mode": "path_scoped_or_scheduled",
+          "purpose": "quality"
+        },
+        {
+          "id": "dwh-data-quality",
+          "name": "DWH Data Quality",
+          "workflow_path": ".github/workflows/dwh-quality.yml",
+          "scope": "PostgreSQL Raw-to-Mart ETL, data-quality gates and fail-closed integration tests.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "fintech-qa-platform",
+          "name": "FinTech QA Engineering Platform",
+          "workflow_path": ".github/workflows/fintech-qa-platform.yml",
+          "scope": "API tests and Docker Compose payment-to-ledger service smoke.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "booking-api-qa",
+          "name": "Booking API QA",
+          "workflow_path": ".github/workflows/qa-booking-api.yml",
+          "scope": "API contract, negative cases and coverage-gated tests for the booking API sandbox.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "checkout-playwright",
+          "name": "Checkout Playwright Regression",
+          "workflow_path": ".github/workflows/qa-checkout-regression.yml",
+          "scope": "Chromium browser regression for synthetic checkout and cart scenarios.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ],
+      "verification_gaps": [
+        "Case-study material without a dedicated workflow is not counted as an executed child suite."
+      ]
     },
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
@@ -128,7 +285,52 @@
       "next_actions": [
         "Add data-source version/freshness manifests and Python-SQL-dashboard KPI parity checks; maintain aggregate-only public report contracts."
       ],
-      "review_scope": "Focused follow-up review on current main ba8bae6046b685ac248c96c25acd0d3aef6ecbb2: the only changes since the previous review add issue/PR templates, contributing and security guidance, and Copilot instructions. Reviewed dataset provenance, privacy boundaries, KPI semantics, synthetic-data constraints and per-project verification guidance; no runtime or dataset changes were present. Current project CI passed (run 50481848561). This does not claim a full review of every analytics notebook or dashboard."
+      "review_scope": "Focused follow-up review on current main ba8bae6046b685ac248c96c25acd0d3aef6ecbb2: the only changes since the previous review add issue/PR templates, contributing and security guidance, and Copilot instructions. Reviewed dataset provenance, privacy boundaries, KPI semantics, synthetic-data constraints and per-project verification guidance; no runtime or dataset changes were present. Current project CI passed (run 50481848561). This does not claim a full review of every analytics notebook or dashboard.",
+      "verification_targets": [
+        {
+          "id": "analytics-root-ci",
+          "name": "Analytics portfolio CI",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Root Python tests, compile checks and Docker Compose test suite.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        },
+        {
+          "id": "customer-retention",
+          "name": "Customer Retention Analytics",
+          "workflow_path": ".github/workflows/customer-retention-analytics.yml",
+          "scope": "Focused Customer Retention app, source modules and test suite.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "real-data-pipelines",
+          "name": "Real Data Pipelines and Dashboards",
+          "workflow_path": ".github/workflows/run-real-data.yml",
+          "scope": "Public-data analytics pipelines, source-volume checks, data quality and KPI reconciliation.",
+          "mode": "path_scoped_or_scheduled",
+          "purpose": "quality"
+        },
+        {
+          "id": "subscription-revenue",
+          "name": "Subscription Revenue Analytics",
+          "workflow_path": ".github/workflows/subscription-revenue-analytics.yml",
+          "scope": "PostgreSQL-backed subscription revenue loading, metrics and analytics tests.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "retail-data-refresh",
+          "name": "Retail dataset refresh",
+          "workflow_path": ".github/workflows/customer-retention-data-refresh.yml",
+          "scope": "Scheduled/manual retail dataset refresh; data-refresh evidence, not a substitute for the regular CI suite.",
+          "mode": "scheduled_or_manual",
+          "purpose": "data_refresh"
+        }
+      ],
+      "verification_gaps": [
+        "The deprecated Dashboard workflow is intentionally excluded from the matrix because it only points to the canonical pipeline and does not execute validation."
+      ]
     },
     {
       "repository": "blvxx/E2E-Automation",
@@ -149,7 +351,25 @@
         "Add repeatable keyboard-only, focus-order and screen-reader acceptance evidence for both applications.",
         "Keep each app's CI evidence independently traceable and preserve frontend-only scope disclosure."
       ],
-      "review_scope": "Focused review on current main a272e2c1eb6c561c384d04c91f3a3c000b1b2080: the shared tested CI-summary library, separate Todo and Workboard Playwright/Vitest reports, workflow artifact retention and clean-install verification were checked; the current main Playwright workflow run 50481643068 succeeded. Three stale documentation/reporting PRs (#3, #4, #5) were closed after confirming their contents were already present in a newer form on main; no branches were deleted. Manual device and accessibility acceptance remains open. Workboard remains frontend-only. This is not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main a272e2c1eb6c561c384d04c91f3a3c000b1b2080: the shared tested CI-summary library, separate Todo and Workboard Playwright/Vitest reports, workflow artifact retention and clean-install verification were checked; the current main Playwright workflow run 50481643068 succeeded. Three stale documentation/reporting PRs (#3, #4, #5) were closed after confirming their contents were already present in a newer form on main; no branches were deleted. Manual device and accessibility acceptance remains open. Workboard remains frontend-only. This is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "todo-playwright",
+          "name": "Todo cross-browser Playwright",
+          "workflow_path": ".github/workflows/playwright.yml",
+          "scope": "Todo application lint and browser regression across Chromium, Firefox and WebKit.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        },
+        {
+          "id": "workboard-spa",
+          "name": "Workboard SPA",
+          "workflow_path": ".github/workflows/taskboard-spa.yml",
+          "scope": "Workboard TypeScript checks, domain tests, production build and cross-browser E2E.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/Web-Development-Services",
@@ -169,7 +389,17 @@
       "next_actions": [
         "Reduce the showcase to three to five strongest concepts; split global CSS/large HTML; add documented keyboard/accessibility and dated performance evidence."
       ],
-      "review_scope": "Focused review on current main: portfolio validation now runs for repository governance changes and passed content/local-link checks plus Chromium Playwright browser regression on the recorded SHA. Showcase concepts remain distinct from claimed client deployments; demo forms are not production services. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: portfolio validation now runs for repository governance changes and passed content/local-link checks plus Chromium Playwright browser regression on the recorded SHA. Showcase concepts remain distinct from claimed client deployments; demo forms are not production services. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "web-portfolio",
+          "name": "Web Portfolio Validation",
+          "workflow_path": ".github/workflows/portfolio-validation.yml",
+          "scope": "Showcase content/static validation, local link checks and Chromium browser regression.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/application-support-labs",
@@ -189,7 +419,84 @@
       "next_actions": [
         "Focus the L2 and incident-response labs; standardise runbook evidence; strengthen safe read-only diagnostics and child-lab CI inventory freshness."
       ],
-      "review_scope": "Focused review on current main: lab-inventory workflow now runs for repository governance changes and passed inventory validator tests and child path/workflow/evidence checks on the recorded SHA. This validates catalogue integrity, not the execution of every child lab workflow. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification."
+      "review_scope": "Focused review on current main: lab-inventory workflow now runs for repository governance changes and passed inventory validator tests and child path/workflow/evidence checks on the recorded SHA. This validates catalogue integrity, not the execution of every child lab workflow. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "support-lab-inventory",
+          "name": "Support lab inventory integrity",
+          "workflow_path": ".github/workflows/lab-inventory.yml",
+          "scope": "Lab catalogue, path ownership and workflow/evidence mapping only; not all child suites.",
+          "mode": "path_scoped",
+          "purpose": "inventory"
+        },
+        {
+          "id": "application-support-l2",
+          "name": "Application Support L2 Lab",
+          "workflow_path": ".github/workflows/application-support-l2-lab.yml",
+          "scope": "Log triage unit tests, JSON report and CLI smoke.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "support-data-analytics",
+          "name": "Support Data Analytics",
+          "workflow_path": ".github/workflows/data-analytics.yml",
+          "scope": "Python matrix tests and execution of the sample support analytics pipeline.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "fintech-support-qa",
+          "name": "Fintech Support QA Lab",
+          "workflow_path": ".github/workflows/fintech-support-qa-lab.yml",
+          "scope": "PostgreSQL-backed support QA tests and Docker Compose smoke.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "help-desk-windows",
+          "name": "Help Desk Windows Diagnostics",
+          "workflow_path": ".github/workflows/help-desk-operations-lab.yml",
+          "scope": "Windows PowerShell diagnostics parsing and JavaScript ticket simulator checks.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "incident-log-analyzer",
+          "name": "Incident Lab Log Analyzer",
+          "workflow_path": ".github/workflows/incident-lab.yml",
+          "scope": "Incident log analyzer execution and pattern unit tests.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "incident-operations",
+          "name": "Incident Operations Lab",
+          "workflow_path": ".github/workflows/incident-ops.yml",
+          "scope": "Python 3.11/3.12 diagnostics, incident CLI and report artifact checks.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "production-incident-simulator",
+          "name": "Production Incident Simulator",
+          "workflow_path": ".github/workflows/production-incident-simulator.yml",
+          "scope": "Simulator compilation, unit tests and generated incident report smoke.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        },
+        {
+          "id": "support-engineering-lab",
+          "name": "Support Engineering Lab",
+          "workflow_path": ".github/workflows/support-engineering-lab.yml",
+          "scope": "Triage unit tests and sample log-analysis report generation.",
+          "mode": "path_scoped",
+          "purpose": "quality"
+        }
+      ],
+      "verification_gaps": [
+        "games-support-casebook and support-operations-analytics have no dedicated CI workflow in the current workflow directory; inventory validation does not imply these areas were executed."
+      ]
     },
     {
       "repository": "blvxx/WB-Operations-Intelligence",
@@ -211,7 +518,17 @@
         "Complete fixture-backed source-to-canonical mappings and source-specific quality checks; refresh audit/README metrics; keep sync scheduling blocked until semantics and recovery are safe.",
         "Add duplicate-ID, identifier-conflict, stock-anomaly and cross-source checks before canonical promotion."
       ],
-      "review_scope": "Focused follow-up review on current main 8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d: the only changes since the previous review add issue templates/config, PR checklist and Copilot instructions. Reviewed the local-first/read-only API boundaries, token and seller-data handling, immutable raw staging, typed landing versus canonical data, bounded collection, and fail-closed reconciliation rules. Current Python/Windows CI passed (run 50481995071). This is a governance/docs review, not a full implementation or live Wildberries integration audit."
+      "review_scope": "Focused follow-up review on current main 8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d: the only changes since the previous review add issue templates/config, PR checklist and Copilot instructions. Reviewed the local-first/read-only API boundaries, token and seller-data handling, immutable raw staging, typed landing versus canonical data, bounded collection, and fail-closed reconciliation rules. Current Python/Windows CI passed (run 50481995071). This is a governance/docs review, not a full implementation or live Wildberries integration audit.",
+      "verification_targets": [
+        {
+          "id": "wb-operations-ci",
+          "name": "WB Operations CI",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Ruff, Python 3.11/3.12 tests and Windows SQLite backup/restore checks.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
@@ -235,7 +552,17 @@
         "Modularise the browser UI; complete cached-formula/workbook compatibility checks; gate desktop distribution; keep Team API behind pre-production security gates.",
         "Do not enable real customer Team workspaces until independent tenant-isolation and backup/restore review passes."
       ],
-      "review_scope": "Focused follow-up review on current main 7c68f100aa857cdfd330a1a566625eaddaaf1b91: the only changes since the previous review add issue-template configuration and a feature-request form. Reviewed the local-first source/preview workflow, synthetic-example and privacy wording, developer-guide/security links; no runtime changes were present. Current Python CI passed (run 50482135787). This does not replace a full XLSX/CSV parsing or stale-source safety code review."
+      "review_scope": "Focused follow-up review on current main 7c68f100aa857cdfd330a1a566625eaddaaf1b91: the only changes since the previous review add issue-template configuration and a feature-request form. Reviewed the local-first source/preview workflow, synthetic-example and privacy wording, developer-guide/security links; no runtime changes were present. Current Python CI passed (run 50482135787). This does not replace a full XLSX/CSV parsing or stale-source safety code review.",
+      "verification_targets": [
+        {
+          "id": "fluxus-ci",
+          "name": "Fluxus Lima CI",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Python 3.11–3.14 matrix, Linux/Windows/macOS tests and packaging checks.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        }
+      ]
     },
     {
       "repository": "blvxx/SmartStock-ERP-Analytics",
@@ -256,7 +583,17 @@
       "next_actions": [
         "Add a named 1C configuration export contract and reconciliation fixture; separate Streamlit UI from storage; keep source-batch recovery and forecast validation reproducible."
       ],
-      "review_scope": "Focused follow-up review on current main 2bbfb8268a6b1ec890c349854495c46843cd833e: the only changes since the previous review add issue templates/config, a PR checklist and Copilot instructions. Reviewed synthetic-data-only scope, immutable source batch/archive provenance, replay/idempotency and checkpoint semantics, transactional refresh, signed-return rules, migration review and parameterized SQL requirements. Current Python CI passed (run 50481946155). This is a governance/docs review, not a full ETL/warehouse implementation review."
+      "review_scope": "Focused follow-up review on current main 2bbfb8268a6b1ec890c349854495c46843cd833e: the only changes since the previous review add issue templates/config, a PR checklist and Copilot instructions. Reviewed synthetic-data-only scope, immutable source batch/archive provenance, replay/idempotency and checkpoint semantics, transactional refresh, signed-return rules, migration review and parameterized SQL requirements. Current Python CI passed (run 50481946155). This is a governance/docs review, not a full ETL/warehouse implementation review.",
+      "verification_targets": [
+        {
+          "id": "smartstock-python-ci",
+          "name": "SmartStock Python CI",
+          "workflow_path": ".github/workflows/tests.yml",
+          "scope": "Python unit/integration tests, PostgreSQL-backed ETL and schema/migration checks.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        }
+      ]
     }
   ],
   "policy": {
@@ -265,6 +602,7 @@
     "stale_review_commit": "Any new default-branch SHA after last_reviewed_sha requires a focused human review before status claims are refreshed. The portfolio control-plane repository is exempt from self-triggered governance commits.",
     "exact_sha_ci": "At least one successful push, schedule or manual workflow run must exist on the current default-branch SHA; failures and pending workflows are reported separately.",
     "privacy": "Only public repositories and aggregate metadata are reported. Never include private repository names, secrets, source payloads or personal data.",
-    "automation_safety": "The audit is read-only. It never merges/closes PRs, deletes branches, changes permissions, pushes files or modifies other repositories."
+    "automation_safety": "The audit is read-only. It never merges/closes PRs, deletes branches, changes permissions, pushes files or modifies other repositories.",
+    "verification_model": "Each declared target maps to one GitHub Actions workflow file. A current-SHA run is reported separately from the latest run on the default branch. Older successful runs are labelled stale and never counted as current evidence. Path-scoped and scheduled/manual workflows may legitimately have no run on a documentation-only commit."
   }
 }
