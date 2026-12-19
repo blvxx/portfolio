@@ -12,6 +12,12 @@ on:
       - "sitemap.xml"
       - "docs/**/*.svg"
       - "docs/portfolio-roadmap.md"
+      - "docs/REPOSITORY_OPERATING_SYSTEM.md"
+      - "docs/REMEDIATION_BACKLOG.md"
+      - "docs/AUTOMATION_CATALOG.md"
+      - "docs/PROJECT_AUDIT.md"
+      - "docs/DEVELOPMENT_PLAN.md"
+      - "AGENTS.md"
       - "README.md"
       - ".github/workflows/portfolio-validation.yml"
   pull_request:

@@ -1,4 +1,4 @@
-name: Public project registry
+name: Public repository health
 
 on:
   push:
@@ -6,34 +6,61 @@ on:
     paths:
       - "docs/project-registry.json"
       - "scripts/check_project_registry.py"
+      - "tests/test_project_registry_checker.py"
       - ".github/workflows/project-registry.yml"
   schedule:
     - cron: "23 7 * * 1"
   workflow_dispatch:
+    inputs:
+      fail_on:
+        description: Fail the audit workflow on this severity
+        required: true
+        default: errors
+        type: choice
+        options:
+          - errors
+          - warnings
+          - never
 
 permissions:
   contents: read
 
+concurrency:
+  group: public-repository-health-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  inspect-public-projects:
-    name: Inspect public repository and CI evidence
+  audit:
+    name: Audit public repository health
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - name: Check out portfolio registry
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check public repositories and exact-main CI
+
+      - name: Test repository health checker
+        run: python -m unittest discover -s tests -v
+
+      - name: Check all public repositories
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/check_project_registry.py --output project-registry-status.json
-      - name: Upload machine-readable status report
+        run: >-
+          python scripts/check_project_registry.py
+          --fail-on "${{ github.event.inputs.fail_on || 'errors' }}"
+          --output repository-health-report.json
+
+      - name: Upload machine-readable health report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: public-project-registry-status
-          path: project-registry-status.json
+          name: public-repository-health
+          path: repository-health-report.json
           if-no-files-found: warn
           retention-days: 30

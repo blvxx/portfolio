@@ -35,3 +35,22 @@
 **Audit status (18 December 2026):** The public profile was reviewed across 12 repositories; private repositories were excluded. The initial snapshot records main SHAs and verification boundaries. The live checker is scheduled weekly and can also be started manually; it reports stale source revisions and exact-SHA CI status without mutating repositories.
 
 **Definition of done:** every material claim has verifiable evidence, all navigation works, and the published site reflects actual repository state without implying unverified deployment, client or performance results.
+
+
+## Repository governance foundation — 19 December 2026
+
+- [x] Move the public repository registry to schema v2 with last-reviewed SHA, maturity, limitations, automation profile and actionable next tasks.
+- [x] Add one operating manual for Definition of Done, CI evidence, project lifecycle, PR hygiene, privacy and release gates.
+- [x] Add a P0–P3 remediation backlog covering every public repository.
+- [x] Add an automation catalogue that separates active checks from proposals.
+- [x] Expand the read-only health checker to inspect public inventory, current default branch SHA, exact-SHA workflow state, stale PRs/issues, metadata and branch protection.
+- [x] Ensure anonymous public-only discovery happens before detailed repository inspection; if discovery is unavailable, skip detail checks rather than risk inspecting private repositories.
+- [x] Add automated tests for exact-SHA workflow selection, stale PR detection, inventory drift, private-repository exclusion and API outage behavior.
+- [x] Add a weekly Monday schedule and manual dispatch with downloadable JSON report and Markdown summary.
+- [x] Update portfolio README project counts and remove a link to a private repository from the public site.
+- [ ] Run the first post-merge health audit and inspect all findings; warnings are expected until project metadata, old PRs and current-main evidence have been reviewed.
+- [ ] Add generated per-child CI/test evidence for QA Engineering Labs, Application Support Labs and Python Backend Projects.
+- [ ] Generate repeated project summaries in landing page, case studies, project map and profile README from the canonical registry.
+- [ ] Decide whether to enable branch protection and required status checks on public repositories; this is deliberately not changed automatically.
+
+**Resume rule:** begin at the latest Public repository health workflow report, then work P0 before P1 in docs/REMEDIATION_BACKLOG.md. After each material fix, update the owning repository audit/plan and its next_actions entry in docs/project-registry.json. Do not mark a task complete based only on a successful documentation commit.

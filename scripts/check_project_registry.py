@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only check of public project repositories, main SHAs and exact-SHA CI evidence."""
+"""Read-only health audit for every public repository listed in the portfolio registry."""
 
 from __future__ import annotations
 
@@ -10,17 +10,24 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "docs" / "project-registry.json"
+DEFAULT_REGISTRY = ROOT / "docs" / "project-registry.json"
 API = "https://api.github.com"
-USER_AGENT = "blvxx-public-project-registry/1.0"
-TIMEOUT_SECONDS = 15
+USER_AGENT = "blvxx-public-repository-health/2.0"
+TIMEOUT_SECONDS = 20
+MAX_PUBLIC_REPOSITORY_PAGES = 10
+ACTIVE_EVENTS = {"push", "workflow_dispatch", "schedule"}
+FAILED_CONCLUSIONS = {"failure", "timed_out", "action_required", "startup_failure"}
+ACTIVE_STATUSES = {"queued", "requested", "waiting", "pending", "in_progress"}
 
 
-def request_json(url: str, token: str | None) -> dict:
+def request_json(url: str, token: str | None) -> Any:
+    """Fetch GitHub JSON without logging request headers or credentials."""
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": USER_AGENT,
@@ -30,187 +37,457 @@ def request_json(url: str, token: str | None) -> dict:
         headers["Authorization"] = "Bearer " + token
     request = Request(url, headers=headers)
     with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict):
-        raise ValueError("GitHub API returned a non-object JSON response")
-    return payload
+        return json.loads(response.read().decode("utf-8"))
 
 
-def inspect_repository(entry: dict, token: str | None) -> dict:
-    full_name = entry["repository"]
-    branch = entry.get("default_branch", "main")
+def parse_timestamp(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
     try:
-        metadata = request_json(API + "/repos/" + full_name, token)
-        if metadata.get("private") is not False:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def age_in_days(value: Any, *, now: datetime) -> int | None:
+    timestamp = parse_timestamp(value)
+    if timestamp is None:
+        return None
+    return max(0, int((now - timestamp).total_seconds() // 86400))
+
+
+def finding(severity: str, code: str, detail: str) -> dict[str, str]:
+    return {"severity": severity, "code": code, "detail": detail}
+
+
+def _latest_workflow_runs(runs: list[dict[str, Any]], current_sha: str, branch: str) -> list[dict[str, Any]]:
+    """Return the newest relevant run for each workflow on this exact branch SHA."""
+    matching = [
+        run for run in runs
+        if isinstance(run, dict)
+        and run.get("head_sha") == current_sha
+        and run.get("head_branch") == branch
+        and run.get("event") in ACTIVE_EVENTS
+    ]
+    matching.sort(key=lambda run: str(run.get("created_at", "")), reverse=True)
+    latest: dict[str, dict[str, Any]] = {}
+    for run in matching:
+        key = str(run.get("workflow_id") or run.get("name") or "unnamed-workflow")
+        latest.setdefault(key, run)
+    return sorted(latest.values(), key=lambda run: str(run.get("name", "")).casefold())
+
+
+def _workflow_state(latest_runs: list[dict[str, Any]]) -> str:
+    if any(run.get("conclusion") in FAILED_CONCLUSIONS for run in latest_runs):
+        return "failure"
+    if any(run.get("status") in ACTIVE_STATUSES for run in latest_runs):
+        return "in_progress"
+    if any(run.get("conclusion") == "success" for run in latest_runs):
+        return "success"
+    if latest_runs and all(run.get("conclusion") == "cancelled" for run in latest_runs):
+        return "cancelled"
+    return "no_exact_sha_run"
+
+
+def _public_pr_summary(
+    items: Any, *, now: datetime, stale_after_days: int
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if not isinstance(items, list):
+        raise ValueError("GitHub pull-request response was not a list")
+    open_prs: list[dict[str, Any]] = []
+    stale_prs: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        updated_at = item.get("updated_at")
+        updated_age = age_in_days(updated_at, now=now)
+        summary = {
+            "number": item.get("number"),
+            "title": str(item.get("title") or "")[:180],
+            "updated_at": updated_at,
+            "updated_age_days": updated_age,
+            "draft": bool(item.get("draft", False)),
+            "url": item.get("html_url"),
+            "base": item.get("base", {}).get("ref") if isinstance(item.get("base"), dict) else None,
+        }
+        open_prs.append(summary)
+        if updated_age is not None and updated_age >= stale_after_days:
+            stale_prs.append(summary)
+    return open_prs, stale_prs
+
+
+def inspect_repository(
+    entry: dict[str, Any],
+    token: str | None,
+    *,
+    now: datetime | None = None,
+    stale_pr_days: int = 14,
+    stale_issue_days: int = 60,
+    portfolio_repository: str = "blvxx/portfolio",
+) -> dict[str, Any]:
+    """Inspect one registry entry. Return public aggregate metadata only."""
+    now = now or datetime.now(timezone.utc)
+    full_name = str(entry.get("repository") or "")
+    branch_hint = str(entry.get("default_branch") or "main")
+    try:
+        metadata = request_json(f"{API}/repos/{full_name}", token)
+        if not isinstance(metadata, dict) or metadata.get("private") is not False:
             return {
                 "repository": full_name,
                 "state": "visibility_mismatch",
-                "message": "Repository is not publicly visible.",
+                "findings": [finding("error", "repository_not_public", "The registered repository is not publicly visible.")],
             }
-        actual_branch = metadata.get("default_branch") or branch
+
+        branch = str(metadata.get("default_branch") or branch_hint)
         branch_data = request_json(
-            API + "/repos/" + full_name + "/branches/" + actual_branch,
+            f"{API}/repos/{full_name}/branches/{quote(branch, safe='')}",
             token,
         )
-        current_sha = branch_data.get("commit", {}).get("sha")
+        current_sha = branch_data.get("commit", {}).get("sha") if isinstance(branch_data, dict) else None
         if not isinstance(current_sha, str) or len(current_sha) != 40:
-            raise ValueError("Could not resolve the current default-branch SHA")
+            raise ValueError("GitHub did not return a valid default-branch SHA")
 
-        runs_data = request_json(
-            API + "/repos/" + full_name + "/actions/runs?per_page=100",
-            token,
-        )
-        runs = runs_data.get("workflow_runs", [])
+        runs_data = request_json(f"{API}/repos/{full_name}/actions/runs?per_page=100", token)
+        runs = runs_data.get("workflow_runs", []) if isinstance(runs_data, dict) else []
         if not isinstance(runs, list):
-            runs = []
-        exact_runs = [
-            run
-            for run in runs
-            if run.get("head_sha") == current_sha
-            and run.get("head_branch") == actual_branch
-            and run.get("event") in {"push", "workflow_dispatch", "schedule"}
+            raise ValueError("GitHub Actions response did not contain a workflow_runs list")
+        latest_runs = _latest_workflow_runs(runs, current_sha, branch)
+        ci_state = _workflow_state(latest_runs)
+
+        prs_data = request_json(f"{API}/repos/{full_name}/pulls?state=open&per_page=100", token)
+        open_prs, stale_prs = _public_pr_summary(prs_data, now=now, stale_after_days=stale_pr_days)
+
+        issues_data = request_json(f"{API}/repos/{full_name}/issues?state=open&per_page=100", token)
+        if not isinstance(issues_data, list):
+            raise ValueError("GitHub issues response was not a list")
+        open_issues = [
+            item for item in issues_data
+            if isinstance(item, dict) and "pull_request" not in item
         ]
-        exact_runs.sort(key=lambda run: run.get("created_at", ""), reverse=True)
-        successful = [
-            run for run in exact_runs
-            if run.get("status") == "completed" and run.get("conclusion") == "success"
-        ]
-        active = [run for run in exact_runs if run.get("status") != "completed"]
-        failed = [
-            run for run in exact_runs
-            if run.get("status") == "completed" and run.get("conclusion") not in {"success", "skipped"}
+        stale_issues = [
+            {
+                "number": item.get("number"),
+                "title": str(item.get("title") or "")[:180],
+                "updated_at": item.get("updated_at"),
+                "updated_age_days": age_in_days(item.get("updated_at"), now=now),
+                "url": item.get("html_url"),
+            }
+            for item in open_issues
+            if (age := age_in_days(item.get("updated_at"), now=now)) is not None
+            and age >= stale_issue_days
         ]
 
-        if failed:
-            ci_state = "failure"
-            chosen = failed[0]
-        elif active:
-            ci_state = "in_progress"
-            chosen = active[0]
-        elif successful:
-            ci_state = "success"
-            chosen = successful[0]
-        else:
-            ci_state = "no_exact_sha_run"
-            chosen = exact_runs[0] if exact_runs else None
+        repo_license = metadata.get("license")
+        license_id = repo_license.get("spdx_id") if isinstance(repo_license, dict) else None
+        topics = metadata.get("topics") if isinstance(metadata.get("topics"), list) else []
+        protected = bool(branch_data.get("protected", False)) if isinstance(branch_data, dict) else False
+        pushed_age = age_in_days(metadata.get("pushed_at"), now=now)
+        findings: list[dict[str, str]] = []
 
-        tested_sha = entry.get("verification", {}).get("tested_sha")
+        if not str(metadata.get("description") or "").strip():
+            findings.append(finding("warning", "missing_description", "Add a concise repository description in GitHub settings."))
+        if not topics:
+            findings.append(finding("info", "missing_topics", "Add a small set of relevant GitHub topics for discoverability."))
+        if not license_id or license_id == "NOASSERTION":
+            findings.append(finding("warning", "license_not_detected", "Declare a license or explicitly document why the repository is not licensed."))
+        if not protected:
+            findings.append(finding("info", "default_branch_unprotected", "The default branch has no GitHub protection rules; consider requiring CI before accepting changes."))
+        if ci_state == "failure":
+            findings.append(finding("error", "current_main_ci_failure", "At least one latest relevant workflow for the exact current default-branch SHA failed."))
+        elif ci_state == "no_exact_sha_run":
+            findings.append(finding("warning", "no_current_main_ci", "No successful push, schedule or manual workflow run was found for the exact current default-branch SHA."))
+        elif ci_state == "in_progress":
+            findings.append(finding("info", "current_main_ci_in_progress", "At least one workflow for the current default-branch SHA is still running."))
+        elif ci_state == "cancelled":
+            findings.append(finding("warning", "current_main_ci_cancelled", "All observed latest workflows for the current default-branch SHA were cancelled."))
+        if stale_prs:
+            findings.append(finding("warning", "stale_open_pull_requests", f"{len(stale_prs)} open pull request(s) have not been updated for at least {stale_pr_days} days. Review; do not auto-close."))
+        if len(open_prs) >= 10:
+            findings.append(finding("warning", "large_open_pr_backlog", f"{len(open_prs)} open pull requests are present; review dependencies and duplicates."))
+        if stale_issues:
+            findings.append(finding("info", "stale_open_issues", f"{len(stale_issues)} open issue(s) have not been updated for at least {stale_issue_days} days."))
+        if pushed_age is not None and pushed_age >= 90:
+            findings.append(finding("info", "repository_inactive", f"No push has been recorded for {pushed_age} days; confirm whether the project is active or maintenance-only."))
+
+        reviewed_sha = entry.get("last_reviewed_sha")
+        if full_name != portfolio_repository and isinstance(reviewed_sha, str) and reviewed_sha != current_sha:
+            findings.append(finding("warning", "review_required_after_main_change", "The default branch moved after the last recorded human review; refresh the audit and plan before changing maturity or feature claims."))
+
+        workflow_evidence = [
+            {
+                "name": str(run.get("name") or "Unnamed workflow"),
+                "status": run.get("status"),
+                "conclusion": run.get("conclusion"),
+                "event": run.get("event"),
+                "created_at": run.get("created_at"),
+                "url": run.get("html_url"),
+            }
+            for run in latest_runs
+        ]
         return {
             "repository": full_name,
-            "state": ci_state,
-            "default_branch": actual_branch,
-            "current_main_sha": current_sha,
-            "registry_main_sha": entry.get("latest_main_sha"),
-            "registry_snapshot_matches": current_sha == entry.get("latest_main_sha"),
-            "last_recorded_test_sha": tested_sha,
-            "last_recorded_test_matches": current_sha == tested_sha,
-            "matching_run": {
-                "name": chosen.get("name"),
-                "status": chosen.get("status"),
-                "conclusion": chosen.get("conclusion"),
-                "created_at": chosen.get("created_at"),
-                "url": chosen.get("html_url"),
-            } if chosen else None,
-            "message": (
-                "The exact current SHA has a failed workflow run."
-                if failed
-                else "At least one workflow for the exact current SHA is still running."
-                if active
-                else "All observed push, schedule and manual workflows for the exact current SHA completed successfully."
-                if successful
-                else "No completed successful push, schedule or manual workflow run was found for the exact current SHA."
-            ),
+            "visibility": "public",
+            "default_branch": branch,
+            "current_sha": current_sha,
+            "last_reviewed_sha": reviewed_sha,
+            "review_matches_current_sha": reviewed_sha == current_sha if isinstance(reviewed_sha, str) else None,
+            "ci_state": ci_state,
+            "workflow_count": len(latest_runs),
+            "workflows": workflow_evidence,
+            "open_pull_request_count": len(open_prs),
+            "stale_pull_request_count": len(stale_prs),
+            "stale_pull_requests": stale_prs,
+            "open_issue_count": len(open_issues),
+            "stale_issue_count": len(stale_issues),
+            "stale_issues": stale_issues,
+            "description_present": bool(str(metadata.get("description") or "").strip()),
+            "topics": topics,
+            "license": license_id,
+            "default_branch_protected": protected,
+            "pushed_at": metadata.get("pushed_at"),
+            "pushed_age_days": pushed_age,
+            "findings": findings,
         }
-    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-        # External outages/rate limits are visible warnings, not portfolio-build failures.
+    except HTTPError as exc:
         return {
             "repository": full_name,
             "state": "unknown",
-            "message": type(exc).__name__ + ": " + str(exc)[:240],
+            "findings": [finding("warning", "github_api_error", f"GitHub API returned HTTP {exc.code} while inspecting this public repository.")],
+        }
+    except (URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        return {
+            "repository": full_name,
+            "state": "unknown",
+            "findings": [finding("warning", "github_api_unavailable", f"Repository could not be fully inspected ({type(exc).__name__}).")],
         }
 
 
-def render_markdown(results: list[dict], generated_at: str) -> str:
-    lines = [
-        "## Public GitHub project registry",
-        "",
-        "Read-only check generated at " + generated_at + ".",
-        "",
-        "| Repository | Visibility / API | Exact-current-main CI | Registry SHA | Finding |",
-        "|---|---|---|---|---|",
-    ]
-    for result in results:
-        state = result.get("state", "unknown")
-        main_match = result.get("registry_snapshot_matches")
-        sha_state = "matches" if main_match is True else "changed" if main_match is False else "—"
-        run = result.get("matching_run") or {}
-        run_text = state
-        if run.get("url"):
-            run_text = "[" + state + "](" + run["url"] + ")"
-        current_sha = result.get("current_main_sha", "unavailable")
-        if current_sha != "unavailable":
-            current_sha = current_sha[:8]
-        lines.append(
-            "| " + result["repository"] + " | public / checked | "
-            + run_text + " | " + sha_state + " | "
-            + result.get("message", "").replace("|", "/") + " (" + current_sha + ") |"
+def list_public_repository_names(owner: str, token: str | None = None) -> set[str]:
+    """Discover public repositories anonymously so private repositories are not exposed."""
+    del token
+    names: set[str] = []
+    for page in range(1, MAX_PUBLIC_REPOSITORY_PAGES + 1):
+        url = (
+            f"{API}/users/{quote(owner, safe='')}/repos"
+            f"?type=owner&per_page=100&page={page}&sort=updated"
         )
+        payload = request_json(url, None)
+        if not isinstance(payload, list):
+            raise ValueError("Public repository discovery did not return a list")
+        for item in payload:
+            if not isinstance(item, dict) or item.get("private") is not False:
+                continue
+            full_name = item.get("full_name")
+            if isinstance(full_name, str) and full_name.startswith(owner + "/"):
+                names.add(full_name)
+        if len(payload) < 100:
+            break
+    return names
+
+def audit_registry(
+    registry: dict[str, Any],
+    token: str | None,
+    *,
+    now: datetime | None = None,
+    stale_pr_days: int | None = None,
+    stale_issue_days: int | None = None,
+    max_workers: int = 4,
+) -> dict[str, Any]:
+    now = now or datetime.now(timezone.utc)
+    owner = str(registry.get("owner") or "blvxx")
+    policy = registry.get("policy") if isinstance(registry.get("policy"), dict) else {}
+    stale_pr_days = stale_pr_days if stale_pr_days is not None else int(policy.get("stale_pull_request_days", 14))
+    stale_issue_days = stale_issue_days if stale_issue_days is not None else int(policy.get("stale_issue_days", 60))
+    entries = registry.get("repositories")
+    if not isinstance(entries, list) or not entries or not all(isinstance(item, dict) for item in entries):
+        raise ValueError("Registry must contain a non-empty repositories array of objects.")
+    declared_names = [str(item.get("repository") or "") for item in entries]
+    if any(not name.startswith(owner + "/") for name in declared_names):
+        raise ValueError("Every registry entry must be owned by the configured public owner.")
+    if len(set(declared_names)) != len(declared_names):
+        raise ValueError("Registry contains duplicate repository names.")
+
+    inventory_findings: list[dict[str, str]] = []
+    try:
+        # Discovery is anonymous and returns public repositories only. Do not query
+        # branch, Actions, PR or issue endpoints until a name is confirmed public.
+        discovered = list_public_repository_names(owner, token)
+    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        inventory_findings.append(finding("warning", "public_inventory_unavailable", f"Public repository inventory could not be compared ({type(exc).__name__})."))
+        results = [
+            {
+                "repository": name,
+                "state": "unknown",
+                "findings": [finding("warning", "repository_not_inspected", "Public-only inventory was unavailable; detailed checks were skipped to protect private repository boundaries.")],
+            }
+            for name in declared_names
+        ]
+        discovered_count = None
+    else:
+        declared = set(declared_names)
+        for extra in sorted(discovered - declared):
+            inventory_findings.append(finding("warning", "unregistered_public_repository", f"{extra} is public but missing from the central registry."))
+
+        public_entries = [entry for entry in entries if entry["repository"] in discovered]
+        results_by_name: dict[str, dict[str, Any]] = {}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = {
+                executor.submit(
+                    inspect_repository,
+                    entry,
+                    token,
+                    now=now,
+                    stale_pr_days=stale_pr_days,
+                    stale_issue_days=stale_issue_days,
+                ): entry["repository"]
+                for entry in public_entries
+            }
+            for future, name in futures.items():
+                results_by_name[name] = future.result()
+
+        results = []
+        for name in declared_names:
+            if name in discovered:
+                results.append(results_by_name[name])
+            else:
+                results.append({
+                    "repository": name,
+                    "state": "visibility_mismatch",
+                    "findings": [finding("error", "registered_repository_not_public", "The registry entry was not present in the anonymous public repository inventory; detailed API checks were skipped.")],
+                })
+        discovered_count = len(discovered)
+
+    all_findings = inventory_findings + [
+        item for result in results for item in result.get("findings", [])
+    ]
+    severity_counts = {
+        severity: sum(1 for item in all_findings if item.get("severity") == severity)
+        for severity in ("error", "warning", "info")
+    }
+    ci_counts: dict[str, int] = {}
+    for result in results:
+        state = str(result.get("ci_state") or result.get("state") or "unknown")
+        ci_counts[state] = ci_counts.get(state, 0) + 1
+
+    return {
+        "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
+        "owner": owner,
+        "scope": "public_repositories_only",
+        "private_repositories_included": False,
+        "repository_count": len(results),
+        "discovered_public_repository_count": discovered_count,
+        "ci_counts": ci_counts,
+        "finding_counts": severity_counts,
+        "inventory_findings": inventory_findings,
+        "repositories": results,
+        "policy": {
+            "stale_pull_request_days": stale_pr_days,
+            "stale_issue_days": stale_issue_days,
+            "audit_mode": "read_only",
+        },
+    }
+
+def render_markdown(report: dict[str, Any]) -> str:
+    generated_at = str(report.get("generated_at") or "unknown")
+    counts = report.get("finding_counts") if isinstance(report.get("finding_counts"), dict) else {}
+    lines = [
+        "## Public GitHub repository health",
+        "",
+        f"Generated: {generated_at}. Scope: **public repositories only**. This audit is read-only.",
+        "",
+        f"Repositories checked: **{report.get('repository_count', 0)}** · "
+        f"Errors: **{counts.get('error', 0)}** · Warnings: **{counts.get('warning', 0)}** · "
+        f"Info: **{counts.get('info', 0)}**",
+        "",
+        "| Repository | Current main | CI on exact SHA | Open PRs | Stale PRs | License |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    for result in report.get("repositories", []):
+        sha = str(result.get("current_sha") or "unavailable")
+        ci = str(result.get("ci_state") or result.get("state") or "unknown")
+        license_id = str(result.get("license") or "not detected")
+        lines.append(
+            f"| {result.get('repository', 'unknown')} | {sha[:8]} | {ci} | "
+            f"{result.get('open_pull_request_count', '—')} | "
+            f"{result.get('stale_pull_request_count', '—')} | {license_id} |"
+        )
+
+    lines.extend(["", "### Findings", ""])
+    emitted = False
+    for result in report.get("repositories", []):
+        findings = result.get("findings", [])
+        if not findings:
+            continue
+        emitted = True
+        lines.append(f"**{result.get('repository', 'unknown')}**")
+        for item in findings:
+            lines.append(f"- [{item.get('severity', 'info').upper()}] {item.get('code', 'unknown')} — {item.get('detail', '')}")
+        for pr in result.get("stale_pull_requests", []):
+            url = pr.get("url")
+            title = str(pr.get("title") or "Untitled PR")
+            suffix = f" ([PR #{pr.get('number')}]({url}))" if url else f" (PR #{pr.get('number')})"
+            lines.append(f"  - Stale PR: {title}{suffix}; last updated {pr.get('updated_age_days')} days ago.")
+        lines.append("")
+    for item in report.get("inventory_findings", []):
+        emitted = True
+        lines.append(f"- [{item.get('severity', 'info').upper()}] {item.get('code', 'unknown')} — {item.get('detail', '')}")
+    if not emitted:
+        lines.append("No findings.")
     lines.extend([
         "",
-        "**Interpretation:** only a successful workflow run on the exact current default-branch SHA is reported as verified. A green run on an older commit does not count as verification of current main. API errors are warnings and do not fail the static-site build.",
+        "### Interpretation",
+        "",
+        "- CI status is evaluated against the current default-branch SHA, not a green run from an older commit.",
+        "- A successful observed workflow is evidence of that workflow only; it is not proof that every project component or all manual acceptance checks ran.",
+        "- Stale PRs and missing metadata are recommendations for human review. Nothing is auto-merged, auto-closed, deleted or modified.",
+        "- Private repositories are excluded from discovery, output and artifacts.",
         "",
     ])
-    counts: dict[str, int] = {}
-    for result in results:
-        state = result.get("state", "unknown")
-        counts[state] = counts.get(state, 0) + 1
-    lines.append("**Counts:** " + ", ".join(str(value) + " " + key for key, value in sorted(counts.items())))
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("project-registry-status.json"),
-        help="Path for the machine-readable status report.",
-    )
+    parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY, help="Path to the public repository registry.")
+    parser.add_argument("--output", type=Path, default=Path("repository-health-report.json"), help="Path for the machine-readable report.")
+    parser.add_argument("--stale-pr-days", type=int, default=None, help="Override the registry's stale PR threshold.")
+    parser.add_argument("--stale-issue-days", type=int, default=None, help="Override the registry's stale issue threshold.")
+    parser.add_argument("--fail-on", choices=("errors", "warnings", "never"), default="errors", help="Exit non-zero when the selected severity is present.")
     args = parser.parse_args()
 
     try:
-        registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-        entries = registry["repositories"]
-        if not isinstance(entries, list) or not entries:
-            raise ValueError("Registry must contain a non-empty repositories array")
-    except (OSError, KeyError, json.JSONDecodeError, ValueError) as exc:
-        print("ERROR: cannot read project registry:", exc, file=sys.stderr)
+        registry = json.loads(args.registry.read_text(encoding="utf-8"))
+        if not isinstance(registry, dict) or registry.get("schema_version") != 2:
+            raise ValueError("Expected repository registry schema_version 2.")
+        report = audit_registry(
+            registry,
+            os.environ.get("GITHUB_TOKEN"),
+            stale_pr_days=args.stale_pr_days,
+            stale_issue_days=args.stale_issue_days,
+        )
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        print("ERROR: repository health audit could not start:", str(exc), file=sys.stderr)
         return 2
 
-    # Use the workflow's read-only token to avoid anonymous GitHub API rate limits.
-    token = os.environ.get("GITHUB_TOKEN")
-    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        futures = [executor.submit(inspect_repository, entry, token) for entry in entries]
-        results = [future.result() for future in futures]
-
-    report = {
-        "generated_at": generated_at,
-        "source_registry": "docs/project-registry.json",
-        "repository_count": len(results),
-        "results": results,
-    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-
-    markdown = render_markdown(results, generated_at)
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    markdown = render_markdown(report)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with Path(summary_path).open("a", encoding="utf-8") as summary:
-            summary.write(markdown)
+        with summary_path.open("a", encoding="utf-8") as summary:
+            summary.write(markdown + "\n")
     else:
-        print(markdown, end="")
+        print(markdown)
     print("JSON report written to", args.output)
+
+    counts = report["finding_counts"]
+    if args.fail_on == "errors" and counts["error"]:
+        return 1
+    if args.fail_on == "warnings" and counts["error"] + counts["warning"]:
+        return 1
     return 0
 
 

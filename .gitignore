@@ -1,4 +1,5 @@
 # Local validation artifacts
 project-registry-status.json
+repository-health-report.json
 __pycache__/
 *.py[cod]

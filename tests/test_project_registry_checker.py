@@ -2,158 +2,283 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import URLError
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_project_registry.py"
-SPEC = importlib.util.spec_from_file_location("project_registry_checker", SCRIPT)
+SPEC = importlib.util.spec_from_file_location("repository_health", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
-checker = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(checker)
+health = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(health)
 
 
-class ProjectRegistryCheckerTests(unittest.TestCase):
+class RepositoryHealthTests(unittest.TestCase):
     def setUp(self) -> None:
+        self.now = datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc)
         self.sha = "a" * 40
         self.entry = {
             "repository": "blvxx/example",
-            "default_branch": "main",
-            "latest_main_sha": self.sha,
-            "verification": {"tested_sha": self.sha},
+            "last_reviewed_sha": self.sha,
+            "last_reviewed_at": "2026-12-19",
         }
+        self.metadata = {
+            "private": False,
+            "default_branch": "main",
+            "description": "Example public project",
+            "topics": ["python", "testing"],
+            "license": {"spdx_id": "MIT"},
+            "pushed_at": "2026-12-18T12:00:00Z",
+        }
+        self.branch = {"commit": {"sha": self.sha}, "protected": True}
 
-    @patch.object(checker, "request_json")
-    def test_exact_current_main_success_is_verified(self, request_json) -> None:
-        request_json.side_effect = [
-            {"private": False, "default_branch": "main"},
-            {"commit": {"sha": self.sha}},
+    def inspect_with(self, runs, prs=None, issues=None, *, entry=None, metadata=None, branch=None):
+        with patch.object(
+            health,
+            "request_json",
+            side_effect=[
+                metadata or self.metadata,
+                branch or self.branch,
+                {"workflow_runs": runs},
+                prs if prs is not None else [],
+                issues if issues is not None else [],
+            ],
+        ):
+            return health.inspect_repository(
+                entry or self.entry,
+                token=None,
+                now=self.now,
+                stale_pr_days=14,
+                stale_issue_days=60,
+            )
+
+    def test_exact_current_main_success_is_verified(self) -> None:
+        result = self.inspect_with([
             {
-                "workflow_runs": [
-                    {
-                        "head_sha": self.sha,
-                        "head_branch": "main",
-                        "event": "push",
-                        "status": "completed",
-                        "conclusion": "success",
-                        "name": "CI",
-                        "html_url": "https://github.com/blvxx/example/actions/runs/1",
-                        "created_at": "2026-12-18T10:00:00Z",
-                    }
-                ]
+                "workflow_id": 1,
+                "head_sha": self.sha,
+                "head_branch": "main",
+                "event": "push",
+                "status": "completed",
+                "conclusion": "success",
+                "name": "CI",
+                "created_at": "2026-12-19T10:00:00Z",
+                "html_url": "https://github.com/blvxx/example/actions/runs/1",
             },
-        ]
-
-        result = checker.inspect_repository(self.entry, token=None)
-
-        self.assertEqual(result["state"], "success")
-        self.assertTrue(result["registry_snapshot_matches"])
-        self.assertTrue(result["last_recorded_test_matches"])
-        self.assertEqual(result["matching_run"]["name"], "CI")
-        self.assertEqual(request_json.call_count, 3)
-
-    @patch.object(checker, "request_json")
-    def test_old_successful_run_does_not_verify_current_main(self, request_json) -> None:
-        current_sha = "b" * 40
-        request_json.side_effect = [
-            {"private": False, "default_branch": "main"},
-            {"commit": {"sha": current_sha}},
             {
-                "workflow_runs": [
-                    {
-                        "head_sha": self.sha,
-                        "head_branch": "main",
-                        "event": "push",
-                        "status": "completed",
-                        "conclusion": "success",
-                        "name": "Old CI",
-                        "html_url": "https://github.com/blvxx/example/actions/runs/2",
-                        "created_at": "2026-12-17T10:00:00Z",
-                    }
-                ]
+                "workflow_id": 2,
+                "head_sha": "b" * 40,
+                "head_branch": "main",
+                "event": "push",
+                "status": "completed",
+                "conclusion": "success",
+                "name": "Old CI",
+                "created_at": "2026-12-19T11:00:00Z",
             },
-        ]
-
-        result = checker.inspect_repository(self.entry, token=None)
-
-        self.assertEqual(result["state"], "no_exact_sha_run")
-        self.assertFalse(result["registry_snapshot_matches"])
-        self.assertIn("exact current SHA", result["message"])
-
-    @patch.object(checker, "request_json")
-    def test_active_exact_sha_workflow_is_reported_as_in_progress(self, request_json) -> None:
-        request_json.side_effect = [
-            {"private": False, "default_branch": "main"},
-            {"commit": {"sha": self.sha}},
             {
-                "workflow_runs": [
-                    {
-                        "head_sha": self.sha,
-                        "head_branch": "main",
-                        "event": "push",
-                        "status": "in_progress",
-                        "conclusion": None,
-                        "name": "CI",
-                        "html_url": "https://github.com/blvxx/example/actions/runs/3",
-                        "created_at": "2026-12-18T10:00:00Z",
-                    }
-                ]
+                "workflow_id": 3,
+                "head_sha": self.sha,
+                "head_branch": "feature/try",
+                "event": "pull_request",
+                "status": "completed",
+                "conclusion": "failure",
+                "name": "PR CI",
+                "created_at": "2026-12-19T11:30:00Z",
             },
-        ]
+        ])
+        self.assertEqual(result["ci_state"], "success")
+        self.assertTrue(result["review_matches_current_sha"])
+        self.assertEqual(result["workflow_count"], 1)
+        self.assertFalse(any(f["code"] == "current_main_ci_failure" for f in result["findings"]))
 
-        result = checker.inspect_repository(self.entry, token=None)
-
-        self.assertEqual(result["state"], "in_progress")
-
-    @patch.object(checker, "request_json")
-    def test_active_workflow_takes_precedence_over_another_successful_workflow(self, request_json) -> None:
-        request_json.side_effect = [
-            {"private": False, "default_branch": "main"},
-            {"commit": {"sha": self.sha}},
+    def test_latest_run_per_workflow_wins_and_failure_is_visible(self) -> None:
+        result = self.inspect_with([
             {
-                "workflow_runs": [
-                    {
-                        "head_sha": self.sha,
-                        "head_branch": "main",
-                        "event": "push",
-                        "status": "completed",
-                        "conclusion": "success",
-                        "name": "Browser UI",
-                        "html_url": "https://github.com/blvxx/example/actions/runs/4",
-                        "created_at": "2026-12-18T10:00:00Z",
-                    },
-                    {
-                        "head_sha": self.sha,
-                        "head_branch": "main",
-                        "event": "push",
-                        "status": "queued",
-                        "conclusion": None,
-                        "name": "Cross-platform CI",
-                        "html_url": "https://github.com/blvxx/example/actions/runs/5",
-                        "created_at": "2026-12-18T10:01:00Z",
-                    },
-                ]
+                "workflow_id": 1,
+                "head_sha": self.sha,
+                "head_branch": "main",
+                "event": "push",
+                "status": "completed",
+                "conclusion": "success",
+                "name": "CI",
+                "created_at": "2026-12-19T09:00:00Z",
             },
-        ]
+            {
+                "workflow_id": 1,
+                "head_sha": self.sha,
+                "head_branch": "main",
+                "event": "workflow_dispatch",
+                "status": "completed",
+                "conclusion": "failure",
+                "name": "CI",
+                "created_at": "2026-12-19T11:00:00Z",
+            },
+            {
+                "workflow_id": 2,
+                "head_sha": self.sha,
+                "head_branch": "main",
+                "event": "push",
+                "status": "completed",
+                "conclusion": "success",
+                "name": "Pages",
+                "created_at": "2026-12-19T10:00:00Z",
+            },
+        ])
+        self.assertEqual(result["ci_state"], "failure")
+        self.assertEqual(result["workflow_count"], 2)
+        self.assertTrue(any(f["code"] == "current_main_ci_failure" for f in result["findings"]))
 
-        result = checker.inspect_repository(self.entry, token=None)
-
-        self.assertEqual(result["state"], "in_progress")
-        self.assertEqual(result["matching_run"]["name"], "Cross-platform CI")
-
-    @patch.object(checker, "request_json", side_effect=URLError("temporary outage"))
-    def test_external_api_outage_is_a_warning_not_an_exception(self, _request_json) -> None:
-        result = checker.inspect_repository(self.entry, token=None)
-        self.assertEqual(result["state"], "unknown")
-        self.assertIn("temporary outage", result["message"])
-
-    def test_summary_explains_exact_sha_requirement(self) -> None:
-        markdown = checker.render_markdown(
-            [{"repository": "blvxx/example", "state": "no_exact_sha_run", "message": "No current run."}],
-            "2026-12-18T00:00:00+00:00",
+    def test_stale_pull_requests_and_issues_are_reported_without_auto_closing(self) -> None:
+        old = (self.now - timedelta(days=30)).isoformat()
+        recent = (self.now - timedelta(days=3)).isoformat()
+        result = self.inspect_with(
+            [],
+            prs=[
+                {"number": 10, "title": "Old branch", "updated_at": old, "html_url": "https://github.com/blvxx/example/pull/10"},
+                {"number": 11, "title": "Active branch", "updated_at": recent, "html_url": "https://github.com/blvxx/example/pull/11"},
+            ],
+            issues=[
+                {"number": 20, "title": "Old issue", "updated_at": old, "html_url": "https://github.com/blvxx/example/issues/20"},
+                {"number": 21, "title": "PR is not an issue", "pull_request": {}, "updated_at": old},
+            ],
         )
-        self.assertIn("exact current default-branch SHA", markdown)
-        self.assertIn("no_exact_sha_run", markdown)
+        self.assertEqual(result["open_pull_request_count"], 2)
+        self.assertEqual(result["stale_pull_request_count"], 1)
+        self.assertEqual(result["stale_pull_requests"][0]["number"], 10)
+        self.assertEqual(result["open_issue_count"], 1)
+        self.assertEqual(result["stale_issue_count"], 0)
+        self.assertTrue(any(f["code"] == "stale_open_pull_requests" for f in result["findings"]))
+
+    def test_missing_metadata_and_unprotected_branch_are_findings(self) -> None:
+        metadata = {**self.metadata, "description": "", "topics": [], "license": None}
+        result = self.inspect_with([], metadata=metadata, branch={**self.branch, "protected": False})
+        codes = {item["code"] for item in result["findings"]}
+        self.assertTrue({"missing_description", "missing_topics", "license_not_detected", "default_branch_unprotected"} <= codes)
+
+    def test_review_required_when_default_branch_moves(self) -> None:
+        result = self.inspect_with([], branch={"commit": {"sha": "c" * 40}, "protected": True})
+        self.assertFalse(result["review_matches_current_sha"])
+        self.assertTrue(any(f["code"] == "review_required_after_main_change" for f in result["findings"]))
+
+    def test_registry_repository_does_not_flag_its_own_governance_commit(self) -> None:
+        entry = {"repository": "blvxx/portfolio", "last_reviewed_sha": self.sha}
+        result = self.inspect_with([], entry=entry, branch={"commit": {"sha": "c" * 40}, "protected": True})
+        self.assertFalse(any(f["code"] == "review_required_after_main_change" for f in result["findings"]))
+
+    def test_private_repository_is_rejected_without_fetching_followup_resources(self) -> None:
+        with patch.object(health, "request_json", return_value={"private": True}) as request:
+            result = health.inspect_repository(self.entry, token=None, now=self.now)
+        self.assertEqual(result["state"], "visibility_mismatch")
+        self.assertEqual(request.call_count, 1)
+        self.assertNotIn("private-repo", str(result))
+
+    def test_public_inventory_filters_private_entries_and_detects_new_public_repos(self) -> None:
+        registry = {
+            "owner": "blvxx",
+            "policy": {},
+            "repositories": [
+                {"repository": "blvxx/example"},
+                {"repository": "blvxx/portfolio"},
+            ],
+        }
+        fake_result = {
+            "repository": "blvxx/example",
+            "ci_state": "success",
+            "findings": [],
+        }
+        with (
+            patch.object(health, "inspect_repository", return_value=fake_result),
+            patch.object(
+                health,
+                "list_public_repository_names",
+                return_value={"blvxx/example", "blvxx/portfolio", "blvxx/new-public"},
+            ),
+        ):
+            report = health.audit_registry(registry, token=None, now=self.now)
+        self.assertEqual(report["repository_count"], 2)
+        self.assertFalse(report["private_repositories_included"])
+        self.assertEqual(report["discovered_public_repository_count"], 3)
+        self.assertEqual(report["inventory_findings"][0]["code"], "unregistered_public_repository")
+        self.assertNotIn("private", str(report["inventory_findings"]))
+
+    def test_registry_rejects_duplicate_and_foreign_repositories(self) -> None:
+        duplicate = {"owner": "blvxx", "repositories": [{"repository": "blvxx/a"}, {"repository": "blvxx/a"}]}
+        foreign = {"owner": "blvxx", "repositories": [{"repository": "someone-else/repo"}]}
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            health.audit_registry(duplicate, token=None, now=self.now)
+        with self.assertRaisesRegex(ValueError, "owned"):
+            health.audit_registry(foreign, token=None, now=self.now)
+
+    def test_markdown_explains_exact_sha_and_read_only_boundaries(self) -> None:
+        markdown = health.render_markdown({
+            "generated_at": "2026-12-19T12:00:00+00:00",
+            "repository_count": 1,
+            "finding_counts": {"error": 0, "warning": 0, "info": 0},
+            "repositories": [{
+                "repository": "blvxx/example",
+                "current_sha": self.sha,
+                "ci_state": "success",
+                "open_pull_request_count": 0,
+                "stale_pull_request_count": 0,
+                "license": "MIT",
+                "findings": [],
+            }],
+            "inventory_findings": [],
+        })
+        self.assertIn("current default-branch SHA", markdown)
+        self.assertIn("read-only", markdown)
+        self.assertIn("Private repositories are excluded", markdown)
+
+    def test_timestamp_parser_handles_invalid_values_and_naive_utc(self) -> None:
+        self.assertIsNone(health.parse_timestamp("not-a-date"))
+        self.assertEqual(
+            health.parse_timestamp("2026-12-19T10:00:00").tzinfo,
+            timezone.utc,
+        )
+
+    def test_public_inventory_uses_anonymous_listing_and_filters_private_entries(self) -> None:
+        payload = [
+            {"full_name": "blvxx/public-one", "private": False},
+            {"full_name": "blvxx/private-one", "private": True},
+            {"full_name": "other-owner/repo", "private": False},
+        ]
+        with patch.object(health, "request_json", return_value=payload) as request:
+            names = health.list_public_repository_names("blvxx", token="must-not-be-used")
+        self.assertEqual(names, {"blvxx/public-one"})
+        self.assertIsNone(request.call_args.args[1])
+
+    def test_registered_repository_not_in_public_inventory_is_not_inspected(self) -> None:
+        registry = {
+            "owner": "blvxx",
+            "policy": {},
+            "repositories": [{"repository": "blvxx/should-not-be-inspected"}],
+        }
+        with (
+            patch.object(health, "list_public_repository_names", return_value={"blvxx/public-only"}),
+            patch.object(health, "inspect_repository") as inspect,
+        ):
+            report = health.audit_registry(registry, token=None, now=self.now)
+        inspect.assert_not_called()
+        self.assertEqual(report["repositories"][0]["state"], "visibility_mismatch")
+        self.assertEqual(report["repositories"][0]["findings"][0]["code"], "registered_repository_not_public")
+
+    def test_public_inventory_outage_skips_all_detail_checks(self) -> None:
+        from urllib.error import URLError
+
+        registry = {
+            "owner": "blvxx",
+            "policy": {},
+            "repositories": [{"repository": "blvxx/example"}],
+        }
+        with (
+            patch.object(health, "list_public_repository_names", side_effect=URLError("offline")),
+            patch.object(health, "inspect_repository") as inspect,
+        ):
+            report = health.audit_registry(registry, token=None, now=self.now)
+        inspect.assert_not_called()
+        self.assertEqual(report["repositories"][0]["state"], "unknown")
+        self.assertEqual(report["inventory_findings"][0]["code"], "public_inventory_unavailable")
+        self.assertIsNone(report["discovered_public_repository_count"])
 
 
 if __name__ == "__main__":

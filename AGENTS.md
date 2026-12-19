@@ -1,29 +1,43 @@
 # AGENTS.md — Engineering Portfolio
 
 ## Purpose
-This repository is the public engineering portfolio website and case-study index. Treat it as a static publishing surface that points to source repositories and evidence; it is not the source of truth for application code.
+This repository is the public engineering portfolio website and the governance control plane for the public blvxx project portfolio. It is a publishing surface and read-only observer of external repositories; it is not the source of truth for application code.
 
 ## First reads
-Read `README.md`, `index.html`, `case-studies.html`, `engineering-map.html`, `now.html`, `journal.html`, relevant files under `docs/` and `engineering/`, plus `.github/workflows/` before editing.
+Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md, docs/AUTOMATION_CATALOG.md, docs/project-registry.json, the relevant page, docs/PROJECT_AUDIT.md, docs/DEVELOPMENT_PLAN.md and .github/workflows/ before editing.
 
 ## Content rules
 - Link to the exact repository, branch, file, CI run or release that supports a claim.
-- Distinguish implemented, in-progress, planned and design-only functionality.
+- Distinguish implemented, in-progress, planned, demo, alpha, beta and published functionality.
 - Do not invent clients, revenue, adoption, testimonials, production deployments or performance metrics.
-- Keep project status synchronized with each source repository's README and current main branch.
-- Treat `docs/project-registry.json` as the machine-readable snapshot of all public repositories; update it only from verified GitHub metadata.
-- `scripts/check_project_registry.py` is read-only. It must compare workflow results with the exact current default-branch SHA; a green run on an older commit is not current-main evidence.
-- Scheduled registry API failures or rate limits are warnings, not reasons to break the static portfolio build.
-- If a source PR is open but unmerged, label it as in progress; never present it as shipped.
+- Keep project status synchronized with each source repository's README and current default branch.
+- docs/project-registry.json schema_version 2 is the machine-readable source for all public repository scope, maturity, known limitations, last human-reviewed SHA and next actions.
+- Private repositories are out of scope. Never add private repository names, URLs, source details or identifiers to the registry, reports or public pages.
+- scripts/check_project_registry.py performs a read-only public repository health audit. It checks public inventory, current default branch SHA, latest relevant workflows on that exact SHA, open/stale PRs, stale issues and GitHub metadata.
+- A green workflow on an old commit is not current-main evidence. A successful observed workflow only verifies its own scope; it does not prove every project component was tested.
+- The weekly health workflow may fail on critical errors. API outages, stale PRs and metadata gaps are reported as warnings so that transient outages do not silently become repository defects.
+- The portfolio repository is exempt from its own last_reviewed_sha drift warning because changes to the governance control plane change its own SHA.
+- If a source PR is open but unmerged, label it in progress; never present it as shipped.
 - Prefer one canonical case study per product and re-use links rather than copying long technical descriptions across pages.
-- Preserve Russian/English language consistency and existing URL anchors used by incoming links.
+- Keep project maturity and limitations honest. A synthetic dataset, local MVP or manual test-design document is not a production deployment.
+
+## Automation safety
+- The repository health audit is read-only and uses least-privilege GitHub Actions permissions.
+- Do not add automatic merge, PR closure, branch deletion, permission changes, secret access, release publication or cross-repository writes without an explicit user request and a separate safety review.
+- Public repository discovery must be anonymous and public-only. Do not query detailed endpoints for private repositories.
+- Reports may contain public repository names, public PR/issue titles, branch SHAs, workflow summaries and aggregate metadata only.
+- Do not commit generated health reports, credentials, tokens or private source data.
 
 ## Verification
-This is a static site. Use the local static server described in README or the workflow's validation script. Run the exact link/content/HTML checks in `.github/workflows/`; manually inspect navigation, mobile layout, accessibility and changed internal links in a browser.
+- Run python -m unittest discover -s tests -v.
+- Run python scripts/validate_portfolio.py.
+- For the public repository health workflow, run python scripts/check_project_registry.py --fail-on errors with a GitHub token available through the environment; never put the token in a command, file or log.
+- Manually inspect navigation, mobile layout, accessibility and changed internal links in a browser.
+- Record exact tested SHA and workflow URL when updating project evidence.
 
 ## Change rules
 - Avoid redesigning unrelated pages in a content-only update.
 - Keep semantic headings, unique titles/descriptions, keyboard focus and alt text.
 - Do not add remote scripts, analytics or trackers without explicit scope.
 - Update sitemap/robots only when routes change.
-- Never commit secrets, generated reports or private source data.
+- Update remediation backlog and registry next_actions after material findings or completion.

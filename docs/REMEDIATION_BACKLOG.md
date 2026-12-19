@@ -1,0 +1,117 @@
+# Public repository remediation backlog
+
+**Baseline:** 19 December 2026  
+**Scope:** all 12 public repositories in docs/project-registry.json. Private repositories are deliberately excluded.
+
+This is the durable work queue. The machine-readable registry keeps the next actions attached to each repository; this document explains why the work matters and what constitutes completion.
+
+## Priority definitions
+
+- **P0 — trust/control-plane:** incorrect public evidence or missing governance that can misrepresent several projects.
+- **P1 — flagship/release risk:** unfinished work that materially affects the strongest projects, release safety or reliability.
+- **P2 — portfolio depth:** improve reproducibility, technical evidence and maintainability.
+- **P3 — presentation/curation:** reduce noise and improve discoverability after higher-priority engineering work.
+
+## P0 — portfolio trust and automation
+
+### Independent Engineering Portfolio — [repository](https://github.com/blvxx/portfolio)
+- Replace manually copied current SHA and CI claims with live public repository checks.
+- Keep project intent, maturity, limitations and next actions in a single registry.
+- Fix test-count drift: WB Operations current suite is 182 tests per Python version, not 76; QA API Automation is 40 deterministic plus 27 opt-in live checks, not a single 62-test suite.
+- Make the health workflow distinguish exact-SHA CI failure, no current run, an in-progress workflow and a changed SHA requiring human review.
+- Do not treat API outage as proof a repository is broken; report it as an inspection warning.
+- Acceptance: weekly report covers every public repository, excludes private repositories, records exact SHA/run evidence and uploads JSON; registry schema and report generator have tests.
+
+### Cross-repository operating model
+- Every public repository has a declared purpose, maturity, boundaries, audit, development plan and a next actionable task.
+- Every material claim links to source code or dated CI evidence.
+- Acceptance: the central registry validates the exact expected public repository set and every entry has a last-reviewed SHA and concrete next actions.
+
+## P1 — flagship reliability and product risks
+
+### [HookStorm](https://github.com/blvxx/HookStorm)
+- Triage the open PR backlog. Compare dependent branches with main before merging; close superseded duplicates deliberately.
+- Split large MCP server, UI, history and test modules by responsibility without changing public interfaces.
+- Complete keyboard-only, screen-reader, first-run, narrow viewport and real browser file-save acceptance.
+- Finish clean-machine Windows desktop acceptance and licensing/notices/SBOM review.
+- Decide whether PyPI publication is a release goal; otherwise remove any implication that it is already installable from PyPI.
+- Acceptance: a tagged alpha release has reproducible install/run steps, exact CI evidence, release notes, checksums and documented platform limitations.
+
+### [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV)
+- Split the 100 KB browser UI into maintainable modules and establish frontend tests around its public behavior.
+- Close cached-formula-value and advanced workbook compatibility gaps; preserve fail-closed behavior when formulas may be damaged.
+- Complete desktop clean-OS acceptance, signing/notarization decision and update/rollback path.
+- Keep Team API self-managed alpha only until tenant isolation, rate limits, monitored cleanup and PostgreSQL backup/restore have independent acceptance.
+- Acceptance: stable local CSV/XLSX workflow, documented supported workbook matrix, signed or explicitly pilot-only desktop artifacts and a security-reviewed Team API before real customer data.
+
+### [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence)
+- Add source-specific quality checks for duplicate order identities, identifier conflicts, invalid/negative quantities, suspicious stock changes and cross-source discrepancies.
+- Complete fixture-backed mapping from typed source landing to canonical orders/sales/stock. Do not assume fields with similar names have identical semantics.
+- Keep account scope, currency, warehouse/product crosswalks, timestamps, replay identity and quarantine behavior explicit.
+- Update README and PROJECT_AUDIT after every completed collector/quality stage; the current test count and completed retry/freshness work must not regress to old numbers.
+- Schedule synchronization only after cursor recovery, token pacing, idempotency, freshness and operational alerting have clear acceptance criteria.
+- Acceptance: a source fixture can be imported, audited, normalized, replayed safely and reconciled with an explainable row-level result, without leaking identifiers in summaries.
+
+### [E2E Automation](https://github.com/blvxx/E2E-Automation)
+- Disposition the two duplicate CI summary PRs and the documentation PR after verifying current main already contains equivalent work.
+- Add a manual acceptance record for keyboard-only interaction, reduced motion, screen reader and at least one real mobile browser/device.
+- Keep Workboard labelled as frontend-only; do not imply authentication, backend or multi-device collaboration.
+- Acceptance: no duplicate active PRs, exact-current-SHA E2E evidence and dated manual accessibility notes.
+
+### [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs)
+- Correct copied API test totals and establish one generated result summary per child lab.
+- Distinguish root inventory validation from child test execution.
+- Add an exact-SHA evidence table for API Automation, Booking, Checkout, FinTech and DWH.
+- Review old PR #4 and either rebase its useful changes or close it as superseded.
+- Keep physical-device/mobile coverage labelled as design-only until actually executed.
+- Acceptance: each automated child lab has an owner workflow, supported runtime, deterministic test count, latest verified SHA and documented external dependency boundary.
+
+## P2 — technical depth and reproducibility
+
+### [Python Backend Projects](https://github.com/blvxx/python-backend-projects)
+- Create an independent test and runtime matrix for Telegram Assistant, AI Support Triage and SME Business Assistant.
+- Preserve deterministic behavior as the default for the SME assistant; measure model accuracy, latency and cost before making model-performance claims.
+- Add clear deployment/rollback and operational recovery evidence for Telegram.
+- Acceptance: each project can be installed and verified independently using its own documented environment.
+
+### [SmartStock ERP Analytics](https://github.com/blvxx/SmartStock-ERP-Analytics)
+- Define a named 1C configuration/export contract and test fixtures against its actual field and lifecycle semantics.
+- Split dashboard composition from storage and ETL orchestration; avoid a broad rewrite.
+- Continue testing batch replay, transaction rollback, backup/restore and forecast maturity.
+- Acceptance: reproducible ETL and reconciliation report for a named source contract; retain explicit synthetic-data and safe-replay disclosures.
+
+### [Data Analytics Projects & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards)
+- Store source version, retrieval date, checksum and transformation version with generated analysis.
+- Add Python/SQL/dashboard parity tests for shared KPIs and cohort definitions.
+- Preserve aggregate-only public report contracts.
+- Acceptance: a fresh run from declared sources reproduces the same metric definitions and records dataset provenance.
+
+### [Application Support Labs](https://github.com/blvxx/application-support-labs)
+- Prioritise the L2 API/SQL incident lab and the end-to-end incident investigation lab.
+- Standardise runbooks: symptom, impact, scope, safe read-only command, expected output, escalation, rollback and evidence.
+- Verify PowerShell and diagnostic scripts remain read-only by default.
+- Automate child-lab inventory and exact-SHA workflow evidence without forcing all environments into one dependency set.
+- Acceptance: a reviewer can reproduce the diagnosis using synthetic evidence and distinguish verified facts from hypotheses.
+
+## P3 — focus and presentation
+
+### [Web Development Services](https://github.com/blvxx/Web-Development-Services)
+- Keep the three to five strongest showcase sites; archive or de-emphasise weaker concepts rather than expanding the catalogue.
+- Split the global stylesheet and large standalone HTML pages as part of bounded changes.
+- Add keyboard/accessibility checks and dated Lighthouse evidence with environment details.
+- Keep demo forms and concept work clearly distinct from real customer deliveries.
+- Acceptance: a focused showcase with working routes, responsive evidence and no unsupported client claims.
+
+### [GitHub Profile](https://github.com/blvxx/blvxx)
+- Check which visual assets are referenced; remove only unused variants after repository-wide reference search.
+- Keep one canonical project summary source and link to the main portfolio for detail.
+- Add repository description/topics and document asset origins/licensing.
+- Acceptance: fast profile orientation, valid local assets and no stale test counts.
+
+## Cross-repository rules
+
+- Do not open a new project while P0 work is unfinished.
+- Do not merge a PR only because it is old or green; inspect its base, changes and dependencies.
+- Do not copy test counts from memory; retrieve them from the exact workflow result.
+- Do not claim a real deployment, customer, production metric or marketplace integration unless independently evidenced.
+- After each material task, update the local project audit/plan and the central next-action field.

@@ -51,9 +51,13 @@ def validate_project_registry(errors: list[str]) -> None:
         return
 
     entries = registry.get("repositories")
-    if registry.get("schema_version") != 1 or not isinstance(entries, list):
-        errors.append("docs/project-registry.json: unsupported schema or missing repositories array")
+    if registry.get("schema_version") != 2 or not isinstance(entries, list):
+        errors.append("docs/project-registry.json: expected schema_version 2 and a repositories array")
         return
+    if not isinstance(registry.get("policy"), dict):
+        errors.append("docs/project-registry.json: missing policy object")
+    if "private" in str(registry.get("scope", "")).lower() and "excluded" not in str(registry.get("scope", "")).lower():
+        errors.append("docs/project-registry.json: scope must explicitly exclude private repositories")
 
     names = [entry.get("repository") for entry in entries if isinstance(entry, dict)]
     if len(names) != len(entries):
@@ -72,7 +76,11 @@ def validate_project_registry(errors: list[str]) -> None:
 
     for entry in entries:
         name = entry.get("repository", "<unknown>")
-        required = ("name", "category", "maturity", "description", "limitations", "latest_main_sha", "verification")
+        required = (
+            "name", "category", "maturity", "description", "limitations",
+            "license", "last_reviewed_at", "last_reviewed_sha",
+            "automation_profile", "remediation_priority", "next_actions", "review_scope",
+        )
         for field in required:
             if field not in entry:
                 errors.append(f"docs/project-registry.json: {name} missing {field}")
@@ -80,23 +88,20 @@ def validate_project_registry(errors: list[str]) -> None:
             errors.append(f"docs/project-registry.json: {name} has invalid maturity")
         if not isinstance(entry.get("limitations"), list) or not entry.get("limitations"):
             errors.append(f"docs/project-registry.json: {name} must disclose known limitations")
-        if not re.fullmatch(r"[0-9a-f]{40}", str(entry.get("latest_main_sha", ""))):
-            errors.append(f"docs/project-registry.json: {name} has an invalid latest_main_sha")
-        verification = entry.get("verification")
-        if not isinstance(verification, dict):
-            errors.append(f"docs/project-registry.json: {name} verification must be an object")
-            continue
-        if not re.fullmatch(r"[0-9a-f]{40}", str(verification.get("tested_sha", ""))):
-            errors.append(f"docs/project-registry.json: {name} has an invalid verification.tested_sha")
-        if verification.get("conclusion") not in {"success", "in_progress", "failure", "cancelled"}:
-            errors.append(f"docs/project-registry.json: {name} has an invalid verification conclusion")
-        run_url = verification.get("run_url")
-        if not isinstance(run_url, str) or not run_url.startswith("https://github.com/blvxx/"):
-            errors.append(f"docs/project-registry.json: {name} has an invalid verification.run_url")
-        if type(entry.get("open_pull_requests")) is not int or entry["open_pull_requests"] < 0:
-            errors.append(f"docs/project-registry.json: {name} has an invalid open_pull_requests count")
-        if type(entry.get("open_issues")) is not int or entry["open_issues"] < 0:
-            errors.append(f"docs/project-registry.json: {name} has an invalid open_issues count")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(entry.get("last_reviewed_sha", ""))):
+            errors.append(f"docs/project-registry.json: {name} has an invalid last_reviewed_sha")
+        if entry.get("remediation_priority") not in {"P0", "P1", "P2", "P3"}:
+            errors.append(f"docs/project-registry.json: {name} has an invalid remediation_priority")
+        if not isinstance(entry.get("next_actions"), list) or not entry.get("next_actions") or not all(isinstance(item, str) and item.strip() for item in entry.get("next_actions", [])):
+            errors.append(f"docs/project-registry.json: {name} must have non-empty next_actions")
+        if not isinstance(entry.get("automation_profile"), str) or not entry["automation_profile"].strip():
+            errors.append(f"docs/project-registry.json: {name} must have an automation_profile")
+        if not isinstance(entry.get("review_scope"), str) or not entry["review_scope"].strip():
+            errors.append(f"docs/project-registry.json: {name} must describe its review scope")
+        if not isinstance(entry.get("license"), str) or not entry["license"].strip():
+            errors.append(f"docs/project-registry.json: {name} must disclose license status")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("last_reviewed_at", ""))):
+            errors.append(f"docs/project-registry.json: {name} has an invalid last_reviewed_at date")
 
 
 class PageParser(HTMLParser):

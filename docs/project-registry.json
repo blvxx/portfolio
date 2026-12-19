@@ -1,9 +1,9 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated_at": "2026-12-19",
   "owner": "blvxx",
-  "scope": "Public repositories only. Private repositories are intentionally excluded.",
-  "freshness": "Snapshot captured from GitHub public repository, branch and Actions metadata. Run scripts/check_project_registry.py for a live read-only check.",
+  "scope": "Public repositories only. Private repositories are excluded from listing, API checks, reports and workflow artifacts.",
+  "freshness": "Static project intent, maturity, known boundaries and next actions. Current branch, CI, issues and pull requests are resolved live by scripts/check_project_registry.py.",
   "repositories": [
     {
       "repository": "blvxx/HookStorm",
@@ -16,17 +16,16 @@
         "Independent user validation and manual desktop acceptance remain open.",
         "No hosted SaaS, production billing or customer workspace service is released."
       ],
-      "latest_main_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
-      "verification": {
-        "tested_sha": "66d37d1de9bef26f2e7ad7894362c69a62307f7f",
-        "workflow": "CI + Local UI browser tests",
-        "run_url": "https://github.com/blvxx/HookStorm/actions/runs/50330400415",
-        "conclusion": "success",
-        "scope": "Exact current main SHA. All seven CI jobs passed after rerunning the cancelled macOS/Python 3.12 job. The Chromium browser suite passed all 9 tests in run 50330400456. Windows Desktop Build passed on the immediately preceding code revision 5bc0d630 in run 50328868516."
-      },
-      "open_pull_requests": 20,
-      "open_issues": 25,
-      "license": "MIT"
+      "license": "MIT",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8",
+      "automation_profile": "python-package-and-desktop",
+      "remediation_priority": "P1",
+      "next_actions": [
+        "Disposition stale and duplicate PRs; split oversized MCP/UI/history modules; complete manual accessibility and clean-machine desktop acceptance; decide PyPI release gate.",
+        "Review active PR dependencies before merging; require a clean rebase and current-main CI."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/portfolio",
@@ -38,17 +37,16 @@
         "External repository and CI freshness is not checked by the existing static HTML validator; the new live registry check is read-only.",
         "Accessibility, real-device and Lighthouse reviews remain manual."
       ],
-      "latest_main_sha": "e256a8f3dd3ce3f80e2ac62635322f5253e2d83a",
-      "verification": {
-        "tested_sha": "e256a8f3dd3ce3f80e2ac62635322f5253e2d83a",
-        "workflow": "Public project registry",
-        "run_url": "https://github.com/blvxx/portfolio/actions/runs/50330846360",
-        "conclusion": "success",
-        "scope": "Read-only external registry check completed successfully. The report artifact is from a previous portfolio head; this registry update will trigger a fresh run on the new main SHA."
-      },
-      "open_pull_requests": 1,
-      "open_issues": 1,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "957bfb16c8e8d6be80188d1242163f8f627d40d2",
+      "automation_profile": "static-site-and-cross-repository-governance",
+      "remediation_priority": "P0",
+      "next_actions": [
+        "Keep the public repository registry and weekly health report accurate; generate project status from live metadata; make summary metrics traceable to owning CI.",
+        "Keep this registry as the central source of project scope, maturity, limitations and remediation tasks."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/blvxx",
@@ -60,17 +58,15 @@
         "Latest profile asset build workflow predates the current main README revision.",
         "No repository-specific test suite or declared license."
       ],
-      "latest_main_sha": "1f54a9e810907603eee28156dd1e8b4a32bfa812",
-      "verification": {
-        "tested_sha": "bc6a5c4a894b3dc1259317ffe5db96ff2e721535",
-        "workflow": "Assemble profile hero image",
-        "run_url": "https://github.com/blvxx/blvxx/actions/runs/49768018353",
-        "conclusion": "success",
-        "scope": "Profile hero asset build only; not an exact-current-main content validation."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "fc29c4ae8c7eb52f5b74f7720971372649bc7448",
+      "automation_profile": "profile-readme-and-assets",
+      "remediation_priority": "P3",
+      "next_actions": [
+        "Remove unused visual variants after reference checks; add profile topics and declared asset licences; retain one canonical project summary source."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/python-backend-projects",
@@ -82,17 +78,15 @@
         "Telegram CI validates a shared runtime but no public hosted deployment is claimed.",
         "Live model accuracy, latency and spend are not validated."
       ],
-      "latest_main_sha": "abf8a59ee279b4eb387bc3f063294cfaecc7906d",
-      "verification": {
-        "tested_sha": "abf8a59ee279b4eb387bc3f063294cfaecc7906d",
-        "workflow": "Telegram Business Assistant",
-        "run_url": "https://github.com/blvxx/python-backend-projects/actions/runs/50280982892",
-        "conclusion": "success",
-        "scope": "Telegram shared runtime workflow on exact current main; AI Support Triage and business-assistant prototypes have separate workflows."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "6bc2e16c0a35672d6f573472979b6fa26b2291a0",
+      "automation_profile": "multi-project-python-backend",
+      "remediation_priority": "P2",
+      "next_actions": [
+        "Add an independent verification matrix for each child project; preserve AI evaluation limitations; package and document Telegram deployment/rollback."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/qa-engineering-labs",
@@ -101,20 +95,19 @@
       "maturity": "portfolio",
       "description": "Isolated QA labs for API, contract, checkout, FinTech integration and DWH data-quality testing.",
       "limitations": [
-        "Root inventory workflow verifies manifest/path consistency, not all child suites.",
-        "Latest root inventory run is behind current main; child suite evidence uses separately recorded tested revisions."
+        "Root inventory CI validates registry/path integrity, not every child suite; each automated lab has separate workflow evidence.",
+        "Some design-only mobile and device-test materials are not claims of physical-device execution."
       ],
-      "latest_main_sha": "6e94539406515fbdcd04d464fc7b320bfeafe016",
-      "verification": {
-        "tested_sha": "d651b9569b78261e3ba59063f846afeaedab666d",
-        "workflow": "QA project inventory integrity",
-        "run_url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50294452006",
-        "conclusion": "success",
-        "scope": "Inventory-integrity workflow; separate API, Booking, Checkout, FinTech and DWH workflows have independent evidence."
-      },
-      "open_pull_requests": 1,
-      "open_issues": 1,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
+      "automation_profile": "multi-lab-quality-engineering",
+      "remediation_priority": "P1",
+      "next_actions": [
+        "Reconcile API test-count claims; expose last exact-SHA run per child suite; disposition stale PRs; keep design-only mobile work clearly labelled.",
+        "Derive test counts from actual collection/report output, not copied README numbers."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
@@ -127,17 +120,15 @@
         "Python, SQL and dashboard KPI definitions need continued parity checks.",
         "Public reports must remain aggregate-only."
       ],
-      "latest_main_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
-      "verification": {
-        "tested_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
-        "workflow": "portfolio-ci",
-        "run_url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280092826",
-        "conclusion": "success",
-        "scope": "Root portfolio CI on exact current main; analytics and real-data workflows have separate runs."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "MIT_text_API_NOASSERTION"
+      "license": "NOASSERTION",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "7c0c1733f075f7103c932108418cc69cc2ae5c91",
+      "automation_profile": "multi-project-data-analytics",
+      "remediation_priority": "P2",
+      "next_actions": [
+        "Add data-source version/freshness manifests and Python-SQL-dashboard KPI parity checks; maintain aggregate-only public report contracts."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/E2E-Automation",
@@ -151,17 +142,15 @@
         "Manual device and accessibility review remains distinct from automated browser coverage.",
         "Workboard is a static frontend-only demo with no backend, authentication or multi-device sync."
       ],
-      "latest_main_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
-      "verification": {
-        "tested_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
-        "workflow": "Playwright Tests + Taskboard SPA",
-        "run_url": "https://github.com/blvxx/E2E-Automation/actions/runs/50455651759",
-        "conclusion": "success",
-        "scope": "Exact current main SHA. Todo Playwright: 60/60 browser executions. Workboard: 21/21 Vitest domain tests and 30/30 Playwright browser executions. The shared summary helper passed 5/5 unit tests. Workboard verification and Pages publication succeeded on the same SHA; HTML/JSON reports and traces were uploaded."
-      },
-      "open_pull_requests": 3,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
+      "automation_profile": "node-playwright-and-react",
+      "remediation_priority": "P1",
+      "next_actions": [
+        "Close or merge duplicate summary PRs deliberately; add repeatable keyboard/screen-reader manual acceptance; retain frontend-only scope disclosure."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Web-Development-Services",
@@ -173,17 +162,15 @@
         "Showcase sites are self-directed concepts, not claimed client deployments.",
         "Demo forms and commerce interactions are explicitly non-production."
       ],
-      "latest_main_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
-      "verification": {
-        "tested_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
-        "workflow": "Web Portfolio Validation",
-        "run_url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50285045503",
-        "conclusion": "success",
-        "scope": "Static content and browser regression validation on exact current main; Pages deployment also succeeded."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "505133c82206a74e24f3fa9e1187ef4464e0c6e2",
+      "automation_profile": "static-web-showcase",
+      "remediation_priority": "P3",
+      "next_actions": [
+        "Reduce the showcase to three to five strongest concepts; split global CSS/large HTML; add documented keyboard/accessibility and dated performance evidence."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/application-support-labs",
@@ -192,21 +179,18 @@
       "maturity": "portfolio",
       "description": "Runnable and documented L1/L2 support labs for Linux, Windows, API, SQL, logs and incident investigation.",
       "limitations": [
-        "Root inventory workflow does not execute all child test suites.",
-        "Latest inventory run is behind current main; child workflow evidence is tracked independently.",
+        "Root inventory CI validates metadata consistency, not all child suites; each automated lab has separate workflow evidence.",
         "Sample metrics are illustrative and are not production SLOs."
       ],
-      "latest_main_sha": "1f0c5c7883b12e5a605a7c9628b5fe1994c39d54",
-      "verification": {
-        "tested_sha": "6dac347480ac1657fdc7d78e7505fc346765c8c2",
-        "workflow": "Lab inventory integrity",
-        "run_url": "https://github.com/blvxx/application-support-labs/actions/runs/50293622798",
-        "conclusion": "success",
-        "scope": "Root inventory-integrity check; individual automated labs have separate workflows."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "1f0c5c7883b12e5a605a7c9628b5fe1994c39d54",
+      "automation_profile": "multi-lab-support-engineering",
+      "remediation_priority": "P2",
+      "next_actions": [
+        "Focus the L2 and incident-response labs; standardise runbook evidence; strengthen safe read-only diagnostics and child-lab CI inventory freshness."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/WB-Operations-Intelligence",
@@ -216,20 +200,19 @@
       "description": "Local-first Wildberries operations analytics MVP with CSV import, inventory reconciliation and raw API staging.",
       "limitations": [
         "Raw Wildberries API pages are not yet normalized into canonical sales, order and stock tables.",
-        "Pagination, rate-limit orchestration and scheduled synchronization are not implemented.",
+        "Scheduled synchronization is not implemented; collected API data remains in source-specific staging until canonical mapping semantics are approved.",
         "Demo data is synthetic; accounting totals are not fully modelled."
       ],
-      "latest_main_sha": "7d92a641b127489ca2ec67ad347599e92258e316",
-      "verification": {
-        "tested_sha": "7d92a641b127489ca2ec67ad347599e92258e316",
-        "workflow": "CI",
-        "run_url": "https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50269223867",
-        "conclusion": "success",
-        "scope": "Linux CI on exact current main; includes storage, API and reconciliation tests."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "MIT"
+      "license": "MIT",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "a82bc428256c0bc11980dc42ddba520669f807a2",
+      "automation_profile": "python-local-first-operations-mvp",
+      "remediation_priority": "P1",
+      "next_actions": [
+        "Complete fixture-backed source-to-canonical mappings and source-specific quality checks; refresh audit/README metrics; keep sync scheduling blocked until semantics and recovery are safe.",
+        "Add duplicate-ID, identifier-conflict, stock-anomaly and cross-source checks before canonical promotion."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
@@ -244,17 +227,16 @@
         "Local run history is opt-in and disabled by default; it stores bounded metadata and numeric summaries, not source files, filenames, SKUs or cell values. This does not describe the separate Team API, which records sanitized source names.",
         "The optional Team API is a self-managed alpha, not a hosted service; it has no browser frontend or invitation email delivery. Independent multi-tenant review, rate limiting, monitored retention cleanup and tested PostgreSQL backups remain prerequisites before real customer data."
       ],
-      "latest_main_sha": "4d5f95a6cabd706eced919d25ad52eae87754b42",
-      "verification": {
-        "tested_sha": "4d5f95a6cabd706eced919d25ad52eae87754b42",
-        "workflow": "CI",
-        "run_url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50462437320",
-        "conclusion": "success",
-        "scope": "Exact current main SHA. All six Python/OS matrix jobs passed (Linux Python 3.11–3.14; Windows and macOS Python 3.12), including wheel build/metadata and Team-extra migration smoke checks, Docker Compose validation and Team image build. Windows/macOS desktop bundles passed in run 50462200705 on the immediately preceding code SHA 7595b46; 4d5f95a adds the tagged desktop release workflow and docs. No release tag has been pushed and no public desktop release exists."
-      },
-      "open_pull_requests": 4,
-      "open_issues": 1,
-      "license": "MIT"
+      "license": "MIT",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "2fb8bb846ff5591d9159322c57f58724bffb91d2",
+      "automation_profile": "python-desktop-alpha",
+      "remediation_priority": "P1",
+      "next_actions": [
+        "Modularise the browser UI; complete cached-formula/workbook compatibility checks; gate desktop distribution; keep Team API behind pre-production security gates.",
+        "Do not enable real customer Team workspaces until independent tenant-isolation and backup/restore review passes."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     },
     {
       "repository": "blvxx/SmartStock-ERP-Analytics",
@@ -267,17 +249,23 @@
         "Source data is synthetic and archive storage is portfolio-scale.",
         "Checkpoint semantics are safe-replay, not exactly-once."
       ],
-      "latest_main_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
-      "verification": {
-        "tested_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
-        "workflow": "Python CI",
-        "run_url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50311598896",
-        "conclusion": "success",
-        "scope": "Full CI on exact current main; 111 tests and SQLite/PostgreSQL ETL plus backup/restore smoke checks passed."
-      },
-      "open_pull_requests": 0,
-      "open_issues": 0,
-      "license": "not_declared"
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_sha": "e5d8856e3e438a5bfbe94e836397c3c9814351c9",
+      "automation_profile": "python-etl-and-streamlit",
+      "remediation_priority": "P2",
+      "next_actions": [
+        "Add a named 1C configuration export contract and reconciliation fixture; separate Streamlit UI from storage; keep source-batch recovery and forecast validation reproducible."
+      ],
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification."
     }
-  ]
+  ],
+  "policy": {
+    "stale_pull_request_days": 14,
+    "stale_issue_days": 60,
+    "stale_review_commit": "Any new default-branch SHA after last_reviewed_sha requires a focused human review before status claims are refreshed. The portfolio control-plane repository is exempt from self-triggered governance commits.",
+    "exact_sha_ci": "At least one successful push, schedule or manual workflow run must exist on the current default-branch SHA; failures and pending workflows are reported separately.",
+    "privacy": "Only public repositories and aggregate metadata are reported. Never include private repository names, secrets, source payloads or personal data.",
+    "automation_safety": "The audit is read-only. It never merges/closes PRs, deletes branches, changes permissions, pushes files or modifies other repositories."
+  }
 }

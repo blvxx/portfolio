@@ -123,3 +123,21 @@ The public [E2E Automation main branch](https://github.com/blvxx/E2E-Automation)
 
 The current registry reflects the exact main SHA and verified test runs. GitHub currently reports three open PRs and no open issues for this repository.
 
+
+
+## Repository governance foundation — 19 December 2026
+
+The public GitHub portfolio now has a versioned repository operating system.
+
+- docs/project-registry.json schema v2 is the canonical public-only registry. It stores each project's maturity, scope, limitations, last human-reviewed SHA, automation profile, remediation priority and next actions. Current branch/CI/PR state is resolved live; copied workflow counters and old current-main SHA claims were removed from the registry.
+- docs/REPOSITORY_OPERATING_SYSTEM.md defines the source-of-truth hierarchy, lifecycle vocabulary, Definition of Done, CI/evidence policy, PR hygiene, privacy rules, release gates and maintenance cadence.
+- docs/REMEDIATION_BACKLOG.md captures durable P0–P3 actions for all 12 public repositories. docs/AUTOMATION_CATALOG.md separates live automation from proposed future automation.
+- scripts/check_project_registry.py now audits public inventory, current default branch SHA, latest relevant workflow per workflow on that exact SHA, open/stale PRs, stale issues, descriptions, topics, detected license and branch protection state.
+- The weekly workflow is scheduled for Mondays and supports manual dispatch. It uploads a machine-readable JSON report and writes a Markdown job summary. It has read-only permissions and does not mutate any source repository.
+- The inventory discovery is anonymous and public-only. Private repositories are excluded from detailed API inspection and generated artifacts.
+- The scanner exits non-zero for critical inventory or current-main CI failures; warnings remain visible without failing the audit by default. Transient API failures are reported as unknown/warnings.
+- Registry schema validation now requires a concrete next action, last-reviewed SHA, review date and automation profile for each public project.
+
+**Known limitation:** the health scanner is a governance and hygiene check, not a full source-code review, a security penetration test, a dependency vulnerability scanner, or proof that all child projects ran. Each child suite still needs its own exact-SHA workflow evidence and manual acceptance where applicable.
+
+The weekly report is the reminder mechanism; the remediation backlog remains the human decision queue. No PRs were merged or closed, no branches were deleted, and no private repository was touched during this foundation change.
