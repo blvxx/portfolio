@@ -72,14 +72,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          snapshot="$RUNNER_TEMP/ci-status.json"
+          cp docs/ci-status.json "$snapshot"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Rebase the generated snapshot onto the latest main without touching
+          # any other tracked file. This handles commits made while the audit ran.
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$snapshot" docs/ci-status.json
           git add -- docs/ci-status.json
           if git diff --cached --quiet; then
             echo "CI status snapshot is unchanged."
           else
             git commit -m "docs(ci): refresh public verification matrix"
-            git push
+            if ! git push origin HEAD:main; then
+              echo "main moved during publication; refreshing once and retrying."
+              git fetch origin main
+              git reset --hard origin/main
+              cp "$snapshot" docs/ci-status.json
+              git add -- docs/ci-status.json
+              if ! git diff --cached --quiet; then
+                git commit -m "docs(ci): refresh public verification matrix"
+                git push origin HEAD:main
+              fi
+            fi
           fi
 
       - name: Enforce requested audit severity after snapshot publication
