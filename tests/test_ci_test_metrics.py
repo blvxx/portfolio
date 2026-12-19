@@ -85,6 +85,33 @@ class CITestMetricsTests(unittest.TestCase):
         self.assertEqual(parsed["counts"]["skipped"], 1)
         self.assertEqual(parsed["counts"]["flaky"], 1)
 
+    def test_playwright_counts_each_browser_execution_but_deduplicates_specs(self) -> None:
+        specs = []
+        for title in ("shows first task", "adds task"):
+            specs.append({
+                "title": title,
+                "file": "todo.spec.js",
+                "tests": [
+                    {
+                        "projectName": browser,
+                        "expectedStatus": "passed",
+                        "results": [{"status": "passed"}],
+                    }
+                    for browser in ("chromium", "firefox", "webkit")
+                ],
+            })
+        payload = {
+            "stats": {"expected": 6, "unexpected": 0, "skipped": 0, "flaky": 0},
+            "suites": [{"title": "todo.spec.js", "file": "todo.spec.js", "specs": specs}],
+        }
+        parsed = metrics.parse_playwright_json(
+            json.dumps(payload).encode("utf-8"), "test-results/playwright-results.json"
+        )
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["counts"]["total"], 6)
+        self.assertEqual(parsed["counts"]["passed"], 6)
+        self.assertEqual(len(parsed["case_keys"]), 2)
+
     def test_vitest_reads_summary_and_unique_assertions(self) -> None:
         payload = {
             "numTotalTests": 3,
