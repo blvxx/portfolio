@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T15:16:33+00:00",
-  "source_snapshot_generated_at": "2026-12-19T15:16:17+00:00",
+  "generated_at": "2026-12-19T15:29:04.737Z",
+  "source_snapshot_generated_at": "2026-12-19T15:27:22+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "target_count": 38,
   "summary": {
-    "targets_with_reports": 0,
-    "total_test_executions": 0,
-    "passed": 0,
+    "targets_with_reports": 8,
+    "total_test_executions": 5288,
+    "passed": 5021,
     "failed": 0,
     "errors": 0,
-    "skipped": 0,
+    "skipped": 267,
     "flaky": 0
   },
   "repositories": [
@@ -22,7 +22,7 @@
       "targets": [
         {
           "target_id": "package-ci",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 50496006999,
             "head_sha": "ea9ff9f451682e77db88d8c6963ec29ad58d22a1",
@@ -31,10 +31,26 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50496006999",
             "conclusion": "success"
           },
-          "artifact_count": 6,
-          "downloaded_artifacts": 0,
+          "artifact_count": 7,
+          "downloaded_artifacts": 6,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 4998,
+            "passed": 4731,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 267,
+            "flaky": 0,
+            "unique_test_cases": 833,
+            "frameworks": [
+              "junit"
+            ]
+          },
+          "parsed_artifacts": 6,
+          "report_files": [
+            "pytest.xml"
+          ],
+          "detail": "Шесть JUnit-отчётов матрицы OS/Python: 833 уникальных кейса на каждую среду. В одной Windows-среде 47 skipped, в остальных — 44."
         },
         {
           "target_id": "ui-browser",
@@ -56,7 +72,7 @@
         },
         {
           "target_id": "webhook-scenarios",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 50490783398,
             "head_sha": "8d05c73d8f2e380bbbb6666798712b904dfef979",
@@ -66,13 +82,41 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 24,
+            "frameworks": [
+              "junit"
+            ]
+          },
+          "parsed_artifacts": 1,
+          "report_files": [
+            "commit-then-drop.xml",
+            "deterministic-fault-injection.xml",
+            "duplicate-delivery.xml",
+            "github-signature.xml",
+            "idempotency-verification.xml",
+            "invalid-signature.xml",
+            "out-of-order.xml",
+            "payment-retry.xml",
+            "scheduled-events.xml",
+            "shopify-signature.xml",
+            "standard-webhooks-stale-timestamp.xml",
+            "standard-webhooks.xml",
+            "stripe-signature.xml"
+          ],
+          "detail": "Один архив содержит 13 JUnit XML файлов сценарных проверок."
         },
         {
           "target_id": "windows-desktop",
-          "status": "no_artifacts",
+          "status": "artifact_too_large",
           "run": {
             "run_id": 50464704907,
             "head_sha": "3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8",
@@ -81,7 +125,10 @@
             "url": "https://github.com/blvxx/HookStorm/actions/runs/50464704907",
             "conclusion": "success"
           },
-          "metrics": null
+          "metrics": null,
+          "artifact_count": 1,
+          "oversized_artifacts": 1,
+          "detail": "Опубликован Windows build bundle (331.7 MB), а не тестовый отчёт; лимит сканирования — 25 MB."
         }
       ]
     },
@@ -185,7 +232,7 @@
         },
         {
           "target_id": "api-automation",
-          "status": "no_artifacts",
+          "status": "available",
           "run": {
             "run_id": 50456528060,
             "head_sha": "7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f",
@@ -194,7 +241,25 @@
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50456528060",
             "conclusion": "success"
           },
-          "metrics": null
+          "metrics": {
+            "total": 80,
+            "passed": 80,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 40,
+            "frameworks": [
+              "junit"
+            ]
+          },
+          "artifact_count": 2,
+          "downloaded_artifacts": 2,
+          "parsed_artifacts": 2,
+          "report_files": [
+            "reports/junit.xml"
+          ],
+          "detail": "Матрица Python 3.10/3.12: 40 уникальных тестов выполнено в двух средах."
         },
         {
           "target_id": "dwh-data-quality",
@@ -211,7 +276,7 @@
         },
         {
           "target_id": "fintech-qa-platform",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 50286194666,
             "head_sha": "69837cd0c306808e2195b1fd36f23e82ac1c51e8",
@@ -221,13 +286,31 @@
             "conclusion": "success"
           },
           "artifact_count": 3,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 2,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 20,
+            "frameworks": [
+              "allure",
+              "junit"
+            ]
+          },
+          "parsed_artifacts": 2,
+          "report_files": [
+            "junit.xml",
+            "allure-results/"
+          ],
+          "detail": "Отдельные отчёты API/unit и UI/E2E: 18 JUnit + 2 Allure."
         },
         {
           "target_id": "booking-api-qa",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 49512737140,
             "head_sha": "bb0d216c4f6535893adfb0a2b243f47f670e0d30",
@@ -237,13 +320,29 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 31,
+            "passed": 31,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 31,
+            "frameworks": [
+              "junit"
+            ]
+          },
+          "parsed_artifacts": 1,
+          "report_files": [
+            "pytest-report.xml"
+          ],
+          "detail": "31 JUnit test case; coverage.xml исключён из счётчиков тестов."
         },
         {
           "target_id": "checkout-playwright",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 49512745508,
             "head_sha": "41dedc281f7075b57c4e806f771d9002cffa301b",
@@ -253,9 +352,25 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 24,
+            "frameworks": [
+              "junit"
+            ]
+          },
+          "parsed_artifacts": 1,
+          "report_files": [
+            "pytest-report.xml"
+          ],
+          "detail": "В приложенном CI evidence ZIP найден и разобран JUnit отчёт браузерной регрессии."
         }
       ]
     },
@@ -290,7 +405,7 @@
         },
         {
           "target_id": "real-data-pipelines",
-          "status": "download_unavailable",
+          "status": "no_supported_report",
           "run": {
             "run_id": 50280074971,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -299,14 +414,16 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074971",
             "conclusion": "success"
           },
-          "artifact_count": 3,
-          "downloaded_artifacts": 0,
+          "artifact_count": 4,
+          "downloaded_artifacts": 4,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": null,
+          "parsed_artifacts": 0,
+          "detail": "В артефактах находятся data exports, dashboard HTML и quality/reconciliation JSON, но нет JUnit/Playwright/Vitest/Allure test cases."
         },
         {
           "target_id": "subscription-revenue",
-          "status": "no_artifacts",
+          "status": "no_supported_report",
           "run": {
             "run_id": 50280074870,
             "head_sha": "519cd7145b6bb7bc29d20398a631cf667a579c0b",
@@ -315,7 +432,11 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50280074870",
             "conclusion": "success"
           },
-          "metrics": null
+          "metrics": null,
+          "artifact_count": 1,
+          "downloaded_artifacts": 1,
+          "parsed_artifacts": 0,
+          "detail": "Артефакт содержит CSV-экспорты аналитики, не отчёт тестового набора."
         },
         {
           "target_id": "retail-data-refresh",
@@ -329,7 +450,7 @@
       "targets": [
         {
           "target_id": "todo-playwright",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 50481643068,
             "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
@@ -339,13 +460,29 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 60,
+            "passed": 60,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 20,
+            "frameworks": [
+              "playwright"
+            ]
+          },
+          "parsed_artifacts": 1,
+          "report_files": [
+            "test-results/playwright-results.json"
+          ],
+          "detail": "20 сценариев выполнены в Chromium, Firefox и WebKit: 60 browser executions."
         },
         {
           "target_id": "workboard-spa",
-          "status": "download_unavailable",
+          "status": "available",
           "run": {
             "run_id": 50455651725,
             "head_sha": "c1ad937a8b277f07118c420fa155920e95043a67",
@@ -355,9 +492,27 @@
             "conclusion": "success"
           },
           "artifact_count": 1,
-          "downloaded_artifacts": 0,
+          "downloaded_artifacts": 1,
           "parse_warnings": 0,
-          "metrics": null
+          "metrics": {
+            "total": 51,
+            "passed": 51,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 31,
+            "frameworks": [
+              "playwright",
+              "vitest"
+            ]
+          },
+          "parsed_artifacts": 1,
+          "report_files": [
+            "test-results/playwright-results.json",
+            "unit-test-results/vitest-results.json"
+          ],
+          "detail": "10 Playwright сценариев в трёх браузерах (30 запусков) + 21 Vitest unit test."
         }
       ]
     },
