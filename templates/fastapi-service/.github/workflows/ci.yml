@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    uses: blvxx/portfolio/.github/workflows/reusable-python-ci.yml@main
+    with:
+      python-version: "3.12"
+      install-command: python -m pip install -e ".[dev]"
+      lint-command: python -m ruff check .
+      test-command: python -m pytest -q

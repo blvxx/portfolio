@@ -1,0 +1,30 @@
+name: Technical debt
+description: Track maintainability, reliability or security work.
+title: "[TECH DEBT] "
+labels: ["technical-debt"]
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Affected area
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Current risk or cost
+      description: Explain what can break or what future work this blocks.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed remediation
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+    validations:
+      required: true

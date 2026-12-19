@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project documentation
+    url: https://github.com/blvxx/portfolio/tree/main/docs
+    about: Check the project plan, operating model and engineering toolkit first.

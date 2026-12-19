@@ -1,0 +1,39 @@
+name: Reusable Node CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: false
+        type: string
+        default: "24"
+      install-command:
+        required: false
+        type: string
+        default: npm install
+      lint-command:
+        required: false
+        type: string
+        default: npm run lint --if-present
+      test-command:
+        required: false
+        type: string
+        default: npm test
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Install dependencies
+        run: ${{ inputs.install-command }}
+      - name: Lint
+        run: ${{ inputs.lint-command }}
+      - name: Test
+        run: ${{ inputs.test-command }}
