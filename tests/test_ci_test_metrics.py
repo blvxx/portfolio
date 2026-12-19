@@ -172,6 +172,45 @@ class CITestMetricsTests(unittest.TestCase):
                 "repositories": [{"repository": "blvxx/example", "verification_targets": []}],
             })
 
+    def test_collector_fails_closed_when_all_artifact_downloads_are_denied(self) -> None:
+        snapshot = {
+            "schema_version": 1,
+            "owner": "blvxx",
+            "scope": "public_repositories_only",
+            "private_repositories_included": False,
+            "repository_count": 1,
+            "repositories": [{
+                "repository": "blvxx/example",
+                "verification_targets": [{
+                    "id": "unit-tests",
+                    "purpose": "quality",
+                    "current_sha_run": {
+                        "run_id": 321,
+                        "status": "completed",
+                        "conclusion": "success",
+                        "head_sha": "c" * 40,
+                        "exact_sha": True,
+                    },
+                }],
+            }],
+        }
+        artifact = {
+            "id": 654,
+            "name": "pytest-report",
+            "expired": False,
+            "size_in_bytes": 1000,
+            "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/654/zip",
+        }
+        denied = __import__("urllib.error", fromlist=["HTTPError"]).HTTPError(
+            artifact["archive_download_url"], 404, "Not Found", {}, None
+        )
+        with (
+            patch.object(metrics, "list_repository_artifacts", return_value=({321: [artifact]}, None)),
+            patch.object(metrics, "request_bytes", side_effect=denied),
+        ):
+            with self.assertRaisesRegex(metrics.MetricsError, "All eligible public artifact ZIP downloads failed"):
+                metrics.collect_metrics(snapshot, token="test-token")
+
     def test_missing_artifact_is_not_reported_as_zero_tests(self) -> None:
         snapshot = {
             "schema_version": 1,
@@ -257,10 +296,15 @@ class CITestMetricsTests(unittest.TestCase):
             "size_in_bytes": 1000,
             "archive_download_url": "https://api.github.com/repos/blvxx/example/actions/artifacts/456/zip",
         }
-        with patch.object(metrics, "request_bytes", return_value=archive_buffer.getvalue()):
+        with patch.object(metrics, "request_bytes", return_value=archive_buffer.getvalue()) as download:
             result = metrics.collect_target_metrics(
-                "blvxx/example", target, {123: [artifact]}, token=None
+                "blvxx/example", target, {123: [artifact]}, token="test-token"
             )
+        download.assert_called_once_with(
+            artifact["archive_download_url"],
+            token="test-token",
+            limit=metrics.MAX_ARCHIVE_SIZE,
+        )
         self.assertEqual(result["status"], "available")
         self.assertEqual(result["metrics"]["total"], 2)
         self.assertEqual(result["metrics"]["passed"], 1)
