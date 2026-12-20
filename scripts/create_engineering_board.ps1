@@ -67,9 +67,9 @@ if ($projectWasCreated) {
 
 $fieldSpecs = @(
     @{ Name = "Priority"; Type = "SINGLE_SELECT"; Options = "P0,P1,P2,P3" },
-    @{ Name = "Project area"; Type = "TEXT"; Options = $null },
-    @{ Name = "Type"; Type = "SINGLE_SELECT"; Options = "Feature,Bug,Tech Debt,Documentation,Automation" },
-    @{ Name = "Estimate"; Type = "NUMBER"; Options = $null }
+    @{ Name = "Project"; Type = "TEXT"; Options = $null },
+    @{ Name = "Work item kind"; Type = "SINGLE_SELECT"; Options = "Feature,Bug,Tech Debt,Documentation,Automation" },
+    @{ Name = "Effort points"; Type = "NUMBER"; Options = $null }
 )
 
 $existingFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".fields") -FailureMessage "Cannot read project fields."
