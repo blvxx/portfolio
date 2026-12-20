@@ -41,7 +41,11 @@ if (-not (Test-Path -LiteralPath $RunnerScriptPath -PathType Leaf)) {
 $resolvedRunnerScript = (Resolve-Path -LiteralPath $RunnerScriptPath).Path
 
 Write-Host "Running the initial public-only issue/PR sync through the self-updater..."
-& $resolvedRunnerScript -Owner $Owner -ProjectNumber $ProjectNumber
+$runnerParameters = @{
+    Owner = [string]$Owner
+    ProjectNumber = [int]$ProjectNumber
+}
+& $resolvedRunnerScript @runnerParameters
 if (-not $?) {
     throw "Initial self-updating sync failed. The scheduled task was not changed."
 }
