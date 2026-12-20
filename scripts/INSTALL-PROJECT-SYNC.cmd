@@ -29,6 +29,13 @@ if errorlevel 1 (
 
 set "SOURCE_SYNC=%~dp0sync_public_project_items.ps1"
 set "SOURCE_INSTALLER=%~dp0install_project_sync.ps1"
+set "SOURCE_MAPPING=%~dp0project_priority_mapping.ps1"
+if not exist "%SOURCE_MAPPING%" (
+    echo.
+    echo Missing project_priority_mapping.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
+    goto :failed
+)
 if not exist "%SOURCE_SYNC%" (
     echo.
     echo Missing sync_public_project_items.ps1.
@@ -46,6 +53,8 @@ if not exist "%SYNC_DIR%" mkdir "%SYNC_DIR%"
 copy /Y "%SOURCE_SYNC%" "%SYNC_DIR%\sync_public_project_items.ps1" >nul
 if errorlevel 1 goto :failed
 copy /Y "%SOURCE_INSTALLER%" "%SYNC_DIR%\install_project_sync.ps1" >nul
+if errorlevel 1 goto :failed
+copy /Y "%SOURCE_MAPPING%" "%SYNC_DIR%\project_priority_mapping.ps1" >nul
 if errorlevel 1 goto :failed
 
 echo.
