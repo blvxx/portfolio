@@ -47,7 +47,6 @@ foreach ($relativePath in @($manifest.files)) {
 # Execute named-parameter script invocation using the installed Windows PowerShell runtime.
 $bindingTestDirectory = Join-Path $env:TEMP ("blvxx-runner-binding-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $bindingTestDirectory -Force | Out-Null
-$bindingResultPath = Join-Path $bindingTestDirectory "bound-parameters.txt"
 $bindingScriptPath = Join-Path $bindingTestDirectory "binding-target.ps1"
 @'
 param(
@@ -55,27 +54,19 @@ param(
     [int]$ProjectNumber,
     [string]$LogPath
 )
-Set-Content -LiteralPath $env:BLVXX_BINDING_RESULT -Value ("{0}|{1}|{2}" -f $Owner, $ProjectNumber, $LogPath)
+Write-Output ("{0}|{1}|{2}" -f $Owner, $ProjectNumber, $LogPath)
 '@ | Set-Content -LiteralPath $bindingScriptPath -Encoding ASCII
-$previousBindingResult = $env:BLVXX_BINDING_RESULT
+
 try {
-    $env:BLVXX_BINDING_RESULT = $bindingResultPath
     $bindingParameters = @{
         Owner = [string]"blvxx"
         ProjectNumber = [int]2
         LogPath = [string]"C:\sync.log"
     }
-    & $bindingScriptPath @bindingParameters
-    $boundValue = Get-Content -LiteralPath $bindingResultPath -Raw
+    $boundValue = (& $bindingScriptPath @bindingParameters | Out-String).Trim()
     Assert-Check ($boundValue -eq "blvxx|2|C:\sync.log") "named hashtable binding preserves Owner and numeric ProjectNumber"
 }
 finally {
-    if ($null -eq $previousBindingResult) {
-        Remove-Item Env:\BLVXX_BINDING_RESULT -ErrorAction SilentlyContinue
-    }
-    else {
-        $env:BLVXX_BINDING_RESULT = $previousBindingResult
-    }
     Remove-Item -LiteralPath $bindingTestDirectory -Recurse -Force -ErrorAction SilentlyContinue
 }
 
