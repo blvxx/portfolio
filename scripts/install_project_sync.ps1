@@ -3,7 +3,8 @@ param(
     [string]$Owner = "blvxx",
     [int]$ProjectNumber = 2,
     [Parameter(Mandatory = $true)]
-    [string]$SyncScriptPath
+    [string]$SyncScriptPath,
+    [string]$RunnerScriptPath
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,13 +32,24 @@ if (-not (Test-Path -LiteralPath $SyncScriptPath -PathType Leaf)) {
 }
 $resolvedSyncScript = (Resolve-Path -LiteralPath $SyncScriptPath).Path
 
-Write-Host "Running the initial public-only issue/PR sync..."
-& $resolvedSyncScript -Owner $Owner -ProjectNumber $ProjectNumber
+if ([string]::IsNullOrWhiteSpace($RunnerScriptPath)) {
+    $RunnerScriptPath = Join-Path (Split-Path -Parent $resolvedSyncScript) "run_project_sync.ps1"
+}
+if (-not (Test-Path -LiteralPath $RunnerScriptPath -PathType Leaf)) {
+    throw "Self-updating runner was not found: $RunnerScriptPath"
+}
+$resolvedRunnerScript = (Resolve-Path -LiteralPath $RunnerScriptPath).Path
+
+Write-Host "Running the initial public-only issue/PR sync through the self-updater..."
+& $resolvedRunnerScript -Owner $Owner -ProjectNumber $ProjectNumber
+if (-not $?) {
+    throw "Initial self-updating sync failed. The scheduled task was not changed."
+}
 
 $taskName = "Blvxx Engineering Board Sync"
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $powerShellPath = Join-Path $PSHOME "powershell.exe"
-$actionArguments = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Owner {1} -ProjectNumber {2}' -f $resolvedSyncScript, $Owner, $ProjectNumber
+$actionArguments = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Owner {1} -ProjectNumber {2}' -f $resolvedRunnerScript, $Owner, $ProjectNumber
 
 $action = New-ScheduledTaskAction -Execute $powerShellPath -Argument $actionArguments
 $hourlyTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(5) -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Days 3650)
@@ -45,11 +57,12 @@ $logonTrigger = New-ScheduledTaskTrigger -AtLogOn -User $identity
 $principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
 
-Register-ScheduledTask -TaskName $taskName -Action $action -Trigger @($hourlyTrigger, $logonTrigger) -Principal $principal -Settings $settings -Description "Add open issues and pull requests from blvxx public repositories to Engineering Board #2." -Force | Out-Null
+Register-ScheduledTask -TaskName $taskName -Action $action -Trigger @($hourlyTrigger, $logonTrigger) -Principal $principal -Settings $settings -Description "Auto-update and sync open issues, pull requests and explicit fields from blvxx public repositories to Engineering Board #2." -Force | Out-Null
 
 Write-Host ""
 Write-Host "Hourly project sync installed."
 Write-Host "Task: $taskName"
 Write-Host "Runs hourly and when this Windows user signs in."
+Write-Host "The runner downloads the latest version from the portfolio main branch and falls back to the last known-good cached release."
 Write-Host "Log: $env:LOCALAPPDATA\BlvxxEngineeringBoardSync\sync.log"
 Write-Host "The task uses the current interactive Windows session; it does not store a Windows password."
