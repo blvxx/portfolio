@@ -53,14 +53,16 @@ Set-Location portfolio
 
 ### Установка на Windows
 
-1. Скачивай именно raw-файл по прямой ссылке, а не GitHub-страницу просмотра кода (blob). После открытия raw-содержимого нажми правой кнопкой по ссылке → «Сохранить ссылку как…» и сохрани с исходным расширением .cmd. HTML-страницу GitHub с таким именем запускать нельзя.
+**Рекомендуемый способ:** распакуй комплект `Blvxx-Engineering-Board-Sync.zip` целиком в отдельную папку. Все три CMD-файла и оба PowerShell-файла должны оставаться рядом. Не запускай CMD прямо из ZIP-архива и не сохраняй страницу GitHub `blob` с расширением `.cmd`: это HTML, а не исполняемый сценарий.
 
-Сначала скачай [PREVIEW-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/PREVIEW-PROJECT-SYNC.cmd) через Raw → Save и запусти его. Это только просмотр: он покажет открытые issues и pull requests, которые пока не входят в доску, но ничего не добавит.
+1. Запусти `PREVIEW-PROJECT-SYNC.cmd`. Это только просмотр: он покажет открытые issues и pull requests, которые пока не входят в доску, но ничего не добавит.
 2. Проверь список и количество найденных элементов.
-3. Если всё подходит, скачай [INSTALL-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/INSTALL-PROJECT-SYNC.cmd) через Raw → Save и запусти двойным щелчком.
+3. Если всё подходит, запусти `INSTALL-PROJECT-SYNC.cmd`.
 4. Установщик использует уже сохранённый вход GitHub CLI и проверяет аккаунт blvxx.
 5. Первый реальный запуск добавляет все найденные открытые issues и pull requests из публичных репозиториев.
 6. Затем создаётся задача Windows Task Scheduler **Blvxx Engineering Board Sync** с запуском каждый час и при следующем входе пользователя в Windows.
+
+PowerShell-скрипты совместимы с Windows PowerShell 5.1; исходники остаются ASCII-only, а распространяемые PS1-файлы в архиве сохранены с UTF-8 BOM. Windows CI проверяет парсинг и тестовый запуск как в PowerShell 7, так и в Windows PowerShell 5.1.
 
 Повторная авторизация не запрашивается, пока GitHub CLI сохраняет действительную сессию. Токен остаётся в локальном хранилище GitHub CLI/Windows; GitHub Secret не создаётся, токен не копируется в репозиторий и не передаётся в ChatGPT.
 
