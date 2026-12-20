@@ -53,7 +53,7 @@ function Get-DownloadedText {
     }
 
     $text = Get-Content -LiteralPath $Path -Raw -Encoding UTF8
-    if ([string]::IsNullOrWhiteSpace($text) -or $text -match "(?i)<!doctype\s+html|<html") {
+    if ([string]::IsNullOrWhiteSpace($text) -or $text -match "(?is)^\s*(?:<!doctype\s+html|<html(?:\s|>))") {
         throw "Download is empty or contains an HTML page instead of source: $Path"
     }
     if ($text -match "[^\x00-\x7F]") {
