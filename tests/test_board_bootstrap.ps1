@@ -39,9 +39,9 @@ function gh {
             $global:BoardTestFieldListCount++
             $fields = @(
                 @{ name = "Priority" },
-                @{ name = "Project area" },
-                @{ name = "Type" },
-                @{ name = "Estimate" }
+                @{ name = "Project" },
+                @{ name = "Work item kind" },
+                @{ name = "Effort points" }
             )
             if ($global:BoardTestMode -eq "new" -and $global:BoardTestFieldListCount -eq 1) {
                 Write-Output "[]"
