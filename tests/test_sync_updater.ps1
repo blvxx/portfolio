@@ -13,12 +13,13 @@ $syncPath = Join-Path $PSScriptRoot "..\scripts\sync_public_project_items.ps1"
 $mappingPath = Join-Path $PSScriptRoot "..\scripts\project_priority_mapping.ps1"
 $manifestPath = Join-Path $PSScriptRoot "..\scripts\sync-manifest.json"
 $manualCommandPath = Join-Path $PSScriptRoot "..\scripts\RUN-PROJECT-SYNC.cmd"
+$bootstrapperPath = Join-Path $PSScriptRoot "..\scripts\enable_project_sync_autoupdates.ps1"
 
-foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath, $manifestPath, $manualCommandPath)) {
+foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath, $manifestPath, $manualCommandPath, $bootstrapperPath)) {
     Assert-Check (Test-Path -LiteralPath $path -PathType Leaf) "required self-updater file is present: $path"
 }
 
-foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath)) {
+foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath, $bootstrapperPath)) {
     $tokens = $null
     $parseErrors = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$parseErrors)
@@ -64,4 +65,11 @@ Assert-Check ($installCmd -match "RunnerScriptPath") "Windows installer register
 $manualCmd = Get-Content -LiteralPath $manualCommandPath -Raw
 Assert-Check ($manualCmd -match "run_project_sync\.ps1") "manual command invokes the self-updater"
 
-Write-Host "Self-updater tests passed: safe manifest, matching versions, public raw downloads, cache fallback, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
+$bootstrapper = Get-Content -LiteralPath $bootstrapperPath -Raw
+Assert-Check ($bootstrapper -match "raw\.githubusercontent\.com/blvxx/portfolio/main") "one-command bootstrapper uses the public main branch"
+Assert-Check ($bootstrapper -match "Invoke-WebRequest -UseBasicParsing") "one-command bootstrapper uses Windows PowerShell 5.1-compatible downloads"
+Assert-Check ($bootstrapper -match "RunnerScriptPath") "one-command bootstrapper switches the task to the stable runner"
+Assert-Check ($bootstrapper -match "does not|not exported|not pass") "bootstrapper documents token handling"
+Assert-Check ($bootstrapper -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "bootstrapper does not export or upload the local token"
+
+Write-Host "Self-updater tests passed: safe manifest, matching versions, public raw downloads, cache fallback, one-command bootstrap, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
