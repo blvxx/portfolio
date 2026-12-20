@@ -15,8 +15,8 @@ function Get-GitHubFileBytes {
         throw "Unsupported GitHub file path: $RelativePath"
     }
 
-    $apiPath = "repos/$Owner/portfolio/contents/$RelativePath?ref=main"
-    $encodedLines = & gh api $apiPath --jq .content
+    $apiPath = "repos/$Owner/portfolio/contents/$RelativePath"
+    $encodedLines = & gh api $apiPath -f ref=main --jq .content
     $exitCode = $LASTEXITCODE
     if ($exitCode -ne 0) {
         throw "GitHub Contents API could not read $RelativePath (exit code $exitCode)."
