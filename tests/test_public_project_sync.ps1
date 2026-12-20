@@ -153,7 +153,7 @@ function gh {
             if ($repo -eq "blvxx/E2E-Automation") {
                 $items = @(
                     @{ number = 13; title = "ci: automate validation"; body = ""; url = "https://github.com/blvxx/E2E-Automation/pull/13"; labels = @(@{ name = "priority:p3" }, @{ name = "type:automation" }) },
-                    @{ number = 16; title = "Review behavior"; body = ""; url = "https://github.com/blvxx/E2E-Automation/pull/16"; labels = @(@{ name = "type:bug" }, @{ name = "type:feature" }) }
+                    @{ number = 16; title = "Review behavior"; body = ""; url = "https://github.com/blvxx/E2E-Automation/pull/16"; labels = @(@{ name = "priority:p2" }, @{ name = "type:bug" }, @{ name = "type:feature" }) }
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
