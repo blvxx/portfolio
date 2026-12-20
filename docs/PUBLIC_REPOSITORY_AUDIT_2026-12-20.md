@@ -103,7 +103,11 @@ These are discoverability/governance decisions, not runtime CI failures. The aud
 
 ## Health-audit improvement
 
-The checker currently uses pull-request `updated_at` to identify stale PRs. Label and metadata writes can update that timestamp without substantive code progress. The observed PR update timestamps cluster around the Engineering Board label-sync activity; treat the stale-PR age as a heuristic until the checker also considers latest commit and review activity. Add a regression test for label-only updates before changing this logic.
+The initial audit exposed a false-freshness defect: HookStorm #111/#113 had `updated_at` on 20 December while their latest commits were both from 2 December. A label/metadata write can advance the PR timestamp without code progress.
+
+**Corrected in the follow-up audit commit:** when an aged PR has a recent `updated_at`, the checker now reads the head commit timestamp from the head repository only if GitHub confirms that repository is public. It flags old commits despite recent metadata changes. If the head repository is private, deleted or unavailable, the checker reports an incomplete activity check instead of assuming the PR is fresh or stale. Regression tests cover old and recent commits and ensure private head repositories are never queried.
+
+The current heuristic measures code-commit inactivity. It does not yet inspect review submissions or substantive conversation comments; a PR under active review without new commits may still require human interpretation.
 
 ## Priority order
 

@@ -20,7 +20,7 @@ This is the durable work queue. The machine-readable registry keeps the next act
 - [x] Reconcile public test-count claims against JUnit evidence: WB Operations has 182 tests per Python 3.11/3.12 job plus 6 Windows backup tests; QA API Automation has 40 deterministic tests plus 27 opt-in live checks; Data Analytics root CI has 35 tests. Update the portfolio claims and direct CI links (20 December 2026).
 - Make the health workflow distinguish exact-SHA CI failure, no current run, an in-progress workflow and a changed SHA requiring human review.
 - Do not treat API outage as proof a repository is broken; report it as an inspection warning.
-- Improve stale-PR detection so label-only or metadata updates do not count as substantive activity; add a regression test using a label-only update before changing the health checker.
+- [x] Make stale-PR detection commit-aware when an aged PR is freshly touched: when `updated_at` is recent, the checker reads the head commit timestamp only from a head repository confirmed public. Label-only metadata updates no longer hide old branches; private/deleted/unavailable head repositories are reported as an incomplete activity check. Regression tests cover stale commits, recent commits and the private-head boundary. Review/comment events are not yet considered as activity.
 - Acceptance: the six-hourly report covers every public repository, excludes private repositories, records exact SHA/run evidence and uploads JSON; registry schema and report generator have tests.
 
 ### Cross-repository operating model

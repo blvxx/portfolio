@@ -11,7 +11,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REGISTRY = ROOT / "docs" / "project-registry.json"
 API = "https://api.github.com"
-USER_AGENT = "blvxx-public-repository-health/2.0"
+USER_AGENT = "blvxx-public-repository-health/2.1"
 TIMEOUT_SECONDS = 20
 MAX_PUBLIC_REPOSITORY_PAGES = 10
 ACTIVE_EVENTS = {"push", "workflow_dispatch", "schedule"}
@@ -246,31 +246,112 @@ def _workflow_state(latest_runs: list[dict[str, Any]]) -> str:
     return "no_exact_sha_run"
 
 
+def _fetch_public_pr_head_commit(item: dict[str, Any], token: str | None) -> Any:
+    """Read the head commit only from a head repository confirmed to be public."""
+    head = item.get("head")
+    head_repo = head.get("repo") if isinstance(head, dict) else None
+    if not isinstance(head_repo, dict) or head_repo.get("private") is not False:
+        raise ValueError("Pull request head repository is not confirmed public")
+
+    full_name = str(head_repo.get("full_name") or "")
+    owner, separator, repository = full_name.partition("/")
+    head_sha = str(head.get("sha") or "") if isinstance(head, dict) else ""
+    if (
+        not separator
+        or not re.fullmatch(r"[A-Za-z0-9_.-]+", owner)
+        or not re.fullmatch(r"[A-Za-z0-9_.-]+", repository)
+        or not re.fullmatch(r"[0-9a-fA-F]{40,64}", head_sha)
+    ):
+        raise ValueError("Pull request head repository or commit SHA is invalid")
+
+    url = (
+        f"{API}/repos/{quote(owner, safe='')}/{quote(repository, safe='')}"
+        f"/commits/{quote(head_sha, safe='')}"
+    )
+    return request_json(url, token)
+
+
 def _public_pr_summary(
-    items: Any, *, now: datetime, stale_after_days: int
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    items: Any,
+    *,
+    now: datetime,
+    stale_after_days: int,
+    last_commit_lookup: Callable[[dict[str, Any]], Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    """Summarise open PRs and detect old branches whose metadata was recently touched."""
     if not isinstance(items, list):
         raise ValueError("GitHub pull-request response was not a list")
     open_prs: list[dict[str, Any]] = []
     stale_prs: list[dict[str, Any]] = []
+    activity_unknown_count = 0
+
     for item in items:
         if not isinstance(item, dict):
             continue
+
+        created_at = item.get("created_at")
         updated_at = item.get("updated_at")
+        created_age = age_in_days(created_at, now=now)
         updated_age = age_in_days(updated_at, now=now)
-        summary = {
+        summary: dict[str, Any] = {
             "number": item.get("number"),
             "title": str(item.get("title") or "")[:180],
+            "created_at": created_at,
             "updated_at": updated_at,
             "updated_age_days": updated_age,
+            "last_commit_at": None,
+            "last_commit_age_days": None,
+            "activity_check_state": "not_required",
+            "staleness_basis": None,
+            "stale_activity_at": None,
+            "stale_activity_age_days": None,
             "draft": bool(item.get("draft", False)),
             "url": item.get("html_url"),
             "base": item.get("base", {}).get("ref") if isinstance(item.get("base"), dict) else None,
         }
-        open_prs.append(summary)
+
+        # An old update timestamp is enough to flag inactivity. If an old PR
+        # was updated recently, that may be only a label/metadata write.
         if updated_age is not None and updated_age >= stale_after_days:
+            summary["staleness_basis"] = "updated_at"
+            summary["stale_activity_at"] = updated_at
+            summary["stale_activity_age_days"] = updated_age
+        elif created_age is not None and created_age >= stale_after_days:
+            if last_commit_lookup is None:
+                summary["activity_check_state"] = "unavailable"
+                activity_unknown_count += 1
+            else:
+                try:
+                    commit_data = last_commit_lookup(item)
+                except (HTTPError, URLError, TimeoutError, ValueError):
+                    summary["activity_check_state"] = "unavailable"
+                    activity_unknown_count += 1
+                else:
+                    commit = commit_data.get("commit") if isinstance(commit_data, dict) else None
+                    committer = commit.get("committer") if isinstance(commit, dict) else None
+                    author = commit.get("author") if isinstance(commit, dict) else None
+                    last_commit_at = (
+                        (committer.get("date") if isinstance(committer, dict) else None)
+                        or (author.get("date") if isinstance(author, dict) else None)
+                    )
+                    last_commit_age = age_in_days(last_commit_at, now=now)
+                    if last_commit_age is None:
+                        summary["activity_check_state"] = "unavailable"
+                        activity_unknown_count += 1
+                    else:
+                        summary["activity_check_state"] = "checked"
+                        summary["last_commit_at"] = last_commit_at
+                        summary["last_commit_age_days"] = last_commit_age
+                        if last_commit_age >= stale_after_days:
+                            summary["staleness_basis"] = "last_commit"
+                            summary["stale_activity_at"] = last_commit_at
+                            summary["stale_activity_age_days"] = last_commit_age
+
+        open_prs.append(summary)
+        if summary["staleness_basis"] is not None:
             stale_prs.append(summary)
-    return open_prs, stale_prs
+
+    return open_prs, stale_prs, activity_unknown_count
 
 
 def inspect_repository(
@@ -318,7 +399,12 @@ def inspect_repository(
         ci_state = _workflow_state(latest_runs)
 
         prs_data = request_json(f"{API}/repos/{full_name}/pulls?state=open&per_page=100", token)
-        open_prs, stale_prs = _public_pr_summary(prs_data, now=now, stale_after_days=stale_pr_days)
+        open_prs, stale_prs, pr_activity_unknown_count = _public_pr_summary(
+            prs_data,
+            now=now,
+            stale_after_days=stale_pr_days,
+            last_commit_lookup=lambda item: _fetch_public_pr_head_commit(item, token),
+        )
 
         issues_data = request_json(f"{API}/repos/{full_name}/issues?state=open&per_page=100", token)
         if not isinstance(issues_data, list):
@@ -387,7 +473,9 @@ def inspect_repository(
         elif ci_state == "cancelled":
             findings.append(finding("warning", "current_main_ci_cancelled", "All observed latest workflows for the current default-branch SHA were cancelled."))
         if stale_prs:
-            findings.append(finding("warning", "stale_open_pull_requests", f"{len(stale_prs)} open pull request(s) have not been updated for at least {stale_pr_days} days. Review; do not auto-close."))
+            findings.append(finding("warning", "stale_open_pull_requests", f"{len(stale_prs)} open pull request(s) have had no recent update or head commit for at least {stale_pr_days} days. Review; do not auto-close."))
+        if pr_activity_unknown_count:
+            findings.append(finding("warning", "pr_commit_activity_check_incomplete", f"Could not verify the latest commit for {pr_activity_unknown_count} aged pull request(s) whose metadata was recently updated. Review manually; do not assume they are active."))
         if len(open_prs) >= 10:
             findings.append(finding("warning", "large_open_pr_backlog", f"{len(open_prs)} open pull requests are present; review dependencies and duplicates."))
         if stale_issues:
@@ -435,6 +523,7 @@ def inspect_repository(
             "open_pull_request_count": len(open_prs),
             "stale_pull_request_count": len(stale_prs),
             "stale_pull_requests": stale_prs,
+            "pr_activity_check_unknown_count": pr_activity_unknown_count,
             "open_issue_count": len(open_issues),
             "stale_issue_count": len(stale_issues),
             "stale_issues": stale_issues,
@@ -662,7 +751,10 @@ def render_markdown(report: dict[str, Any]) -> str:
             url = pr.get("url")
             title = str(pr.get("title") or "Untitled PR")
             suffix = f" ([PR #{pr.get('number')}]({url}))" if url else f" (PR #{pr.get('number')})"
-            lines.append(f"  - Stale PR: {title}{suffix}; last updated {pr.get('updated_age_days')} days ago.")
+            basis = pr.get("staleness_basis")
+            age = pr.get("stale_activity_age_days")
+            activity_label = "latest head commit" if basis == "last_commit" else "last PR update"
+            lines.append(f"  - Stale PR: {title}{suffix}; {activity_label} was {age} days ago.")
         lines.append("")
     for item in report.get("inventory_findings", []):
         emitted = True

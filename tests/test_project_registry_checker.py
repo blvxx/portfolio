@@ -151,6 +151,95 @@ class RepositoryHealthTests(unittest.TestCase):
         self.assertEqual(result["stale_issue_count"], 0)
         self.assertTrue(any(f["code"] == "stale_open_pull_requests" for f in result["findings"]))
 
+    def test_recent_metadata_update_does_not_hide_an_old_head_commit(self) -> None:
+        old_commit = (self.now - timedelta(days=30)).isoformat()
+        recent_update = (self.now - timedelta(days=1)).isoformat()
+        pull_request = {
+            "number": 111,
+            "title": "Label-only update",
+            "created_at": old_commit,
+            "updated_at": recent_update,
+            "html_url": "https://github.com/blvxx/example/pull/111",
+        }
+
+        open_prs, stale_prs, activity_unknown = health._public_pr_summary(
+            [pull_request],
+            now=self.now,
+            stale_after_days=14,
+            last_commit_lookup=lambda _item: {
+                "commit": {"committer": {"date": old_commit}}
+            },
+        )
+
+        self.assertEqual(len(open_prs), 1)
+        self.assertEqual(len(stale_prs), 1)
+        self.assertEqual(stale_prs[0]["number"], 111)
+        self.assertEqual(stale_prs[0]["staleness_basis"], "last_commit")
+        self.assertEqual(stale_prs[0]["last_commit_age_days"], 30)
+        self.assertEqual(activity_unknown, 0)
+
+    def test_recent_head_commit_keeps_metadata_refreshed_pr_active(self) -> None:
+        old_creation = (self.now - timedelta(days=30)).isoformat()
+        recent_update = (self.now - timedelta(days=1)).isoformat()
+        recent_commit = (self.now - timedelta(days=2)).isoformat()
+        pull_request = {
+            "number": 270,
+            "title": "Recently updated code",
+            "created_at": old_creation,
+            "updated_at": recent_update,
+            "html_url": "https://github.com/blvxx/example/pull/270",
+        }
+
+        open_prs, stale_prs, activity_unknown = health._public_pr_summary(
+            [pull_request],
+            now=self.now,
+            stale_after_days=14,
+            last_commit_lookup=lambda _item: {
+                "commit": {"committer": {"date": recent_commit}}
+            },
+        )
+
+        self.assertEqual(len(open_prs), 1)
+        self.assertEqual(stale_prs, [])
+        self.assertEqual(open_prs[0]["activity_check_state"], "checked")
+        self.assertEqual(open_prs[0]["last_commit_age_days"], 2)
+        self.assertEqual(activity_unknown, 0)
+
+    def test_private_head_repository_is_never_queried_for_commit_activity(self) -> None:
+        pull_request = {
+            "head": {
+                "sha": self.sha,
+                "repo": {"full_name": "someone/private-fork", "private": True},
+            }
+        }
+        with patch.object(health, "request_json") as request:
+            with self.assertRaises(ValueError):
+                health._fetch_public_pr_head_commit(pull_request, token=None)
+        request.assert_not_called()
+
+    def test_unavailable_head_commit_is_reported_as_unknown_not_fresh(self) -> None:
+        old_creation = (self.now - timedelta(days=30)).isoformat()
+        recent_update = (self.now - timedelta(days=1)).isoformat()
+        pull_request = {
+            "number": 274,
+            "title": "Deleted fork",
+            "created_at": old_creation,
+            "updated_at": recent_update,
+            "html_url": "https://github.com/blvxx/example/pull/274",
+        }
+
+        open_prs, stale_prs, activity_unknown = health._public_pr_summary(
+            [pull_request],
+            now=self.now,
+            stale_after_days=14,
+            last_commit_lookup=lambda _item: (_ for _ in ()).throw(ValueError("unavailable")),
+        )
+
+        self.assertEqual(len(open_prs), 1)
+        self.assertEqual(stale_prs, [])
+        self.assertEqual(open_prs[0]["activity_check_state"], "unavailable")
+        self.assertEqual(activity_unknown, 1)
+
     def test_missing_metadata_and_unprotected_branch_are_findings(self) -> None:
         metadata = {**self.metadata, "description": "", "topics": [], "license": None}
         result = self.inspect_with([], metadata=metadata, branch={**self.branch, "protected": False})
