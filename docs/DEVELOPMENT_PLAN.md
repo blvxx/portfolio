@@ -46,7 +46,7 @@
 - [x] Expand the read-only health checker to inspect public inventory, current default branch SHA, exact-SHA workflow state, stale PRs/issues, metadata and branch protection.
 - [x] Ensure anonymous public-only discovery happens before detailed repository inspection; if discovery is unavailable, skip detail checks rather than risk inspecting private repositories.
 - [x] Add automated tests for exact-SHA workflow selection, stale PR detection, inventory drift, private-repository exclusion and API outage behavior.
-- [x] Add a weekly Monday schedule and manual dispatch with downloadable JSON report and Markdown summary.
+- [x] Add a six-hour schedule and manual dispatch with downloadable JSON report and Markdown summary.
 - [x] Update portfolio README project counts and remove a link to a private repository from the public site.
 - [ ] Run the first post-merge health audit and inspect all findings; warnings are expected until project metadata, old PRs and current-main evidence have been reviewed.
 - [ ] Add generated per-child CI/test evidence for QA Engineering Labs, Application Support Labs and Python Backend Projects.
@@ -67,6 +67,7 @@
 - [x] Создать Engineering Board #2 через GitHub CLI, связать 12 публичных репозиториев и проверить четыре пользовательских поля.
 - [x] Подготовить бесплатный локальный синхронизатор открытых issues/PR со строгим публичным discovery, дедупликацией, dry-run, журналом и Windows CI tests.
 - [ ] Установить ежечасную задачу Windows у владельца и проверить первый реальный sync; на GitHub Free не настраивать Auto-add для всех репозиториев, так как встроенный лимит — один репозиторий.
+- [x] Добавить агрегированный CI failure reporter: раз в 6 часов проверяет exact-main SHA всех публичных репозиториев и создаёт/обновляет одну issue только в portfolio; PR/stale failures игнорируются, автозакрытия нет.
 - [ ] Подключать общие workflow к существующим проектам по одному, после сравнения матриц ОС, сервисов, deployment и artifact requirements.
 - [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
 
