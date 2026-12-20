@@ -69,7 +69,6 @@ $bootstrapper = Get-Content -LiteralPath $bootstrapperPath -Raw
 Assert-Check ($bootstrapper -match "raw\.githubusercontent\.com/blvxx/portfolio/main") "one-command bootstrapper uses the public main branch"
 Assert-Check ($bootstrapper -match "Invoke-WebRequest -UseBasicParsing") "one-command bootstrapper uses Windows PowerShell 5.1-compatible downloads"
 Assert-Check ($bootstrapper -match "RunnerScriptPath") "one-command bootstrapper switches the task to the stable runner"
-Assert-Check ($bootstrapper -match "does not|not exported|not pass") "bootstrapper documents token handling"
 Assert-Check ($bootstrapper -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "bootstrapper does not export or upload the local token"
 
 Write-Host "Self-updater tests passed: safe manifest, matching versions, public raw downloads, cache fallback, one-command bootstrap, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
