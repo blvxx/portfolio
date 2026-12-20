@@ -76,12 +76,12 @@ A passing child workflow verifies only the code paths and acceptance scope exerc
 ## Ready-to-install local automation — 20 December 2026
 
 **Blvxx Engineering Board hourly public-item sync** is implemented in:
-- `scripts/sync_public_project_items.ps1` — public-only issue/PR discovery, duplicate skipping, dry-run mode and local log.
+- `scripts/sync_public_project_items.ps1` and `scripts/project_priority_mapping.ps1` — public-only issue/PR discovery, duplicate skipping, dry-run mode, canonical `priority:p0`–`priority:p3` labels, explicit Priority field synchronization and local state/log.
 - `scripts/install_project_sync.ps1` and `scripts/INSTALL-PROJECT-SYNC.cmd` — initial import plus hourly/logon Windows Task Scheduler registration using the current interactive Windows account.
 - `scripts/REMOVE-PROJECT-SYNC.cmd` — removes only the scheduled task; leaves the local script and log for review.
-- `tests/test_public_project_sync.ps1` — mocked tests for public-only discovery, duplicate skipping, issue/PR addition and dry-run safety.
+- `tests/test_public_project_sync.ps1` and `tests/test_project_priority_mapping.ps1` — mocked tests for public-only discovery, duplicate skipping, issue/PR addition, priority mapping, conflicting labels, repeat-run idempotency and dry-run safety.
 
-The sync scans only repositories returned by `gh repo list blvxx --visibility public`, adds currently open issues and pull requests to Project #2, and never closes, archives, deletes or edits items. Existing Project URLs are read before any writes. GitHub credentials stay in the local GitHub CLI/Windows credential store; no token is exported to a GitHub Actions secret or repository file. The scheduled task uses the current interactive Windows user and runs hourly plus at user logon. The initial local installation has not yet been performed by the owner.
+The sync scans only repositories returned by `gh repo list blvxx --visibility public`, adds currently open issues and pull requests to Project #2, creates the four canonical priority labels in those public repositories, and updates the Project Priority field only when exactly one canonical priority label is present. It never closes, archives or deletes items. Existing Project URLs are read before any writes. GitHub credentials stay in the local GitHub CLI/Windows credential store; no token is exported to a GitHub Actions secret or repository file. The scheduled task uses the current interactive Windows user and runs hourly plus at user logon. The initial local installation has not yet been performed by the owner.
 
 This is the recommended GitHub Free alternative to built-in Auto-add when more than one repository must feed the same Project. GitHub Free allows one built-in Auto-add workflow, which targets one repository. The local sync requires the user's Windows computer to be awake and the same user to be signed in.
 
