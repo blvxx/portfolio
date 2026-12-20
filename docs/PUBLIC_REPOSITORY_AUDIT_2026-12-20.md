@@ -46,6 +46,20 @@ The board synchronizer can write labels/metadata on open PRs, which changes the 
 
 The Data Analytics README evidence update was also verified independently: [current-main CI run 50624312276](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276) passed, and its uploaded JUnit XML contains **35 test cases, 0 failures and 0 errors**. The Docker Compose repeat passed as well.
 
+## Verification follow-up — 20 December 2026
+
+The QA Labs workflow and documentation refresh is now verified:
+
+- QA Engineering Labs main is `d1cd51de13117fdcfe02f81a2fc012cb73c3b27c`. The docs-only commit passed the inventory validator in [run 50628245404](https://github.com/blvxx/qa-engineering-labs/actions/runs/50628245404).
+- The immediately preceding workflow change commit `2a3f2541cb26ea2e88486f92f4e71186e66c9140` passed inventory, API Automation, Booking API, Checkout Playwright and all three FinTech jobs. Evidence is recorded in the updated QA Labs README and evidence index.
+- API Automation: 40 deterministic cases each on Python 3.10 and 3.12; optional live API job skipped.
+- Booking API: 31 tests passed; statement coverage is 143/143 for `app.py` and `store.py` (not branch coverage).
+- Checkout: 24 Playwright tests passed.
+- FinTech: 18 API tests, 2 UI E2E tests, Compose payment-to-ledger smoke and local incident recovery drill passed.
+- HookStorm `PR_TRIAGE.md` is current at main `cb81fac`; all 8 full CI jobs passed in [run 50626482152](https://github.com/blvxx/HookStorm/actions/runs/50626482152), and Chromium browser tests passed in [run 50626482201](https://github.com/blvxx/HookStorm/actions/runs/50626482201).
+
+These are automated portfolio/repository checks. They do not complete HookStorm's manual first-run, screen-reader, physical touch, clean-Windows installation or commercial/licensing acceptance gates.
+
 ## Verification gaps and interpretation
 
 The health snapshot’s 19 stale child targets are a mix of changed code/workflow paths and deliberately path-scoped workflows that were not triggered by unrelated documentation changes. The following groups require attention:
