@@ -270,17 +270,21 @@ try {
 
     # Avoid a jq expression with embedded quotes: Windows PowerShell 5.1
     # can strip them when passing native arguments to gh.exe.
-    $fieldListResponse = @(Invoke-GhJson -Arguments @(
+    $fieldListLines = @(Invoke-GhLines -Arguments @(
         "project", "field-list", "$ProjectNumber", "--owner", $Owner,
         "--limit", "100", "--format", "json"
     ) -FailureMessage "Could not read the Project field list.")
+    $fieldListJson = $fieldListLines -join [Environment]::NewLine
+    if ([string]::IsNullOrWhiteSpace($fieldListJson)) {
+        throw "GitHub returned an empty Project field-list response. No sync writes were made."
+    }
 
-    if ($fieldListResponse.Count -eq 0 -or
-        -not ($fieldListResponse[0].PSObject.Properties.Name -contains "fields")) {
+    $fieldListObject = ConvertFrom-Json -InputObject $fieldListJson
+    if (-not ($fieldListObject.PSObject.Properties.Name -contains "fields")) {
         throw "GitHub returned an unexpected Project field-list response. No sync writes were made."
     }
 
-    $fieldDefinitions = @($fieldListResponse[0].fields)
+    $fieldDefinitions = @($fieldListObject.fields)
     $priorityField = $fieldDefinitions |
         Where-Object { $_.name -eq "Priority" } |
         Select-Object -First 1
