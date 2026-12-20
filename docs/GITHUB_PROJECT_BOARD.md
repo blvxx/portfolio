@@ -75,7 +75,7 @@ $encoded = gh api repos/blvxx/portfolio/contents/scripts/enable_project_sync_aut
 if ($LASTEXITCODE -ne 0) { throw "GitHub CLI could not download the setup script." }
 $bootstrapPath = Join-Path $env:TEMP "enable_project_sync_autoupdates.ps1"
 [System.IO.File]::WriteAllBytes($bootstrapPath, [Convert]::FromBase64String(($encoded -join "")))
-if ((Get-Content -LiteralPath $bootstrapPath -Raw -Encoding UTF8) -match "(?i)<!doctype\s+html|<html") { throw "GitHub returned HTML instead of the setup script." }
+if ((Get-Content -LiteralPath $bootstrapPath -Raw -Encoding UTF8) -match "(?is)^\s*(?:<!doctype\s+html|<html(?:\s|>))") { throw "GitHub returned HTML instead of the setup script." }
 & $bootstrapPath
 ~~~
 
