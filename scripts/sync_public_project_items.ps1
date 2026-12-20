@@ -1,4 +1,4 @@
-# Blvxx-Project-Sync-Version: 2026.12.20.2
+# Blvxx-Project-Sync-Version: 2026.12.20.3
 [CmdletBinding()]
 param(
     [string]$Owner = "blvxx",
@@ -28,6 +28,7 @@ $script:PriorityUpdateCount = 0
 $script:WorkItemKindUpdateCount = 0
 $script:ConflictCount = 0
 $script:WorkItemKindConflictCount = 0
+$script:AutomaticLabelCount = 0
 $script:AlreadyLinkedCount = 0
 $script:PriorityState = @{}
 $script:WorkItemKindState = @{}
@@ -200,6 +201,47 @@ function Set-ProjectFieldValue {
     Write-Log ("Set {0}={1}: {2}" -f $FieldName, $Value, $Url)
 }
 
+function Add-AutomaticLabels {
+    param(
+        [pscustomobject]$Candidate
+    )
+
+    $suggestion = Get-AutomaticBoardLabels -Title $Candidate.Title -Body $Candidate.Body -Labels $Candidate.Labels
+    $labelsToAdd = @($suggestion.Labels)
+    if ($labelsToAdd.Count -eq 0) {
+        return
+    }
+
+    if ($Candidate.Number -le 0 -or [string]::IsNullOrWhiteSpace($Candidate.RepositoryName)) {
+        throw "Cannot safely label a candidate without a repository name and issue number: $($Candidate.Url)"
+    }
+
+    if ($DryRun) {
+        foreach ($labelName in $labelsToAdd) {
+            Write-Log ("DRY RUN - would add automatic label {0}: {1}" -f $labelName, $Candidate.Url)
+            $Candidate.Labels += [pscustomobject]@{ name = $labelName }
+        }
+        return
+    }
+
+    $apiArguments = @(
+        "api",
+        "repos/$Owner/$($Candidate.RepositoryName)/issues/$($Candidate.Number)/labels",
+        "--method", "POST"
+    )
+    foreach ($labelName in $labelsToAdd) {
+        $apiArguments += @("-f", "labels[]=$labelName")
+    }
+
+    Invoke-GhLines -Arguments $apiArguments -FailureMessage "Could not apply automatic labels to $($Candidate.Url)." | Out-Null
+
+    foreach ($labelName in $labelsToAdd) {
+        $Candidate.Labels += [pscustomobject]@{ name = $labelName }
+        $script:AutomaticLabelCount++
+        Write-Log ("Automatically applied {0}: {1}" -f $labelName, $Candidate.Url)
+    }
+}
+
 function Process-ProjectItem {
     param(
         [string]$Url,
@@ -349,22 +391,30 @@ try {
         Write-Log "Scanning public repository $fullName"
 
         $issues = @(Invoke-GhJson -Arguments @(
-            "issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
+            "issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "number,title,body,url,labels"
         ) -FailureMessage "Could not list open issues in $fullName.")
         foreach ($issue in $issues) {
             $candidateItems.Add([pscustomobject]@{
                 Url = [string]$issue.url
+                Number = [int]$issue.number
+                RepositoryName = [string]$repoName
+                Title = [string]$issue.title
+                Body = [string]$issue.body
                 Labels = @($issue.labels)
                 Kind = "Issue"
             })
         }
 
         $pullRequests = @(Invoke-GhJson -Arguments @(
-            "pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
+            "pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "number,title,body,url,labels"
         ) -FailureMessage "Could not list open pull requests in $fullName.")
         foreach ($pullRequest in $pullRequests) {
             $candidateItems.Add([pscustomobject]@{
                 Url = [string]$pullRequest.url
+                Number = [int]$pullRequest.number
+                RepositoryName = [string]$repoName
+                Title = [string]$pullRequest.title
+                Body = [string]$pullRequest.body
                 Labels = @($pullRequest.labels)
                 Kind = "Pull request"
             })
@@ -378,6 +428,7 @@ try {
     }
 
     foreach ($candidate in $candidateItems) {
+        Add-AutomaticLabels -Candidate $candidate
         Process-ProjectItem -Url $candidate.Url -Labels $candidate.Labels -Kind $candidate.Kind -KnownUrls $existingUrls
     }
 
@@ -387,6 +438,7 @@ try {
     Write-Log ("New Project items added: {0}" -f $script:AddedCount)
     Write-Log ("Priority fields updated: {0}" -f $script:PriorityUpdateCount)
     Write-Log ("Work item kind fields updated: {0}" -f $script:WorkItemKindUpdateCount)
+    Write-Log ("Automatic labels applied: {0}" -f $script:AutomaticLabelCount)
     Write-Log ("Items with conflicting priority labels: {0}" -f $script:ConflictCount)
     Write-Log ("Items with conflicting type labels: {0}" -f $script:WorkItemKindConflictCount)
 
