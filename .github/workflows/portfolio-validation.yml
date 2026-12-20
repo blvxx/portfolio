@@ -18,12 +18,16 @@ on:
       - "scripts/create_engineering_board.ps1"
       - "scripts/sync_public_project_items.ps1"
       - "scripts/project_priority_mapping.ps1"
+      - "scripts/run_project_sync.ps1"
+      - "scripts/sync-manifest.json"
+      - "scripts/RUN-PROJECT-SYNC.cmd"
       - "scripts/install_project_sync.ps1"
       - "scripts/INSTALL-PROJECT-SYNC.cmd"
       - "scripts/PREVIEW-PROJECT-SYNC.cmd"
       - "scripts/REMOVE-PROJECT-SYNC.cmd"
       - "tests/test_public_project_sync.ps1"
       - "tests/test_project_priority_mapping.ps1"
+      - "tests/test_sync_updater.ps1"
       - "tests/test_board_bootstrap.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
@@ -53,12 +57,16 @@ on:
       - "scripts/create_engineering_board.ps1"
       - "scripts/sync_public_project_items.ps1"
       - "scripts/project_priority_mapping.ps1"
+      - "scripts/run_project_sync.ps1"
+      - "scripts/sync-manifest.json"
+      - "scripts/RUN-PROJECT-SYNC.cmd"
       - "scripts/install_project_sync.ps1"
       - "scripts/INSTALL-PROJECT-SYNC.cmd"
       - "scripts/PREVIEW-PROJECT-SYNC.cmd"
       - "scripts/REMOVE-PROJECT-SYNC.cmd"
       - "tests/test_public_project_sync.ps1"
       - "tests/test_project_priority_mapping.ps1"
+      - "tests/test_sync_updater.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
       - "docs/**/*.svg"
@@ -156,6 +164,16 @@ jobs:
           }
           ./tests/test_project_priority_mapping.ps1
           ./tests/test_public_project_sync.ps1
+          ./tests/test_sync_updater.ps1
+
+          $runnerPath = "scripts/run_project_sync.ps1"
+          $runnerTokens = $null
+          $runnerErrors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($runnerPath, [ref]$runnerTokens, [ref]$runnerErrors)
+          if ($runnerErrors.Count -gt 0) {
+            $runnerErrors | ForEach-Object { Write-Error $_.Message }
+            throw "Self-updating runner PowerShell parsing failed."
+          }
 
           $priorityModulePath = "scripts/project_priority_mapping.ps1"
           $priorityModuleTokens = $null
@@ -199,9 +217,11 @@ jobs:
           $paths = @(
             "scripts/sync_public_project_items.ps1",
             "scripts/project_priority_mapping.ps1",
+            "scripts/run_project_sync.ps1",
             "scripts/install_project_sync.ps1",
             "tests/test_public_project_sync.ps1",
-            "tests/test_project_priority_mapping.ps1"
+            "tests/test_project_priority_mapping.ps1",
+            "tests/test_sync_updater.ps1"
           )
           foreach ($path in $paths) {
             $source = Get-Content -Raw -Path $path
