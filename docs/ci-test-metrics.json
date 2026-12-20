@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T17:24:09+00:00",
-  "source_snapshot_generated_at": "2026-12-20T17:23:10+00:00",
+  "generated_at": "2026-12-20T21:44:20+00:00",
+  "source_snapshot_generated_at": "2026-12-20T21:43:27+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "target_count": 38,
   "summary": {
-    "targets_with_reports": 32,
-    "total_test_executions": 7974,
-    "passed": 7707,
+    "targets_with_reports": 25,
+    "total_test_executions": 7901,
+    "passed": 7634,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -651,10 +651,10 @@
             "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50516421941",
             "conclusion": "success"
           },
-          "artifact_count": 8,
+          "artifact_count": 7,
           "oversized_artifacts": 0,
-          "download_attempts": 8,
-          "downloaded_artifacts": 8,
+          "download_attempts": 7,
+          "downloaded_artifacts": 7,
           "failed_downloads": 0,
           "download_errors": {},
           "parsed_artifacts": 3,
@@ -846,89 +846,29 @@
         },
         {
           "target_id": "application-support-l2",
-          "status": "available",
-          "run": {
-            "run_id": 50628638919,
-            "head_sha": "2fcb4fa767b2a4065566ac510ed2ddf86be20cff",
-            "exact_sha": false,
-            "created_at": "2026-12-20T13:02:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50628638919",
-            "conclusion": "success"
-          },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "l2-lab-junit.xml"
-          ],
-          "metrics": {
-            "total": 9,
-            "passed": 9,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 9,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "support-data-analytics",
-          "status": "available",
-          "run": {
-            "run_id": 50629050621,
-            "head_sha": "f4c2b95dd703037fedbd11e7468e00b56cfff81d",
-            "exact_sha": false,
-            "created_at": "2026-12-20T13:06:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50629050621",
-            "conclusion": "success"
-          },
-          "artifact_count": 2,
-          "oversized_artifacts": 0,
-          "download_attempts": 2,
-          "downloaded_artifacts": 2,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 2,
-          "parse_warnings": 0,
-          "report_files": [
-            "support-data-analytics-junit.xml"
-          ],
-          "metrics": {
-            "total": 18,
-            "passed": 18,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 9,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "fintech-support-qa",
           "status": "available",
           "run": {
-            "run_id": 50628638961,
-            "head_sha": "2fcb4fa767b2a4065566ac510ed2ddf86be20cff",
+            "run_id": 50660116402,
+            "head_sha": "4a4630f20ad46728eb68ebeec2522259a83c970e",
             "exact_sha": false,
-            "created_at": "2026-12-20T13:02:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50628638961",
+            "created_at": "2026-12-20T17:59:47Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50660116402",
             "conclusion": "success"
           },
-          "artifact_count": 1,
+          "artifact_count": 5,
           "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
+          "download_attempts": 5,
+          "downloaded_artifacts": 5,
           "failed_downloads": 0,
           "download_errors": {},
           "parsed_artifacts": 1,
@@ -937,13 +877,13 @@
             "fintech-support-qa-junit.xml"
           ],
           "metrics": {
-            "total": 15,
-            "passed": 15,
+            "total": 43,
+            "passed": 43,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
             "flaky": 0,
-            "unique_test_cases": 15,
+            "unique_test_cases": 43,
             "frameworks": [
               "junit"
             ]
@@ -951,178 +891,28 @@
         },
         {
           "target_id": "help-desk-windows",
-          "status": "available",
-          "run": {
-            "run_id": 50628638879,
-            "head_sha": "2fcb4fa767b2a4065566ac510ed2ddf86be20cff",
-            "exact_sha": false,
-            "created_at": "2026-12-20T13:02:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50628638879",
-            "conclusion": "success"
-          },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "help-desk-windows-junit.xml"
-          ],
-          "metrics": {
-            "total": 3,
-            "passed": 3,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 3,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "incident-log-analyzer",
-          "status": "available",
-          "run": {
-            "run_id": 50516849048,
-            "head_sha": "a83638f327f6e0f3df3e02368d1936934d8f987f",
-            "exact_sha": false,
-            "created_at": "2026-12-19T17:23:02Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50516849048",
-            "conclusion": "success"
-          },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "incident-log-analyzer-junit.xml"
-          ],
-          "metrics": {
-            "total": 4,
-            "passed": 4,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 4,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "incident-operations",
-          "status": "available",
-          "run": {
-            "run_id": 50628638892,
-            "head_sha": "2fcb4fa767b2a4065566ac510ed2ddf86be20cff",
-            "exact_sha": false,
-            "created_at": "2026-12-20T13:02:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50628638892",
-            "conclusion": "success"
-          },
-          "artifact_count": 2,
-          "oversized_artifacts": 0,
-          "download_attempts": 2,
-          "downloaded_artifacts": 2,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 2,
-          "parse_warnings": 0,
-          "report_files": [
-            "incident-operations-junit.xml"
-          ],
-          "metrics": {
-            "total": 46,
-            "passed": 46,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 23,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "production-incident-simulator",
-          "status": "available",
-          "run": {
-            "run_id": 50655276573,
-            "head_sha": "0bdcc9133fb4cae73304e29352ff995ab6598167",
-            "exact_sha": false,
-            "created_at": "2026-12-20T17:14:21Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50655276573",
-            "conclusion": "success"
-          },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "production-incident-simulator-junit.xml"
-          ],
-          "metrics": {
-            "total": 12,
-            "passed": 12,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 12,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         },
         {
           "target_id": "support-engineering-lab",
-          "status": "available",
-          "run": {
-            "run_id": 50655279464,
-            "head_sha": "e2c16148c2e98bec502a950d36cdbe6d93ddcb48",
-            "exact_sha": true,
-            "created_at": "2026-12-20T17:14:23Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50655279464",
-            "conclusion": "success"
-          },
-          "artifact_count": 2,
-          "oversized_artifacts": 0,
-          "download_attempts": 2,
-          "downloaded_artifacts": 2,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "support-engineering-junit.xml"
-          ],
-          "metrics": {
-            "total": 9,
-            "passed": 9,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 9,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "status": "no_run",
+          "metrics": null
         }
       ]
     },
