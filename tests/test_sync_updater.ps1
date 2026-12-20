@@ -44,6 +44,41 @@ foreach ($relativePath in @($manifest.files)) {
     Assert-Check ($source -notmatch "(?i)<!doctype\s+html|<html") "dependency is not an HTML page: $fileName"
 }
 
+# Execute named-parameter script invocation using the installed Windows PowerShell runtime.
+$bindingTestDirectory = Join-Path $env:TEMP ("blvxx-runner-binding-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $bindingTestDirectory -Force | Out-Null
+$bindingResultPath = Join-Path $bindingTestDirectory "bound-parameters.txt"
+$bindingScriptPath = Join-Path $bindingTestDirectory "binding-target.ps1"
+@'
+param(
+    [string]$Owner,
+    [int]$ProjectNumber,
+    [string]$LogPath
+)
+Set-Content -LiteralPath $env:BLVXX_BINDING_RESULT -Value ("{0}|{1}|{2}" -f $Owner, $ProjectNumber, $LogPath)
+'@ | Set-Content -LiteralPath $bindingScriptPath -Encoding ASCII
+$previousBindingResult = $env:BLVXX_BINDING_RESULT
+try {
+    $env:BLVXX_BINDING_RESULT = $bindingResultPath
+    $bindingParameters = @{
+        Owner = [string]"blvxx"
+        ProjectNumber = [int]2
+        LogPath = [string]"C:\sync.log"
+    }
+    & $bindingScriptPath @bindingParameters
+    $boundValue = Get-Content -LiteralPath $bindingResultPath -Raw
+    Assert-Check ($boundValue -eq "blvxx|2|C:\sync.log") "named hashtable binding preserves Owner and numeric ProjectNumber"
+}
+finally {
+    if ($null -eq $previousBindingResult) {
+        Remove-Item Env:\BLVXX_BINDING_RESULT -ErrorAction SilentlyContinue
+    }
+    else {
+        $env:BLVXX_BINDING_RESULT = $previousBindingResult
+    }
+    Remove-Item -LiteralPath $bindingTestDirectory -Recurse -Force -ErrorAction SilentlyContinue
+}
+
 $runner = Get-Content -LiteralPath $runnerPath -Raw
 $htmlDocumentPattern = "(?is)^\s*(?:<!doctype\s+html|<html(?:\s|>))"
 Assert-Check (-not ($runner -match $htmlDocumentPattern)) "PowerShell runner source is not rejected because it contains its own HTML guard"
@@ -56,11 +91,17 @@ Assert-Check ($runner -notmatch '\?ref=main') "runner passes the branch ref as a
 Assert-Check ($runner -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "runner does not depend on the raw content host"
 Assert-Check ($runner -match "Get-LatestCachedRelease") "runner can fall back to a cached release"
 Assert-Check ($runner -match "ref=main") "runner requests the latest files from the main branch"
+Assert-Check ($runner -match '\$syncParameters\s*=\s*@\{') "runner binds runtime arguments using a named hashtable"
+Assert-Check ($runner -match 'ProjectNumber\s*=\s*\[int\]\$ProjectNumber') "runner keeps ProjectNumber numeric"
+Assert-Check ($runner -match '\$release\.EntryPoint\s+@syncParameters') "runner splats named parameters into the runtime entrypoint"
+Assert-Check ($runner -notmatch '\$syncArguments') "runner does not use a positional string array for script parameters"
 Assert-Check ($runner -match "Get-FileHash") "runner verifies cached release consistency"
 Assert-Check ($runner -notmatch "\bexit\s+[01]\b") "runner returns control to its caller instead of exiting the installer process"
 Assert-Check ($runner -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "runner does not export or upload the local token"
 
 $installer = Get-Content -LiteralPath $installerPath -Raw
+Assert-Check ($installer -match '\$runnerParameters\s*=\s*@\{') "installer uses named parameter binding for the runner"
+Assert-Check ($installer -match '\$resolvedRunnerScript\s+@runnerParameters') "installer does not pass owner positionally to ProjectNumber"
 Assert-Check ($installer -match "RunnerScriptPath") "installer accepts the stable runner path"
 Assert-Check ($installer -match "resolvedRunnerScript") "scheduled task uses the stable runner"
 Assert-Check ($installer -match "LogonType Interactive") "scheduled task uses the signed-in interactive session"
