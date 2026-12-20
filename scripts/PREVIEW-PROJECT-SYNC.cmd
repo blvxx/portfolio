@@ -38,24 +38,24 @@ if not exist "%SOURCE_SYNC%" (
     echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
     goto :failed
 )
-set "SYNC_DIR=%LOCALAPPDATA%\BlvxxEngineeringBoardSync"
-if not exist "%SYNC_DIR%" mkdir "%SYNC_DIR%"
-copy /Y "%SOURCE_SYNC%" "%SYNC_DIR%\sync_public_project_items.ps1" >nul
+set "PREVIEW_DIR=%TEMP%\BlvxxEngineeringBoardSyncPreview"
+if not exist "%PREVIEW_DIR%" mkdir "%PREVIEW_DIR%"
+copy /Y "%SOURCE_SYNC%" "%PREVIEW_DIR%\sync_public_project_items.ps1" >nul
 if errorlevel 1 (
     echo.
-    echo Could not copy the local sync script.
+    echo Could not copy the preview sync script.
     goto :failed
 )
-copy /Y "%SOURCE_MAPPING%" "%SYNC_DIR%\project_priority_mapping.ps1" >nul
+copy /Y "%SOURCE_MAPPING%" "%PREVIEW_DIR%\project_priority_mapping.ps1" >nul
 if errorlevel 1 (
     echo.
-    echo Could not copy the local sync script.
+    echo Could not copy the preview mapping module.
     goto :failed
 )
 
 echo.
 echo Previewing open issues and pull requests that are not on Project #2...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%SYNC_DIR%\sync_public_project_items.ps1" -Owner blvxx -ProjectNumber 2 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PREVIEW_DIR%\sync_public_project_items.ps1" -Owner blvxx -ProjectNumber 2 -DryRun
 if errorlevel 1 (
     echo.
     echo Preview failed. Read the error above.
