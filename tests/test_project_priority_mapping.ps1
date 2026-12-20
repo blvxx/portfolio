@@ -24,4 +24,21 @@ foreach ($case in $cases) {
     Assert-Check ($result.Conflict -eq $case.Conflict) "priority conflict state is incorrect"
 }
 
-Write-Host "Project priority mapping tests passed."
+$kindCases = @(
+    @{ Labels = @(@{ name = "type:bug" }); Expected = "Bug"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:feature" }); Expected = "Feature"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:tech-debt" }); Expected = "Tech Debt"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:documentation" }); Expected = "Documentation"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:automation" }); Expected = "Automation"; Conflict = $false },
+    @{ Labels = @(@{ name = "bug" }, @{ name = "enhancement" }); Expected = $null; Conflict = $false },
+    @{ Labels = @(@{ name = "type:bug" }, @{ name = "type:feature" }); Expected = $null; Conflict = $true },
+    @{ Labels = @("type:tech-debt"); Expected = "Tech Debt"; Conflict = $false }
+)
+
+foreach ($case in $kindCases) {
+    $result = Get-BoardWorkItemKindFromLabels -Labels $case.Labels
+    Assert-Check ($result.WorkItemKind -eq $case.Expected) "Work item kind mapping returned an unexpected value"
+    Assert-Check ($result.Conflict -eq $case.Conflict) "Work item kind conflict state is incorrect"
+}
+
+Write-Host "Project priority and Work item kind mapping tests passed."
