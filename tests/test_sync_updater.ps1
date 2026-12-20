@@ -45,6 +45,9 @@ foreach ($relativePath in @($manifest.files)) {
 }
 
 $runner = Get-Content -LiteralPath $runnerPath -Raw
+$htmlDocumentPattern = "(?is)^\s*(?:<!doctype\s+html|<html(?:\s|>))"
+Assert-Check (-not ($runner -match $htmlDocumentPattern)) "PowerShell runner source is not rejected because it contains its own HTML guard"
+Assert-Check ("<!doctype html><html>" -match $htmlDocumentPattern) "a real HTML document is detected at the beginning of the file"
 Assert-Check ($runner -match "Get-GitHubFileBytes") "runner fetches content through GitHub CLI"
 Assert-Check ($runner -match 'contents/\$RelativePath\?ref=main') "runner fetches files from the public portfolio main branch through the Contents API"
 Assert-Check ($runner -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "runner does not depend on the raw content host"
@@ -67,6 +70,7 @@ $manualCmd = Get-Content -LiteralPath $manualCommandPath -Raw
 Assert-Check ($manualCmd -match "run_project_sync\.ps1") "manual command invokes the self-updater"
 
 $bootstrapper = Get-Content -LiteralPath $bootstrapperPath -Raw
+Assert-Check (-not ($bootstrapper -match $htmlDocumentPattern)) "bootstrapper source is not rejected because it contains the HTML guard"
 Assert-Check ($bootstrapper -match "Get-GitHubFileBytes") "one-command bootstrapper uses GitHub CLI Contents API"
 Assert-Check ($bootstrapper -match "gh api") "one-command bootstrapper uses the existing GitHub CLI login"
 Assert-Check ($bootstrapper -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "one-command bootstrapper does not depend on the raw content host"
