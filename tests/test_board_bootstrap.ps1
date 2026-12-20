@@ -20,12 +20,23 @@ function gh {
             return
         }
         "project list" {
-            if ($global:BoardTestMode -eq "new") {
+            if ($global:BoardTestMode -eq "missing_scope") {
+                $global:LASTEXITCODE = 1
+                Write-Output "error: authentication token is missing required scopes [project]"
+            }
+            elseif ($global:BoardTestMode -eq "new") {
                 Write-Output "[]"
             }
             else {
                 Write-Output '[{"number":17,"title":"Blvxx Engineering Board"}]'
             }
+            return
+        }
+        "auth refresh" {
+            if ($global:BoardTestMode -ne "missing_scope") {
+                throw "Unexpected authorization refresh when the Projects scope is already available."
+            }
+            $global:BoardTestMode = "after_scope"
             return
         }
         "project create" {
@@ -108,6 +119,7 @@ Assert-Check ($firstCalls -match '^repo list blvxx --visibility public ') "repos
 Assert-Check ($firstCalls -match '^project link 17 --owner blvxx --repo public-alpha$') "first public repository should be linked"
 Assert-Check ($firstCalls -match '^project link 17 --owner blvxx --repo public-beta$') "second public repository should be linked"
 Assert-Check (($firstCalls -join "`n") -notmatch "isPrivate|private-repo") "private repository inventory must never be enumerated"
+Assert-Check (-not ($firstCalls -match "^auth refresh ")) "existing authorization scope should not be requested again"
 
 # Second run: reuse the board, retain fields and tolerate links that already exist.
 $global:BoardTestMode = "existing"
@@ -119,5 +131,17 @@ $secondCalls = @($global:BoardTestCalls)
 Assert-Check (-not ($secondCalls -match "^project create ")) "rerun must reuse the existing board"
 Assert-Check (@($secondCalls | Where-Object { $_ -match "^project field-create " }).Count -eq 0) "rerun must not recreate existing fields"
 Assert-Check (@($secondCalls | Where-Object { $_ -match "^project link " }).Count -eq 2) "rerun should re-check only the public repository links"
+Assert-Check (-not ($secondCalls -match "^auth refresh ")) "rerun with existing scope should not prompt for authorization again"
+
+# Third run: request the Projects scope only when GitHub explicitly reports it missing.
+$global:BoardTestMode = "missing_scope"
+$global:BoardTestFieldListCount = 0
+$global:BoardTestCalls.Clear()
+& $bootstrapPath -Owner "blvxx" -Title "Blvxx Engineering Board"
+
+$scopeRetryCalls = @($global:BoardTestCalls)
+Assert-Check (@($scopeRetryCalls | Where-Object { $_ -match "^auth refresh " }).Count -eq 1) "missing Projects scope should trigger exactly one authorization refresh"
+Assert-Check (@($scopeRetryCalls | Where-Object { $_ -match "^project list " }).Count -eq 2) "project listing should retry once after authorization"
+Assert-Check (-not ($scopeRetryCalls -match "^project create ")) "scope retry should reuse the existing board"
 
 Write-Host "Board bootstrap tests passed: create, field setup, public-only linking and idempotent rerun."
