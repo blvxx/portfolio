@@ -122,7 +122,7 @@ try {
             Write-Log ("DRY RUN — would add {0}: {1}" -f $candidate.Kind, $candidate.Url)
         }
         Write-Log "Dry run finished. No Project items were changed."
-        exit 0
+        return
     }
 
     $added = 0
@@ -149,9 +149,9 @@ try {
     }
 
     Write-Log ("Sync completed. Added: {0}; duplicates skipped: {1}; repositories: {2}." -f $added, $alreadyPresent, $repoNames.Count)
-    exit 0
+    return
 }
 catch {
     Write-Log ("ERROR: {0}" -f $_.Exception.Message)
-    exit 1
+    throw
 }
