@@ -64,7 +64,9 @@
 - [x] Сохранить публичный portfolio как dashboard, реестр, read-only health audit и точку навигации.
 - [x] Сделать bootstrapper Engineering Board повторно запускаемым, с чтением только публичного inventory, проверкой полей и без работы с приватными репозиториями.
 - [x] Добавить Windows CI-проверку PowerShell-синтаксиса и mock-тесты создания/повторного запуска доски без реальных API-вызовов.
-- [ ] Запустить bootstrap Engineering Board через GitHub CLI с scope project, затем настроить правила auto-add в интерфейсе GitHub Projects.
+- [x] Создать Engineering Board #2 через GitHub CLI, связать 12 публичных репозиториев и проверить четыре пользовательских поля.
+- [x] Подготовить бесплатный локальный синхронизатор открытых issues/PR со строгим публичным discovery, дедупликацией, dry-run, журналом и Windows CI tests.
+- [ ] Установить ежечасную задачу Windows у владельца и проверить первый реальный sync; на GitHub Free не настраивать Auto-add для всех репозиториев, так как встроенный лимит — один репозиторий.
 - [ ] Подключать общие workflow к существующим проектам по одному, после сравнения матриц ОС, сервисов, deployment и artifact requirements.
 - [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
 
