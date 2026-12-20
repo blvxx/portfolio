@@ -71,18 +71,19 @@ Set-Location portfolio
 Открой Windows PowerShell от имени текущего пользователя и выполни:
 
 ~~~powershell
-$bootstrapUrl = "https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/enable_project_sync_autoupdates.ps1"
+$encoded = gh api repos/blvxx/portfolio/contents/scripts/enable_project_sync_autoupdates.ps1 --jq .content
+if ($LASTEXITCODE -ne 0) { throw "GitHub CLI could not download the setup script." }
 $bootstrapPath = Join-Path $env:TEMP "enable_project_sync_autoupdates.ps1"
-Invoke-WebRequest -UseBasicParsing -Uri $bootstrapUrl -OutFile $bootstrapPath
-if ((Get-Content -LiteralPath $bootstrapPath -Raw) -match "(?i)<!doctype\s+html|<html") { throw "GitHub returned HTML instead of the setup script." }
+[System.IO.File]::WriteAllBytes($bootstrapPath, [Convert]::FromBase64String(($encoded -join "")))
+if ((Get-Content -LiteralPath $bootstrapPath -Raw -Encoding UTF8) -match "(?i)<!doctype\s+html|<html") { throw "GitHub returned HTML instead of the setup script." }
 & $bootstrapPath
 ~~~
 
-Сценарий проверит GitHub CLI login `blvxx`, скачает из публичного `main` синхронизатор, модуль типов/приоритетов, обновлятор и установщик, проверит версии, а затем обновит текущую задачу `Blvxx Engineering Board Sync`. Повторная OAuth-авторизация не нужна. Не запускай скачанную страницу `blob`; используется только прямая ссылка `raw.githubusercontent.com`.
+Сценарий использует уже сохранённую авторизацию GitHub CLI и Contents API GitHub, получает Base64-содержимое файла из публичного `main`, проверяет его и обновляет существующую задачу `Blvxx Engineering Board Sync`. Повторная OAuth-авторизация не нужна. Загрузчик и ежечасный обновлятор больше не используют `raw.githubusercontent.com`; это важно для сетей, где raw-домен отдаёт HTML вместо файла.
 
 PowerShell-скрипты совместимы с Windows PowerShell 5.1; исходники остаются ASCII-only. Windows CI проверяет парсинг, mapping, manifest consistency, mock-сценарии, cache fallback и работу установщика на Windows PowerShell 5.1.
 
-Повторная авторизация не запрашивается, пока GitHub CLI сохраняет действительную сессию. Токен остаётся в локальном хранилище GitHub CLI/Windows; raw-обновлятор загружает только публичные файлы и не передаёт токен в URL, репозиторий или GitHub Actions.
+Повторная авторизация не запрашивается, пока GitHub CLI сохраняет действительную сессию. Токен остаётся в локальном хранилище GitHub CLI/Windows; обновлятор читает только публичные файлы через локальный GitHub CLI и не печатает, не экспортирует и не передаёт токен в URL или репозиторий.
 
 ### Границы и безопасность
 
