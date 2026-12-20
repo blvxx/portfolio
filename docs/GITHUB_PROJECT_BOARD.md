@@ -53,11 +53,12 @@ Set-Location portfolio
 
 ### Установка на Windows
 
-1. Скачай [INSTALL-PROJECT-SYNC.cmd](../scripts/INSTALL-PROJECT-SYNC.cmd) через Raw → Save.
-2. Запусти файл двойным щелчком.
-3. Установщик использует уже сохранённый вход GitHub CLI и проверяет аккаунт blvxx.
-4. Первый запуск добавляет в доску все найденные открытые issues и pull requests из публичных репозиториев.
-5. Затем создаётся задача Windows Task Scheduler **Blvxx Engineering Board Sync** с запуском каждый час.
+1. Сначала скачай [PREVIEW-PROJECT-SYNC.cmd](../scripts/PREVIEW-PROJECT-SYNC.cmd) через Raw → Save и запусти его. Это только просмотр: он покажет открытые issues и pull requests, которые пока не входят в доску, но ничего не добавит.
+2. Проверь список и количество найденных элементов.
+3. Если всё подходит, скачай [INSTALL-PROJECT-SYNC.cmd](../scripts/INSTALL-PROJECT-SYNC.cmd) через Raw → Save и запусти двойным щелчком.
+4. Установщик использует уже сохранённый вход GitHub CLI и проверяет аккаунт blvxx.
+5. Первый реальный запуск добавляет все найденные открытые issues и pull requests из публичных репозиториев.
+6. Затем создаётся задача Windows Task Scheduler **Blvxx Engineering Board Sync** с запуском каждый час и при следующем входе пользователя в Windows.
 
 Повторная авторизация не запрашивается, пока GitHub CLI сохраняет действительную сессию. Токен остаётся в локальном хранилище GitHub CLI/Windows; GitHub Secret не создаётся, токен не копируется в репозиторий и не передаётся в ChatGPT.
 
