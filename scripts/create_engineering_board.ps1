@@ -67,7 +67,7 @@ if ($projectWasCreated) {
 
 $fieldSpecs = @(
     @{ Name = "Priority"; Type = "SINGLE_SELECT"; Options = "P0,P1,P2,P3" },
-    @{ Name = "Project"; Type = "TEXT"; Options = $null },
+    @{ Name = "Project area"; Type = "TEXT"; Options = $null },
     @{ Name = "Type"; Type = "SINGLE_SELECT"; Options = "Feature,Bug,Tech Debt,Documentation,Automation" },
     @{ Name = "Estimate"; Type = "NUMBER"; Options = $null }
 )
