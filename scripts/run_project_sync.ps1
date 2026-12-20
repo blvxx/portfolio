@@ -8,8 +8,44 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$RawBaseUrl = "https://raw.githubusercontent.com/blvxx/portfolio/main/"
 $ManifestRelativePath = "scripts/sync-manifest.json"
+
+function Get-GitHubFileBytes {
+    param([string]$RelativePath)
+
+    if ($RelativePath -notmatch "^scripts/[A-Za-z0-9._-]+\.(ps1|json)$") {
+        throw "Unsupported GitHub file path: $RelativePath"
+    }
+
+    $apiPath = "repos/$Owner/portfolio/contents/$RelativePath?ref=main"
+    $encodedLines = & gh api $apiPath --jq .content
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) {
+        throw "GitHub Contents API could not read $RelativePath (exit code $exitCode)."
+    }
+
+    $encoded = ($encodedLines -join "").Trim()
+    if ([string]::IsNullOrWhiteSpace($encoded)) {
+        throw "GitHub returned empty Base64 content for $RelativePath."
+    }
+
+    try {
+        return ,([Convert]::FromBase64String($encoded))
+    }
+    catch {
+        throw "GitHub returned invalid Base64 content for $RelativePath."
+    }
+}
+
+function Save-GitHubFile {
+    param(
+        [string]$RelativePath,
+        [string]$Destination
+    )
+
+    $bytes = Get-GitHubFileBytes -RelativePath $RelativePath
+    [System.IO.File]::WriteAllBytes($Destination, $bytes)
+}
 
 if ([string]::IsNullOrWhiteSpace($CacheRoot)) {
     if ([string]::IsNullOrWhiteSpace($env:LOCALAPPDATA)) {
@@ -158,25 +194,15 @@ function Update-SyncRelease {
     New-Item -ItemType Directory -Path $stageDirectory -Force | Out-Null
 
     try {
-        $cacheBust = [DateTime]::UtcNow.Ticks
         $manifestStagePath = Join-Path $stageDirectory "sync-manifest.json"
-        $manifestUrl = $RawBaseUrl + $ManifestRelativePath + "?v=" + $cacheBust
-        Invoke-WebRequest -UseBasicParsing -Uri $manifestUrl -OutFile $manifestStagePath -TimeoutSec 30 -Headers @{
-            "Cache-Control" = "no-cache"
-            "Pragma" = "no-cache"
-        }
+        Save-GitHubFile -RelativePath $ManifestRelativePath -Destination $manifestStagePath
 
         $manifest = Read-SyncManifest -ManifestPath $manifestStagePath
         foreach ($relativePath in @($manifest.files)) {
             $relativePath = [string]$relativePath
             $fileName = Split-Path -Leaf $relativePath
             $stagePath = Join-Path $stageDirectory $fileName
-            $fileUrl = $RawBaseUrl + $relativePath + "?v=" + $cacheBust
-
-            Invoke-WebRequest -UseBasicParsing -Uri $fileUrl -OutFile $stagePath -TimeoutSec 30 -Headers @{
-                "Cache-Control" = "no-cache"
-                "Pragma" = "no-cache"
-            }
+            Save-GitHubFile -RelativePath $relativePath -Destination $stagePath
         }
 
         $downloadedRelease = Test-SyncRelease -Directory $stageDirectory -ExpectedVersion ([string]$manifest.version)
