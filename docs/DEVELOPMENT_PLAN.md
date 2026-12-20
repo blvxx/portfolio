@@ -75,12 +75,13 @@
 - [x] Добавить manifest-based self-updater: задача Windows вызывает стабильный runner, который ежечасно обновляет набор скриптов с публичного main, проверяет версию/целостность набора и использует last-known-good cache при сетевом сбое.
 - [x] Добавить ручную команду RUN-PROJECT-SYNC.cmd для обновления и запуска без повторного ZIP.
 - [x] Добавить отдельный Engineering Board runbook с командами, правилами разметки, диагностикой и границами безопасности.
-- [ ] Один раз перевести уже установленную локальную задачу с прямого запуска sync_public_project_items.ps1 на стабильный run_project_sync.ps1; после этого изменения sync-кода будут приезжать автоматически.
+- [x] Проверить первый рабочий sync 20 декабря: все 12 публичных репозиториев просканированы, 11 открытых задач уже связаны с доской, для Fluxus-Lima-Excel.CSV#2 добавлены `type:research` и `Work item kind=Research`; конфликтов нет, метка дополнительно подтверждена read-back через GitHub.
+- [x] Перевести установленную локальную задачу на стабильный run_project_sync.ps1; фактический запуск 20 декабря подтвердил загрузку актуального релиза через self-updater.
 - [x] Добавить агрегированный CI failure reporter: раз в 6 часов проверяет exact-main SHA всех публичных репозиториев и создаёт/обновляет одну issue только в portfolio; PR/stale failures игнорируются, автозакрытия нет.
 - [ ] Подключать общие workflow к существующим проектам по одному, после сравнения матриц ОС, сервисов, deployment и artifact requirements.
 - [ ] Закрепить release-critical workflow по проверенному commit SHA или контролируемому release tag после первого rollout.
 
-**Resume rule:** начать с первого запуска Engineering Board. После этого улучшать CI каждого публичного проекта отдельно, не заменять project-specific конфигурации массово.
+**Resume rule:** доска уже запущена и синхронизируется. Продолжать с последнего отчёта Public repository health и актуального состояния Engineering Board; затем улучшать CI каждого публичного проекта отдельно, не заменяя project-specific конфигурации массово.
 
 
 ## Public software repository governance baseline — 19 December 2026
@@ -90,7 +91,7 @@
 - [x] Tailor guidance for each domain: frontend/E2E, backend/AI, support diagnostics, QA, analytics, ERP/ETL, marketplace staging and webhook reliability.
 - [x] Preserve lean profile-repository governance without adding software-project templates to the profile README repository.
 - [x] Confirm relevant push-triggered CI remains green for documentation-only governance changes where workflows run.
-- [ ] Complete the one-time Engineering Board creation using local GitHub CLI project scope and configure Auto-add within plan limits.
+- [x] Create and validate Engineering Board #2 and link all 12 public repositories. Native GitHub Auto-add is intentionally not used: the GitHub Free limit is one repository, while the hourly public-only sync covers all 12.
 - [ ] Review each software repository's Actions evidence on its exact current main SHA during the next public health audit.
 
 **Resume rule:** continue from the latest public repository health report. Do not treat documentation-only CI success as proof that child application suites were retested; use each project's own workflow on its current main SHA.
