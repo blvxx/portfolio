@@ -119,7 +119,7 @@ try {
 
     if ($DryRun) {
         foreach ($candidate in $candidateList) {
-            Write-Log ("DRY RUN — would add {0}: {1}" -f $candidate.Kind, $candidate.Url)
+            Write-Log ("DRY RUN - would add {0}: {1}" -f $candidate.Kind, $candidate.Url)
         }
         Write-Log "Dry run finished. No Project items were changed."
         return
