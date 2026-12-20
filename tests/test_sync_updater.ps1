@@ -45,8 +45,9 @@ foreach ($relativePath in @($manifest.files)) {
 }
 
 $runner = Get-Content -LiteralPath $runnerPath -Raw
-Assert-Check ($runner -match "raw\.githubusercontent\.com/blvxx/portfolio/main") "runner downloads from the public portfolio main branch"
-Assert-Check ($runner -match "Invoke-WebRequest -UseBasicParsing") "runner downloads using Windows PowerShell 5.1-compatible syntax"
+Assert-Check ($runner -match "Get-GitHubFileBytes") "runner fetches content through GitHub CLI"
+Assert-Check ($runner -match "contents/\$RelativePath\?ref=main") "runner fetches files from the public portfolio main branch through the Contents API"
+Assert-Check ($runner -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "runner does not depend on the raw content host"
 Assert-Check ($runner -match "Get-LatestCachedRelease") "runner can fall back to a cached release"
 Assert-Check ($runner -match "Cache-Control") "runner requests a fresh manifest and scripts"
 Assert-Check ($runner -match "Get-FileHash") "runner verifies cached release consistency"
@@ -66,9 +67,10 @@ $manualCmd = Get-Content -LiteralPath $manualCommandPath -Raw
 Assert-Check ($manualCmd -match "run_project_sync\.ps1") "manual command invokes the self-updater"
 
 $bootstrapper = Get-Content -LiteralPath $bootstrapperPath -Raw
-Assert-Check ($bootstrapper -match "raw\.githubusercontent\.com/blvxx/portfolio/main") "one-command bootstrapper uses the public main branch"
-Assert-Check ($bootstrapper -match "Invoke-WebRequest -UseBasicParsing") "one-command bootstrapper uses Windows PowerShell 5.1-compatible downloads"
+Assert-Check ($bootstrapper -match "Get-GitHubFileBytes") "one-command bootstrapper uses GitHub CLI Contents API"
+Assert-Check ($bootstrapper -match "gh api") "one-command bootstrapper uses the existing GitHub CLI login"
+Assert-Check ($bootstrapper -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "one-command bootstrapper does not depend on the raw content host"
 Assert-Check ($bootstrapper -match "RunnerScriptPath") "one-command bootstrapper switches the task to the stable runner"
 Assert-Check ($bootstrapper -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "bootstrapper does not export or upload the local token"
 
-Write-Host "Self-updater tests passed: safe manifest, matching versions, public raw downloads, cache fallback, one-command bootstrap, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
+Write-Host "Self-updater tests passed: safe manifest, matching versions, GitHub CLI Contents API downloads, cache fallback, one-command bootstrap, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
