@@ -39,7 +39,7 @@ function gh {
             $global:BoardTestFieldListCount++
             $fields = @(
                 @{ name = "Priority" },
-                @{ name = "Project" },
+                @{ name = "Project area" },
                 @{ name = "Type" },
                 @{ name = "Estimate" }
             )
