@@ -245,15 +245,8 @@ try {
         [void]$existingUrls.Add($url)
     }
 
-    if (-not $DryRun) {
-        foreach ($repoName in $repoNames) {
-            if ($repoName -match "/" -or $repoName -match "[\s]") {
-                throw "Unexpected repository name returned by the public-only inventory: '$repoName'."
-            }
-            Ensure-PriorityLabels -RepositoryName $repoName
-        }
-    }
-
+    # Complete every read-only issue/PR request before changing repository labels or Project items.
+    $candidateItems = [System.Collections.Generic.List[object]]::new()
     foreach ($repoName in $repoNames) {
         if ($repoName -match "/" -or $repoName -match "[\s]") {
             throw "Unexpected repository name returned by the public-only inventory: '$repoName'."
@@ -266,18 +259,37 @@ try {
             "issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
         ) -FailureMessage "Could not list open issues in $fullName.")
         foreach ($issue in $issues) {
-            Process-ProjectItem -Url ([string]$issue.url) -Labels @($issue.labels) -Kind "Issue" -KnownUrls $existingUrls
+            $candidateItems.Add([pscustomobject]@{
+                Url = [string]$issue.url
+                Labels = @($issue.labels)
+                Kind = "Issue"
+            })
         }
 
         $pullRequests = @(Invoke-GhJson -Arguments @(
             "pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
         ) -FailureMessage "Could not list open pull requests in $fullName.")
         foreach ($pullRequest in $pullRequests) {
-            Process-ProjectItem -Url ([string]$pullRequest.url) -Labels @($pullRequest.labels) -Kind "Pull request" -KnownUrls $existingUrls
+            $candidateItems.Add([pscustomobject]@{
+                Url = [string]$pullRequest.url
+                Labels = @($pullRequest.labels)
+                Kind = "Pull request"
+            })
         }
     }
 
+    if (-not $DryRun) {
+        foreach ($repoName in $repoNames) {
+            Ensure-PriorityLabels -RepositoryName $repoName
+        }
+    }
+
+    foreach ($candidate in $candidateItems) {
+        Process-ProjectItem -Url $candidate.Url -Labels $candidate.Labels -Kind $candidate.Kind -KnownUrls $existingUrls
+    }
+
     Write-Log ("Public repositories scanned: {0}" -f $repoNames.Count)
+    Write-Log ("Open issues and pull requests inspected: {0}" -f $candidateItems.Count)
     Write-Log ("Existing Project items already linked: {0}" -f $script:AlreadyLinkedCount)
     Write-Log ("New Project items added: {0}" -f $script:AddedCount)
     Write-Log ("Priority fields updated: {0}" -f $script:PriorityUpdateCount)
