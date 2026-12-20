@@ -7,13 +7,15 @@ on:
     paths:
       - "docs/project-registry.json"
       - "scripts/check_project_registry.py"
+      - "scripts/report_ci_failures.py"
       - "tests/test_project_registry_checker.py"
+      - "tests/test_report_ci_failures.py"
       - "scripts/collect_ci_test_metrics.py"
       - "tests/test_ci_test_metrics.py"
       - "scripts/validate_portfolio.py"
       - ".github/workflows/project-registry.yml"
   schedule:
-    - cron: "23 7 * * 1"
+    - cron: "23 */6 * * *"
   workflow_dispatch:
     inputs:
       fail_on:
@@ -42,6 +44,7 @@ jobs:
       PUBLIC_REPO_ACTIONS_READ_TOKEN: ${{ secrets.PUBLIC_REPO_ACTIONS_READ_TOKEN }}
     permissions:
       contents: write
+      issues: write
     steps:
       - name: Check out portfolio registry
         uses: actions/checkout@v4
@@ -166,6 +169,13 @@ jobs:
               fi
             fi
           fi
+
+      - name: Create or refresh one issue for exact-current-main CI failures
+        if: steps.audit.outcome == 'success' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/report_ci_failures.py --snapshot docs/ci-status.json
 
       - name: Enforce requested audit severity after snapshot publication
         if: steps.audit.outcome == 'success'
