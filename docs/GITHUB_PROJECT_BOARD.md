@@ -74,7 +74,7 @@ Set-Location portfolio
 $bootstrapUrl = "https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/enable_project_sync_autoupdates.ps1"
 $bootstrapPath = Join-Path $env:TEMP "enable_project_sync_autoupdates.ps1"
 Invoke-WebRequest -UseBasicParsing -Uri $bootstrapUrl -OutFile $bootstrapPath
-if ((Get-Content -LiteralPath $bootstrapPath -Raw) -match "(?i)<!doctype\\s+html|<html") { throw "GitHub returned HTML instead of the setup script." }
+if ((Get-Content -LiteralPath $bootstrapPath -Raw) -match "(?i)<!doctype\s+html|<html") { throw "GitHub returned HTML instead of the setup script." }
 & $bootstrapPath
 ~~~
 
