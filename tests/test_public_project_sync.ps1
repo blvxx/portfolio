@@ -208,6 +208,7 @@ try {
 catch {
     $readFailureCaught = $true
 }
+$global:LASTEXITCODE = 0
 Assert-Check $readFailureCaught "a simulated repository read outage must fail the sync"
 Assert-Check ($global:SyncTestAdds.Count -eq 0) "read failure must happen before any Project item additions"
 Assert-Check ($global:SyncTestEdits.Count -eq 0) "read failure must happen before any Project field edits"
