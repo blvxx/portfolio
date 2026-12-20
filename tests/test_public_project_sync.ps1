@@ -49,7 +49,7 @@ function gh {
 
         if ($arguments -contains "POST" -and $arguments[1] -match "^repos/blvxx/([^/]+)/issues/(\d+)/labels$") {
             foreach ($argument in $arguments) {
-                if ($argument -like "labels[]=*") {
+                if ($argument.StartsWith("labels[]=", [System.StringComparison]::Ordinal)) {
                     $labelName = $argument.Substring("labels[]=".Length)
                     $global:SyncTestIssueLabelWrites.Add($labelName)
                     if ($arguments[1] -match "/issues/15/labels$") {
