@@ -1,0 +1,66 @@
+$ErrorActionPreference = "Stop"
+
+function Assert-Check {
+    param([object]$Condition, [string]$Message)
+    if (-not [bool]$Condition) {
+        throw "Assertion failed: $Message"
+    }
+}
+
+$runnerPath = Join-Path $PSScriptRoot "..\scripts\run_project_sync.ps1"
+$installerPath = Join-Path $PSScriptRoot "..\scripts\install_project_sync.ps1"
+$syncPath = Join-Path $PSScriptRoot "..\scripts\sync_public_project_items.ps1"
+$mappingPath = Join-Path $PSScriptRoot "..\scripts\project_priority_mapping.ps1"
+$manifestPath = Join-Path $PSScriptRoot "..\scripts\sync-manifest.json"
+$manualCommandPath = Join-Path $PSScriptRoot "..\scripts\RUN-PROJECT-SYNC.cmd"
+
+foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath, $manifestPath, $manualCommandPath)) {
+    Assert-Check (Test-Path -LiteralPath $path -PathType Leaf) "required self-updater file is present: $path"
+}
+
+foreach ($path in @($runnerPath, $installerPath, $syncPath, $mappingPath)) {
+    $tokens = $null
+    $parseErrors = $null
+    [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$parseErrors)
+    Assert-Check ($parseErrors.Count -eq 0) "PowerShell parser accepts $path"
+}
+
+$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+Assert-Check ($manifest.version -match "^\d{4}\.\d{2}\.\d{2}\.\d+$") "manifest has a sortable release version"
+Assert-Check (@($manifest.files).Count -ge 2) "manifest contains the entrypoint and mapping module"
+Assert-Check (@($manifest.files) -contains $manifest.entrypoint) "manifest entrypoint is in the file list"
+
+foreach ($relativePath in @($manifest.files)) {
+    Assert-Check ($relativePath -match "^scripts/[A-Za-z0-9._-]+\.ps1$") "manifest only allows safe scripts paths"
+    $fileName = Split-Path -Leaf $relativePath
+    $localPath = Join-Path (Split-Path -Parent $runnerPath) $fileName
+    Assert-Check (Test-Path -LiteralPath $localPath -PathType Leaf) "manifest dependency exists: $fileName"
+
+    $source = Get-Content -LiteralPath $localPath -Raw -Encoding UTF8
+    $marker = [regex]::Match($source, "(?m)^# Blvxx-Project-Sync-Version:\s*([0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+)\s*$")
+    Assert-Check ($marker.Success) "dependency has a version marker: $fileName"
+    Assert-Check ($marker.Groups[1].Value -eq $manifest.version) "dependency version matches manifest: $fileName"
+    Assert-Check ($source -notmatch "(?i)<!doctype\s+html|<html") "dependency is not an HTML page: $fileName"
+}
+
+$runner = Get-Content -LiteralPath $runnerPath -Raw
+Assert-Check ($runner -match "raw\.githubusercontent\.com/blvxx/portfolio/main") "runner downloads from the public portfolio main branch"
+Assert-Check ($runner -match "Invoke-WebRequest -UseBasicParsing") "runner downloads using Windows PowerShell 5.1-compatible syntax"
+Assert-Check ($runner -match "Get-LatestCachedRelease") "runner can fall back to a cached release"
+Assert-Check ($runner -match "Cache-Control") "runner requests a fresh manifest and scripts"
+Assert-Check ($runner -match "Get-FileHash") "runner verifies cached release consistency"
+Assert-Check ($runner -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "runner does not export or upload the local token"
+
+$installer = Get-Content -LiteralPath $installerPath -Raw
+Assert-Check ($installer -match "RunnerScriptPath") "installer accepts the stable runner path"
+Assert-Check ($installer -match "resolvedRunnerScript") "scheduled task uses the stable runner"
+Assert-Check ($installer -match "LogonType Interactive") "scheduled task uses the signed-in interactive session"
+
+$installCmd = Get-Content -LiteralPath (Join-Path $PSScriptRoot "..\scripts\INSTALL-PROJECT-SYNC.cmd") -Raw
+Assert-Check ($installCmd -match "SOURCE_RUNNER") "Windows installer copies the self-updater"
+Assert-Check ($installCmd -match "RunnerScriptPath") "Windows installer registers the self-updater"
+
+$manualCmd = Get-Content -LiteralPath $manualCommandPath -Raw
+Assert-Check ($manualCmd -match "run_project_sync\.ps1") "manual command invokes the self-updater"
+
+Write-Host "Self-updater tests passed: safe manifest, matching versions, public raw downloads, cache fallback, PowerShell 5.1 syntax, no token export and stable scheduled-task target."
