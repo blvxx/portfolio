@@ -19,6 +19,7 @@ on:
       - "scripts/sync_public_project_items.ps1"
       - "scripts/project_priority_mapping.ps1"
       - "scripts/run_project_sync.ps1"
+      - "scripts/enable_project_sync_autoupdates.ps1"
       - "scripts/sync-manifest.json"
       - "scripts/RUN-PROJECT-SYNC.cmd"
       - "scripts/install_project_sync.ps1"
@@ -58,6 +59,7 @@ on:
       - "scripts/sync_public_project_items.ps1"
       - "scripts/project_priority_mapping.ps1"
       - "scripts/run_project_sync.ps1"
+      - "scripts/enable_project_sync_autoupdates.ps1"
       - "scripts/sync-manifest.json"
       - "scripts/RUN-PROJECT-SYNC.cmd"
       - "scripts/install_project_sync.ps1"
@@ -166,6 +168,15 @@ jobs:
           ./tests/test_public_project_sync.ps1
           ./tests/test_sync_updater.ps1
 
+          $bootstrapperPath = "scripts/enable_project_sync_autoupdates.ps1"
+          $bootstrapperTokens = $null
+          $bootstrapperErrors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($bootstrapperPath, [ref]$bootstrapperTokens, [ref]$bootstrapperErrors)
+          if ($bootstrapperErrors.Count -gt 0) {
+            $bootstrapperErrors | ForEach-Object { Write-Error $_.Message }
+            throw "One-command bootstrapper PowerShell parsing failed."
+          }
+
           $runnerPath = "scripts/run_project_sync.ps1"
           $runnerTokens = $null
           $runnerErrors = $null
@@ -218,6 +229,7 @@ jobs:
             "scripts/sync_public_project_items.ps1",
             "scripts/project_priority_mapping.ps1",
             "scripts/run_project_sync.ps1",
+            "scripts/enable_project_sync_autoupdates.ps1",
             "scripts/install_project_sync.ps1",
             "tests/test_public_project_sync.ps1",
             "tests/test_project_priority_mapping.ps1",
