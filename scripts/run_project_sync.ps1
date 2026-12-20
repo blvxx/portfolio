@@ -241,9 +241,9 @@ try {
 
     & $release.EntryPoint @syncArguments
     Write-RunnerLog "Release $($release.Version) completed successfully."
-    exit 0
+    return
 }
 catch {
     Write-RunnerLog "ERROR: $($_.Exception.Message)"
-    exit 1
+    throw
 }
