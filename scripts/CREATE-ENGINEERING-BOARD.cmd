@@ -53,15 +53,6 @@ if errorlevel 1 (
 )
 
 echo.
-echo Requesting the GitHub Projects permission.
-echo GitHub may ask you to confirm this in your browser.
-gh auth refresh -h github.com -s project
-if errorlevel 1 (
-    echo.
-    echo The Projects permission was not granted.
-    echo No board was created. Run this file again after authorizing the permission.
-    goto :failed
-)
 
 echo.
 echo Downloading the verified board setup script from blvxx/portfolio...
