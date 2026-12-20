@@ -256,16 +256,18 @@ try {
     }
 
     Write-RunnerLog "Starting release $($release.Version) for $Owner Project #$ProjectNumber."
-    $syncArguments = @(
-        "-Owner", $Owner,
-        "-ProjectNumber", "$ProjectNumber",
-        "-LogPath", $LogPath
-    )
+    # Use named hashtable splatting so Owner can never shift into the
+    # numeric ProjectNumber parameter on Windows PowerShell 5.1.
+    $syncParameters = @{
+        Owner = [string]$Owner
+        ProjectNumber = [int]$ProjectNumber
+        LogPath = [string]$LogPath
+    }
     if ($DryRun) {
-        $syncArguments += "-DryRun"
+        $syncParameters["DryRun"] = $true
     }
 
-    & $release.EntryPoint @syncArguments
+    & $release.EntryPoint @syncParameters
     Write-RunnerLog "Release $($release.Version) completed successfully."
     return
 }
