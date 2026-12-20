@@ -5,9 +5,45 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$rawBase = "https://raw.githubusercontent.com/blvxx/portfolio/main/"
 $stageDirectory = Join-Path $env:TEMP ("BlvxxSyncBootstrap-" + [guid]::NewGuid().ToString("N"))
 $installDirectory = Join-Path $env:LOCALAPPDATA "BlvxxEngineeringBoardSync"
+
+function Get-GitHubFileBytes {
+    param([string]$RelativePath)
+
+    if ($RelativePath -notmatch "^scripts/[A-Za-z0-9._-]+\.(ps1|json)$") {
+        throw "Unsupported GitHub file path: $RelativePath"
+    }
+
+    $apiPath = "repos/$Owner/portfolio/contents/$RelativePath?ref=main"
+    $encodedLines = & gh api $apiPath --jq .content
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) {
+        throw "GitHub Contents API could not read $RelativePath (exit code $exitCode)."
+    }
+
+    $encoded = ($encodedLines -join "").Trim()
+    if ([string]::IsNullOrWhiteSpace($encoded)) {
+        throw "GitHub returned empty Base64 content for $RelativePath."
+    }
+
+    try {
+        return ,([Convert]::FromBase64String($encoded))
+    }
+    catch {
+        throw "GitHub returned invalid Base64 content for $RelativePath."
+    }
+}
+
+function Save-GitHubFile {
+    param(
+        [string]$RelativePath,
+        [string]$Destination
+    )
+
+    $bytes = Get-GitHubFileBytes -RelativePath $RelativePath
+    [System.IO.File]::WriteAllBytes($Destination, $bytes)
+}
 
 function Get-DownloadedText {
     param([string]$Path)
@@ -36,7 +72,7 @@ try {
         throw "GitHub CLI is not authenticated. Run gh auth login once."
     }
 
-    $loginOutput = & gh api user --jq ".login" 2>&1
+    $loginOutput = & gh api user --jq .login
     if ($LASTEXITCODE -ne 0) {
         throw "Could not read the authenticated GitHub account."
     }
@@ -46,11 +82,10 @@ try {
     }
 
     New-Item -ItemType Directory -Path $stageDirectory -Force | Out-Null
-    $cacheBust = [DateTime]::UtcNow.Ticks
     $manifestPath = Join-Path $stageDirectory "sync-manifest.json"
 
-    Write-Host "Downloading the public sync manifest from portfolio main..."
-    Invoke-WebRequest -UseBasicParsing -Uri ($rawBase + "scripts/sync-manifest.json?v=" + $cacheBust) -OutFile $manifestPath -TimeoutSec 30
+    Write-Host "Downloading the public sync manifest through GitHub CLI..."
+    Save-GitHubFile -RelativePath "scripts/sync-manifest.json" -Destination $manifestPath
 
     $manifestText = Get-DownloadedText -Path $manifestPath
     $manifest = ConvertFrom-Json -InputObject $manifestText
@@ -79,18 +114,17 @@ try {
     foreach ($relativePath in $downloadFiles) {
         $fileName = Split-Path -Leaf $relativePath
         $destination = Join-Path $stageDirectory $fileName
-        $url = $rawBase + $relativePath + "?v=" + $cacheBust
-        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $destination -TimeoutSec 30
+        Save-GitHubFile -RelativePath $relativePath -Destination $destination
         $source = Get-DownloadedText -Path $destination
 
         if ($fileName -eq "sync_public_project_items.ps1" -or $fileName -eq "project_priority_mapping.ps1") {
-            $marker = [regex]::Match($source, "(?m)^# Blvxx-Project-Sync-Version:\s*([0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+)\s*$")
+            $marker = [regex]::Match($source, "(?m)^# Blvxx-Project-Sync-Version:\s*([0-9]{4}\.[0-9]{2}\.[0-9]+\.[0-9]+)\s*$")
             if (-not $marker.Success -or $marker.Groups[1].Value -ne [string]$manifest.version) {
                 throw "Runtime version marker does not match manifest in $fileName."
             }
         }
         elseif ($fileName -eq "run_project_sync.ps1") {
-            if ($source -notmatch "Get-LatestCachedRelease" -or $source -notmatch "raw\.githubusercontent\.com/blvxx/portfolio/main") {
+            if ($source -notmatch "Get-LatestCachedRelease" -or $source -notmatch "Get-GitHubFileBytes") {
                 throw "Downloaded runner failed its content validation."
             }
         }
@@ -131,7 +165,7 @@ try {
     Write-Host ""
     Write-Host "Automatic updates are enabled."
     Write-Host "The existing task now runs the stable updater every hour and at Windows logon."
-    Write-Host "Future sync releases are downloaded from portfolio main; no recurring ZIP download is required."
+    Write-Host "Future sync releases are downloaded through the GitHub CLI Contents API; no recurring ZIP or raw-host access is required."
     Write-Host "Last known-good releases are cached under: $(Join-Path $installDirectory 'releases')"
     Write-Host "Log: $(Join-Path $installDirectory 'sync.log')"
 }
