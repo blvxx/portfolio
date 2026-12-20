@@ -7,6 +7,7 @@ $global:SyncTestKindEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestIssueLabelWrites = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestIssue15Labels = @(@{ name = "bug" })
+$global:SyncTestIssue17Labels = @()
 $russianPilotWord = -join @([char]0x043F, [char]0x0438, [char]0x043B, [char]0x043E, [char]0x0442)
 $russianPilotTitle = "Recruit " + $russianPilotWord + "nye teams"
 $global:SyncTestFailOnPortfolio = $false
@@ -59,6 +60,9 @@ function gh {
                     $global:SyncTestIssueLabelWrites.Add($labelName)
                     if ($arguments[1] -match "/issues/15/labels$") {
                         $global:SyncTestIssue15Labels += @{ name = $labelName }
+                    }
+                    elseif ($arguments[1] -match "/issues/17/labels$") {
+                        $global:SyncTestIssue17Labels += @{ name = $labelName }
                     }
                 }
             }
@@ -136,7 +140,7 @@ function gh {
                     @{ number = 11; title = "Production outage: data loss"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/11"; labels = @(@{ name = "priority:p0" }, @{ name = "type:bug" }) },
                     @{ number = 14; title = "Conflicted priority issue"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/14"; labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:tech-debt" }) },
                     @{ number = 15; title = "Fix report export crash"; body = "The report export crashes for users."; url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = $global:SyncTestIssue15Labels },
-                    @{ number = 17; title = $russianPilotTitle; body = "Pilot recruitment and user discovery."; url = "https://github.com/blvxx/E2E-Automation/issues/17"; labels = @() }
+                    @{ number = 17; title = $russianPilotTitle; body = "Pilot recruitment and user discovery."; url = "https://github.com/blvxx/E2E-Automation/issues/17"; labels = $global:SyncTestIssue17Labels }
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
