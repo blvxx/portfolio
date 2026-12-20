@@ -1,4 +1,4 @@
-# Blvxx-Project-Sync-Version: 2026.12.20.5
+# Blvxx-Project-Sync-Version: 2026.12.20.6
 [CmdletBinding()]
 param(
     [string]$Owner = "blvxx",
@@ -83,8 +83,23 @@ function Invoke-GhLines {
         [string]$FailureMessage
     )
 
-    $output = & gh @Arguments 2>&1
-    $exitCode = $LASTEXITCODE
+    $originalConsoleOutputEncoding = [Console]::OutputEncoding
+    try {
+        # Windows PowerShell 5.1 otherwise decodes UTF-8 output from gh using the
+        # active OEM code page. Russian issue titles then become mojibake and the
+        # multilingual classifier silently misses them. Restore the host setting
+        # immediately after each native invocation.
+        if ($PSVersionTable.PSVersion.Major -lt 6) {
+            [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+        }
+        $output = & gh @Arguments 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        if ($PSVersionTable.PSVersion.Major -lt 6) {
+            [Console]::OutputEncoding = $originalConsoleOutputEncoding
+        }
+    }
     if ($exitCode -ne 0) {
         $detail = ($output | Out-String).Trim()
         if ($detail) {

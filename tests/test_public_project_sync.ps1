@@ -7,6 +7,8 @@ $global:SyncTestKindEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestIssueLabelWrites = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestIssue15Labels = @(@{ name = "bug" })
+$russianPilotWord = -join @([char]0x043F, [char]0x0438, [char]0x043B, [char]0x043E, [char]0x0442)
+$russianPilotTitle = "Recruit " + $russianPilotWord + "nye teams"
 $global:SyncTestFailOnPortfolio = $false
 $global:SyncTestBoardUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 [void]$global:SyncTestBoardUrls.Add("https://github.com/blvxx/E2E-Automation/issues/10")
@@ -21,6 +23,9 @@ foreach ($repoName in @("E2E-Automation", "portfolio")) {
 }
 
 function gh {
+    if ($PSVersionTable.PSVersion.Major -lt 6 -and [Console]::OutputEncoding.WebName -ne "utf-8") {
+        throw "Windows PowerShell 5.1 native GitHub CLI output must be decoded as UTF-8."
+    }
     $arguments = @($args)
     $global:SyncTestCalls.Add(($arguments -join " "))
     $global:LASTEXITCODE = 0
@@ -130,7 +135,8 @@ function gh {
                     @{ number = 10; title = "Existing explicit issue"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/10"; labels = @(@{ name = "priority:p1" }, @{ name = "type:bug" }) },
                     @{ number = 11; title = "Production outage: data loss"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/11"; labels = @(@{ name = "priority:p0" }, @{ name = "type:bug" }) },
                     @{ number = 14; title = "Conflicted priority issue"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/14"; labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:tech-debt" }) },
-                    @{ number = 15; title = "Fix report export crash"; body = "The report export crashes for users."; url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = $global:SyncTestIssue15Labels }
+                    @{ number = 15; title = "Fix report export crash"; body = "The report export crashes for users."; url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = $global:SyncTestIssue15Labels },
+                    @{ number = 17; title = $russianPilotTitle; body = "Pilot recruitment and user discovery."; url = "https://github.com/blvxx/E2E-Automation/issues/17"; labels = @() }
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
@@ -212,12 +218,12 @@ $scriptPath = Join-Path $PSScriptRoot "..\scripts\sync_public_project_items.ps1"
 # First real sync: create canonical labels, add missing items, and apply explicit priorities.
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
 
-Assert-Check ($global:SyncTestAdds.Count -eq 6) "six missing open issues/PRs should be added"
+Assert-Check ($global:SyncTestAdds.Count -eq 7) "seven missing open issues/PRs should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/issues/11") "new E2E issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/portfolio/issues/12") "new portfolio issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/pull/13") "new E2E pull request should be added"
 Assert-Check ($global:SyncTestEdits.Count -eq 6) "six unambiguous canonical priority labels should update Priority, including the safe P2 default"
-Assert-Check ($global:SyncTestKindEdits.Count -eq 6) "six unambiguous type labels should update Work item kind, including automatic classification"
+Assert-Check ($global:SyncTestKindEdits.Count -eq 7) "seven unambiguous type labels should update Work item kind, including automatic classification"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/10=P1") "existing item should receive the explicit P1 label"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/11=P0") "new P0 item should receive Priority P0"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/portfolio/issues/12=P2") "new P2 item should receive Priority P2"
@@ -229,8 +235,10 @@ Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/portfolio/issues/12=Documentation") "explicit type:documentation should set Documentation"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/pull/13=Automation") "explicit type:automation should set Automation"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/issues/15=Bug") "a clear Fix/crash title should receive automatic Bug classification"
+Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/issues/17=Research") "Russian pilot recruitment wording should receive Research classification"
 Assert-Check ($global:SyncTestIssueLabelWrites -contains "priority:p2") "automatic classifier should add the P2 label to the source issue"
 Assert-Check ($global:SyncTestIssueLabelWrites -contains "type:bug") "automatic classifier should add the Bug type label to the source issue"
+Assert-Check ($global:SyncTestIssueLabelWrites -contains "type:research") "automatic classifier should add the Research type label for a Russian title"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "--json number,title,body,url,labels") "issue and PR reads must include title and body for classification"
 Assert-Check (-not ($global:SyncTestKindEdits -match "pull/16=")) "conflicting type labels must not update Work item kind"
 Assert-Check ($global:SyncTestCreatedLabels.Count -eq 22) "eleven canonical labels should be created in each public test repository, including Research and QA"

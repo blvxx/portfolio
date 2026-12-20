@@ -1,4 +1,4 @@
-# Blvxx-Project-Sync-Version: 2026.12.20.5
+# Blvxx-Project-Sync-Version: 2026.12.20.6
 function Get-BoardPriorityFromLabels {
     [CmdletBinding()]
     param(

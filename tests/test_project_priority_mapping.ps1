@@ -65,6 +65,15 @@ $automaticCases = @(
     @{ Title = "Conflicted item"; Body = ""; Labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:bug" }, @{ name = "type:feature" }); Expected = @() }
 )
 
+$russianPilotWord = -join @([char]0x043F, [char]0x0438, [char]0x043B, [char]0x043E, [char]0x0442)
+$russianPilotTitle = "Recruit " + $russianPilotWord + "nye teams"
+$automaticCases += @{
+    Title = $russianPilotTitle
+    Body = ""
+    Labels = @()
+    Expected = @("priority:p2", "type:research")
+}
+
 foreach ($case in $automaticCases) {
     $result = Get-AutomaticBoardLabels -Title $case.Title -Body $case.Body -Labels $case.Labels
     $actual = @($result.Labels | Sort-Object)

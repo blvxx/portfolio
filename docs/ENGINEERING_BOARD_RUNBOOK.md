@@ -135,3 +135,8 @@ gh auth refresh --hostname github.com --scopes project
 ~~~
 
 Do not paste tokens, credentials, private repository names or private issue contents into public Issues or chat logs.
+
+
+## Russian text and Windows PowerShell 5.1
+
+The runner temporarily switches native GitHub CLI stdout decoding to UTF-8 for each invocation when it detects Windows PowerShell 5.1. This is required for Russian issue titles and descriptions to reach the classifier correctly. The previous console encoding is restored immediately after each command. A regression test asserts UTF-8 is active during mocked native calls and checks Russian pilot wording through the classifier.
