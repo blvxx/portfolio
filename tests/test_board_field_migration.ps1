@@ -9,6 +9,10 @@ function gh {
     if ($arguments.Count -lt 3 -or $arguments[0] -ne "api" -or $arguments[1] -ne "graphql") {
         throw "Unexpected gh command in field migration test: $($arguments -join ' ')"
     }
+    $methodIndex = [Array]::IndexOf($arguments, "--method")
+    if ($methodIndex -lt 0 -or $arguments[$methodIndex + 1] -ne "POST") {
+        throw "GraphQL option migration must explicitly use POST."
+    }
     $inputIndex = [Array]::IndexOf($arguments, "--input")
     if ($inputIndex -lt 0 -or ($inputIndex + 1) -ge $arguments.Count) {
         throw "GraphQL migration must provide a JSON body through --input."

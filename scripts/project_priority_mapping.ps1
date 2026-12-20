@@ -1,4 +1,4 @@
-# Blvxx-Project-Sync-Version: 2026.12.20.4
+# Blvxx-Project-Sync-Version: 2026.12.20.5
 function Get-BoardPriorityFromLabels {
     [CmdletBinding()]
     param(
@@ -340,7 +340,7 @@ function Ensure-BoardWorkItemKindOptions {
 
     try {
         [System.IO.File]::WriteAllText($payloadPath, $payloadJson, $utf8NoBom)
-        $output = & gh api graphql --input $payloadPath 2>&1
+        $output = & gh api graphql --method POST --input $payloadPath 2>&1
         $exitCode = $LASTEXITCODE
         if ($exitCode -ne 0) {
             $detail = ($output | Out-String).Trim()
