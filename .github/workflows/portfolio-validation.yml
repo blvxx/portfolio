@@ -30,6 +30,7 @@ on:
       - "tests/test_project_priority_mapping.ps1"
       - "tests/test_sync_updater.ps1"
       - "tests/test_board_bootstrap.ps1"
+      - "tests/test_board_field_migration.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
       - "docs/**/*.svg"
@@ -165,6 +166,7 @@ jobs:
             throw "Project sync must add new items through GitHub CLI."
           }
           ./tests/test_project_priority_mapping.ps1
+          ./tests/test_board_field_migration.ps1
           ./tests/test_public_project_sync.ps1
           ./tests/test_sync_updater.ps1
 
@@ -233,6 +235,7 @@ jobs:
             "scripts/install_project_sync.ps1",
             "tests/test_public_project_sync.ps1",
             "tests/test_project_priority_mapping.ps1",
+            "tests/test_board_field_migration.ps1",
             "tests/test_sync_updater.ps1"
           )
           foreach ($path in $paths) {

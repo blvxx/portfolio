@@ -1,4 +1,4 @@
-# Blvxx-Project-Sync-Version: 2026.12.20.3
+# Blvxx-Project-Sync-Version: 2026.12.20.4
 [CmdletBinding()]
 param(
     [string]$Owner = "blvxx",
@@ -55,7 +55,9 @@ $workItemKindLabels = @(
     [pscustomobject]@{ Name = "type:feature"; Color = "A2EEEF"; Description = "Work item kind: Feature." },
     [pscustomobject]@{ Name = "type:tech-debt"; Color = "5319E7"; Description = "Work item kind: Tech Debt." },
     [pscustomobject]@{ Name = "type:documentation"; Color = "0075CA"; Description = "Work item kind: Documentation." },
-    [pscustomobject]@{ Name = "type:automation"; Color = "1D76DB"; Description = "Work item kind: Automation." }
+    [pscustomobject]@{ Name = "type:automation"; Color = "1D76DB"; Description = "Work item kind: Automation." },
+    [pscustomobject]@{ Name = "type:research"; Color = "0E8A16"; Description = "Work item kind: Research." },
+    [pscustomobject]@{ Name = "type:qa"; Color = "5319E7"; Description = "Work item kind: QA." }
 )
 
 if (Test-Path -LiteralPath $workItemKindStatePath -PathType Leaf) {
@@ -353,14 +355,11 @@ try {
         throw "Project Work item kind field was not found. No sync writes were made."
     }
 
-    $workItemKindOptions = @(
-        $workItemKindField.options |
-            ForEach-Object { [string]$_.name }
-    )
-    $expectedWorkItemKinds = @("Feature", "Bug", "Tech Debt", "Documentation", "Automation")
-    $missingWorkItemKinds = @($expectedWorkItemKinds | Where-Object { $workItemKindOptions -notcontains $_ })
-    if ($missingWorkItemKinds.Count -gt 0) {
-        throw "Project Work item kind field is missing options: $($missingWorkItemKinds -join ', '). No sync writes were made."
+    $existingWorkItemKindOptions = @($workItemKindField.options | ForEach-Object { [string]$_.name })
+    $legacyWorkItemKinds = @("Feature", "Bug", "Tech Debt", "Documentation", "Automation")
+    $missingLegacyKinds = @($legacyWorkItemKinds | Where-Object { $existingWorkItemKindOptions -notcontains $_ })
+    if ($missingLegacyKinds.Count -gt 0) {
+        throw "Project Work item kind field is missing established options: $($missingLegacyKinds -join ', '). No sync writes were made."
     }
 
     # Security boundary: discover repositories with an explicit PUBLIC visibility filter.
@@ -419,6 +418,22 @@ try {
                 Kind = "Pull request"
             })
         }
+    }
+
+    # Extend the Project field only after every public repository has been read successfully.
+    # The helper preserves every existing single-select option ID.
+    $kindOptionUpgrade = Ensure-BoardWorkItemKindOptions -Field $workItemKindField -DryRun:$DryRun
+    if (@($kindOptionUpgrade.Added).Count -gt 0) {
+        Write-Log ("Extended Work item kind options: {0}" -f (@($kindOptionUpgrade.Added) -join ", "))
+    }
+    if (@($kindOptionUpgrade.WouldAdd).Count -gt 0) {
+        Write-Log ("DRY RUN - would extend Work item kind options: {0}" -f (@($kindOptionUpgrade.WouldAdd) -join ", "))
+    }
+    $workItemKindOptions = @($kindOptionUpgrade.Options | ForEach-Object { [string]$_.name })
+    $expectedWorkItemKinds = @("Feature", "Bug", "Tech Debt", "Documentation", "Automation", "Research", "QA")
+    $missingWorkItemKinds = @($expectedWorkItemKinds | Where-Object { $workItemKindOptions -notcontains $_ })
+    if ($missingWorkItemKinds.Count -gt 0) {
+        throw "Project Work item kind field is missing options: $($missingWorkItemKinds -join ', '). No sync writes were made."
     }
 
     if (-not $DryRun) {

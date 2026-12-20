@@ -30,7 +30,11 @@ $kindCases = @(
     @{ Labels = @(@{ name = "type:tech-debt" }); Expected = "Tech Debt"; Conflict = $false },
     @{ Labels = @(@{ name = "type:documentation" }); Expected = "Documentation"; Conflict = $false },
     @{ Labels = @(@{ name = "type:automation" }); Expected = "Automation"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:research" }); Expected = "Research"; Conflict = $false },
+    @{ Labels = @(@{ name = "type:qa" }); Expected = "QA"; Conflict = $false },
+    @{ Labels = @(@{ name = "research" }, @{ name = "qa" }); Expected = $null; Conflict = $false },
     @{ Labels = @(@{ name = "bug" }, @{ name = "enhancement" }); Expected = $null; Conflict = $false },
+    @{ Labels = @(@{ name = "type:research" }, @{ name = "type:qa" }); Expected = $null; Conflict = $true },
     @{ Labels = @(@{ name = "type:bug" }, @{ name = "type:feature" }); Expected = $null; Conflict = $true },
     @{ Labels = @("type:tech-debt"); Expected = "Tech Debt"; Conflict = $false }
 )
@@ -53,6 +57,9 @@ $automaticCases = @(
     @{ Title = "docs: update the setup guide"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:documentation") },
     @{ Title = "ci: automate the scheduled validation workflow"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:automation") },
     @{ Title = "Refactor dependency handling"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:tech-debt") },
+    @{ Title = "Gate 1: run independent HookStorm user validation"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:research") },
+    @{ Title = "Phase 2: complete manual first-run browser and accessibility acceptance"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:qa") },
+    @{ Title = "Subscriptions: confirm seller eligibility and select billing provider"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:research") },
     @{ Title = "Review acceptance checklist"; Body = "Manual verification is required."; Labels = @(); Expected = @("priority:p2") },
     @{ Title = "Ordinary task"; Body = ""; Labels = @(@{ name = "priority:p1" }, @{ name = "type:feature" }); Expected = @() },
     @{ Title = "Conflicted item"; Body = ""; Labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:bug" }, @{ name = "type:feature" }); Expected = @() }

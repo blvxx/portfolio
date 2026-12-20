@@ -101,7 +101,9 @@ function gh {
                             @{ name = "Bug" },
                             @{ name = "Tech Debt" },
                             @{ name = "Documentation" },
-                            @{ name = "Automation" }
+                            @{ name = "Automation" },
+                            @{ name = "Research" },
+                            @{ name = "QA" }
                         )
                     }
                 )
@@ -231,7 +233,7 @@ Assert-Check ($global:SyncTestIssueLabelWrites -contains "priority:p2") "automat
 Assert-Check ($global:SyncTestIssueLabelWrites -contains "type:bug") "automatic classifier should add the Bug type label to the source issue"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "--json number,title,body,url,labels") "issue and PR reads must include title and body for classification"
 Assert-Check (-not ($global:SyncTestKindEdits -match "pull/16=")) "conflicting type labels must not update Work item kind"
-Assert-Check ($global:SyncTestCreatedLabels.Count -eq 18) "nine canonical labels should be created in each public test repository"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 22) "eleven canonical labels should be created in each public test repository, including Research and QA"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "repo list blvxx --visibility public") "repository discovery must explicitly be public-only"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -notmatch "private|isPrivate") "private repository discovery must not occur"
 
