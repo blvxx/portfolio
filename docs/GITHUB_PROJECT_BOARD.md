@@ -53,9 +53,11 @@ Set-Location portfolio
 
 ### Установка на Windows
 
-1. Сначала скачай [PREVIEW-PROJECT-SYNC.cmd](../scripts/PREVIEW-PROJECT-SYNC.cmd) через Raw → Save и запусти его. Это только просмотр: он покажет открытые issues и pull requests, которые пока не входят в доску, но ничего не добавит.
+1. Скачивай именно raw-файл по прямой ссылке, а не GitHub-страницу просмотра кода (blob). После открытия raw-содержимого нажми правой кнопкой по ссылке → «Сохранить ссылку как…» и сохрани с исходным расширением .cmd. HTML-страницу GitHub с таким именем запускать нельзя.
+
+Сначала скачай [PREVIEW-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/PREVIEW-PROJECT-SYNC.cmd) через Raw → Save и запусти его. Это только просмотр: он покажет открытые issues и pull requests, которые пока не входят в доску, но ничего не добавит.
 2. Проверь список и количество найденных элементов.
-3. Если всё подходит, скачай [INSTALL-PROJECT-SYNC.cmd](../scripts/INSTALL-PROJECT-SYNC.cmd) через Raw → Save и запусти двойным щелчком.
+3. Если всё подходит, скачай [INSTALL-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/INSTALL-PROJECT-SYNC.cmd) через Raw → Save и запусти двойным щелчком.
 4. Установщик использует уже сохранённый вход GitHub CLI и проверяет аккаунт blvxx.
 5. Первый реальный запуск добавляет все найденные открытые issues и pull requests из публичных репозиториев.
 6. Затем создаётся задача Windows Task Scheduler **Blvxx Engineering Board Sync** с запуском каждый час и при следующем входе пользователя в Windows.
@@ -71,7 +73,7 @@ Set-Location portfolio
 - Компьютер должен быть включён и пользователь должен быть вошедшим в Windows в момент запуска задачи. Если компьютер спит, синхронизация выполнится при следующем запуске задачи после пробуждения.
 - Журнал: `%LOCALAPPDATA%\BlvxxEngineeringBoardSync\sync.log`.
 
-Чтобы выполнить синхронизацию вручную, запусти сохранённый локально файл `sync_public_project_items.ps1`. Для удаления ежечасной задачи скачай и запусти [REMOVE-PROJECT-SYNC.cmd](../scripts/REMOVE-PROJECT-SYNC.cmd); локальный скрипт и журнал останутся для диагностики.
+Чтобы выполнить синхронизацию вручную, запусти сохранённый локально файл `sync_public_project_items.ps1`. Для удаления ежечасной задачи скачай и запусти [REMOVE-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/REMOVE-PROJECT-SYNC.cmd); локальный скрипт и журнал останутся для диагностики.
 
 GitHub CLI использует команду [gh project item-add](https://cli.github.com/manual/gh_project_item-add), которая добавляет issue или pull request в Project.
 
