@@ -35,9 +35,9 @@ Set-Location portfolio
 |---|---|---|
 | Status | Встроенное поле | Todo, In Progress, Done |
 | Priority | Single select | P0, P1, P2, P3 |
-| Project area | Text | Имя репозитория или продуктовой области |
-| Type | Single select | Feature, Bug, Tech Debt, Documentation, Automation |
-| Estimate | Number | Относительная оценка |
+| Project | Text | Имя репозитория или продуктовой области |
+| Work item kind | Single select | Feature, Bug, Tech Debt, Documentation, Automation |
+| Effort points | Number | Относительная оценка |
 
 ## Рекомендуемые представления
 
