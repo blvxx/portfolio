@@ -1,0 +1,8 @@
+{
+  "version": "2026.12.20.1",
+  "entrypoint": "scripts/sync_public_project_items.ps1",
+  "files": [
+    "scripts/sync_public_project_items.ps1",
+    "scripts/project_priority_mapping.ps1"
+  ]
+}
