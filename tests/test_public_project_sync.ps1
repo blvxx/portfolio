@@ -2,6 +2,8 @@ $ErrorActionPreference = "Stop"
 
 $global:SyncTestCalls = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestAdds = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestEdits = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
 
 function gh {
     $arguments = @($args)
@@ -13,18 +15,40 @@ function gh {
     }
 
     $command = "$($arguments[0]) $($arguments[1])"
-    switch ($command) {
-        "auth status" { return }
-        "api user" {
+
+    if ($arguments[0] -eq "api") {
+        if ($arguments[1] -eq "user") {
             Write-Output "blvxx"
             return
         }
+
+        if ($arguments[1] -eq "--paginate") {
+            @("bug", "enhancement", "documentation", "duplicate") | ForEach-Object { Write-Output $_ }
+            return
+        }
+
+        if ($arguments -contains "POST") {
+            $nameField = $arguments | Where-Object { $_ -like "name=priority:*" } | Select-Object -First 1
+            if ($nameField) {
+                $global:SyncTestCreatedLabels.Add($nameField.Substring("name=".Length))
+            }
+            return
+        }
+
+        throw "Unexpected GitHub API call in test: $($arguments -join ' ')"
+    }
+
+    switch ($command) {
+        "auth status" { return }
         "project view" {
             Write-Output "Blvxx Engineering Board"
             return
         }
+        "project field-list" {
+            @("P0", "P1", "P2", "P3") | ForEach-Object { Write-Output $_ }
+            return
+        }
         "project item-list" {
-            # Mirror the --jq projection: return one URL already present on the board.
             Write-Output "https://github.com/blvxx/E2E-Automation/issues/10"
             return
         }
@@ -37,31 +61,50 @@ function gh {
             $repoIndex = [Array]::IndexOf($arguments, "--repo")
             $repo = $arguments[$repoIndex + 1]
             if ($repo -eq "blvxx/E2E-Automation") {
-                Write-Output "https://github.com/blvxx/E2E-Automation/issues/10"
-                Write-Output "https://github.com/blvxx/E2E-Automation/issues/11"
+                $items = @(
+                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/10"; labels = @(@{ name = "priority:p1" }) },
+                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/11"; labels = @(@{ name = "priority:p0" }) },
+                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/14"; labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }) },
+                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = @(@{ name = "bug" }) }
+                )
             }
             elseif ($repo -eq "blvxx/portfolio") {
-                Write-Output "https://github.com/blvxx/portfolio/issues/12"
+                $items = @(
+                    @{ url = "https://github.com/blvxx/portfolio/issues/12"; labels = @(@{ name = "priority:p2" }) }
+                )
             }
             else {
                 throw "Unexpected repository in issue query: $repo"
             }
+            Write-Output (ConvertTo-Json -InputObject $items -Depth 8 -Compress)
             return
         }
         "pr list" {
             $repoIndex = [Array]::IndexOf($arguments, "--repo")
             $repo = $arguments[$repoIndex + 1]
             if ($repo -eq "blvxx/E2E-Automation") {
-                Write-Output "https://github.com/blvxx/E2E-Automation/pull/13"
+                $items = @(
+                    @{ url = "https://github.com/blvxx/E2E-Automation/pull/13"; labels = @(@{ name = "priority:p3" }) }
+                )
             }
-            elseif ($repo -ne "blvxx/portfolio") {
+            elseif ($repo -eq "blvxx/portfolio") {
+                $items = @()
+            }
+            else {
                 throw "Unexpected repository in PR query: $repo"
             }
+            Write-Output (ConvertTo-Json -InputObject $items -Depth 8 -Compress)
             return
         }
         "project item-add" {
             $urlIndex = [Array]::IndexOf($arguments, "--url")
             $global:SyncTestAdds.Add($arguments[$urlIndex + 1])
+            return
+        }
+        "project item-edit" {
+            $urlIndex = [Array]::IndexOf($arguments, "--url")
+            $valueIndex = [Array]::IndexOf($arguments, "--value")
+            $global:SyncTestEdits.Add(("{0}={1}" -f $arguments[$urlIndex + 1], $arguments[$valueIndex + 1]))
             return
         }
         default {
@@ -77,27 +120,48 @@ function Assert-Check {
     }
 }
 
-$testLog = Join-Path $env:TEMP "blvxx-project-sync-test.log"
-if (Test-Path -LiteralPath $testLog) {
-    Remove-Item -LiteralPath $testLog -Force
-}
-
+$testDirectory = Join-Path $env:TEMP ("blvxx-project-sync-test-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $testDirectory -Force | Out-Null
+$testLog = Join-Path $testDirectory "sync.log"
 $scriptPath = Join-Path $PSScriptRoot "..\scripts\sync_public_project_items.ps1"
 
-# Real run: skip the item already in the Project and add the two new issues plus one PR.
+# First real sync: create canonical labels, add missing items, and apply explicit priorities.
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
-Assert-Check ($global:SyncTestAdds.Count -eq 3) "three missing public items should be added"
+
+Assert-Check ($global:SyncTestAdds.Count -eq 5) "five missing open issues/PRs should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/issues/11") "new E2E issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/portfolio/issues/12") "new portfolio issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/pull/13") "new E2E pull request should be added"
-Assert-Check ($global:SyncTestCalls -match "repo list blvxx --visibility public") "repository discovery must explicitly be public-only"
+Assert-Check ($global:SyncTestEdits.Count -eq 4) "four unambiguous canonical priority labels should update Priority"
+Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/10=P1") "existing item should receive the explicit P1 label"
+Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/11=P0") "new P0 item should receive Priority P0"
+Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/portfolio/issues/12=P2") "new P2 item should receive Priority P2"
+Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/pull/13=P3") "new P3 PR should receive Priority P3"
+Assert-Check (-not ($global:SyncTestEdits -match "issues/14=")) "conflicting priority labels must not update Priority"
+Assert-Check (-not ($global:SyncTestEdits -match "issues/15=")) "items without a priority label must remain unchanged"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 8) "four canonical labels should be created in each public test repository"
+Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "repo list blvxx --visibility public") "repository discovery must explicitly be public-only"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -notmatch "private|isPrivate") "private repository discovery must not occur"
 
-# Dry run: report candidates but make no item-add calls.
+# The last-applied state prevents repeat writes on each hourly run.
+$global:SyncTestAdds.Clear()
+$global:SyncTestEdits.Clear()
+$global:SyncTestCreatedLabels.Clear()
+& $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
+Assert-Check ($global:SyncTestAdds.Count -eq 4) "only the already-linked first item should be skipped on a second pass in this mock"
+Assert-Check ($global:SyncTestEdits.Count -eq 0) "unchanged priority labels must not cause repeated field writes"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 8) "missing labels are idempotently created when the repository listing reports them absent"
+
+# Dry run must never create labels, add items, or edit fields.
 $global:SyncTestCalls.Clear()
 $global:SyncTestAdds.Clear()
+$global:SyncTestEdits.Clear()
+$global:SyncTestCreatedLabels.Clear()
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -DryRun -LogPath $testLog
 Assert-Check ($global:SyncTestAdds.Count -eq 0) "dry run must not add Project items"
-Assert-Check (-not ($global:SyncTestCalls -match "^project item-add ")) "dry run must not call project item-add"
+Assert-Check ($global:SyncTestEdits.Count -eq 0) "dry run must not update Project fields"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "dry run must not create repository labels"
+Assert-Check (-not ($global:SyncTestCalls -match "project item-add ")) "dry run must not call project item-add"
+Assert-Check (-not ($global:SyncTestCalls -match "project item-edit ")) "dry run must not call project item-edit"
 
-Write-Host "Public project sync tests passed: public-only discovery, duplicate skipping, issue/PR addition and dry-run safety."
+Write-Host "Public project sync tests passed: public-only discovery, label creation, deduplication, explicit priority mapping, conflict handling and dry-run safety."
