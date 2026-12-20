@@ -14,6 +14,10 @@ on:
       - "tests/test_ci_test_metrics.py"
       - "docs/ci-test-metrics.json"
       - "scripts/create_engineering_board.ps1"
+      - "scripts/sync_public_project_items.ps1"
+      - "scripts/INSTALL-PROJECT-SYNC.cmd"
+      - "scripts/REMOVE-PROJECT-SYNC.cmd"
+      - "tests/test_public_project_sync.ps1"
       - "tests/test_board_bootstrap.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
@@ -39,6 +43,10 @@ on:
       - "tests/test_ci_test_metrics.py"
       - "docs/ci-test-metrics.json"
       - "scripts/create_engineering_board.ps1"
+      - "scripts/sync_public_project_items.ps1"
+      - "scripts/INSTALL-PROJECT-SYNC.cmd"
+      - "scripts/REMOVE-PROJECT-SYNC.cmd"
+      - "tests/test_public_project_sync.ps1"
       - "docs/GITHUB_PROJECT_BOARD.md"
       - "sitemap.xml"
       - "docs/**/*.svg"
@@ -109,3 +117,29 @@ jobs:
       - name: Test creation and idempotent rerun with a mocked GitHub CLI
         shell: pwsh
         run: ./tests/test_board_bootstrap.ps1
+      - name: Parse and test public-only scheduled sync
+        shell: pwsh
+        run: |
+          $path = "scripts/sync_public_project_items.ps1"
+          $tokens = $null
+          $parseErrors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$parseErrors)
+          if ($parseErrors.Count -gt 0) {
+            $parseErrors | ForEach-Object { Write-Error $_.Message }
+            throw "Project sync PowerShell parsing failed."
+          }
+
+          $source = Get-Content -Raw -Path $path
+          if ($source -notmatch 'repo",\s*"list",\s*\$Owner,\s*"--visibility",\s*"public"') {
+            throw "Project sync must discover repositories with an explicit public-only filter."
+          }
+          if ($source -match 'isPrivate|visibility.*private') {
+            throw "Project sync must not enumerate or filter private repository inventory."
+          }
+          if ($source -notmatch 'project",\s*"item-list"') {
+            throw "Project sync must read existing Project items before adding new ones."
+          }
+          if ($source -notmatch 'project item-add') {
+            throw "Project sync must add new items through GitHub CLI."
+          }
+          ./tests/test_public_project_sync.ps1
