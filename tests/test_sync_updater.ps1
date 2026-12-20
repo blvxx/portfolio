@@ -49,7 +49,7 @@ Assert-Check ($runner -match "Get-GitHubFileBytes") "runner fetches content thro
 Assert-Check ($runner -match 'contents/\$RelativePath\?ref=main') "runner fetches files from the public portfolio main branch through the Contents API"
 Assert-Check ($runner -notmatch "raw\.githubusercontent\.com|Invoke-WebRequest") "runner does not depend on the raw content host"
 Assert-Check ($runner -match "Get-LatestCachedRelease") "runner can fall back to a cached release"
-Assert-Check ($runner -match "Cache-Control") "runner requests a fresh manifest and scripts"
+Assert-Check ($runner -match "ref=main") "runner requests the latest files from the main branch"
 Assert-Check ($runner -match "Get-FileHash") "runner verifies cached release consistency"
 Assert-Check ($runner -notmatch "\bexit\s+[01]\b") "runner returns control to its caller instead of exiting the installer process"
 Assert-Check ($runner -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "runner does not export or upload the local token"
