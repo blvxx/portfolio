@@ -53,8 +53,6 @@ if errorlevel 1 (
 )
 
 echo.
-
-echo.
 echo Downloading the verified board setup script from blvxx/portfolio...
 set "BOARD_SCRIPT=%TEMP%\blvxx-create-engineering-board.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/create_engineering_board.ps1' -OutFile $env:BOARD_SCRIPT"
