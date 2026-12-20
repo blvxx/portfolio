@@ -222,7 +222,7 @@ Assert-Check ($global:SyncTestAdds.Count -eq 7) "seven missing open issues/PRs s
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/issues/11") "new E2E issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/portfolio/issues/12") "new portfolio issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/pull/13") "new E2E pull request should be added"
-Assert-Check ($global:SyncTestEdits.Count -eq 6) "six unambiguous canonical priority labels should update Priority, including the safe P2 default"
+Assert-Check ($global:SyncTestEdits.Count -eq 7) "seven unambiguous canonical priority labels should update Priority, including the safe P2 default and Russian research issue"
 Assert-Check ($global:SyncTestKindEdits.Count -eq 7) "seven unambiguous type labels should update Work item kind, including automatic classification"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/10=P1") "existing item should receive the explicit P1 label"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/11=P0") "new P0 item should receive Priority P0"
