@@ -30,6 +30,13 @@ if errorlevel 1 (
 set "SOURCE_SYNC=%~dp0sync_public_project_items.ps1"
 set "SOURCE_INSTALLER=%~dp0install_project_sync.ps1"
 set "SOURCE_MAPPING=%~dp0project_priority_mapping.ps1"
+set "SOURCE_RUNNER=%~dp0run_project_sync.ps1"
+if not exist "%SOURCE_RUNNER%" (
+    echo.
+    echo Missing run_project_sync.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
+    goto :failed
+)
 if not exist "%SOURCE_MAPPING%" (
     echo.
     echo Missing project_priority_mapping.ps1.
@@ -56,10 +63,12 @@ copy /Y "%SOURCE_INSTALLER%" "%SYNC_DIR%\install_project_sync.ps1" >nul
 if errorlevel 1 goto :failed
 copy /Y "%SOURCE_MAPPING%" "%SYNC_DIR%\project_priority_mapping.ps1" >nul
 if errorlevel 1 goto :failed
+copy /Y "%SOURCE_RUNNER%" "%SYNC_DIR%\run_project_sync.ps1" >nul
+if errorlevel 1 goto :failed
 
 echo.
 echo Running the first sync and installing the hourly task...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%SYNC_DIR%\install_project_sync.ps1" -Owner blvxx -ProjectNumber 2 -SyncScriptPath "%SYNC_DIR%\sync_public_project_items.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%SYNC_DIR%\install_project_sync.ps1" -Owner blvxx -ProjectNumber 2 -SyncScriptPath "%SYNC_DIR%\sync_public_project_items.ps1" -RunnerScriptPath "%SYNC_DIR%\run_project_sync.ps1"
 if errorlevel 1 (
     echo.
     echo Setup did not finish. Read the PowerShell error above.
@@ -73,6 +82,7 @@ echo ============================================
 echo.
 echo Task name: Blvxx Engineering Board Sync
 echo Frequency: every hour while you are signed in to Windows.
+echo Updates: automatically downloads the latest sync version from portfolio main.
 echo Log: %%LOCALAPPDATA%%\BlvxxEngineeringBoardSync\sync.log
 echo.
 echo The task only adds open issues and pull requests.
