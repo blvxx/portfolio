@@ -151,7 +151,7 @@ jobs:
           if ($source -notmatch 'project",\s*"item-list"') {
             throw "Project sync must read existing Project items before adding new ones."
           }
-          if ($source -notmatch 'project item-add') {
+          if ($source -notmatch '"project",\s*"item-add"') {
             throw "Project sync must add new items through GitHub CLI."
           }
           ./tests/test_project_priority_mapping.ps1
