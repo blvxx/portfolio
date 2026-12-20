@@ -215,12 +215,30 @@ try {
         throw "Project #$ProjectNumber is '$projectTitle', not 'Blvxx Engineering Board'. No project changes were made."
     }
 
+    # Avoid a jq expression with embedded quotes: Windows PowerShell 5.1
+    # can strip them when passing native arguments to gh.exe.
+    $fieldListResponse = @(Invoke-GhJson -Arguments @(
+        "project", "field-list", "$ProjectNumber", "--owner", $Owner,
+        "--limit", "100", "--format", "json"
+    ) -FailureMessage "Could not read the Project field list.")
+
+    if ($fieldListResponse.Count -eq 0 -or
+        -not ($fieldListResponse[0].PSObject.Properties.Name -contains "fields")) {
+        throw "GitHub returned an unexpected Project field-list response. No sync writes were made."
+    }
+
+    $fieldDefinitions = @($fieldListResponse[0].fields)
+    $priorityField = $fieldDefinitions |
+        Where-Object { $_.name -eq "Priority" } |
+        Select-Object -First 1
+
+    if ($null -eq $priorityField) {
+        throw "Project Priority field was not found. No sync writes were made."
+    }
+
     $priorityOptions = @(
-        Invoke-GhLines -Arguments @(
-            "project", "field-list", "$ProjectNumber", "--owner", $Owner,
-            "--limit", "100", "--format", "json", "--jq",
-            '.fields[] | select(.name == "Priority") | .options[].name'
-        ) -FailureMessage "Could not read the Project Priority field options."
+        $priorityField.options |
+            ForEach-Object { [string]$_.name }
     )
     $expectedOptions = @("P0", "P1", "P2", "P3")
     $missingOptions = @($expectedOptions | Where-Object { $priorityOptions -notcontains $_ })
