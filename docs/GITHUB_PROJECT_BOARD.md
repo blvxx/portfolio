@@ -71,7 +71,7 @@ Set-Location portfolio
 Открой Windows PowerShell от имени текущего пользователя и выполни:
 
 ~~~powershell
-$encoded = gh api repos/blvxx/portfolio/contents/scripts/enable_project_sync_autoupdates.ps1 -f ref=main --jq .content
+$encoded = gh api -X GET repos/blvxx/portfolio/contents/scripts/enable_project_sync_autoupdates.ps1 -f ref=main --jq .content
 if ($LASTEXITCODE -ne 0) { throw "GitHub CLI could not download the setup script." }
 $bootstrapPath = Join-Path $env:TEMP "enable_project_sync_autoupdates.ps1"
 [System.IO.File]::WriteAllBytes($bootstrapPath, [Convert]::FromBase64String(($encoded -join "")))
