@@ -5,6 +5,8 @@ $global:SyncTestAdds = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestKindEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestIssueLabelWrites = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestIssue15Labels = @(@{ name = "bug" })
 $global:SyncTestFailOnPortfolio = $false
 $global:SyncTestBoardUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 [void]$global:SyncTestBoardUrls.Add("https://github.com/blvxx/E2E-Automation/issues/10")
@@ -41,6 +43,19 @@ function gh {
             $repoName = $repositoryMatch.Groups[1].Value
             foreach ($labelName in $global:SyncTestRepositoryLabels[$repoName]) {
                 Write-Output $labelName
+            }
+            return
+        }
+
+        if ($arguments -contains "POST" -and $arguments[1] -match "^repos/blvxx/([^/]+)/issues/(\d+)/labels$") {
+            foreach ($argument in $arguments) {
+                if ($argument -like "labels[]=*") {
+                    $labelName = $argument.Substring("labels[]=".Length)
+                    $global:SyncTestIssueLabelWrites.Add($labelName)
+                    if ($arguments[1] -match "/issues/15/labels$") {
+                        $global:SyncTestIssue15Labels += @{ name = $labelName }
+                    }
+                }
             }
             return
         }
@@ -110,10 +125,10 @@ function gh {
             $repo = $arguments[$repoIndex + 1]
             if ($repo -eq "blvxx/E2E-Automation") {
                 $items = @(
-                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/10"; labels = @(@{ name = "priority:p1" }, @{ name = "type:bug" }) },
-                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/11"; labels = @(@{ name = "priority:p0" }, @{ name = "type:bug" }) },
-                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/14"; labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:tech-debt" }) },
-                    @{ url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = @(@{ name = "bug" }) }
+                    @{ number = 10; title = "Existing explicit issue"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/10"; labels = @(@{ name = "priority:p1" }, @{ name = "type:bug" }) },
+                    @{ number = 11; title = "Production outage: data loss"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/11"; labels = @(@{ name = "priority:p0" }, @{ name = "type:bug" }) },
+                    @{ number = 14; title = "Conflicted priority issue"; body = ""; url = "https://github.com/blvxx/E2E-Automation/issues/14"; labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:tech-debt" }) },
+                    @{ number = 15; title = "Fix report export crash"; body = "The report export crashes for users."; url = "https://github.com/blvxx/E2E-Automation/issues/15"; labels = $global:SyncTestIssue15Labels }
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
@@ -123,7 +138,7 @@ function gh {
                     return
                 }
                 $items = @(
-                    @{ url = "https://github.com/blvxx/portfolio/issues/12"; labels = @(@{ name = "priority:p2" }, @{ name = "type:documentation" }) }
+                    @{ number = 12; title = "docs: update the portfolio guide"; body = ""; url = "https://github.com/blvxx/portfolio/issues/12"; labels = @(@{ name = "priority:p2" }, @{ name = "type:documentation" }) }
                 )
             }
             else {
@@ -137,8 +152,8 @@ function gh {
             $repo = $arguments[$repoIndex + 1]
             if ($repo -eq "blvxx/E2E-Automation") {
                 $items = @(
-                    @{ url = "https://github.com/blvxx/E2E-Automation/pull/13"; labels = @(@{ name = "priority:p3" }, @{ name = "type:automation" }) },
-                    @{ url = "https://github.com/blvxx/E2E-Automation/pull/16"; labels = @(@{ name = "type:bug" }, @{ name = "type:feature" }) }
+                    @{ number = 13; title = "ci: automate validation"; body = ""; url = "https://github.com/blvxx/E2E-Automation/pull/13"; labels = @(@{ name = "priority:p3" }, @{ name = "type:automation" }) },
+                    @{ number = 16; title = "Review behavior"; body = ""; url = "https://github.com/blvxx/E2E-Automation/pull/16"; labels = @(@{ name = "type:bug" }, @{ name = "type:feature" }) }
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
@@ -199,19 +214,22 @@ Assert-Check ($global:SyncTestAdds.Count -eq 6) "six missing open issues/PRs sho
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/issues/11") "new E2E issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/portfolio/issues/12") "new portfolio issue should be added"
 Assert-Check ($global:SyncTestAdds -contains "https://github.com/blvxx/E2E-Automation/pull/13") "new E2E pull request should be added"
-Assert-Check ($global:SyncTestEdits.Count -eq 4) "four unambiguous canonical priority labels should update Priority"
-Assert-Check ($global:SyncTestKindEdits.Count -eq 5) "five unambiguous type labels should update Work item kind"
+Assert-Check ($global:SyncTestEdits.Count -eq 5) "five unambiguous canonical priority labels should update Priority, including the safe P2 default"
+Assert-Check ($global:SyncTestKindEdits.Count -eq 6) "six unambiguous type labels should update Work item kind, including automatic classification"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/10=P1") "existing item should receive the explicit P1 label"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/11=P0") "new P0 item should receive Priority P0"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/portfolio/issues/12=P2") "new P2 item should receive Priority P2"
 Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/pull/13=P3") "new P3 PR should receive Priority P3"
 Assert-Check (-not ($global:SyncTestEdits -match "issues/14=")) "conflicting priority labels must not update Priority"
-Assert-Check (-not ($global:SyncTestEdits -match "issues/15=")) "items without a priority label must remain unchanged"
+Assert-Check ($global:SyncTestEdits -contains "https://github.com/blvxx/E2E-Automation/issues/15=P2") "ordinary unlabeled issue should receive the safe P2 default"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/issues/10=Bug") "explicit type:bug should set Bug"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/issues/14=Tech Debt") "explicit type:tech-debt should set Tech Debt even when Priority conflicts"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/portfolio/issues/12=Documentation") "explicit type:documentation should set Documentation"
 Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/pull/13=Automation") "explicit type:automation should set Automation"
-Assert-Check (-not ($global:SyncTestKindEdits -match "issues/15=")) "generic bug label must not guess Work item kind"
+Assert-Check ($global:SyncTestKindEdits -contains "https://github.com/blvxx/E2E-Automation/issues/15=Bug") "a clear Fix/crash title should receive automatic Bug classification"
+Assert-Check ($global:SyncTestIssueLabelWrites -contains "priority:p2") "automatic classifier should add the P2 label to the source issue"
+Assert-Check ($global:SyncTestIssueLabelWrites -contains "type:bug") "automatic classifier should add the Bug type label to the source issue"
+Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "--json number,title,body,url,labels") "issue and PR reads must include title and body for classification"
 Assert-Check (-not ($global:SyncTestKindEdits -match "pull/16=")) "conflicting type labels must not update Work item kind"
 Assert-Check ($global:SyncTestCreatedLabels.Count -eq 18) "nine canonical labels should be created in each public test repository"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "repo list blvxx --visibility public") "repository discovery must explicitly be public-only"
@@ -222,7 +240,9 @@ $global:SyncTestAdds.Clear()
 $global:SyncTestEdits.Clear()
 $global:SyncTestKindEdits.Clear()
 $global:SyncTestCreatedLabels.Clear()
+$global:SyncTestIssueLabelWrites.Clear()
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
+Assert-Check ($global:SyncTestIssueLabelWrites.Count -eq 0) "a second sync must not reapply automatic labels"
 Assert-Check ($global:SyncTestAdds.Count -eq 0) "a second sync must not re-add already linked items"
 Assert-Check ($global:SyncTestEdits.Count -eq 0) "unchanged priority labels must not cause repeated field writes"
 Assert-Check ($global:SyncTestKindEdits.Count -eq 0) "unchanged Work item kind labels must not cause repeated field writes"
@@ -234,11 +254,13 @@ $global:SyncTestAdds.Clear()
 $global:SyncTestEdits.Clear()
 $global:SyncTestKindEdits.Clear()
 $global:SyncTestCreatedLabels.Clear()
+$global:SyncTestIssueLabelWrites.Clear()
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -DryRun -LogPath $testLog
 Assert-Check ($global:SyncTestAdds.Count -eq 0) "dry run must not add Project items"
 Assert-Check ($global:SyncTestEdits.Count -eq 0) "dry run must not update Priority"
 Assert-Check ($global:SyncTestKindEdits.Count -eq 0) "dry run must not update Work item kind"
 Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "dry run must not create repository labels"
+Assert-Check ($global:SyncTestIssueLabelWrites.Count -eq 0) "dry run must not apply automatic labels to issues or PRs"
 Assert-Check (-not ($global:SyncTestCalls -match "project item-add ")) "dry run must not call project item-add"
 Assert-Check (-not ($global:SyncTestCalls -match "project item-edit ")) "dry run must not call project item-edit"
 
@@ -248,6 +270,7 @@ $global:SyncTestAdds.Clear()
 $global:SyncTestEdits.Clear()
 $global:SyncTestKindEdits.Clear()
 $global:SyncTestCreatedLabels.Clear()
+$global:SyncTestIssueLabelWrites.Clear()
 $global:SyncTestFailOnPortfolio = $true
 $readFailureCaught = $false
 try {
@@ -262,6 +285,7 @@ Assert-Check ($global:SyncTestAdds.Count -eq 0) "read failure must happen before
 Assert-Check ($global:SyncTestEdits.Count -eq 0) "read failure must happen before any Priority field edits"
 Assert-Check ($global:SyncTestKindEdits.Count -eq 0) "read failure must happen before any Work item kind field edits"
 Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "read failure must happen before canonical label creation"
+Assert-Check ($global:SyncTestIssueLabelWrites.Count -eq 0) "read failure must happen before automatic labels are written"
 $global:SyncTestFailOnPortfolio = $false
 
 Write-Host "Public project sync tests passed: public-only discovery, canonical priority/type labels, duplicate prevention, explicit field mapping, conflict handling, repeat-run idempotency, dry-run safety and fail-closed reads."
