@@ -67,7 +67,20 @@ function gh {
             return
         }
         "project field-list" {
-            @("P0", "P1", "P2", "P3") | ForEach-Object { Write-Output $_ }
+            $fieldList = @{
+                fields = @(
+                    @{
+                        name = "Priority"
+                        options = @(
+                            @{ name = "P0" },
+                            @{ name = "P1" },
+                            @{ name = "P2" },
+                            @{ name = "P3" }
+                        )
+                    }
+                )
+            }
+            Write-Output (ConvertTo-Json -InputObject $fieldList -Depth 8 -Compress)
             return
         }
         "project item-list" {
