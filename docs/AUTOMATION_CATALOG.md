@@ -7,14 +7,14 @@ This catalogue separates automation already in place from proposed follow-up wor
 | Automation | Trigger | Scope | Output |
 |---|---|---|---|
 | Static portfolio validation | Push/PR/manual | HTML pages, local links, anchors, metadata, assets and registry schema | Workflow result |
-| Public repository health audit | Weekly Monday; push to registry/checker; manual dispatch | All public repos in the registry | Job summary + 30-day JSON artifact |
+| Public repository health audit | Every 6 hours; push to registry/checker; manual dispatch | All public repos in the registry | Job summary + 30-day JSON artifact |
 | Exact-SHA CI check | Inside repository health audit | Latest push/schedule/manual run per workflow on current default branch SHA | CI state per target and repository |
 | Test report metrics | Inside repository health audit | Public JUnit XML, Playwright JSON, Vitest JSON and Allure result artifacts attached to declared quality workflow runs | Aggregate counts in `docs/ci-test-metrics.json` and CI Evidence dashboard |
 | PR hygiene check | Inside repository health audit | Open PRs not updated for 14 days | Count, titles, links and age |
 | Repository inventory drift | Inside repository health audit | Public repos owned by blvxx compared with central registry | Missing/unregistered public repository finding |
 | Metadata hygiene | Inside repository health audit | Description, topics, detected license and branch protection state | Findings in report |
 
-The health workflow inspects other repositories with read-only requests. Its only writes are the compact CI and test-metrics snapshots in this portfolio repository; it never pushes to, merges, closes PRs in, or changes settings on the other repositories. The metrics collector reads only repositories confirmed public by the source snapshot, matches artifacts by exact workflow run ID, uses bounded ZIP sizes/file counts, and publishes aggregate counters only. Missing artifacts and unsupported reports remain explicit unavailable states, never zero-test claims.
+The health workflow inspects other repositories with read-only requests. It publishes the compact CI/test-metrics snapshots and maintains one aggregated CI-failure issue in this portfolio repository; it never writes to, merges, closes PRs in, or changes settings on the other repositories. The metrics collector reads only repositories confirmed public by the source snapshot, matches artifacts by exact workflow run ID, uses bounded ZIP sizes/file counts, and publishes aggregate counters only. Missing artifacts and unsupported reports remain explicit unavailable states, never zero-test claims.
 
 **Cross-repository artifact download permission:** GitHub's built-in `GITHUB_TOKEN` is scoped to the portfolio repository, so it cannot download Actions artifacts from the other public repositories. Automatic refresh uses the portfolio Actions secret `PUBLIC_REPO_ACTIONS_READ_TOKEN`, containing a fine-grained PAT with **Actions: read-only** access to all 12 registered public repositories.
 
@@ -45,6 +45,19 @@ The collector fails closed if metadata listing or every eligible ZIP download fa
 - [x] Add JUnit reporting for aggregate real-data and SQL quality gates where the pipeline does not use a unit-test framework; each such report intentionally represents one gate case, not an invented count of SQL assertions.
 
 **State semantics:** `success` / `failure` / `in_progress` / `cancelled` / `skipped` / `unknown` apply to a run on the exact current SHA. `stale` means a previous main SHA has a recorded run; `never_run` means no main-branch run was observed for that workflow. Path-scoped and scheduled/manual workflows can legitimately be stale after an unrelated documentation-only commit. Snapshot generation fails closed unless the public inventory is complete and every registered repository has a confirmed public visibility and main SHA; a failed/limited API response never replaces the last valid snapshot.
+
+## Automated CI failure issue — implemented 20 December 2026
+
+The public repository health audit runs every six hours. After a successful public-only inventory and snapshot publication, `scripts/report_ci_failures.py` checks verification targets in `docs/ci-status.json` and creates or refreshes one issue in `blvxx/portfolio` when a workflow has failed on the exact current default-branch SHA.
+
+- The report ignores pull-request runs, stale runs and failures from older SHAs.
+- One open issue with label `automation:ci-failure` is reused; the automation replaces only its marked report block and preserves human notes.
+- If no exact-current-main failures are present, no issue is created or changed.
+- The automation never closes issues, merges PRs, changes source code or writes to other repositories.
+- The workflow's built-in `GITHUB_TOKEN` has `issues: write` only for the portfolio repository. The separate `PUBLIC_REPO_ACTIONS_READ_TOKEN` remains read-only for cross-repository Actions evidence.
+- The hourly local Engineering Board sync can import this aggregate issue into Project #2.
+
+Tests in `tests/test_report_ci_failures.py` cover exact-SHA filtering, public-only enforcement, issue creation, de-duplication/update behavior and preservation of manual notes.
 
 ## Existing project-level automation to preserve
 
