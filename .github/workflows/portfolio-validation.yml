@@ -182,6 +182,17 @@ jobs:
           if ($installerSource -match 'gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN') {
             throw "Project sync installer must not export or upload the local GitHub token."
           }
+
+          $previewSource = Get-Content -Raw -Path "scripts/PREVIEW-PROJECT-SYNC.cmd"
+          if ($previewSource -notmatch 'PREVIEW_DIR=%TEMP%') {
+            throw "Preview must use a separate temporary directory."
+          }
+          if ($previewSource -notmatch '-DryRun') {
+            throw "Preview must invoke the sync script in DryRun mode."
+          }
+          if ($previewSource -match 'SYNC_DIR=%LOCALAPPDATA%') {
+            throw "Preview must not overwrite scripts used by the scheduled task."
+          }
       - name: Validate Windows PowerShell 5.1 compatibility
         shell: powershell
         run: |
