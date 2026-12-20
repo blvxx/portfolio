@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.20.2",
+  "version": "2026.12.20.3",
   "entrypoint": "scripts/sync_public_project_items.ps1",
   "files": [
     "scripts/sync_public_project_items.ps1",
