@@ -14,25 +14,31 @@ function Get-BoardPriorityFromLabels {
             $labelNames += $label.Trim().ToLowerInvariant()
             continue
         }
+        if ($label -is [System.Collections.IDictionary]) {
+            if ($label.Contains("name")) {
+                $labelNames += ([string]$label["name"]).Trim().ToLowerInvariant()
+            }
+            continue
+        }
         if ($label.PSObject.Properties.Name -contains "name") {
             $labelNames += ([string]$label.name).Trim().ToLowerInvariant()
         }
     }
 
-    $matches = @(
+    $matchedPriorityLabels = @(
         $labelNames |
             Where-Object { $_ -match "^priority:p[0-3]$" } |
             Select-Object -Unique
     )
 
-    if ($matches.Count -eq 0) {
+    if ($matchedPriorityLabels.Count -eq 0) {
         return [pscustomobject]@{
             Priority = $null
             Conflict = $false
         }
     }
 
-    if ($matches.Count -gt 1) {
+    if ($matchedPriorityLabels.Count -gt 1) {
         return [pscustomobject]@{
             Priority = $null
             Conflict = $true
@@ -40,7 +46,7 @@ function Get-BoardPriorityFromLabels {
     }
 
     return [pscustomobject]@{
-        Priority = $matches[0].Substring("priority:".Length).ToUpperInvariant()
+        Priority = $matchedPriorityLabels[0].Substring("priority:".Length).ToUpperInvariant()
         Conflict = $false
     }
 }
