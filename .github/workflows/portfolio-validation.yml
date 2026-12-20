@@ -162,5 +162,27 @@ jobs:
             throw "Project sync task must use the current interactive Windows session."
           }
           if ($installerSource -match 'gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN') {
-            throw "Project sync installer must not export or upload the local GitHub token." 
+            throw "Project sync installer must not export or upload the local GitHub token."
           }
+      - name: Validate Windows PowerShell 5.1 compatibility
+        shell: powershell
+        run: |
+          $paths = @(
+            "scripts/sync_public_project_items.ps1",
+            "scripts/install_project_sync.ps1",
+            "tests/test_public_project_sync.ps1"
+          )
+          foreach ($path in $paths) {
+            $source = Get-Content -Raw -Path $path
+            if ($source -match '[^\x00-\x7F]') {
+              throw "PowerShell 5.1 source must remain ASCII-only or be saved with a BOM: $path"
+            }
+            $tokens = $null
+            $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$parseErrors)
+            if ($parseErrors.Count -gt 0) {
+              $parseErrors | ForEach-Object { Write-Error $_.Message }
+              throw "Windows PowerShell 5.1 could not parse $path"
+            }
+          }
+          ./tests/test_public_project_sync.ps1
