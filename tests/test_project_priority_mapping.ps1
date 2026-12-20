@@ -42,3 +42,27 @@ foreach ($case in $kindCases) {
 }
 
 Write-Host "Project priority and Work item kind mapping tests passed."
+
+
+$automaticCases = @(
+    @{ Title = "Production outage: data loss in order processing"; Body = ""; Labels = @(); Expected = @("priority:p0") },
+    @{ Title = "Urgent: major regression blocks release"; Body = ""; Labels = @(); Expected = @("priority:p1") },
+    @{ Title = "Idea: optional dashboard polish"; Body = ""; Labels = @(); Expected = @("priority:p3") },
+    @{ Title = "Fix report export crash"; Body = "The report export crashes for users."; Labels = @(@{ name = "bug" }); Expected = @("priority:p2", "type:bug") },
+    @{ Title = "feat: add CSV catalog validation"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:feature") },
+    @{ Title = "docs: update the setup guide"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:documentation") },
+    @{ Title = "ci: automate the scheduled validation workflow"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:automation") },
+    @{ Title = "Refactor dependency handling"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:tech-debt") },
+    @{ Title = "Review acceptance checklist"; Body = "Manual verification is required."; Labels = @(); Expected = @("priority:p2") },
+    @{ Title = "Ordinary task"; Body = ""; Labels = @(@{ name = "priority:p1" }, @{ name = "type:feature" }); Expected = @() },
+    @{ Title = "Conflicted item"; Body = ""; Labels = @(@{ name = "priority:p1" }, @{ name = "priority:p2" }, @{ name = "type:bug" }, @{ name = "type:feature" }); Expected = @() }
+)
+
+foreach ($case in $automaticCases) {
+    $result = Get-AutomaticBoardLabels -Title $case.Title -Body $case.Body -Labels $case.Labels
+    $actual = @($result.Labels | Sort-Object)
+    $expected = @($case.Expected | Sort-Object)
+    Assert-Check (($actual -join "|") -eq ($expected -join "|")) "automatic classification returned unexpected labels for '$($case.Title)'"
+}
+
+Write-Host "Automatic title/body classifier tests passed: urgency defaults, explicit critical signals, type confidence and preservation of existing/conflicting labels."
