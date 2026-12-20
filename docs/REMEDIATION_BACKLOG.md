@@ -1,6 +1,6 @@
 # Public repository remediation backlog
 
-**Baseline:** 19 December 2026  
+**Baseline:** 20 December 2026  
 **Scope:** all 12 public repositories in docs/project-registry.json. Private repositories are deliberately excluded.
 
 This is the durable work queue. The machine-readable registry keeps the next actions attached to each repository; this document explains why the work matters and what constitutes completion.
@@ -17,10 +17,11 @@ This is the durable work queue. The machine-readable registry keeps the next act
 ### Independent Engineering Portfolio — [repository](https://github.com/blvxx/portfolio)
 - Replace manually copied current SHA and CI claims with live public repository checks.
 - Keep project intent, maturity, limitations and next actions in a single registry.
-- Fix test-count drift: WB Operations current suite is 182 tests per Python version, not 76; QA API Automation is 40 deterministic plus 27 opt-in live checks, not a single 62-test suite.
+- [x] Reconcile public test-count claims against JUnit evidence: WB Operations has 182 tests per Python 3.11/3.12 job plus 6 Windows backup tests; QA API Automation has 40 deterministic tests plus 27 opt-in live checks; Data Analytics root CI has 35 tests. Update the portfolio claims and direct CI links (20 December 2026).
 - Make the health workflow distinguish exact-SHA CI failure, no current run, an in-progress workflow and a changed SHA requiring human review.
 - Do not treat API outage as proof a repository is broken; report it as an inspection warning.
-- Acceptance: weekly report covers every public repository, excludes private repositories, records exact SHA/run evidence and uploads JSON; registry schema and report generator have tests.
+- Improve stale-PR detection so label-only or metadata updates do not count as substantive activity; add a regression test using a label-only update before changing the health checker.
+- Acceptance: the six-hourly report covers every public repository, excludes private repositories, records exact SHA/run evidence and uploads JSON; registry schema and report generator have tests.
 
 ### Cross-repository operating model
 - Every public repository has a declared purpose, maturity, boundaries, audit, development plan and a next actionable task.
@@ -30,7 +31,7 @@ This is the durable work queue. The machine-readable registry keeps the next act
 ## P1 — flagship reliability and product risks
 
 ### [HookStorm](https://github.com/blvxx/HookStorm)
-- Triage the open PR backlog. Compare dependent branches with main before merging; close superseded duplicates deliberately.
+- Review the five currently open draft PRs without auto-merging or closing: #111 is dirty against `main`; #113 is stacked on #111 and its latest PR CI failed; #270 is clean against `main` with successful PR CI; #271 is dirty against `main` despite successful reported jobs; #274 is based on `feat/desktop-server-lifecycle`, not `main`. Re-check each diff, base branch and exact current-main CI before any owner-approved merge.
 - Split large MCP server, UI, history and test modules by responsibility without changing public interfaces.
 - Complete keyboard-only, screen-reader, first-run, narrow viewport and real browser file-save acceptance.
 - Finish clean-machine Windows desktop acceptance and licensing/notices/SBOM review.

@@ -21,10 +21,10 @@
 | **03** | [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#qa) | Набор исполняемых QA-кейсов: Python API Automation (40 детерминированных + 27 opt-in live-проверок), Booking API (31 тест), Checkout Regression (24 Playwright-сценария), FinTech Payment/Ledger integration sandbox и DWH Data Quality с PostgreSQL/Airflow. |
 | **04** | [Python Backend Projects](https://github.com/blvxx/python-backend-projects) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#backend) | Telegram Business Assistant с PostgreSQL/Redis, идемпотентностью, transactional outbox и worker; AI Support Triage с проверкой источников и human approval; SME AI Business Assistant с deterministic FastAPI prototype и tenant-scoped synthetic data. Shared Telegram profile проверен в CI, но не развёрнут на публичном хосте. |
 | **05** | [Fluxus Lima](https://github.com/blvxx/Fluxus-Lima-Excel.CSV) | Local-first продукт для контроля качества Excel/CSV-каталогов: аудит SKU/баркодов/цен/остатков, сравнение выгрузок, preflight XLSX-шаблонов Wildberries/Ozon, TOML-правила, локальный web UI и preview-first корректировки. Alpha; не подключается к кабинетам продавцов. |
-| **06** | [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#wbops) | Local-first MVP: нормализованный CSV import, строгая data validation, SQLite, KPI, stock-cover signals, ledger reconciliation, Streamlit/FastAPI и read-only WB API exports. Raw API staging ограничен по объёму, очищает payload от секретов, дедуплицирует по стабильной идентичности страницы (source/request/items), хранит UTC provenance; сверка разделяет status и reconciliation_passed. CI: 182 теста на Python 3.11 и 3.12. Нормализация в канонические таблицы и расписание WB sync ещё не реализованы. |
+| **06** | [WB Operations Intelligence](https://github.com/blvxx/WB-Operations-Intelligence) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#wbops) | Local-first MVP: нормализованный CSV import, строгая data validation, SQLite, KPI, stock-cover signals, ledger reconciliation, Streamlit/FastAPI и read-only WB API exports. Raw API staging ограничен по объёму, очищает payload от секретов, дедуплицирует по стабильной идентичности страницы (source/request/items), хранит UTC provenance; сверка разделяет status и reconciliation_passed. CI: [182 pytest-теста в каждом job Python 3.11/3.12 + 6 Windows backup-тестов](https://github.com/blvxx/WB-Operations-Intelligence/actions/runs/50516560267). Нормализация в канонические таблицы и расписание WB sync ещё не реализованы. |
 | **07** | [Application Support Labs](https://github.com/blvxx/application-support-labs) · [Case study](https://blvxx.github.io/portfolio/case-studies.html#support) | Runnable L2 support labs: JSONL log triage, correlation IDs, p95/HTTP 5xx, PostgreSQL read-only diagnostics, RCA, Linux/Windows troubleshooting, runbooks, Help Desk и incident simulations. |
 | **08** | [E2E Automation](https://github.com/blvxx/E2E-Automation) | Playwright UI regression: 20 Todo-сценариев × 3 браузера (60 успешных запусков), Workboard SPA: 21 Vitest test и 10 сценариев × 3 браузера (30 успешных запусков), npm lockfiles, XSS-as-text, keyboard focus/accessibility и HTTP regression. |
-| **09** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов на открытых и синтетических данных: Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue. Python, SQL, pandas, DuckDB, PostgreSQL, Plotly; 33 pytest tests, ежемесячный source refresh, явный allowlist агрегатных публичных отчётов, SQL/Python reconciliation и `data-refresh.json` со временем сборки, Git SHA и перечнем источников. |
+| **09** | [Data Analytics & Dashboards](https://github.com/blvxx/Data-Analytics-Projects-Dashboards) | Пять аналитических кейсов на открытых и синтетических данных: Marketing, E-commerce, CIS Macro, Customer Retention и Subscription Revenue. Python, SQL, pandas, DuckDB, PostgreSQL, Plotly; [35 pytest tests в текущем CI](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50516437586), ежемесячный source refresh, явный allowlist агрегатных публичных отчётов, SQL/Python reconciliation и `data-refresh.json` со временем сборки, Git SHA и перечнем источников. |
 
 ## Инженерные компетенции
 
@@ -70,9 +70,9 @@
 - [План устранения проблем](docs/REMEDIATION_BACKLOG.md) — приоритеты P0–P3 для всех публичных репозиториев.
 - [Каталог автоматизации](docs/AUTOMATION_CATALOG.md) — действующие и следующие уровни автоматизации.
 - [Реестр публичных проектов](docs/project-registry.json) — зрелость, ограничения, последние ревизии и следующие действия.
-- [Еженедельный health audit](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml) — проверка публичных репозиториев, exact-SHA CI, устаревших PR и GitHub metadata.
+- [Автоматический health audit](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml) — проверка публичных репозиториев, exact-SHA CI, устаревших PR и GitHub metadata.
 
-Health audit запускается каждый понедельник и вручную. Он только читает GitHub и сохраняет Markdown summary и JSON-отчёт; PR, ветки, разрешения и код не изменяет.
+Health audit запускается каждые шесть часов и вручную. Он только читает GitHub и сохраняет Markdown summary и JSON-отчёт; PR, ветки, разрешения и код не изменяет.
 
 ## Управление репозиториями и автоматизация
 
@@ -80,9 +80,9 @@ Health audit запускается каждый понедельник и вр�
 - [План устранения проблем](docs/REMEDIATION_BACKLOG.md) — приоритеты P0–P3 для всех публичных репозиториев.
 - [Каталог автоматизации](docs/AUTOMATION_CATALOG.md) — действующие и следующие уровни автоматизации.
 - [Реестр публичных проектов](docs/project-registry.json) — зрелость, ограничения, последние ревизии и следующие действия.
-- [Еженедельный health audit](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml) — проверка публичных репозиториев, exact-SHA CI, устаревших PR и GitHub metadata.
+- [Автоматический health audit](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml) — проверка публичных репозиториев, exact-SHA CI, устаревших PR и GitHub metadata.
 
-Health audit запускается каждый понедельник и вручную. Он только читает GitHub и сохраняет Markdown summary и JSON-отчёт; PR, ветки, разрешения и код не изменяет.
+Health audit запускается каждые шесть часов и вручную. Он только читает GitHub и сохраняет Markdown summary и JSON-отчёт; PR, ветки, разрешения и код не изменяет.
 
 ## Проверка портфолио
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "owner": "blvxx",
   "scope": "Public repositories only. Private repositories are excluded from listing, API checks, reports and workflow artifacts.",
   "freshness": "Static project intent, maturity, known boundaries and next actions. Current branch, CI, issues and pull requests are resolved live by scripts/check_project_registry.py.",
@@ -17,15 +17,15 @@
         "No hosted SaaS, production billing or customer workspace service is released."
       ],
       "license": "MIT",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "7b6f9751bd56ecac9450af9cecebe78679ff7668",
       "automation_profile": "python-package-and-desktop",
       "remediation_priority": "P1",
       "next_actions": [
-        "Complete manual accessibility and clean-machine Windows acceptance; decide the PyPI release gate before publishing.",
-        "Review the seven retained open PRs by dependency order; require a clean rebase and current-main CI before any merge."
+        "Complete manual accessibility, clean-machine Windows and real browser file-save acceptance; decide the PyPI release gate before publishing.",
+        "Review five open draft PRs by dependency order: #111 and #271 have dirty main bases; #113 is stacked on #111 with a failed latest PR CI; #270 is clean against main; #274 is based on feat/desktop-server-lifecycle. No PR was merged or closed during the audit."
       ],
-      "review_scope": "Focused review on current main bfb51463ae703f4dc23d9cdc1e800174786527cb: action pins and upload/download artifact round-trip smoke were checked; release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; PR triage record was updated. Full CI on current main completed successfully across all eight jobs (Linux/Python 3.11–3.14, Windows/Python 3.12, macOS/Python 3.12, MCP and artifact round-trip); Chromium UI regression also passed. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added dedicated JUnit artifacts for Chromium UI regression and Windows desktop lifecycle tests; validated successful workflows and report artifacts. Existing package and webhook JUnit reporting is preserved. No runtime application code was changed by this reporting integration.",
+      "review_scope": "Focused review on current main bfb51463ae703f4dc23d9cdc1e800174786527cb: action pins and upload/download artifact round-trip smoke were checked; release-workflow expected pin was corrected; a legacy SQLite history-table recovery regression test was ported; manual Windows acceptance now references the 19 Dec hosted build artifact; PR triage record was updated. Full CI on current main completed successfully across all eight jobs (Linux/Python 3.11–3.14, Windows/Python 3.12, macOS/Python 3.12, MCP and artifact round-trip); Chromium UI regression also passed. Runtime application source paths did not change after the Windows build source SHA 3b8df1374f1abd259cd5223bb1e196b1a8b2c7b8. Manual owner-led Windows acceptance remains open. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added dedicated JUnit artifacts for Chromium UI regression and Windows desktop lifecycle tests; validated successful workflows and report artifacts. Existing package and webhook JUnit reporting is preserved. No runtime application code was changed by this reporting integration. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "package-ci",
@@ -80,7 +80,7 @@
         "Accessibility, real-device and Lighthouse reviews remain manual."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "ccb44a60605d3f535de5ba492f5550907ae61029",
       "automation_profile": "static-site-and-cross-repository-governance",
       "remediation_priority": "P0",
@@ -88,7 +88,7 @@
         "Keep the public repository registry and weekly health report accurate; generate project status from live metadata; make summary metrics traceable to owning CI.",
         "Keep this registry as the central source of project scope, maturity, limitations and remediation tasks."
       ],
-      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit publication to static portfolio validation; pytest executed the existing unit-test suite and the report artifact was verified. The public health collector and cross-repository metrics contract remain separately validated.",
+      "review_scope": "Repository metadata and tree, README and audit/plan where present, selected representative workflow/source/test files, current public default-branch revision and observed CI evidence; not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit publication to static portfolio validation; pytest executed the existing unit-test suite and the report artifact was verified. The public health collector and cross-repository metrics contract remain separately validated. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "portfolio-validation",
@@ -119,14 +119,14 @@
         "No declared license; automated README checks validate local references and image alt text, not external links or project status claims."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "d7491714e965711d8321e79e97ea5692f0ac0587",
       "automation_profile": "profile-readme-and-assets",
       "remediation_priority": "P3",
       "next_actions": [
         "Remove unused visual variants after reference checks; add profile topics and declared asset licences; retain one canonical project summary source."
       ],
-      "review_scope": "Focused review on current main 00435618d83d7d0d78e748276797f41763851a48: Dependabot updates for actions/setup-python v7 and actions/checkout v7 were reviewed and squash-merged after PR validation; final Profile README validation succeeded on the resulting main SHA (run 50494898052). The independent hero-image assembly workflow remains separate from README validation. This is not a full line-by-line code review or image-licensing certification. Added a retained JUnit artifact for profile README reference and image-alt-text validation; workflow and artifact both succeeded. No profile assets or README content were changed.",
+      "review_scope": "Focused review on current main 00435618d83d7d0d78e748276797f41763851a48: Dependabot updates for actions/setup-python v7 and actions/checkout v7 were reviewed and squash-merged after PR validation; final Profile README validation succeeded on the resulting main SHA (run 50494898052). The independent hero-image assembly workflow remains separate from README validation. This is not a full line-by-line code review or image-licensing certification. Added a retained JUnit artifact for profile README reference and image-alt-text validation; workflow and artifact both succeeded. No profile assets or README content were changed. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "profile-readme",
@@ -157,14 +157,14 @@
         "Live model accuracy, latency and spend are not validated."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "94ea52f00460a8e9b070ebb3033244af3a2e430f",
       "automation_profile": "multi-project-python-backend",
       "remediation_priority": "P2",
       "next_actions": [
         "Add an independent verification matrix for each child project; preserve AI evaluation limitations; package and document Telegram deployment/rollback."
       ],
-      "review_scope": "Focused review on current main: root-level workflow filters now include governance changes; Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype CI all passed on the recorded SHA. The full Telegram workflow includes lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build. This does not evidence a hosted deployment or live AI accuracy/latency/cost. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification. Added separate JUnit artifacts for Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype. All three current report-instrumented workflows passed and uploaded their reports; service/AI scope limitations remain unchanged.",
+      "review_scope": "Focused review on current main: root-level workflow filters now include governance changes; Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype CI all passed on the recorded SHA. The full Telegram workflow includes lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build. This does not evidence a hosted deployment or live AI accuracy/latency/cost. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification. Added separate JUnit artifacts for Telegram Business Assistant, AI Support Triage Agent and AI Business Assistant Prototype. All three current report-instrumented workflows passed and uploaded their reports; service/AI scope limitations remain unchanged. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "telegram-business-assistant",
@@ -203,15 +203,15 @@
         "Some design-only mobile and device-test materials are not claims of physical-device execution."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "febc7117b4ff0933fad456af8a1f21261bfdd5ae",
       "automation_profile": "multi-lab-quality-engineering",
       "remediation_priority": "P1",
       "next_actions": [
-        "Expose exact-SHA evidence separately for API, Booking, Checkout, FinTech and DWH child workflows; root inventory CI is not child-suite execution evidence.",
+        "Refresh exact-SHA evidence for API Automation, Booking, Checkout and FinTech child workflows after reviewing their source/workflow diffs; the current main inventory and DWH jobs pass, but several child targets remain stale.",
         "Keep deterministic API checks offline by default and live external/API or PostgreSQL integration checks explicitly opt-in or service-backed."
       ],
-      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit output for DWH unit and integration test suites and uploaded a dedicated artifact; the workflow passed. Existing API, FinTech, Booking and Checkout report publication remains intact; inventory validation is still kept separate from child-suite tests.",
+      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit output for DWH unit and integration test suites and uploaded a dedicated artifact; the workflow passed. Existing API, FinTech, Booking and Checkout report publication remains intact; inventory validation is still kept separate from child-suite tests. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "qa-inventory",
@@ -278,14 +278,15 @@
         "Public reports must remain aggregate-only."
       ],
       "license": "MIT",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "3286f3192de8f75cc46ab5642d49cd14565ab5f1",
       "automation_profile": "multi-project-data-analytics",
       "remediation_priority": "P2",
       "next_actions": [
-        "Add data-source version/freshness manifests and Python-SQL-dashboard KPI parity checks; maintain aggregate-only public report contracts."
+        "Re-run the real-data/customer-retention pipeline workflows on the current main SHA after recent workflow changes; root CI now verifies 35 tests and Subscription Revenue is green on current main.",
+        "Add data-source version/freshness manifests and Python/SQL/dashboard KPI parity checks; maintain aggregate-only public report contracts."
       ],
-      "review_scope": "Focused follow-up review on current main ba8bae6046b685ac248c96c25acd0d3aef6ecbb2: the only changes since the previous review add issue/PR templates, contributing and security guidance, and Copilot instructions. Reviewed dataset provenance, privacy boundaries, KPI semantics, synthetic-data constraints and per-project verification guidance; no runtime or dataset changes were present. Current project CI passed (run 50481848561). This does not claim a full review of every analytics notebook or dashboard. Added JUnit artifacts to root CI and Customer Retention tests. Real-data marketing, e-commerce and macro pipelines now publish one explicitly labelled aggregate quality-gate test each; Subscription Revenue SQL assertions publish an aggregate gate report. These gate records represent one grouped validation each, not a count of individual SQL assertions. Real-data workflow and Pages deployment succeeded.",
+      "review_scope": "Focused follow-up review on current main ba8bae6046b685ac248c96c25acd0d3aef6ecbb2: the only changes since the previous review add issue/PR templates, contributing and security guidance, and Copilot instructions. Reviewed dataset provenance, privacy boundaries, KPI semantics, synthetic-data constraints and per-project verification guidance; no runtime or dataset changes were present. Current project CI passed (run 50481848561). This does not claim a full review of every analytics notebook or dashboard. Added JUnit artifacts to root CI and Customer Retention tests. Real-data marketing, e-commerce and macro pipelines now publish one explicitly labelled aggregate quality-gate test each; Subscription Revenue SQL assertions publish an aggregate gate report. These gate records represent one grouped validation each, not a count of individual SQL assertions. Real-data workflow and Pages deployment succeeded. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "analytics-root-ci",
@@ -343,7 +344,7 @@
         "Workboard is a static frontend-only demo with no backend, authentication or multi-device sync."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
       "automation_profile": "node-playwright-and-react",
       "remediation_priority": "P1",
@@ -351,7 +352,7 @@
         "Add repeatable keyboard-only, focus-order and screen-reader acceptance evidence for both applications.",
         "Keep each app's CI evidence independently traceable and preserve frontend-only scope disclosure."
       ],
-      "review_scope": "Focused review on current main a272e2c1eb6c561c384d04c91f3a3c000b1b2080: the shared tested CI-summary library, separate Todo and Workboard Playwright/Vitest reports, workflow artifact retention and clean-install verification were checked; the current main Playwright workflow run 50481643068 succeeded. Three stale documentation/reporting PRs (#3, #4, #5) were closed after confirming their contents were already present in a newer form on main; no branches were deleted. Manual device and accessibility acceptance remains open. Workboard remains frontend-only. This is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "review_scope": "Focused review on current main a272e2c1eb6c561c384d04c91f3a3c000b1b2080: the shared tested CI-summary library, separate Todo and Workboard Playwright/Vitest reports, workflow artifact retention and clean-install verification were checked; the current main Playwright workflow run 50481643068 succeeded. Three stale documentation/reporting PRs (#3, #4, #5) were closed after confirming their contents were already present in a newer form on main; no branches were deleted. Manual device and accessibility acceptance remains open. Workboard remains frontend-only. This is not a full line-by-line code review, penetration test or production-readiness certification. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "todo-playwright",
@@ -382,14 +383,14 @@
         "Demo forms and commerce interactions are explicitly non-production."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
       "automation_profile": "static-web-showcase",
       "remediation_priority": "P3",
       "next_actions": [
         "Reduce the showcase to three to five strongest concepts; split global CSS/large HTML; add documented keyboard/accessibility and dated performance evidence."
       ],
-      "review_scope": "Focused review on current main: portfolio validation now runs for repository governance changes and passed content/local-link checks plus Chromium Playwright browser regression on the recorded SHA. Showcase concepts remain distinct from claimed client deployments; demo forms are not production services. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification.",
+      "review_scope": "Focused review on current main: portfolio validation now runs for repository governance changes and passed content/local-link checks plus Chromium Playwright browser regression on the recorded SHA. Showcase concepts remain distinct from claimed client deployments; demo forms are not production services. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "web-portfolio",
@@ -412,14 +413,15 @@
         "Sample metrics are illustrative and are not production SLOs."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "a83638f327f6e0f3df3e02368d1936934d8f987f",
       "automation_profile": "multi-lab-support-engineering",
       "remediation_priority": "P2",
       "next_actions": [
-        "Focus the L2 and incident-response labs; standardise runbook evidence; strengthen safe read-only diagnostics and child-lab CI inventory freshness."
+        "Refresh child-lab exact-SHA evidence after recent workflow and Help Desk test-runner changes; root inventory and Incident Lab Log Analyzer currently pass on main.",
+        "Standardise runbooks and keep Windows/PowerShell diagnostics safe and read-only by default."
       ],
-      "review_scope": "Focused review on current main: lab-inventory workflow now runs for repository governance changes and passed inventory validator tests and child path/workflow/evidence checks on the recorded SHA. This validates catalogue integrity, not the execution of every child lab workflow. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit artifacts to L2, Support Analytics, FinTech Support QA, Incident Log Analyzer, Incident Operations, Production Incident Simulator and Support Engineering tests. Windows Help Desk now reports three separate checks (embedded JavaScript syntax, PowerShell parsing and read-only diagnostics smoke). All updated workflows and artifacts were verified successful; lab inventory remains a separate non-test check.",
+      "review_scope": "Focused review on current main: lab-inventory workflow now runs for repository governance changes and passed inventory validator tests and child path/workflow/evidence checks on the recorded SHA. This validates catalogue integrity, not the execution of every child lab workflow. Review scope remains focused; this is not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit artifacts to L2, Support Analytics, FinTech Support QA, Incident Log Analyzer, Incident Operations, Production Incident Simulator and Support Engineering tests. Windows Help Desk now reports three separate checks (embedded JavaScript syntax, PowerShell parsing and read-only diagnostics smoke). All updated workflows and artifacts were verified successful; lab inventory remains a separate non-test check. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "support-lab-inventory",
@@ -510,7 +512,7 @@
         "Demo data is synthetic; accounting totals are not fully modelled."
       ],
       "license": "MIT",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "4174c63ef2009a8e438f3a0c2afaf69338c940ef",
       "automation_profile": "python-local-first-operations-mvp",
       "remediation_priority": "P1",
@@ -518,7 +520,7 @@
         "Complete fixture-backed source-to-canonical mappings and source-specific quality checks; refresh audit/README metrics; keep sync scheduling blocked until semantics and recovery are safe.",
         "Add duplicate-ID, identifier-conflict, stock-anomaly and cross-source checks before canonical promotion."
       ],
-      "review_scope": "Focused follow-up review on current main 8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d: the only changes since the previous review add issue templates/config, PR checklist and Copilot instructions. Reviewed the local-first/read-only API boundaries, token and seller-data handling, immutable raw staging, typed landing versus canonical data, bounded collection, and fail-closed reconciliation rules. Current Python/Windows CI passed (run 50481995071). This is a governance/docs review, not a full implementation or live Wildberries integration audit. Added JUnit artifacts for Linux Python 3.11/3.12 test matrix and Windows SQLite backup/restore test. The current CI run passed and uploaded all three reports. No source reconciliation or data-handling behavior was changed.",
+      "review_scope": "Focused follow-up review on current main 8fd1b9d137f1ad16b692ebfaf0b31a5a315cd82d: the only changes since the previous review add issue templates/config, PR checklist and Copilot instructions. Reviewed the local-first/read-only API boundaries, token and seller-data handling, immutable raw staging, typed landing versus canonical data, bounded collection, and fail-closed reconciliation rules. Current Python/Windows CI passed (run 50481995071). This is a governance/docs review, not a full implementation or live Wildberries integration audit. Added JUnit artifacts for Linux Python 3.11/3.12 test matrix and Windows SQLite backup/restore test. The current CI run passed and uploaded all three reports. No source reconciliation or data-handling behavior was changed. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "wb-operations-ci",
@@ -544,7 +546,7 @@
         "The optional Team API is a self-managed alpha, not a hosted service; it has no browser frontend or invitation email delivery. Independent multi-tenant review, rate limiting, monitored retention cleanup and tested PostgreSQL backups remain prerequisites before real customer data."
       ],
       "license": "MIT",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "59f40fe5905051baef2e832602a0a5e6cd42e13e",
       "automation_profile": "python-desktop-alpha",
       "remediation_priority": "P1",
@@ -552,7 +554,7 @@
         "Modularise the browser UI; complete cached-formula/workbook compatibility checks; gate desktop distribution; keep Team API behind pre-production security gates.",
         "Do not enable real customer Team workspaces until independent tenant-isolation and backup/restore review passes."
       ],
-      "review_scope": "Focused follow-up review on current main 7c68f100aa857cdfd330a1a566625eaddaaf1b91: the only changes since the previous review add issue-template configuration and a feature-request form. Reviewed the local-first source/preview workflow, synthetic-example and privacy wording, developer-guide/security links; no runtime changes were present. Current Python CI passed (run 50482135787). This does not replace a full XLSX/CSV parsing or stale-source safety code review. Added per-platform/per-Python-version JUnit artifacts to the existing six-environment CI matrix; the current matrix passed and uploaded all six reports. Runtime, packaging and local-first behavior were not changed.",
+      "review_scope": "Focused follow-up review on current main 7c68f100aa857cdfd330a1a566625eaddaaf1b91: the only changes since the previous review add issue-template configuration and a feature-request form. Reviewed the local-first source/preview workflow, synthetic-example and privacy wording, developer-guide/security links; no runtime changes were present. Current Python CI passed (run 50482135787). This does not replace a full XLSX/CSV parsing or stale-source safety code review. Added per-platform/per-Python-version JUnit artifacts to the existing six-environment CI matrix; the current matrix passed and uploaded all six reports. Runtime, packaging and local-first behavior were not changed. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "fluxus-ci",
@@ -576,14 +578,14 @@
         "Checkpoint semantics are safe-replay, not exactly-once."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-19",
+      "last_reviewed_at": "2026-12-20",
       "last_reviewed_sha": "57d13b7c0ae4db32a2f835f7bc7171d32f325977",
       "automation_profile": "python-etl-and-streamlit",
       "remediation_priority": "P2",
       "next_actions": [
         "Add a named 1C configuration export contract and reconciliation fixture; separate Streamlit UI from storage; keep source-batch recovery and forecast validation reproducible."
       ],
-      "review_scope": "Focused follow-up review on current main 2bbfb8268a6b1ec890c349854495c46843cd833e: the only changes since the previous review add issue templates/config, a PR checklist and Copilot instructions. Reviewed synthetic-data-only scope, immutable source batch/archive provenance, replay/idempotency and checkpoint semantics, transactional refresh, signed-return rules, migration review and parameterized SQL requirements. Current Python CI passed (run 50481946155). This is a governance/docs review, not a full ETL/warehouse implementation review. Added a JUnit artifact for the existing Python unit and database integration suite; the current PostgreSQL-backed CI workflow passed and uploaded the report. ETL and synthetic-data behavior were not changed.",
+      "review_scope": "Focused follow-up review on current main 2bbfb8268a6b1ec890c349854495c46843cd833e: the only changes since the previous review add issue templates/config, a PR checklist and Copilot instructions. Reviewed synthetic-data-only scope, immutable source batch/archive provenance, replay/idempotency and checkpoint semantics, transactional refresh, signed-return rules, migration review and parameterized SQL requirements. Current Python CI passed (run 50481946155). This is a governance/docs review, not a full ETL/warehouse implementation review. Added a JUnit artifact for the existing Python unit and database integration suite; the current PostgreSQL-backed CI workflow passed and uploaded the report. ETL and synthetic-data behavior were not changed. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification.",
       "verification_targets": [
         {
           "id": "smartstock-python-ci",

@@ -32,7 +32,7 @@
 - [x] Keep sitemap and robots consistent with the currently published routes.
 - [ ] Add lightweight visual regression only for stable layout components.
 
-**Audit status (18 December 2026):** The public profile was reviewed across 12 repositories; private repositories were excluded. The initial snapshot records main SHAs and verification boundaries. The live checker is scheduled weekly and can also be started manually; it reports stale source revisions and exact-SHA CI status without mutating repositories.
+**Audit status (18 December 2026):** The public profile was reviewed across 12 repositories; private repositories were excluded. The initial snapshot records main SHAs and verification boundaries. The live checker is scheduled every six hours and can also be started manually; it reports stale source revisions and exact-SHA CI status without mutating repositories.
 
 **Definition of done:** every material claim has verifiable evidence, all navigation works, and the published site reflects actual repository state without implying unverified deployment, client or performance results.
 
@@ -48,7 +48,7 @@
 - [x] Add automated tests for exact-SHA workflow selection, stale PR detection, inventory drift, private-repository exclusion and API outage behavior.
 - [x] Add a six-hour schedule and manual dispatch with downloadable JSON report and Markdown summary.
 - [x] Update portfolio README project counts and remove a link to a private repository from the public site.
-- [ ] Run the first post-merge health audit and inspect all findings; warnings are expected until project metadata, old PRs and current-main evidence have been reviewed.
+- [x] Run the post-merge public health audit and inspect all findings on 20 December 2026; the report contained 0 errors, 14 warnings and 26 informational findings. Remaining metadata and exact-SHA child-check gaps are recorded in the public repository audit.
 - [ ] Add generated per-child CI/test evidence for QA Engineering Labs, Application Support Labs and Python Backend Projects.
 - [ ] Generate repeated project summaries in landing page, case studies, project map and profile README from the canonical registry.
 - [ ] Decide whether to enable branch protection and required status checks on public repositories; this is deliberately not changed automatically.
@@ -92,6 +92,6 @@
 - [x] Preserve lean profile-repository governance without adding software-project templates to the profile README repository.
 - [x] Confirm relevant push-triggered CI remains green for documentation-only governance changes where workflows run.
 - [x] Create and validate Engineering Board #2 and link all 12 public repositories. Native GitHub Auto-add is intentionally not used: the GitHub Free limit is one repository, while the hourly public-only sync covers all 12.
-- [ ] Review each software repository's Actions evidence on its exact current main SHA during the next public health audit.
+- [x] Review all 12 public repositories' current main SHA and child-workflow evidence on 20 December 2026; current-main root workflows pass, while stale child targets and their source/workflow diffs are recorded in the public repository audit.
 
 **Resume rule:** continue from the latest public repository health report. Do not treat documentation-only CI success as proof that child application suites were retested; use each project's own workflow on its current main SHA.
