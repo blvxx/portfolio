@@ -17,6 +17,32 @@ $logDirectory = Split-Path -Parent $LogPath
 if ($logDirectory -and -not (Test-Path -LiteralPath $logDirectory)) {
     New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
 }
+$statePath = Join-Path $logDirectory "priority-state.json"
+
+. (Join-Path $PSScriptRoot "project_priority_mapping.ps1")
+
+$script:AddedCount = 0
+$script:PriorityUpdateCount = 0
+$script:ConflictCount = 0
+$script:AlreadyLinkedCount = 0
+$script:PriorityState = @{}
+
+if (Test-Path -LiteralPath $statePath -PathType Leaf) {
+    $stateText = Get-Content -LiteralPath $statePath -Raw
+    if (-not [string]::IsNullOrWhiteSpace($stateText)) {
+        $stateObject = ConvertFrom-Json -InputObject $stateText
+        foreach ($property in $stateObject.PSObject.Properties) {
+            $script:PriorityState[$property.Name] = [string]$property.Value
+        }
+    }
+}
+
+$priorityLabels = @(
+    [pscustomobject]@{ Name = "priority:p0"; Color = "B60205"; Description = "Critical priority: production outage, data loss, security incident or release blocker." },
+    [pscustomobject]@{ Name = "priority:p1"; Color = "D93F0B"; Description = "High priority: major functional failure or urgent work with a near-term impact." },
+    [pscustomobject]@{ Name = "priority:p2"; Color = "FBCA04"; Description = "Normal priority: standard planned work, improvements and non-urgent defects." },
+    [pscustomobject]@{ Name = "priority:p3"; Color = "0E8A16"; Description = "Low priority: minor polish, optional improvements and backlog ideas." }
+)
 
 function Write-Log {
     param([string]$Message)
@@ -49,6 +75,127 @@ function Invoke-GhLines {
     return $lines
 }
 
+function Invoke-GhJson {
+    param(
+        [string[]]$Arguments,
+        [string]$FailureMessage
+    )
+
+    $lines = @(Invoke-GhLines -Arguments $Arguments -FailureMessage $FailureMessage)
+    $jsonText = $lines -join [Environment]::NewLine
+    if ([string]::IsNullOrWhiteSpace($jsonText)) {
+        return @()
+    }
+    $parsed = ConvertFrom-Json -InputObject $jsonText
+    return @($parsed)
+}
+
+function Save-PriorityState {
+    $temporaryPath = "$statePath.tmp"
+    $json = ConvertTo-Json -InputObject $script:PriorityState -Depth 5
+    Set-Content -LiteralPath $temporaryPath -Value $json -Encoding UTF8
+    Move-Item -LiteralPath $temporaryPath -Destination $statePath -Force
+}
+
+function Ensure-PriorityLabels {
+    param([string]$RepositoryName)
+
+    $existingNames = @(
+        Invoke-GhLines -Arguments @(
+            "api", "--paginate", "repos/$Owner/$RepositoryName/labels", "--jq", ".[].name"
+        ) -FailureMessage "Could not read labels for $Owner/$RepositoryName."
+    )
+    $knownLabels = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($name in $existingNames) {
+        [void]$knownLabels.Add($name)
+    }
+
+    foreach ($definition in $priorityLabels) {
+        if ($knownLabels.Contains($definition.Name)) {
+            continue
+        }
+
+        Invoke-GhLines -Arguments @(
+            "api",
+            "repos/$Owner/$RepositoryName/labels",
+            "--method", "POST",
+            "-f", "name=$($definition.Name)",
+            "-f", "color=$($definition.Color)",
+            "-f", "description=$($definition.Description)"
+        ) -FailureMessage "Could not create label $($definition.Name) in $Owner/$RepositoryName." | Out-Null
+
+        [void]$knownLabels.Add($definition.Name)
+        Write-Log "Created label $($definition.Name) in $Owner/$RepositoryName"
+    }
+}
+
+function Process-ProjectItem {
+    param(
+        [string]$Url,
+        [object[]]$Labels,
+        [string]$Kind,
+        [System.Collections.Generic.HashSet[string]]$KnownUrls
+    )
+
+    if ([string]::IsNullOrWhiteSpace($Url)) {
+        throw "GitHub returned an item without a URL."
+    }
+
+    $mapping = Get-BoardPriorityFromLabels -Labels $Labels
+    if ($mapping.Conflict) {
+        $script:ConflictCount++
+        Write-Log "PRIORITY CONFLICT - skipped Priority update for $Url because multiple priority labels are present."
+    }
+
+    if (-not $KnownUrls.Contains($Url)) {
+        if ($DryRun) {
+            Write-Log ("DRY RUN - would add {0}: {1}" -f $Kind, $Url)
+        }
+        else {
+            Invoke-GhLines -Arguments @(
+                "project", "item-add", "$ProjectNumber", "--owner", $Owner, "--url", $Url
+            ) -FailureMessage "Could not add $Url to Project #$ProjectNumber." | Out-Null
+            [void]$KnownUrls.Add($Url)
+            $script:AddedCount++
+            Write-Log "Added $Kind to Project #$($ProjectNumber): $Url"
+        }
+    }
+    else {
+        $script:AlreadyLinkedCount++
+    }
+
+    if ($null -eq $mapping.Priority) {
+        return
+    }
+
+    $previousPriority = $null
+    if ($script:PriorityState.ContainsKey($Url)) {
+        $previousPriority = [string]$script:PriorityState[$Url]
+    }
+
+    if ($previousPriority -eq $mapping.Priority) {
+        return
+    }
+
+    if ($DryRun) {
+        Write-Log ("DRY RUN - would set Priority={0}: {1}" -f $mapping.Priority, $Url)
+        return
+    }
+
+    Invoke-GhLines -Arguments @(
+        "project", "item-edit", "$ProjectNumber",
+        "--owner", $Owner,
+        "--url", $Url,
+        "--field", "Priority",
+        "--value", $mapping.Priority
+    ) -FailureMessage "Could not set Priority=$($mapping.Priority) for $Url." | Out-Null
+
+    $script:PriorityState[$Url] = $mapping.Priority
+    Save-PriorityState
+    $script:PriorityUpdateCount++
+    Write-Log "Set Priority=$($mapping.Priority): $Url"
+}
+
 try {
     if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
         throw "GitHub CLI was not found. Install it from https://cli.github.com/."
@@ -68,21 +215,44 @@ try {
         throw "Project #$ProjectNumber is '$projectTitle', not 'Blvxx Engineering Board'. No project changes were made."
     }
 
+    $priorityOptions = @(
+        Invoke-GhLines -Arguments @(
+            "project", "field-list", "$ProjectNumber", "--owner", $Owner,
+            "--limit", "100", "--format", "json", "--jq",
+            '.fields[] | select(.name == "Priority") | .options[].name'
+        ) -FailureMessage "Could not read the Project Priority field options."
+    )
+    $expectedOptions = @("P0", "P1", "P2", "P3")
+    $missingOptions = @($expectedOptions | Where-Object { $priorityOptions -notcontains $_ })
+    if ($missingOptions.Count -gt 0) {
+        throw "Project Priority field is missing options: $($missingOptions -join ', '). No sync writes were made."
+    }
+
     # Security boundary: discover repositories with an explicit PUBLIC visibility filter.
     $repoNames = @(Invoke-GhLines -Arguments @("repo", "list", $Owner, "--visibility", "public", "--limit", "1000", "--json", "name", "--jq", ".[].name") -FailureMessage "Could not discover public repositories for $Owner.")
     if ($repoNames.Count -eq 0) {
         throw "GitHub returned no public repositories. No project changes were made."
     }
 
-    # Fetch the complete known item URL set before writing anything.
+    # Read all known Project item URLs before making any item writes.
     $existingUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
-    $existingItemUrls = @(Invoke-GhLines -Arguments @("project", "item-list", "$ProjectNumber", "--owner", $Owner, "--limit", "1000", "--format", "json", "--jq", ".items[] | select(.content.url != null) | .content.url") -FailureMessage "Could not read current Project items.")
+    $existingItemUrls = @(Invoke-GhLines -Arguments @(
+        "project", "item-list", "$ProjectNumber", "--owner", $Owner,
+        "--limit", "1000", "--format", "json",
+        "--jq", ".items[] | select(.content.url != null) | .content.url"
+    ) -FailureMessage "Could not read current Project items.")
     foreach ($url in $existingItemUrls) {
         [void]$existingUrls.Add($url)
     }
 
-    $candidateUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
-    $candidateList = [System.Collections.Generic.List[object]]::new()
+    if (-not $DryRun) {
+        foreach ($repoName in $repoNames) {
+            if ($repoName -match "/" -or $repoName -match "[\s]") {
+                throw "Unexpected repository name returned by the public-only inventory: '$repoName'."
+            }
+            Ensure-PriorityLabels -RepositoryName $repoName
+        }
+    }
 
     foreach ($repoName in $repoNames) {
         if ($repoName -match "/" -or $repoName -match "[\s]") {
@@ -92,63 +262,33 @@ try {
         $fullName = "$Owner/$repoName"
         Write-Log "Scanning public repository $fullName"
 
-        $issueUrls = @(Invoke-GhLines -Arguments @("issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url", "--jq", ".[].url") -FailureMessage "Could not list open issues in $fullName.")
-        foreach ($url in $issueUrls) {
-            if ($url -notmatch "^https://github\.com/$([regex]::Escape($Owner))/$([regex]::Escape($repoName))/issues/\d+$") {
-                throw "Unexpected issue URL returned for ${fullName}: $url"
-            }
-            if (-not $existingUrls.Contains($url) -and $candidateUrls.Add($url)) {
-                $candidateList.Add([pscustomobject]@{ Repository = $fullName; Kind = "Issue"; Url = $url })
-            }
+        $issues = @(Invoke-GhJson -Arguments @(
+            "issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
+        ) -FailureMessage "Could not list open issues in $fullName.")
+        foreach ($issue in $issues) {
+            Process-ProjectItem -Url ([string]$issue.url) -Labels @($issue.labels) -Kind "Issue" -KnownUrls $existingUrls
         }
 
-        $prUrls = @(Invoke-GhLines -Arguments @("pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url", "--jq", ".[].url") -FailureMessage "Could not list open pull requests in $fullName.")
-        foreach ($url in $prUrls) {
-            if ($url -notmatch "^https://github\.com/$([regex]::Escape($Owner))/$([regex]::Escape($repoName))/pull/\d+$") {
-                throw "Unexpected pull request URL returned for ${fullName}: $url"
-            }
-            if (-not $existingUrls.Contains($url) -and $candidateUrls.Add($url)) {
-                $candidateList.Add([pscustomobject]@{ Repository = $fullName; Kind = "Pull request"; Url = $url })
-            }
+        $pullRequests = @(Invoke-GhJson -Arguments @(
+            "pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url,labels"
+        ) -FailureMessage "Could not list open pull requests in $fullName.")
+        foreach ($pullRequest in $pullRequests) {
+            Process-ProjectItem -Url ([string]$pullRequest.url) -Labels @($pullRequest.labels) -Kind "Pull request" -KnownUrls $existingUrls
         }
     }
 
     Write-Log ("Public repositories scanned: {0}" -f $repoNames.Count)
-    Write-Log ("Existing Project items: {0}" -f $existingUrls.Count)
-    Write-Log ("New open issues / pull requests found: {0}" -f $candidateList.Count)
+    Write-Log ("Existing Project items already linked: {0}" -f $script:AlreadyLinkedCount)
+    Write-Log ("New Project items added: {0}" -f $script:AddedCount)
+    Write-Log ("Priority fields updated: {0}" -f $script:PriorityUpdateCount)
+    Write-Log ("Items with conflicting priority labels: {0}" -f $script:ConflictCount)
 
     if ($DryRun) {
-        foreach ($candidate in $candidateList) {
-            Write-Log ("DRY RUN - would add {0}: {1}" -f $candidate.Kind, $candidate.Url)
-        }
-        Write-Log "Dry run finished. No Project items were changed."
+        Write-Log "Dry run finished. No labels, Project items or fields were changed."
         return
     }
 
-    $added = 0
-    $alreadyPresent = 0
-    foreach ($candidate in $candidateList) {
-        $addOutput = & gh project item-add "$ProjectNumber" --owner $Owner --url $candidate.Url 2>&1
-        $exitCode = $LASTEXITCODE
-        if ($exitCode -eq 0) {
-            $added++
-            [void]$existingUrls.Add($candidate.Url)
-            Write-Log ("Added {0}: {1}" -f $candidate.Kind, $candidate.Url)
-            continue
-        }
-
-        $detail = ($addOutput | Out-String).Trim()
-        if ($detail -match "(?i)already (exists|added|in the project)|already linked to the project|duplicate") {
-            $alreadyPresent++
-            [void]$existingUrls.Add($candidate.Url)
-            Write-Log ("Skipped duplicate: {0}" -f $candidate.Url)
-            continue
-        }
-
-        throw ("Could not add {0} to Project #{1}: {2}" -f $candidate.Url, $ProjectNumber, $detail)
-    }
-
-    Write-Log ("Sync completed. Added: {0}; duplicates skipped: {1}; repositories: {2}." -f $added, $alreadyPresent, $repoNames.Count)
+    Write-Log "Sync completed successfully."
     return
 }
 catch {
