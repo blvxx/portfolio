@@ -25,6 +25,13 @@ if errorlevel 1 (
 )
 
 set "SOURCE_SYNC=%~dp0sync_public_project_items.ps1"
+set "SOURCE_MAPPING=%~dp0project_priority_mapping.ps1"
+if not exist "%SOURCE_MAPPING%" (
+    echo.
+    echo Missing project_priority_mapping.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
+    goto :failed
+)
 if not exist "%SOURCE_SYNC%" (
     echo.
     echo Missing sync_public_project_items.ps1.
@@ -34,6 +41,12 @@ if not exist "%SOURCE_SYNC%" (
 set "SYNC_DIR=%LOCALAPPDATA%\BlvxxEngineeringBoardSync"
 if not exist "%SYNC_DIR%" mkdir "%SYNC_DIR%"
 copy /Y "%SOURCE_SYNC%" "%SYNC_DIR%\sync_public_project_items.ps1" >nul
+if errorlevel 1 (
+    echo.
+    echo Could not copy the local sync script.
+    goto :failed
+)
+copy /Y "%SOURCE_MAPPING%" "%SYNC_DIR%\project_priority_mapping.ps1" >nul
 if errorlevel 1 (
     echo.
     echo Could not copy the local sync script.
