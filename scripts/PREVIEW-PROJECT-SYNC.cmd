@@ -24,16 +24,25 @@ if errorlevel 1 (
     goto :failed
 )
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $dir=Join-Path $env:LOCALAPPDATA 'BlvxxEngineeringBoardSync'; New-Item -ItemType Directory -Path $dir -Force | Out-Null; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/sync_public_project_items.ps1' -OutFile (Join-Path $dir 'sync_public_project_items.ps1')"
+set "SOURCE_SYNC=%~dp0sync_public_project_items.ps1"
+if not exist "%SOURCE_SYNC%" (
+    echo.
+    echo Missing sync_public_project_items.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
+    goto :failed
+)
+set "SYNC_DIR=%LOCALAPPDATA%\BlvxxEngineeringBoardSync"
+if not exist "%SYNC_DIR%" mkdir "%SYNC_DIR%"
+copy /Y "%SOURCE_SYNC%" "%SYNC_DIR%\sync_public_project_items.ps1" >nul
 if errorlevel 1 (
     echo.
-    echo Could not download the preview script.
+    echo Could not copy the local sync script.
     goto :failed
 )
 
 echo.
 echo Previewing open issues and pull requests that are not on Project #2...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\BlvxxEngineeringBoardSync\sync_public_project_items.ps1" -Owner blvxx -ProjectNumber 2 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File "%SYNC_DIR%\sync_public_project_items.ps1" -Owner blvxx -ProjectNumber 2 -DryRun
 if errorlevel 1 (
     echo.
     echo Preview failed. Read the error above.
