@@ -16,7 +16,7 @@ function Get-GitHubFileBytes {
     }
 
     $apiPath = "repos/$Owner/portfolio/contents/$RelativePath"
-    $encodedLines = & gh api $apiPath -f ref=main --jq .content
+    $encodedLines = & gh api -X GET $apiPath -f ref=main --jq .content
     $exitCode = $LASTEXITCODE
     if ($exitCode -ne 0) {
         throw "GitHub Contents API could not read $RelativePath (exit code $exitCode)."
