@@ -35,14 +35,14 @@ The SHA below is the observed current `main` head at audit time. Every row has a
 
 ## Follow-up verification — 20 December 2026
 
-A second public health run, [50624276052](https://github.com/blvxx/portfolio/actions/runs/50624276052), generated its report at **2026-12-20 12:20:02 UTC**. It again reported **0 errors**, with 13 warnings and 26 informational findings. The workflow snapshot showed 18 successful verification targets, 18 stale targets and 2 in progress. The earlier stale-open-PR warning for HookStorm was no longer present.
+The intermediate health run [50624276052](https://github.com/blvxx/portfolio/actions/runs/50624276052), generated at **2026-12-20 12:20:02 UTC**, reported 0 errors, 13 warnings and 26 informational findings. It no longer showed HookStorm's two inactive PRs as stale, even though their branch commits had not changed.
 
-That disappearance is not evidence that the two old HookStorm branches progressed:
+The corrected commit-aware health-checker run [50625724044](https://github.com/blvxx/portfolio/actions/runs/50625724044) succeeded and generated its report at **2026-12-20 12:34:04 UTC**: **0 errors, 14 warnings and 26 informational findings**. HookStorm shows exactly two stale PRs, both classified by `last_commit`, and zero incomplete commit-activity checks.
 
-- PR [#111](https://github.com/blvxx/HookStorm/pull/111): `updated_at=2026-12-20T08:37:00Z`; latest commit `caa91f1` is dated **2026-12-02 11:34:35 UTC**.
-- PR [#113](https://github.com/blvxx/HookStorm/pull/113): `updated_at=2026-12-20T08:36:57Z`; latest commit `04f7b93` is dated **2026-12-02 18:34:28 UTC**.
+- PR [#111](https://github.com/blvxx/HookStorm/pull/111): `updated_at=2026-12-20T08:37:00Z`; current head commit `230a9c8` is dated **2026-12-02 18:34:15 UTC** (17 days old in the 20 Dec report).
+- PR [#113](https://github.com/blvxx/HookStorm/pull/113): `updated_at=2026-12-20T08:36:57Z`; current head commit `193f07c` is dated **2026-12-03 16:57:12 UTC** (16 days old in the 20 Dec report).
 
-The board synchronizer can write labels/metadata on open PRs, which changes the GitHub `updated_at` timestamp without adding a commit. This is direct evidence that the current stale-PR heuristic can hide inactive branches. The stale-PR checker must use latest commit time and, ideally, review/comment activity or event type; do not treat the absence of the warning as PR progress.
+The board synchronizer can write labels/metadata on open PRs, which changes the GitHub `updated_at` timestamp without adding a commit. The health checker now checks the head commit timestamp when an aged PR was recently touched. It only requests commit metadata from a head repository confirmed public. Private, deleted or unavailable head repositories are marked as an incomplete activity check rather than being assumed active. Review submissions and substantive conversation comments are not yet inspected, so human interpretation remains necessary.
 
 The Data Analytics README evidence update was also verified independently: [current-main CI run 50624312276](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276) passed, and its uploaded JUnit XML contains **35 test cases, 0 failures and 0 errors**. The Docker Compose repeat passed as well.
 
