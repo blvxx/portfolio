@@ -139,7 +139,7 @@ foreach ($repository in $publicRepos) {
 }
 
 # Read back the configured fields so the bootstrapper cannot report success on a partial setup.
-$verifiedFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json") -FailureMessage "Could not verify project fields."
+$verifiedFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".fields") -FailureMessage "Could not verify project fields."
 $verifiedFieldsJson = $verifiedFieldsRaw -join [Environment]::NewLine
 $verifiedFields = @(ConvertFrom-Json -InputObject $verifiedFieldsJson)
 $verifiedNames = @($verifiedFields | ForEach-Object { $_.name })
