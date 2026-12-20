@@ -95,7 +95,7 @@ try {
         $issueUrls = @(Invoke-GhLines -Arguments @("issue", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url", "--jq", ".[].url") -FailureMessage "Could not list open issues in $fullName.")
         foreach ($url in $issueUrls) {
             if ($url -notmatch "^https://github\.com/$([regex]::Escape($Owner))/$([regex]::Escape($repoName))/issues/\d+$") {
-                throw "Unexpected issue URL returned for $fullName: $url"
+                throw "Unexpected issue URL returned for ${fullName}: $url"
             }
             if (-not $existingUrls.Contains($url) -and $candidateUrls.Add($url)) {
                 $candidateList.Add([pscustomobject]@{ Repository = $fullName; Kind = "Issue"; Url = $url })
@@ -105,7 +105,7 @@ try {
         $prUrls = @(Invoke-GhLines -Arguments @("pr", "list", "--repo", $fullName, "--state", "open", "--limit", "1000", "--json", "url", "--jq", ".[].url") -FailureMessage "Could not list open pull requests in $fullName.")
         foreach ($url in $prUrls) {
             if ($url -notmatch "^https://github\.com/$([regex]::Escape($Owner))/$([regex]::Escape($repoName))/pull/\d+$") {
-                throw "Unexpected pull request URL returned for $fullName: $url"
+                throw "Unexpected pull request URL returned for ${fullName}: $url"
             }
             if (-not $existingUrls.Contains($url) -and $candidateUrls.Add($url)) {
                 $candidateList.Add([pscustomobject]@{ Repository = $fullName; Kind = "Pull request"; Url = $url })
