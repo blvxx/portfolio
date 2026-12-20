@@ -46,7 +46,7 @@ Write-Host "Project priority and Work item kind mapping tests passed."
 
 $automaticCases = @(
     @{ Title = "Production outage: data loss in order processing"; Body = ""; Labels = @(); Expected = @("priority:p0") },
-    @{ Title = "Urgent: major regression blocks release"; Body = ""; Labels = @(); Expected = @("priority:p1") },
+    @{ Title = "Urgent: major regression blocks release"; Body = ""; Labels = @(); Expected = @("priority:p1", "type:bug") },
     @{ Title = "Idea: optional dashboard polish"; Body = ""; Labels = @(); Expected = @("priority:p3") },
     @{ Title = "Fix report export crash"; Body = "The report export crashes for users."; Labels = @(@{ name = "bug" }); Expected = @("priority:p2", "type:bug") },
     @{ Title = "feat: add CSV catalog validation"; Body = ""; Labels = @(); Expected = @("priority:p2", "type:feature") },
