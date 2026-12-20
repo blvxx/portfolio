@@ -110,3 +110,12 @@ This is the recommended GitHub Free alternative to built-in Auto-add when more t
 ## Explicit non-goals
 
 Do not automate merging, force-pushing, deleting branches, deleting repositories, changing permissions, rotating secrets, publishing releases, closing PRs or changing customer data. Those operations require an explicit, scoped human decision.
+
+
+## Engineering Board classification — expanded 20 December 2026
+
+The local Windows Engineering Board sync now has seven explicit work item kinds: Bug, Feature, Tech Debt, Documentation, Automation, Research and QA. It adds `type:research` and `type:qa` labels to all 12 public repositories and migrates Project #2's existing Work item kind field without replacing the IDs of existing options.
+
+The title/body classifier supports common English and Russian signals. It is deterministic, keyword-based and conservative: clear title signals are stronger than body signals; ambiguous ties are left unclassified; manual labels and conflicts are preserved. Priority uses P2 as the ordinary default, with P0/P1 reserved for explicit impact and urgency, and P3 for clearly optional backlog work.
+
+The classifier is part of the existing hourly local sync, not a GitHub Actions workflow. `-DryRun` previews label and field changes without creating repository labels, mutating Project field options, adding Project items or changing fields. A full read-only inventory of every public repository is completed before write operations begin. Private repositories are out of scope.

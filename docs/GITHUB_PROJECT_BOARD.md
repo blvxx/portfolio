@@ -35,7 +35,7 @@ Set-Location portfolio
 | Status | Встроенное поле | Todo, In Progress, Done |
 | Priority | Single select | P0, P1, P2, P3 |
 | Project | Text | Имя репозитория или продуктовой области |
-| Work item kind | Single select | Feature, Bug, Tech Debt, Documentation, Automation |
+| Work item kind | Single select | Feature, Bug, Tech Debt, Documentation, Automation, Research, QA |
 | Effort points | Number | Относительная оценка |
 
 ## Рекомендуемые представления
@@ -45,7 +45,7 @@ Set-Location portfolio
 - **By project:** группировка по репозиторию.
 - **Automation:** задачи по инструментарию, CI и генератору.
 
-После создания настрой представления в интерфейсе GitHub Projects. Сам bootstrapper создаёт поля и связи, но не перестраивает пользовательские views.
+После создания настрой представления в интерфейсе GitHub Projects. Сам bootstrapper создаёт поля, обновляет старое поле Work item kind с сохранением ID вариантов и связывает репозитории, но не перестраивает пользовательские views. Подробный порядок повседневной работы см. в [Engineering Board runbook](ENGINEERING_BOARD_RUNBOOK.md).
 
 ## Автоматическое добавление задач на GitHub Free
 
@@ -95,6 +95,8 @@ PowerShell-скрипты совместимы с Windows PowerShell 5.1; исх
 - Журнал: `%LOCALAPPDATA%\BlvxxEngineeringBoardSync\sync.log`.
 - Версионный кэш обновлений: `%LOCALAPPDATA%\BlvxxEngineeringBoardSync\releases\<version>`; старые проверенные версии остаются доступными для восстановления.
 
+Полный порядок действий, команды DryRun и диагностика собраны в [Engineering Board runbook](ENGINEERING_BOARD_RUNBOOK.md).
+
 Чтобы выполнить синхронизацию вручную, запусти сохранённый локально файл `sync_public_project_items.ps1`. Для удаления ежечасной задачи скачай и запусти [REMOVE-PROJECT-SYNC.cmd](https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/REMOVE-PROJECT-SYNC.cmd); локальный скрипт и журнал останутся для диагностики.
 
 GitHub CLI использует команду [gh project item-add](https://cli.github.com/manual/gh_project_item-add), которая добавляет issue или pull request в Project.
@@ -115,14 +117,18 @@ GitHub CLI использует команду [gh project item-add](https://cli
 
 ## Автоматические типы задач
 
-Синхронизатор использует явные метки типа:
+Синхронизатор использует семь явных меток типа:
 - `type:bug` → Bug
 - `type:feature` → Feature
 - `type:tech-debt` → Tech Debt
 - `type:documentation` → Documentation
 - `type:automation` → Automation
+- `type:research` → Research
+- `type:qa` → QA
 
-Для открытых задач без явной метки тип определяется по сильным сигналам в заголовке: `fix:`/`bug:` → Bug, `feat:`/`feature:` → Feature, `docs:` → Documentation, `ci:`/`automation:` → Automation, `chore:`/`refactor:`/`deps:` → Tech Debt. Более слабые совпадения используются только при однозначном результате; если тип неоднозначен, метка не ставится. Уже существующая `type:` метка всегда сохраняется. Метки `bug`, `enhancement` и `documentation` без префикса `type:` сами по себе не меняют поле. При нескольких разных `type:` метках синхронизатор пишет конфликт в журнал и не добавляет свою метку.
+Для открытых задач без явной метки тип определяется по сильным сигналам в заголовке и описании. Классификатор распознаёт English conventional prefixes и распространённые русские формулировки. Исследования пользователей, пилотные команды, эксперименты и выбор провайдера относятся к Research; ручная приёмка, браузерные и accessibility-проверки — к QA. Если несколько типов имеют одинаковую силу сигнала, тип не назначается. Уже существующая `type:` метка всегда сохраняется. Метки `bug`, `enhancement` и `documentation` без префикса `type:` сами по себе не меняют поле. При нескольких разных `type:` метках синхронизатор пишет конфликт в журнал и не добавляет свою метку.
+
+При обновлении существующего поля GitHub GraphQL заменяет весь набор вариантов Single Select. Автоматизация передаёт обратно ID каждого старого варианта и проверяет, что они сохранились; если старого ID нет или GitHub его не вернул, синхронизация останавливается вместо рискованной замены. DryRun показывает миграцию Research/QA, но не изменяет поле.
 
 Состояние уже применённых значений хранится отдельно от Priority в `work-item-kind-state.json` рядом с журналом. Приоритет и тип могут обновляться независимо друг от друга.
 

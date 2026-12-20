@@ -51,7 +51,15 @@ function gh {
             $fields = @(
                 @{ name = "Priority" },
                 @{ name = "Project" },
-                @{ name = "Work item kind" },
+                @{ name = "Work item kind"; options = @(
+                    @{ name = "Feature" },
+                    @{ name = "Bug" },
+                    @{ name = "Tech Debt" },
+                    @{ name = "Documentation" },
+                    @{ name = "Automation" },
+                    @{ name = "Research" },
+                    @{ name = "QA" }
+                ) },
                 @{ name = "Effort points" }
             )
 
@@ -135,6 +143,9 @@ $global:BoardTestCalls.Clear()
 $firstCalls = @($global:BoardTestCalls)
 Assert-Check ($firstCalls -match "^project create ") "a missing board should be created"
 Assert-Check (@($firstCalls | Where-Object { $_ -match "^project field-create " }).Count -eq 4) "four custom fields should be created"
+Assert-Check (($firstCalls -join "`n") -match "Feature,Bug,Tech Debt,Documentation,Automation,Research,QA") "new boards should include all seven Work item kind options"
+$bootstrapSource = Get-Content -LiteralPath $bootstrapPath -Raw
+Assert-Check ($bootstrapSource -match "Ensure-BoardWorkItemKindOptions") "bootstrapper should run the shared safe option migration"
 Assert-Check ($firstCalls -match '^repo list blvxx --visibility public ') "repository discovery must be public-only"
 Assert-Check ($firstCalls -match '^project link 17 --owner blvxx --repo public-alpha$') "first public repository should be linked"
 Assert-Check ($firstCalls -match '^project link 17 --owner blvxx --repo public-beta$') "second public repository should be linked"

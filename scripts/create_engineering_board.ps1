@@ -6,6 +6,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+. (Join-Path $PSScriptRoot "project_priority_mapping.ps1")
+
 function Invoke-Gh {
     param([string[]]$Arguments, [string]$FailureMessage)
 
@@ -82,7 +84,7 @@ if ($projectWasCreated) {
 $fieldSpecs = @(
     @{ Name = "Priority"; Type = "SINGLE_SELECT"; Options = "P0,P1,P2,P3" },
     @{ Name = "Project"; Type = "TEXT"; Options = $null },
-    @{ Name = "Work item kind"; Type = "SINGLE_SELECT"; Options = "Feature,Bug,Tech Debt,Documentation,Automation" },
+    @{ Name = "Work item kind"; Type = "SINGLE_SELECT"; Options = "Feature,Bug,Tech Debt,Documentation,Automation,Research,QA" },
     @{ Name = "Effort points"; Type = "NUMBER"; Options = $null }
 )
 
@@ -108,6 +110,20 @@ foreach ($field in $fieldSpecs) {
     else {
         Write-Host "Field already exists: $($field.Name)"
     }
+}
+
+# Read the field again and safely migrate older Work item kind fields. Existing option IDs
+# are included in the replacement mutation so current item selections remain intact.
+$configuredFieldsRaw = Invoke-Gh -Arguments @("project", "field-list", "$projectNumber", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".fields") -FailureMessage "Could not read configured Project fields."
+$configuredFieldsJson = $configuredFieldsRaw -join [Environment]::NewLine
+$configuredFields = @(ConvertFrom-Json -InputObject $configuredFieldsJson)
+$configuredKindField = $configuredFields | Where-Object { $_.name -eq "Work item kind" } | Select-Object -First 1
+if ($null -eq $configuredKindField) {
+    throw "Project Work item kind field was not found after setup."
+}
+$kindOptionUpgrade = Ensure-BoardWorkItemKindOptions -Field $configuredKindField
+if (@($kindOptionUpgrade.Added).Count -gt 0) {
+    Write-Host ("Extended Work item kind options: {0}" -f (@($kindOptionUpgrade.Added) -join ", "))
 }
 
 # Query the public-only inventory directly. Private repository names are never listed.
@@ -146,6 +162,13 @@ $verifiedNames = @($verifiedFields | ForEach-Object { $_.name })
 $missingFields = @($fieldSpecs | Where-Object { $verifiedNames -notcontains $_.Name } | ForEach-Object { $_.Name })
 if ($missingFields.Count -gt 0) {
     throw "Project setup is incomplete. Missing fields: $($missingFields -join ', ')"
+}
+$verifiedKindField = $verifiedFields | Where-Object { $_.name -eq "Work item kind" } | Select-Object -First 1
+$verifiedKindOptions = @($verifiedKindField.options | ForEach-Object { [string]$_.name })
+$expectedKindOptions = @("Feature", "Bug", "Tech Debt", "Documentation", "Automation", "Research", "QA")
+$missingKindOptions = @($expectedKindOptions | Where-Object { $verifiedKindOptions -notcontains $_ })
+if ($missingKindOptions.Count -gt 0) {
+    throw "Project Work item kind field is missing options: $($missingKindOptions -join ', ')"
 }
 
 Write-Host ""

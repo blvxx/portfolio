@@ -28,6 +28,16 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 - Reports may contain public repository names, public PR/issue titles, branch SHAs, workflow summaries and aggregate metadata only.
 - Do not commit generated health reports, credentials, tokens or private source data.
 
+## Engineering Board taxonomy and sync
+- `type:bug`, `type:feature`, `type:tech-debt`, `type:documentation`, `type:automation`, `type:research` and `type:qa` are the canonical source labels for Project #2 Work item kind.
+- Priority is sourced only from one `priority:p0`–`priority:p3` label. Keep P0/P1 for evidenced urgency or impact; P2 is the normal default; P3 is for clearly optional backlog work.
+- The classifier is deterministic and keyword-based. Keep it conservative, support English and Russian wording, and leave ambiguous type ties unclassified.
+- Never overwrite manual labels or resolve conflicts automatically.
+- If a Project single-select field needs new options, read every existing option and preserve each existing option ID in the `updateProjectV2Field` mutation. The mutation replaces the entire option list; never send only the new options.
+- Keep `-DryRun` strictly read-only, including no repository label creation, GraphQL field migration or Project writes.
+- Complete all public repository Issue/PR reads before any label, Project field-option or Project item writes. Stop on any read failure.
+- When changing the local sync, update the version marker in both runtime files and `scripts/sync-manifest.json`, extend mapping/integration tests, and update `docs/ENGINEERING_BOARD_RUNBOOK.md`.
+
 ## Verification
 - Run python -m unittest discover -s tests -v.
 - Run python scripts/validate_portfolio.py.
