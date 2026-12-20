@@ -4,6 +4,17 @@ $global:SyncTestCalls = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestAdds = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestBoardUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+[void]$global:SyncTestBoardUrls.Add("https://github.com/blvxx/E2E-Automation/issues/10")
+$global:SyncTestRepositoryLabels = @{
+    "E2E-Automation" = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    "portfolio" = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+}
+foreach ($repoName in @("E2E-Automation", "portfolio")) {
+    foreach ($labelName in @("bug", "enhancement", "documentation", "duplicate")) {
+        [void]$global:SyncTestRepositoryLabels[$repoName].Add($labelName)
+    }
+}
 
 function gh {
     $arguments = @($args)
@@ -23,14 +34,24 @@ function gh {
         }
 
         if ($arguments[1] -eq "--paginate") {
-            @("bug", "enhancement", "documentation", "duplicate") | ForEach-Object { Write-Output $_ }
+            $repositoryMatch = [regex]::Match($arguments[2], "repos/blvxx/([^/]+)/labels")
+            if (-not $repositoryMatch.Success) { throw "Unexpected label-list endpoint: $($arguments[2])" }
+            $repoName = $repositoryMatch.Groups[1].Value
+            foreach ($labelName in $global:SyncTestRepositoryLabels[$repoName]) {
+                Write-Output $labelName
+            }
             return
         }
 
         if ($arguments -contains "POST") {
+            $repositoryMatch = [regex]::Match($arguments[1], "repos/blvxx/([^/]+)/labels")
+            if (-not $repositoryMatch.Success) { throw "Unexpected label-create endpoint: $($arguments[1])" }
+            $repoName = $repositoryMatch.Groups[1].Value
             $nameField = $arguments | Where-Object { $_ -like "name=priority:*" } | Select-Object -First 1
             if ($nameField) {
-                $global:SyncTestCreatedLabels.Add($nameField.Substring("name=".Length))
+                $labelName = $nameField.Substring("name=".Length)
+                $global:SyncTestCreatedLabels.Add($labelName)
+                [void]$global:SyncTestRepositoryLabels[$repoName].Add($labelName)
             }
             return
         }
@@ -49,7 +70,9 @@ function gh {
             return
         }
         "project item-list" {
-            Write-Output "https://github.com/blvxx/E2E-Automation/issues/10"
+            foreach ($url in $global:SyncTestBoardUrls) {
+                Write-Output $url
+            }
             return
         }
         "repo list" {
@@ -98,7 +121,9 @@ function gh {
         }
         "project item-add" {
             $urlIndex = [Array]::IndexOf($arguments, "--url")
-            $global:SyncTestAdds.Add($arguments[$urlIndex + 1])
+            $url = $arguments[$urlIndex + 1]
+            $global:SyncTestAdds.Add($url)
+            [void]$global:SyncTestBoardUrls.Add($url)
             return
         }
         "project item-edit" {
@@ -143,14 +168,14 @@ Assert-Check ($global:SyncTestCreatedLabels.Count -eq 8) "four canonical labels 
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -match "repo list blvxx --visibility public") "repository discovery must explicitly be public-only"
 Assert-Check (($global:SyncTestCalls -join [Environment]::NewLine) -notmatch "private|isPrivate") "private repository discovery must not occur"
 
-# The last-applied state prevents repeat writes on each hourly run.
+# The project inventory, label set and priority state are now populated; reruns are no-ops.
 $global:SyncTestAdds.Clear()
 $global:SyncTestEdits.Clear()
 $global:SyncTestCreatedLabels.Clear()
 & $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
-Assert-Check ($global:SyncTestAdds.Count -eq 4) "only the already-linked first item should be skipped on a second pass in this mock"
+Assert-Check ($global:SyncTestAdds.Count -eq 0) "a second sync must not re-add already linked items"
 Assert-Check ($global:SyncTestEdits.Count -eq 0) "unchanged priority labels must not cause repeated field writes"
-Assert-Check ($global:SyncTestCreatedLabels.Count -eq 8) "missing labels are idempotently created when the repository listing reports them absent"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "existing priority labels must not be recreated"
 
 # Dry run must never create labels, add items, or edit fields.
 $global:SyncTestCalls.Clear()
