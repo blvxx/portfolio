@@ -4,6 +4,7 @@ $global:SyncTestCalls = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestAdds = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestEdits = [System.Collections.Generic.List[string]]::new()
 $global:SyncTestCreatedLabels = [System.Collections.Generic.List[string]]::new()
+$global:SyncTestFailOnPortfolio = $false
 $global:SyncTestBoardUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 [void]$global:SyncTestBoardUrls.Add("https://github.com/blvxx/E2E-Automation/issues/10")
 $global:SyncTestRepositoryLabels = @{
@@ -92,6 +93,11 @@ function gh {
                 )
             }
             elseif ($repo -eq "blvxx/portfolio") {
+                if ($global:SyncTestFailOnPortfolio) {
+                    $global:LASTEXITCODE = 1
+                    Write-Output "simulated read failure"
+                    return
+                }
                 $items = @(
                     @{ url = "https://github.com/blvxx/portfolio/issues/12"; labels = @(@{ name = "priority:p2" }) }
                 )
@@ -189,4 +195,23 @@ Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "dry run must not creat
 Assert-Check (-not ($global:SyncTestCalls -match "project item-add ")) "dry run must not call project item-add"
 Assert-Check (-not ($global:SyncTestCalls -match "project item-edit ")) "dry run must not call project item-edit"
 
-Write-Host "Public project sync tests passed: public-only discovery, label creation, deduplication, explicit priority mapping, conflict handling and dry-run safety."
+# A failed read from any public repository must abort before label, item or field writes.
+$global:SyncTestCalls.Clear()
+$global:SyncTestAdds.Clear()
+$global:SyncTestEdits.Clear()
+$global:SyncTestCreatedLabels.Clear()
+$global:SyncTestFailOnPortfolio = $true
+$readFailureCaught = $false
+try {
+    & $scriptPath -Owner "blvxx" -ProjectNumber 2 -LogPath $testLog
+}
+catch {
+    $readFailureCaught = $true
+}
+Assert-Check $readFailureCaught "a simulated repository read outage must fail the sync"
+Assert-Check ($global:SyncTestAdds.Count -eq 0) "read failure must happen before any Project item additions"
+Assert-Check ($global:SyncTestEdits.Count -eq 0) "read failure must happen before any Project field edits"
+Assert-Check ($global:SyncTestCreatedLabels.Count -eq 0) "read failure must happen before priority label creation"
+$global:SyncTestFailOnPortfolio = $false
+
+Write-Host "Public project sync tests passed: public-only discovery, label creation, duplicate prevention, explicit priority mapping, conflict handling, dry-run safety and fail-closed reads."
