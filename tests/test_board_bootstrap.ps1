@@ -54,11 +54,31 @@ function gh {
                 @{ name = "Work item kind" },
                 @{ name = "Effort points" }
             )
+
+            # GitHub CLI returns an object containing "fields" unless --jq .fields
+            # is supplied. Mirror both response shapes so the final read-back check
+            # catches a missing projection instead of silently reporting no fields.
+            $jqIndex = [Array]::IndexOf($arguments, "--jq")
+            $hasFieldsProjection = $jqIndex -ge 0 -and
+                ($jqIndex + 1) -lt $arguments.Count -and
+                $arguments[$jqIndex + 1] -eq ".fields"
+
             if ($global:BoardTestMode -eq "new" -and $global:BoardTestFieldListCount -eq 1) {
-                Write-Output "[]"
+                if ($hasFieldsProjection) {
+                    Write-Output "[]"
+                }
+                else {
+                    Write-Output '{"fields":[]}'
+                }
             }
             else {
-                Write-Output ($fields | ConvertTo-Json -Compress)
+                $fieldsJson = ConvertTo-Json -InputObject $fields -Compress -Depth 5
+                if ($hasFieldsProjection) {
+                    Write-Output $fieldsJson
+                }
+                else {
+                    Write-Output ('{"fields":' + $fieldsJson + '}')
+                }
             }
             return
         }
