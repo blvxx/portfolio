@@ -33,6 +33,19 @@ The SHA below is the observed current `main` head at audit time. Every row has a
 | [Web-Development-Services](https://github.com/blvxx/Web-Development-Services) | `5bc455a` | [Web Portfolio Validation](https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931) — success; 32 checks |
 | [E2E-Automation](https://github.com/blvxx/E2E-Automation) | `a272e2c` | [Todo Playwright](https://github.com/blvxx/E2E-Automation/actions/runs/50481643068) — success; 60/60 executions across three browsers |
 
+## Follow-up verification — 20 December 2026
+
+A second public health run, [50624276052](https://github.com/blvxx/portfolio/actions/runs/50624276052), generated its report at **2026-12-20 12:20:02 UTC**. It again reported **0 errors**, with 13 warnings and 26 informational findings. The workflow snapshot showed 18 successful verification targets, 18 stale targets and 2 in progress. The earlier stale-open-PR warning for HookStorm was no longer present.
+
+That disappearance is not evidence that the two old HookStorm branches progressed:
+
+- PR [#111](https://github.com/blvxx/HookStorm/pull/111): `updated_at=2026-12-20T08:37:00Z`; latest commit `caa91f1` is dated **2026-12-02 11:34:35 UTC**.
+- PR [#113](https://github.com/blvxx/HookStorm/pull/113): `updated_at=2026-12-20T08:36:57Z`; latest commit `04f7b93` is dated **2026-12-02 18:34:28 UTC**.
+
+The board synchronizer can write labels/metadata on open PRs, which changes the GitHub `updated_at` timestamp without adding a commit. This is direct evidence that the current stale-PR heuristic can hide inactive branches. The stale-PR checker must use latest commit time and, ideally, review/comment activity or event type; do not treat the absence of the warning as PR progress.
+
+The Data Analytics README evidence update was also verified independently: [current-main CI run 50624312276](https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276) passed, and its uploaded JUnit XML contains **35 test cases, 0 failures and 0 errors**. The Docker Compose repeat passed as well.
+
 ## Verification gaps and interpretation
 
 The health snapshot’s 19 stale child targets are a mix of changed code/workflow paths and deliberately path-scoped workflows that were not triggered by unrelated documentation changes. The following groups require attention:
