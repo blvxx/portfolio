@@ -27,18 +27,30 @@ if errorlevel 1 (
     goto :failed
 )
 
-echo.
-echo Downloading the public-only sync and installer scripts...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $dir=Join-Path $env:LOCALAPPDATA 'BlvxxEngineeringBoardSync'; New-Item -ItemType Directory -Path $dir -Force | Out-Null; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/sync_public_project_items.ps1' -OutFile (Join-Path $dir 'sync_public_project_items.ps1'); Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/blvxx/portfolio/main/scripts/install_project_sync.ps1' -OutFile (Join-Path $dir 'install_project_sync.ps1')"
-if errorlevel 1 (
+set "SOURCE_SYNC=%~dp0sync_public_project_items.ps1"
+set "SOURCE_INSTALLER=%~dp0install_project_sync.ps1"
+if not exist "%SOURCE_SYNC%" (
     echo.
-    echo Could not download the sync scripts.
+    echo Missing sync_public_project_items.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
     goto :failed
 )
+if not exist "%SOURCE_INSTALLER%" (
+    echo.
+    echo Missing install_project_sync.ps1.
+    echo Extract the complete Blvxx-Engineering-Board-Sync.zip first.
+    goto :failed
+)
+set "SYNC_DIR=%LOCALAPPDATA%\BlvxxEngineeringBoardSync"
+if not exist "%SYNC_DIR%" mkdir "%SYNC_DIR%"
+copy /Y "%SOURCE_SYNC%" "%SYNC_DIR%\sync_public_project_items.ps1" >nul
+if errorlevel 1 goto :failed
+copy /Y "%SOURCE_INSTALLER%" "%SYNC_DIR%\install_project_sync.ps1" >nul
+if errorlevel 1 goto :failed
 
 echo.
 echo Running the first sync and installing the hourly task...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\BlvxxEngineeringBoardSync\install_project_sync.ps1" -Owner blvxx -ProjectNumber 2 -SyncScriptPath "%LOCALAPPDATA%\BlvxxEngineeringBoardSync\sync_public_project_items.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%SYNC_DIR%\install_project_sync.ps1" -Owner blvxx -ProjectNumber 2 -SyncScriptPath "%SYNC_DIR%\sync_public_project_items.ps1"
 if errorlevel 1 (
     echo.
     echo Setup did not finish. Read the PowerShell error above.
