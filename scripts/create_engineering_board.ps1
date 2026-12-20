@@ -27,7 +27,21 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 Invoke-Gh -Arguments @("auth", "status") -FailureMessage "GitHub CLI is not authenticated. Run: gh auth login" | Out-Null
 
 # gh project commands require the project scope; this list operation verifies it.
-$projectsRaw = Invoke-Gh -Arguments @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".projects") -FailureMessage "Cannot list projects. Run: gh auth refresh -s project"
+$projectListArguments = @("project", "list", "--owner", $Owner, "--limit", "100", "--format", "json", "--jq", ".projects")
+try {
+    # Try the existing login first. Do not trigger browser authorization on every run.
+    $projectsRaw = Invoke-Gh -Arguments $projectListArguments -FailureMessage "Cannot list projects."
+}
+catch {
+    $projectError = $_.Exception.Message
+    if ($projectError -notmatch '(?i)(missing|required).{0,80}scopes?.{0,80}(project|read:project)|(project|read:project).{0,80}scopes?') {
+        throw
+    }
+
+    Write-Host "GitHub Projects permission is missing. Requesting it once..."
+    Invoke-Gh -Arguments @("auth", "refresh", "--hostname", "github.com", "--scopes", "project") -FailureMessage "Could not grant GitHub Projects permission. Run: gh auth refresh -s project" | Out-Null
+    $projectsRaw = Invoke-Gh -Arguments $projectListArguments -FailureMessage "Cannot list projects after authorizing the Projects scope."
+}
 try {
     $projectsJson = $projectsRaw -join [Environment]::NewLine
     $projects = @(ConvertFrom-Json -InputObject $projectsJson)
