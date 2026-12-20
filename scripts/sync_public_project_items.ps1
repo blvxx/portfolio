@@ -18,14 +18,18 @@ if ($logDirectory -and -not (Test-Path -LiteralPath $logDirectory)) {
     New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
 }
 $statePath = Join-Path $logDirectory "priority-state.json"
+$workItemKindStatePath = Join-Path $logDirectory "work-item-kind-state.json"
 
 . (Join-Path $PSScriptRoot "project_priority_mapping.ps1")
 
 $script:AddedCount = 0
 $script:PriorityUpdateCount = 0
+$script:WorkItemKindUpdateCount = 0
 $script:ConflictCount = 0
+$script:WorkItemKindConflictCount = 0
 $script:AlreadyLinkedCount = 0
 $script:PriorityState = @{}
+$script:WorkItemKindState = @{}
 
 if (Test-Path -LiteralPath $statePath -PathType Leaf) {
     $stateText = Get-Content -LiteralPath $statePath -Raw
@@ -43,6 +47,24 @@ $priorityLabels = @(
     [pscustomobject]@{ Name = "priority:p2"; Color = "FBCA04"; Description = "Normal priority: standard planned work, improvements and non-urgent defects." },
     [pscustomobject]@{ Name = "priority:p3"; Color = "0E8A16"; Description = "Low priority: minor polish, optional improvements and backlog ideas." }
 )
+
+$workItemKindLabels = @(
+    [pscustomobject]@{ Name = "type:bug"; Color = "D73A4A"; Description = "Work item kind: Bug." },
+    [pscustomobject]@{ Name = "type:feature"; Color = "A2EEEF"; Description = "Work item kind: Feature." },
+    [pscustomobject]@{ Name = "type:tech-debt"; Color = "5319E7"; Description = "Work item kind: Tech Debt." },
+    [pscustomobject]@{ Name = "type:documentation"; Color = "0075CA"; Description = "Work item kind: Documentation." },
+    [pscustomobject]@{ Name = "type:automation"; Color = "1D76DB"; Description = "Work item kind: Automation." }
+)
+
+if (Test-Path -LiteralPath $workItemKindStatePath -PathType Leaf) {
+    $kindStateText = Get-Content -LiteralPath $workItemKindStatePath -Raw
+    if (-not [string]::IsNullOrWhiteSpace($kindStateText)) {
+        $kindStateObject = ConvertFrom-Json -InputObject $kindStateText
+        foreach ($property in $kindStateObject.PSObject.Properties) {
+            $script:WorkItemKindState[$property.Name] = [string]$property.Value
+        }
+    }
+}
 
 function Write-Log {
     param([string]$Message)
@@ -90,14 +112,18 @@ function Invoke-GhJson {
     return @($parsed)
 }
 
-function Save-PriorityState {
-    $temporaryPath = "$statePath.tmp"
-    $json = ConvertTo-Json -InputObject $script:PriorityState -Depth 5
+function Save-FieldState {
+    param(
+        [string]$Path,
+        [hashtable]$State
+    )
+    $temporaryPath = "$Path.tmp"
+    $json = ConvertTo-Json -InputObject $State -Depth 5
     Set-Content -LiteralPath $temporaryPath -Value $json -Encoding UTF8
-    Move-Item -LiteralPath $temporaryPath -Destination $statePath -Force
+    Move-Item -LiteralPath $temporaryPath -Destination $Path -Force
 }
 
-function Ensure-PriorityLabels {
+function Ensure-CanonicalLabels {
     param([string]$RepositoryName)
 
     $existingNames = @(
@@ -110,7 +136,7 @@ function Ensure-PriorityLabels {
         [void]$knownLabels.Add($name)
     }
 
-    foreach ($definition in $priorityLabels) {
+    foreach ($definition in ($priorityLabels + $workItemKindLabels)) {
         if ($knownLabels.Contains($definition.Name)) {
             continue
         }
@@ -127,6 +153,50 @@ function Ensure-PriorityLabels {
         [void]$knownLabels.Add($definition.Name)
         Write-Log "Created label $($definition.Name) in $Owner/$RepositoryName"
     }
+}
+
+function Set-ProjectFieldValue {
+    param(
+        [string]$Url,
+        [string]$FieldName,
+        [string]$Value,
+        [hashtable]$State,
+        [string]$StatePath
+    )
+
+    $previousValue = $null
+    if ($State.ContainsKey($Url)) {
+        $previousValue = [string]$State[$Url]
+    }
+
+    if ($previousValue -eq $Value) {
+        return
+    }
+
+    if ($DryRun) {
+        Write-Log ("DRY RUN - would set {0}={1}: {2}" -f $FieldName, $Value, $Url)
+        return
+    }
+
+    Invoke-GhLines -Arguments @(
+        "project", "item-edit", "$ProjectNumber",
+        "--owner", $Owner,
+        "--url", $Url,
+        "--field", $FieldName,
+        "--value", $Value
+    ) -FailureMessage "Could not set $FieldName=$Value for $Url." | Out-Null
+
+    $State[$Url] = $Value
+    Save-FieldState -Path $StatePath -State $State
+
+    if ($FieldName -eq "Priority") {
+        $script:PriorityUpdateCount++
+    }
+    elseif ($FieldName -eq "Work item kind") {
+        $script:WorkItemKindUpdateCount++
+    }
+
+    Write-Log ("Set {0}={1}: {2}" -f $FieldName, $Value, $Url)
 }
 
 function Process-ProjectItem {
@@ -147,6 +217,12 @@ function Process-ProjectItem {
         Write-Log "PRIORITY CONFLICT - skipped Priority update for $Url because multiple priority labels are present."
     }
 
+    $kindMapping = Get-BoardWorkItemKindFromLabels -Labels $Labels
+    if ($kindMapping.Conflict) {
+        $script:WorkItemKindConflictCount++
+        Write-Log "TYPE CONFLICT - skipped Work item kind update for $Url because multiple type labels are present."
+    }
+
     if (-not $KnownUrls.Contains($Url)) {
         if ($DryRun) {
             Write-Log ("DRY RUN - would add {0}: {1}" -f $Kind, $Url)
@@ -164,36 +240,13 @@ function Process-ProjectItem {
         $script:AlreadyLinkedCount++
     }
 
-    if ($null -eq $mapping.Priority) {
-        return
+    if ($null -ne $mapping.Priority) {
+        Set-ProjectFieldValue -Url $Url -FieldName "Priority" -Value $mapping.Priority -State $script:PriorityState -StatePath $statePath
     }
 
-    $previousPriority = $null
-    if ($script:PriorityState.ContainsKey($Url)) {
-        $previousPriority = [string]$script:PriorityState[$Url]
+    if ($null -ne $kindMapping.WorkItemKind) {
+        Set-ProjectFieldValue -Url $Url -FieldName "Work item kind" -Value $kindMapping.WorkItemKind -State $script:WorkItemKindState -StatePath $workItemKindStatePath
     }
-
-    if ($previousPriority -eq $mapping.Priority) {
-        return
-    }
-
-    if ($DryRun) {
-        Write-Log ("DRY RUN - would set Priority={0}: {1}" -f $mapping.Priority, $Url)
-        return
-    }
-
-    Invoke-GhLines -Arguments @(
-        "project", "item-edit", "$ProjectNumber",
-        "--owner", $Owner,
-        "--url", $Url,
-        "--field", "Priority",
-        "--value", $mapping.Priority
-    ) -FailureMessage "Could not set Priority=$($mapping.Priority) for $Url." | Out-Null
-
-    $script:PriorityState[$Url] = $mapping.Priority
-    Save-PriorityState
-    $script:PriorityUpdateCount++
-    Write-Log "Set Priority=$($mapping.Priority): $Url"
 }
 
 try {
@@ -244,6 +297,23 @@ try {
     $missingOptions = @($expectedOptions | Where-Object { $priorityOptions -notcontains $_ })
     if ($missingOptions.Count -gt 0) {
         throw "Project Priority field is missing options: $($missingOptions -join ', '). No sync writes were made."
+    }
+
+    $workItemKindField = $fieldDefinitions |
+        Where-Object { $_.name -eq "Work item kind" } |
+        Select-Object -First 1
+    if ($null -eq $workItemKindField) {
+        throw "Project Work item kind field was not found. No sync writes were made."
+    }
+
+    $workItemKindOptions = @(
+        $workItemKindField.options |
+            ForEach-Object { [string]$_.name }
+    )
+    $expectedWorkItemKinds = @("Feature", "Bug", "Tech Debt", "Documentation", "Automation")
+    $missingWorkItemKinds = @($expectedWorkItemKinds | Where-Object { $workItemKindOptions -notcontains $_ })
+    if ($missingWorkItemKinds.Count -gt 0) {
+        throw "Project Work item kind field is missing options: $($missingWorkItemKinds -join ', '). No sync writes were made."
     }
 
     # Security boundary: discover repositories with an explicit PUBLIC visibility filter.
@@ -298,7 +368,7 @@ try {
 
     if (-not $DryRun) {
         foreach ($repoName in $repoNames) {
-            Ensure-PriorityLabels -RepositoryName $repoName
+            Ensure-CanonicalLabels -RepositoryName $repoName
         }
     }
 
@@ -311,7 +381,9 @@ try {
     Write-Log ("Existing Project items already linked: {0}" -f $script:AlreadyLinkedCount)
     Write-Log ("New Project items added: {0}" -f $script:AddedCount)
     Write-Log ("Priority fields updated: {0}" -f $script:PriorityUpdateCount)
+    Write-Log ("Work item kind fields updated: {0}" -f $script:WorkItemKindUpdateCount)
     Write-Log ("Items with conflicting priority labels: {0}" -f $script:ConflictCount)
+    Write-Log ("Items with conflicting type labels: {0}" -f $script:WorkItemKindConflictCount)
 
     if ($DryRun) {
         Write-Log "Dry run finished. No labels, Project items or fields were changed."
