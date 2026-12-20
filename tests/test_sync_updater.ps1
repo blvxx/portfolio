@@ -49,6 +49,7 @@ Assert-Check ($runner -match "Invoke-WebRequest -UseBasicParsing") "runner downl
 Assert-Check ($runner -match "Get-LatestCachedRelease") "runner can fall back to a cached release"
 Assert-Check ($runner -match "Cache-Control") "runner requests a fresh manifest and scripts"
 Assert-Check ($runner -match "Get-FileHash") "runner verifies cached release consistency"
+Assert-Check ($runner -notmatch "\bexit\s+[01]\b") "runner returns control to its caller instead of exiting the installer process"
 Assert-Check ($runner -notmatch "gh auth token|gh secret set|PROJECT_AUTOMATION_TOKEN") "runner does not export or upload the local token"
 
 $installer = Get-Content -LiteralPath $installerPath -Raw
