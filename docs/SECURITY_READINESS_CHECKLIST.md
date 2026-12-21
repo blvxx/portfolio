@@ -2,7 +2,7 @@
 
 **Status date:** 21 December 2026  
 **Purpose:** distinguish written controls from controls verified on the real operating environment.  
-**Rule:** no client data or credentials are accepted until every mandatory control is verified and the specific engagement is approved.
+**Rule:** no client data or credentials are accepted until every mandatory control is verified and the specific engagement is approved. Russian version: [Чек-лист готовности безопасности](SECURITY_READINESS_CHECKLIST_RU.md).
 
 ## Current baseline
 
