@@ -1,0 +1,89 @@
+# Client Intake — Fintech Support & QA Pilot
+
+Use this checklist before confirming a pilot. Do not request credentials or customer data in the initial conversation.
+
+## A. Business context
+
+| Question | Client response |
+|---|---|
+| Company / product | |
+| Main contact and role | |
+| Business email | |
+| Country / time zone | |
+| What decision should the pilot support? (release, handover, incident, regression) | |
+| Desired delivery window | |
+
+## B. Integration under test
+
+| Question | Client response |
+|---|---|
+| Provider / upstream system | |
+| Receiving application / ERP / CRM / ledger | |
+| Environment (sandbox / staging) | |
+| One critical business flow | |
+| Expected final state | |
+| API or webhook documentation URL | |
+| Event types / API methods in scope | |
+| Known failure modes or recent symptoms | |
+| Correlation / transaction IDs available? | |
+
+## C. Permission and safety gate
+
+- [ ] The client confirms it owns the environment or has authority to test it.
+- [ ] The exact base URL, endpoint and allowed actions are written down.
+- [ ] The environment is non-production.
+- [ ] Test accounts and sandbox tokens are used.
+- [ ] No real card numbers or production customer personal data are supplied.
+- [ ] No production writes, settlement, refunds or irreversible side effects are permitted.
+- [ ] Rate limits, test windows and any prohibited actions are recorded.
+- [ ] The client identifies a contact who can stop the test immediately.
+
+**Do not begin execution unless all required boxes are checked and written authorisation is recorded.**
+
+## D. Data and access
+
+| Item | Status / details |
+|---|---|
+| Sanitised payload examples received | |
+| Expected amount / currency / status rules | |
+| Test credentials provisioned through approved secret channel | |
+| Least-privilege access confirmed | |
+| Test window | |
+| Client emergency / stop contact | |
+| Approved evidence storage and transfer method | |
+| Retention / deletion requirement | |
+
+Never place secrets in this intake file, GitHub issues, ordinary email, screenshots or the public repository. Record only the fact that access was provisioned, not the credential itself.
+
+## E. Pilot boundary
+
+- One integration between two systems.
+- One end-to-end business flow.
+- Up to eight agreed test scenarios.
+- One authorised sandbox/staging environment.
+- Evidence-backed report and one handover call of up to 30 minutes.
+- Target turnaround up to three business days after scope, access and test data are ready.
+- Fixed pilot price €99; taxes, invoice and payment arrangements confirmed before start.
+- Anything outside the above requires a separate written scope and price.
+
+## F. Sign-off
+
+| Approval | Name / date |
+|---|---|
+| Client authority to test | |
+| Approved scope and scenarios | |
+| Approved test window | |
+| Approved access and data boundary | |
+| Commercial terms accepted | |
+| Start authorised by both sides | |
+
+## G. Completion
+
+- [ ] All agreed scenarios have a recorded result.
+- [ ] Evidence is redacted and does not expose secrets or personal data.
+- [ ] Findings include steps to reproduce and impact.
+- [ ] Residual risks and limitations are stated.
+- [ ] Client receives the report through the approved channel.
+- [ ] Handover completed.
+- [ ] Client artefacts are deleted/retained according to the agreed terms.
+- [ ] Any testimonial, logo or case study permission is separately documented.
