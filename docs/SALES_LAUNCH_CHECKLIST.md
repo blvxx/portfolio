@@ -11,7 +11,7 @@
 - [x] Clear exclusions and client authorisation requirements.
 - [x] English landing page: [integration-qa.html](https://blvxx.github.io/portfolio/integration-qa.html).
 - [x] Russian landing page committed to main: [integration-qa-ru.html](https://blvxx.github.io/portfolio/integration-qa-ru.html).
-- [ ] Verify the Russian page renders on GitHub Pages after deployment.
+- [x] Verified the Russian and English service pages render on GitHub Pages.
 - [x] Synthetic webhook reconciliation demo and automated report generation.
 - [x] Public QA source and HookStorm links.
 - [x] Public statement distinguishes synthetic demo from client work.
