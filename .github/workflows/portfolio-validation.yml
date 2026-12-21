@@ -5,6 +5,11 @@ on:
     branches: [main, master]
     paths:
       - "**/*.html"
+      - "styles.css"
+      - "assets/**/*.js"
+      - "assets/**/*.svg"
+      - "partials/**/*.html"
+      - "docs/DESIGN_SYSTEM.md"
       - "scripts/validate_portfolio.py"
       - "scripts/collect_ci_test_metrics.py"
       - "scripts/check_project_registry.py"
@@ -47,6 +52,11 @@ on:
   pull_request:
     paths:
       - "**/*.html"
+      - "styles.css"
+      - "assets/**/*.js"
+      - "assets/**/*.svg"
+      - "partials/**/*.html"
+      - "docs/DESIGN_SYSTEM.md"
       - "scripts/validate_portfolio.py"
       - "scripts/collect_ci_test_metrics.py"
       - "scripts/check_project_registry.py"
