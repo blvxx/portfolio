@@ -39,13 +39,25 @@
     .foot{margin-top:42px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:12px}
     @media(max-width:780px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.target{grid-template-columns:1fr;gap:7px}.target .state{justify-self:start}.section-head{display:block}.section-head p{margin-top:8px}.bar{align-items:flex-start;padding:15px 0;flex-direction:column}}
   </style>
+  <meta name="theme-color" content="#F7F8FC">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <header><div class="wrap bar">
-    <a class="brand" href="index.html">blvxx <span>/ engineering</span></a>
-    <nav aria-label="Основная навигация"><a href="index.html">Лаборатория</a><a href="now.html">Now</a><a href="journal.html">Журнал</a><a href="case-studies.html">Разборы</a></nav>
-  </div></header>
-  <main class="wrap">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="blvxx — главная">blvxx<span>.</span></a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+    <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+      <a href="index.html#projects">Проекты</a><a href="case-studies.html">Разборы</a><a href="index.html#services">Услуги</a><a href="index.html#about">Обо мне</a><a href="index.html#contact">Контакты</a>
+    </nav>
+    <div class="site-header__actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" title="Переключить тему" aria-pressed="false"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg></button><a class="button button--small button--primary" href="index.html#contact">Написать ↗</a></div>
+  </div>
+</header>
+  <nav class="page-subnav" aria-label="Разделы страницы"><a href="#overview">Обзор</a><a href="#test-results">Результаты тестов</a><a href="#matrix">Матрица</a><a href="#repositories">Репозитории</a><a href="#notes">Примечания</a></nav>
+  <main id="main-content" class="wrap">
     <section id="overview">
       <p class="eyebrow">BLVXX / CI EVIDENCE</p>
       <h1>Проверки проектов.<br><span style="color:var(--accent)">Без догадок.</span></h1>
@@ -83,7 +95,13 @@
         <p class="muted">Снимок обновляется GitHub Actions при плановом или ручном health-аудите. Ни один workflow не сливается автоматически; отчёт не содержит приватных репозиториев, issue/PR-текстов или содержимого пользовательских данных.</p>
       </div>
     </section>
-    <footer class="foot"><span>© blvxx · Independent Engineering</span><span><a href="now.html">Now</a> · <a href="journal.html">Журнал</a> · <a href="https://github.com/blvxx/portfolio/blob/main/docs/project-registry.json">Реестр проверок</a> · <a href="https://github.com/blvxx/portfolio">Исходники</a></span></footer>
+    <footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand"><a class="brand" href="index.html">blvxx<span>.</span></a><span>Артём Калинин · Python Developer</span></div>
+    <nav class="footer-nav" aria-label="Дополнительные страницы"><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="ci-status.html">CI Evidence</a><a href="case-studies.html">Разборы</a><a href="integration-qa.html">Integration QA (EN)</a><a href="integration-qa-ru.html">Integration QA (RU)</a><a href="https://github.com/blvxx/portfolio">Исходники сайта</a><a href="https://github.com/blvxx">GitHub</a></nav>
+    <span class="footer-copyright">© <span id="current-year">2026</span> blvxx</span>
+  </div>
+</footer>
   </main>
   <script>
     const stateLabels = {

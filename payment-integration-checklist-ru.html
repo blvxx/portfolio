@@ -26,10 +26,25 @@
     @media(max-width:640px){.hero{padding:36px 0 24px}.cta{align-items:flex-start;flex-direction:column}.button{white-space:normal}}
     @media print{ :root{color:#111;background:#fff}body{background:#fff;color:#111;font-size:10pt}.wrap{width:100%;max-width:none}header,.nav a,.cta,footer .meta{display:none!important}.hero{padding-top:0}h1{font-size:27pt;color:#111}.lead,.intro,.meta{color:#333}.notice,.group,.stop{background:#fff!important;color:#111!important;border:1px solid #aaa;break-inside:avoid}.group{padding:12px;margin-top:8px}section{padding:12px 0}h2{font-size:16pt;color:#111}.checks li{color:#111;font-size:9.5pt;break-inside:avoid}.checks li:before{color:#111}.cta{display:none}a{color:#111;text-decoration:none}}
   </style>
+  <meta name="theme-color" content="#F7F8FC">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-<header><div class="wrap nav"><a href="integration-qa-ru.html">← Fintech Support &amp; QA</a><span><a href="payment-integration-checklist.html" lang="en">English version</a></span></div></header>
-<main class="wrap">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="blvxx — главная">blvxx<span>.</span></a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+    <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+      <a href="index.html#projects">Проекты</a><a href="case-studies.html">Разборы</a><a href="index.html#services">Услуги</a><a href="index.html#about">Обо мне</a><a href="index.html#contact">Контакты</a>
+    </nav>
+    <div class="site-header__actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" title="Переключить тему" aria-pressed="false"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg></button><a class="button button--small button--primary" href="index.html#contact">Написать ↗</a></div>
+  </div>
+</header>
+  <nav class="page-subnav" aria-label="Разделы страницы"><a href="integration-qa-ru.html">← Integration QA</a><a href="payment-integration-checklist.html">English version</a></nav>
+<main id="main-content" class="wrap">
   <div class="hero">
     <p class="kicker">BLVXX / БЕСПЛАТНЫЙ ИНЖЕНЕРНЫЙ МАТЕРИАЛ</p>
     <h1>Чек-лист проверки платёжной интеграции перед релизом</h1>
@@ -113,6 +128,12 @@
     <a class="button" href="integration-qa-ru.html">Посмотреть QA-пилот</a>
   </div>
 </main>
-<footer><div class="wrap">BLVXX · Независимая проверка платёжных и API-интеграций · <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform">Открыть QA-лабораторию</a></div></footer>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand"><a class="brand" href="index.html">blvxx<span>.</span></a><span>Артём Калинин · Python Developer</span></div>
+    <nav class="footer-nav" aria-label="Дополнительные страницы"><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="ci-status.html">CI Evidence</a><a href="case-studies.html">Разборы</a><a href="integration-qa.html">Integration QA (EN)</a><a href="integration-qa-ru.html">Integration QA (RU)</a><a href="https://github.com/blvxx/portfolio">Исходники сайта</a><a href="https://github.com/blvxx">GitHub</a></nav>
+    <span class="footer-copyright">© <span id="current-year">2026</span> blvxx</span>
+  </div>
+</footer>
 </body>
 </html>

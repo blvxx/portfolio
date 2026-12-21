@@ -60,17 +60,28 @@
     @media(max-width:600px){.wrap{width:calc(100% - 30px)}.top-inner{align-items:flex-start;padding:12px 0}.top nav{gap:8px 12px;font-size:10px}.hero{padding:58px 0 43px}.lead{font-size:15px}.section-head{display:block}.intro{margin-top:12px}.cards,.boundary{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-head{align-items:flex-start;flex-direction:column}.cta{align-items:flex-start;flex-direction:column}.amount{font-size:42px}table{font-size:11px}th,td{padding:8px 6px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
   </style>
+  <meta name="theme-color" content="#F7F8FC">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+  <link rel="alternate" hreflang="ru" href="https://blvxx.github.io/portfolio/integration-qa-ru.html">
+  <link rel="alternate" hreflang="en" href="https://blvxx.github.io/portfolio/integration-qa.html">
+  <link rel="alternate" hreflang="x-default" href="https://blvxx.github.io/portfolio/integration-qa.html">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="index.html">blvxx<span>.</span></a>
-      <nav aria-label="Навигация по услуге">
-        <a href="#demo">Демо</a><a href="#csv-demo">Сверка CSV</a><a href="payment-integration-checklist-ru.html">Чек-лист</a><a href="#pilot">Пилот €99</a><a href="#process">Процесс</a><a href="#limits">Ограничения</a><a href="#contact">Контакт</a><a href="integration-qa.html" lang="en">EN</a>
-      </nav>
-    </div>
-  </header>
-  <main>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="blvxx — главная">blvxx<span>.</span></a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+    <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+      <a href="index.html#projects">Проекты</a><a href="case-studies.html">Разборы</a><a href="index.html#services">Услуги</a><a href="index.html#about">Обо мне</a><a href="index.html#contact">Контакты</a>
+    </nav>
+    <div class="site-header__actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" title="Переключить тему" aria-pressed="false"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg></button><a class="button button--small button--primary" href="index.html#contact">Написать ↗</a></div>
+  </div>
+</header>
+  <nav class="page-subnav" aria-label="Разделы страницы"><a href="#demo">Демо</a><a href="#csv-demo">Сверка CSV</a><a href="payment-integration-checklist-ru.html">Чек-лист</a><a href="#pilot">Пилот €99</a><a href="#process">Процесс</a><a href="#limits">Ограничения</a><a href="#contact">Контакт</a><a href="integration-qa.html">EN</a></nav>
+  <main id="main-content">
     <section class="hero" id="service">
       <div class="wrap hero-grid">
         <div>
@@ -234,6 +245,12 @@
       </div></div>
     </section>
   </main>
-  <footer><div class="wrap foot"><span>Fintech Support &amp; QA · Независимая инженерная демонстрация</span><span><a href="index.html">Портфолио blvxx</a> · <a href="https://github.com/blvxx/qa-engineering-labs">Исходники QA-лаборатории</a> · <a href="https://github.com/blvxx">GitHub</a></span></div></footer>
+  <footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand"><a class="brand" href="index.html">blvxx<span>.</span></a><span>Артём Калинин · Python Developer</span></div>
+    <nav class="footer-nav" aria-label="Дополнительные страницы"><a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="ci-status.html">CI Evidence</a><a href="case-studies.html">Разборы</a><a href="integration-qa.html">Integration QA (EN)</a><a href="integration-qa-ru.html">Integration QA (RU)</a><a href="https://github.com/blvxx/portfolio">Исходники сайта</a><a href="https://github.com/blvxx">GitHub</a></nav>
+    <span class="footer-copyright">© <span id="current-year">2026</span> blvxx</span>
+  </div>
+</footer>
 </body>
 </html>
