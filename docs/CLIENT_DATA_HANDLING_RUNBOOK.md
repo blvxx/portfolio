@@ -2,7 +2,7 @@
 
 **Status:** proposed operating procedure; technical controls must be verified before any client material is accepted.  
 **Applies to:** blvxx Payment Integration Assurance pilots and separately scoped regression work.  
-**Public explanation:** [Security & Data Handling (EN)](../security-data-handling.html) · [Безопасность и обработка данных (RU)](../security-data-handling-ru.html)
+**Public explanation:** [Security & Data Handling (EN)](../security-data-handling.html) · [Безопасность и обработка данных (RU)](../security-data-handling-ru.html). Windows readiness: [checklist EN](SECURITY_READINESS_CHECKLIST.md) · [чек-лист RU](SECURITY_READINESS_CHECKLIST_RU.md).
 
 > This runbook is not proof that a control is already configured. Never mark a control complete based only on this document. Record observed settings or evidence in the engagement's private checklist.
 
