@@ -97,7 +97,7 @@
 **Resume rule:** continue from the latest public repository health report. Do not treat documentation-only CI success as proof that child application suites were retested; use each project's own workflow on its current main SHA.
 
 
-## Fintech Support & QA paid-pilot validation — 21 December 2026
+## blvxx Payment Integration Assurance paid-pilot validation — 21 December 2026
 
 - [x] Package the FinTech QA lab as a separate public service page: https://blvxx.github.io/portfolio/integration-qa.html.
 - [x] Define a €99 introductory pilot: one authorised sandbox integration, one critical flow, up to 8 scenarios, a written evidence-backed report and 30-minute handover; state target turnaround and exclusions.
