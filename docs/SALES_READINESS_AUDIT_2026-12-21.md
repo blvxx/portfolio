@@ -9,7 +9,7 @@
 | Area | Result | Evidence / remaining work |
 |---|---|---|
 | English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
-| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 42 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. The offline webhook simulator now applies a bounded generic retry classification (selected 408/425/429/5xx statuses, max three attempts) and stops on non-retryable responses. |
+| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 48 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. The offline webhook simulator applies a bounded generic retry classification (selected 408/425/429/5xx statuses, max three attempts), stops on non-retryable responses, and ignores stale payment-state events so they cannot roll back a newer accepted state. |
 | Portfolio CI validation | PASS | Workflow `50794862322`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
 | QA repository inventory CI | PASS | Workflow `50794314058` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
@@ -31,8 +31,10 @@ The pages are static and use email links rather than a web form or embedded chec
 ### Synthetic demo
 
 The fixture and code in [QA Engineering Labs](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation) agree:
-- four deliveries and three unique webhook events;
+- six deliveries and five unique webhook events;
 - one identical duplicate suppressed without another sync;
+- sequence 1 `authorized` advances to sequence 3 `captured`; a delayed sequence 2 `authorized` event is ignored without a second sync or state rollback;
+- a newer event sequence that attempts to move the configured linear state backwards is rejected;
 - one simulated HTTP 503 followed by a successful 201 retry;
 - one intentionally seeded provider-to-ledger difference of 100 minor RUB units (1.00 RUB);
 - report status `ATTENTION_REQUIRED` because the fixture deliberately contains that mismatch.
@@ -42,7 +44,7 @@ The original webhook script uses local files and Python's standard library. The 
 ### CI evidence and unrelated status
 
 - Portfolio page validation, navigation and sitemap checks passed after the checklist pages were added in GitHub Actions run [50794862322](https://github.com/blvxx/portfolio/actions/runs/50794862322).
-- FinTech QA workflow [#50804078470](https://github.com/blvxx/qa-engineering-labs/actions/runs/50804078470) passed all 42 pytest tests, both UI E2E tests, and all three quality / Compose / browser jobs after the scenario catalogue and bounded retry updates. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
+- FinTech QA workflow [#50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206) passed all 48 pytest tests, both UI E2E tests, and all three quality / Compose / browser jobs after the scenario catalogue, bounded retry and out-of-order state-event updates. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
 - QA project inventory integrity passed in run [50794314058](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058).
 - GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
