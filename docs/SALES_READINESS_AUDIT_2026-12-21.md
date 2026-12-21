@@ -12,7 +12,7 @@
 | Synthetic integration demo | PASS | Reproducible local scenario, JSON/Markdown report and five focused tests. No real payment provider or client environment is connected. |
 | Portfolio CI validation | PASS | Workflow `50755117325`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully. |
 | QA repository inventory CI | PASS | Workflow `50750664871` completed successfully. |
-| Delivery documents | PASS WITH OPEN FIELDS | Intake, SOW, report template, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
+| Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
 | CIS prospect list | PASS WITH CORRECTIONS | Eight public technical-fit records remain after re-verification. One stale domain was removed and replaced. Buying intent and permission are not established. |
 | Payment and tax onboarding | BLOCKED | Contracting identity, tax treatment, invoice currency, payment corridor and bank acceptance have not been independently confirmed. |
 | First paid pilot | NOT YET ACHIEVED | No paid client delivery or commercial validation is claimed. |
@@ -37,7 +37,7 @@ The fixture and code in [QA Engineering Labs](https://github.com/blvxx/qa-engine
 - one intentionally seeded provider-to-ledger difference of 100 minor RUB units (1.00 RUB);
 - report status `ATTENTION_REQUIRED` because the fixture deliberately contains that mismatch.
 
-The script uses local files and Python's standard library. The test suite checks duplicate suppression, retry, reconciliation, conflicting replay rejection and report scope wording. The published demo is not evidence of a live PSP, bank, client or production integration.
+The script uses local files and Python's standard library. The test suite checks duplicate suppression, retry, reconciliation, conflicting replay rejection and report scope wording. The published demo is not evidence of a live PSP, bank, client or production integration. Generated report directories are now ignored by Git, and the public QA README explicitly prohibits storing client payloads, secrets or customer evidence in this repository; real client artefacts must live in an approved private workspace.
 
 ### CI evidence and unrelated status
 
