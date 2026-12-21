@@ -1,0 +1,128 @@
+# Statement of Work — Fintech Support & QA Pilot
+
+> Working template only. It is not a signed contract or legal advice. Complete it for each client and have the legal, tax, payment, confidentiality, liability and jurisdiction terms reviewed as appropriate.
+
+## 1. Parties
+
+**Service provider:** [legal contracting name and registration/tax details, if applicable]  
+**Client:** [legal entity name and registration details]  
+**Client authorised representative:** [name, title, email]  
+**Effective date:** [date]
+
+Do not leave the contracting identity or payment/invoice route ambiguous at signature.
+
+## 2. Objective
+
+Independently verify one client-authorised integration in a non-production environment and provide reproducible evidence about the agreed business flow.
+
+## 3. Approved target
+
+- Upstream system / provider: [name]
+- Receiving system: [name]
+- Environment: [sandbox or staging]
+- Base URL / endpoints: [approved list; do not store secrets here]
+- In-scope event types / API methods: [list]
+- Test window and time zone: [window]
+- Client stop-contact: [name and secure contact route]
+
+The Client confirms that it owns or is authorised to permit testing of the named systems and endpoints.
+
+## 4. Scope and scenarios
+
+**One integration:** [description]  
+**One critical business flow:** [description]  
+**Expected end state:** [description]
+
+| # | Scenario | Expected result | Out of scope / restrictions |
+|---|---|---|---|
+| 1 | Happy path | | |
+| 2 | Duplicate event / idempotency | | |
+| 3 | Transient failure and retry | | |
+| 4 | Delayed or reordered event | | |
+| 5 | Invalid / unexpected payload | | |
+| 6 | Provider/application status mismatch | | |
+| 7 | Reconciliation / amount or currency mismatch | | |
+| 8 | Recovery / repeat verification | | |
+
+Only the rows explicitly agreed by both parties are authorised for execution. Up to eight scenarios are included in the €99 pilot.
+
+## 5. Deliverables
+
+- Agreed scenario matrix and execution results.
+- Redacted evidence and reproducible steps.
+- Findings register with severity, impact and limitations.
+- Residual-risk and next-action summary.
+- One remote handover session of up to 30 minutes.
+
+The report describes the tested scope and observed behaviour only. It is not a guarantee of defect absence, a security certification or regulatory attestation.
+
+## 6. Client responsibilities
+
+The Client will:
+- provide API/webhook documentation, expected business rules and sanitised examples;
+- provide a sandbox/staging environment, test accounts and least-privilege access;
+- confirm legal authority for every target and action;
+- identify rate limits, test windows and prohibited operations;
+- provide a person authorised to pause testing;
+- avoid sending raw card data, production secrets or real customer personal data.
+
+The Service Provider may pause work if access or scope is unsafe, unauthorised or materially different from this statement.
+
+## 7. Safety boundaries
+
+Unless separately agreed in writing (and outside this pilot), the following are prohibited:
+- production transactions or production writes;
+- refunds, settlements or irreversible actions;
+- testing of third-party endpoints not named above;
+- penetration, load, stress or denial-of-service testing;
+- access to raw payment-card data or production customer data;
+- code changes, deployment or remediation.
+
+The Client may stop the test at any time using the contact above.
+
+## 8. Schedule and acceptance
+
+**Start condition:** written approval of scope, authority, access, test data and commercial terms.  
+**Target delivery:** up to three business days after all start conditions are satisfied.  
+**Client review period:** [number] business days after report delivery.  
+**Acceptance criteria:** delivery of the agreed report, scenario results and handover opportunity. Any dispute about a result should identify the specific scenario and evidence concerned.
+
+No timeline begins while required access, documentation, approvals or test data remain outstanding.
+
+## 9. Fee and payment
+
+**Fixed pilot fee:** €99.  
+**Payment timing:** [complete before signature].  
+**Payment method and currency:** [confirm before signature].  
+**Invoice / tax treatment:** [confirm applicable treatment and details before signature].
+
+No additional work or fee is authorised unless both parties agree a written change.
+
+## 10. Confidentiality, data handling and retention
+
+- Approved data categories: [synthetic / sanitised test data only].
+- Approved transfer channel: [secure channel].
+- Approved evidence storage: [location / access controls].
+- Confidentiality terms or NDA: [reference / attach if required].
+- Retention period: [complete].
+- Deletion confirmation: [process and date].
+
+Do not include credentials, full card numbers or live customer data in test reports or source control. Any expanded personal-data processing requires a separate review and suitable terms before access.
+
+## 11. Change control
+
+Any change to systems, endpoints, scenarios, test window, environment, deliverables or fee must be recorded and approved in writing by both parties before the changed work begins.
+
+## 12. Legal terms requiring completion
+
+Before signature, add/review:
+- governing law and dispute forum;
+- confidentiality and permitted use of client materials;
+- intellectual property and reuse of generic test tooling;
+- liability cap, exclusions and insurance position;
+- cancellation, suspension and refund terms;
+- data protection roles, retention, breach notification and cross-border transfer terms;
+- invoice, tax and payment mechanics.
+
+**Client approval:** [name / title / signature / date]  
+**Service Provider approval:** [name / signature / date]
