@@ -25,7 +25,7 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 | API or webhook documentation URL | |
 | Event types / API methods in scope | |
 | Known failure modes or recent symptoms | |
-| Correlation / transaction IDs available? | |\n| Is provider/ledger export reconciliation needed? | |\n| What stable matching key can be used after pseudonymisation? | |\n| Does each source have exactly one row per payment, or are there split entries, fees, refunds or partial captures? | |\n| Which currencies and minor-unit precision are present? | |
+| Correlation / transaction IDs available? | |\n| Is provider/ledger export reconciliation needed? | |\n| What stable matching key can be used after pseudonymisation? | |\n| Does each source have exactly one row per payment, or are there split entries, fees, refunds or partial captures? | |\n| Which currencies and minor-unit precision are present? | |\n| Estimated row count in each export (pilot cap: 5,000 rows per file) | |
 
 ## C. Permission and safety gate
 
