@@ -163,8 +163,8 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 **Приоритет: P0. Перед активными продажами.**
 
 - [x] Исправить англоязычную страницу: навигация, футер, skip-link и доступные подписи теперь на английском.
-- [x] Устранить буквальные последовательности `\\n` в коммерческих Markdown-файлах Product Positioning, Go-to-Market и Sales Kit.
-- [x] Обновить FinTech CI-ссылки и тестовые числа в относящихся к продукту README и Sales Readiness Audit; подтверждённая база — run #50760458982 (39 pytest, 2 UI E2E), inventory #50760450299.
+- [x] Исправить форматирование Markdown во всех выявленных коммерческих документах и шаблонах: Product Positioning, Go-to-Market, Sales Kit, Sales Launch Checklist, SOW, Intake, Execution Runbook, Client Report и Cross-Border Checklist (EN/RU).
+- [x] Обновить FinTech CI-ссылки и тестовые числа в относящихся к продукту README и коммерческих документах; подтверждённые запуски: FinTech QA #50794165833 и QA inventory #50795041789.
 - [ ] Устранить неверные repository Homepage URLs и описания.
 - [x] Утвердить рабочее название `blvxx Payment Integration Assurance` и синхронизировать его на EN/RU страницах, в README и коммерческих документах.
 - [x] Автоматически проверить внутренние ссылки, якоря и sitemap на всех четырёх страницах услуги и чек-листов.
