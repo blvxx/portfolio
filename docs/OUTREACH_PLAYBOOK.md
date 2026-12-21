@@ -45,6 +45,33 @@ Only after a documented request/opt-in, send a short, personalised note:
 
 Do not attach files unless requested. Do not include production screenshots, secrets or client material.
 
+### Email template — only after documented permission
+
+**Subject:** По вашему запросу — описание пилота по проверке платёжных/API-интеграций
+
+Здравствуйте, [имя]!
+
+Вы разрешили отправить краткое описание услуги. Я занимаюсь независимой проверкой API и платёжных интеграций: дубли webhook, повторные запросы после временных ошибок, синхронизация статусов и сверка данных между системами.
+
+Предлагаю небольшой фиксированный пилот:
+- одна интеграция между двумя системами;
+- один критический бизнес-поток;
+- до 8 согласованных сценариев;
+- только авторизованная sandbox/staging-среда;
+- отчёт с шагами воспроизведения, доказательствами, рисками и следующими действиями;
+- стоимость — €99, условия оплаты и выставления счёта согласуем до старта.
+
+Описание и синтетический пример: https://blvxx.github.io/portfolio/integration-qa-ru.html  
+Исходники тестовой лаборатории: https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform
+
+Для первого обсуждения достаточно знать провайдера, принимающую систему и один критический сценарий. Доступы, секреты и данные клиентов присылать не нужно.
+
+Если тема больше неактуальна, просто сообщите — дальнейших сообщений не будет.
+
+С уважением,  
+Артём Калинин  
+blvx8x@gmail.com
+
 ## 5. Follow-up policy
 
 - Send only within the permission granted and any applicable law.
