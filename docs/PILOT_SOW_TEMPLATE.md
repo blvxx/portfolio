@@ -108,12 +108,16 @@ No additional work or fee is authorised unless both parties agree a written chan
 - Approved export fields and matching rule (if CSV reconciliation is included): [list].
 - Confirmation that source identifiers have been pseudonymised before transfer: [yes / no].
 - Approved transfer channel: [secure channel].
-- Approved evidence storage: [location / access controls].
+- Approved evidence storage: [exact location, access controls and access list].
+- Processing / storage jurisdiction and any third-party services or subprocessors: [list; client approval where required].
+- Approved recipient(s) and report-transfer channel: [list].
+- Incident contact and notification route: [name / secure contact route].
 - Confidentiality terms or NDA: [reference / attach if required].
 - Retention period: [complete].
-- Deletion confirmation: [process and date].
+- Deletion confirmation: [process, categories, target date and evidence/log].
+- Backup / version-history limitations and exceptions: [describe; do not promise deletion from backups unless verified].
 
-Do not include credentials, full card numbers or live customer data in test reports or source control. Any expanded personal-data processing requires a separate review and suitable terms before access.
+Do not include credentials, full card numbers or live customer data in test reports or source control. Any expanded personal-data processing requires a separate review and suitable terms before access. No client file or secret may be transferred until the provider has verified the workstation baseline and the parties have approved the actual transfer and storage method. If these conditions are not met, work does not start.
 
 ## 11. Change control
 
