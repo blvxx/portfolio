@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c131e">
-  <meta name="description" content="Независимое тестирование платёжных интеграций, API и webhooks. Фиксированный пилот €99, только sandbox/staging и тестовые данные.">
+  <meta name="description" content="Независимая проверка платёжных и API-интеграций для IT-интеграторов и небольших финтех-команд: дубли webhook, повторы, расхождения и сверка provider-to-ledger до сдачи проекта.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fintech Support & QA — проверка надёжности интеграций">
   <meta property="og:description" content="Проверка дублей webhook, повторов после ошибок, синхронизации и сверки платежей до релиза.">
@@ -76,7 +76,7 @@
         <div>
           <p class="eyebrow">BLVXX / FINTECH SUPPORT &amp; QA</p>
           <h1>Проверьте интеграцию <span>до того, как ошибка затронет клиента.</span></h1>
-          <p class="lead">Независимое тестирование платёжных webhooks, API и обмена данными между системами. Проверяю не только успешный сценарий, но и дубли событий, повторные запросы после ошибок, частичные сбои и расхождения в финансовых данных.</p>
+          <p class="lead">Для IT-интеграторов и небольших финтех/SaaS-команд: независимая проверка одного критического платёжного/API-потока перед релизом или сдачей проекта заказчику. Проверяю дубли событий, повторы, частичные сбои, рассинхронизацию статусов и расхождения provider-to-ledger — с воспроизводимыми доказательствами, а не только отметкой «прошло».</p>
           <div class="actions">
             <a class="button primary" href="mailto:blvx8x@gmail.com?subject=Fintech%20Support%20%26%20QA%20%E2%80%94%20пилот">Обсудить пилот €99</a>
             <a class="button" href="#demo">Посмотреть пример отчёта ↓</a>
@@ -84,8 +84,8 @@
           </div>
         </div>
         <aside class="aside">
-          <strong>Одна интеграция.<br>Один критический поток.</strong>
-          <p>Небольшая проверка перед релизом, передачей проекта заказчику или после инцидента. Только авторизованная тестовая среда и тестовые данные.</p>
+          <strong>Независимая проверка перед сдачей.</strong>
+          <p>Для команд, которые внедряют интеграции заказчикам и хотят получить вторую проверку перед релизом. Только разрешённая sandbox/staging-среда.</p>
         </aside>
       </div>
     </section>
@@ -96,7 +96,7 @@
           <article class="card"><span class="num">01 / WEBHOOKS</span><h3>Доставка и идемпотентность</h3><p>Повторные события, дубли, задержки, порядок доставки, подписи и подтверждения приёма.</p></article>
           <article class="card"><span class="num">02 / API</span><h3>Контракты и ошибки</h3><p>Схемы запросов и ответов, валидация, авторизация, тайм-ауты, лимиты и ошибки провайдера.</p></article>
           <article class="card"><span class="num">03 / SYNC</span><h3>Согласованность систем</h3><p>Сопоставление статусов платежа, заказа, подписки или аккаунта между провайдером и приложением.</p></article>
-          <article class="card"><span class="num">04 / DATA</span><h3>Сверка данных</h3><p>Сравнение записей, сумм, валют, статусов, пропущенных и повторных строк.</p></article>
+          <article class="card"><span class="num">04 / DATA</span><h3>Сверка provider-to-ledger</h3><p>Сопоставление обезличенных CSV-выгрузок по идентификатору платежа: пропуски, дубли, расхождения сумм и валют. Итоги считаются отдельно по каждой валюте.</p></article>
           <article class="card"><span class="num">05 / RECOVERY</span><h3>Сбой и восстановление</h3><p>Временная недоступность зависимости, безопасные повторы и частичное выполнение.</p></article>
           <article class="card"><span class="num">06 / REPORT</span><h3>Понятные результаты</h3><p>Шаги воспроизведения, доказательства, влияние, серьёзность и рекомендации для повторной проверки.</p></article>
         </div>
@@ -128,6 +128,8 @@
               <a class="button" href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation">Сценарий и ожидаемый результат ↗</a>
               <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/webhook_reconciliation_demo.py">Генератор отчёта ↗</a>
               <a class="button" href="https://github.com/blvxx/HookStorm">HookStorm — инструмент проверки webhook ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py">CLI для сверки CSV ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md">Пример отчёта ↗</a>
             </div>
           </div>
         </div>
@@ -145,6 +147,7 @@
               <li>Один критический бизнес-поток, например: успешная оплата → обновление заказа или ledger.</li>
               <li>До 8 сценариев: штатный путь, дубль, повтор, ошибка и сверка.</li>
               <li>Одна тестовая среда sandbox/staging, предоставленная или письменно разрешённая заказчиком.</li>
+              <li>При необходимости — сверка одной обезличенной CSV-выгрузки провайдера и одной выгрузки ledger, если согласовано правило «одна строка на платёж».</li>
               <li>Письменный отчёт с проверками, доказательствами, находками, остаточными рисками и следующими действиями.</li>
               <li>Одна удалённая встреча по результатам до 30 минут.</li>
             </ul>
@@ -160,6 +163,7 @@
               <li>Дополнительная интеграция, бизнес-поток или сценарии требуют отдельной оценки и письменного согласования.</li>
               <li>Отсутствие найденных дефектов не является гарантией их полного отсутствия.</li>
             </ul>
+            <p class="note">После пилота при регулярной потребности можно отдельно согласовать повторяемый регрессионный набор pytest/Postman и подключение к CI. Это не входит в пилот за €99.</p>
           </aside>
         </div>
       </div>
