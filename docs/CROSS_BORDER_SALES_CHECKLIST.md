@@ -21,6 +21,12 @@ Use this before accepting a project from a client in another country. It is an o
 - [ ] Invoice description matches the actual service and the SOW (for example: authorised sandbox API/webhook integration testing and evidence report).
 - [ ] Contract, invoice, report/acceptance evidence and bank payment reference can be reconciled to the same engagement ID.
 
+### Российский налоговый режим — проверить до выставления счёта
+
+Для ИП на УСН ФНС указывает порог доходов для освобождения от НДС в 20 млн ₽ на 2026 год; превышение дохода за 2025 год или превышение порога в течение 2026 года может повлечь обязанность исчислять НДС с соответствующего момента. С 1 января 2026 года основная ставка НДС в РФ повышена до 22%; для некоторых плательщиков УСН могут применяться специальные ставки 5%/7% без вычетов — применимость зависит от режима и условий конкретного ИП. Не применяй эти цифры к счёту автоматически: сначала уточни свой режим, доход за 2025/2026 годы и налоговую классификацию именно услуги тестирования/QA у бухгалтера.
+
+Официальные источники: [ФНС — изменения налогового законодательства 2026](https://www.nalog.gov.ru/rn77/promo/new2026/) · [ФНС — порог НДС на УСН 20 млн ₽](https://www.nalog.gov.ru/rn77/news/activities_fts/16635360/).
+
 ## 3. Bank and settlement corridor
 
 - [ ] The receiving bank confirms it can accept payment from the named country and client bank.
