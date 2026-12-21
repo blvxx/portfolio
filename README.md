@@ -65,7 +65,7 @@
 - payment-integration-checklist.html / payment-integration-checklist-ru.html — бесплатный печатный чек-лист релизной проверки платёжной интеграции.
 - docs/SALES_LAUNCH_CHECKLIST.md и docs/SALES_READINESS_AUDIT_2026-12-21.md — текущая проверка готовности к первому коммерческому пилоту.
 - [Security & Data Handling (EN)](security-data-handling.html) / [Безопасность и обработка данных (RU)](security-data-handling-ru.html) — публичные границы данных, доступа, передачи и удаления.
-- [Client Data Handling Runbook](docs/CLIENT_DATA_HANDLING_RUNBOOK.md) и [Security Readiness Checklist](docs/SECURITY_READINESS_CHECKLIST.md) — обязательные внутренние проверки до приёма клиентских данных.
+- [Client Data Handling Runbook](docs/CLIENT_DATA_HANDLING_RUNBOOK.md) и [Security Readiness Checklist EN](docs/SECURITY_READINESS_CHECKLIST.md) · [Чек-лист безопасности RU](docs/SECURITY_READINESS_CHECKLIST_RU.md) — обязательные проверки до приёма клиентских данных.
 - docs/CROSS_BORDER_SALES_CHECKLIST.md — проверка договора, налогов, банковского маршрута и санкционных ограничений для трансграничной сделки.
 - docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблоны отчёта на EN/RU и регламент выполнения.
 - docs/SALES_KIT.md, docs/CLIENT_INTAKE.md / docs/CLIENT_INTAKE_RU.md, docs/PILOT_SOW_TEMPLATE.md / docs/PILOT_SOW_TEMPLATE_RU.md, docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md — комплект материалов для первого пилота на EN/RU.
