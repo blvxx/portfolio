@@ -11,7 +11,7 @@
 | English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
 | Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 39 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. |
 | Portfolio CI validation | PASS | Workflow `50759383414`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
-| QA repository inventory CI | PASS | Workflow `50759299775` completed successfully. |
+| QA repository inventory CI | PASS | Workflow `50760450299` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
 | CIS prospect list | PASS WITH CORRECTIONS | Eight technical-fit records remain. The stale 2dev.kz lead was removed, Alashed IT added, INNASOFT's published personal Gmail was flagged for confirmation, and ePay's unverified direct email/phone were removed in favour of its current contact form. Buying intent and permission are not established. |
 | Payment and tax onboarding | BLOCKED | Contracting identity, tax treatment, invoice currency, payment corridor and bank acceptance have not been independently confirmed. |
