@@ -1,4 +1,4 @@
-# Fintech Support & QA — Sales Readiness Audit
+# blvxx Payment Integration Assurance — Sales Readiness Audit
 
 **Audit date:** 2026-12-21  
 **Scope:** public service pages, QA demonstration, delivery kit, prospect register and first-sale operating gates.  
@@ -10,7 +10,7 @@
 |---|---|---|
 | English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
 | Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 39 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. |
-| Portfolio CI validation | PASS | Workflow `50759383414`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
+| Portfolio CI validation | PASS | Workflow `50760051395`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
 | QA repository inventory CI | PASS | Workflow `50760450299` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
 | CIS prospect list | PASS WITH CORRECTIONS | Eight technical-fit records remain. The stale 2dev.kz lead was removed, Alashed IT added, INNASOFT's published personal Gmail was flagged for confirmation, and ePay's unverified direct email/phone were removed in favour of its current contact form. Buying intent and permission are not established. |
@@ -42,8 +42,8 @@ The original webhook script uses local files and Python's standard library. The 
 ### CI evidence and unrelated status
 
 - Portfolio page validation, navigation and sitemap checks passed after the checklist pages were added in GitHub Actions run [50760051395](https://github.com/blvxx/portfolio/actions/runs/50760051395).
-- FinTech QA workflow [50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399) passed 39 pytest tests, 2 UI E2E tests, and all three quality / Compose / browser jobs. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
-- QA project inventory integrity passed in run [50759299775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759299775).
+- FinTech QA workflow [50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982) passed 39 pytest tests, 2 UI E2E tests, and all three quality / Compose / browser jobs. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
+- QA project inventory integrity passed in run [50760450299](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760450299).
 - GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
 
