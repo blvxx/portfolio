@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практический чек-лист из 20 пунктов для проверки платёжных API, webhook и ledger перед релизом или сдачей проекта.">
+  <link rel="canonical" href="https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html">
+  <title>Чек-лист проверки платёжной интеграции перед релизом | blvxx</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8eef5;background:#0c131e;--muted:#9aabba;--line:#263647;--panel:#131f2d;--accent:#9ee7cf}
+    *{box-sizing:border-box}body{margin:0;line-height:1.55}.wrap{width:min(980px,calc(100% - 36px));margin:0 auto}
+    a{color:var(--accent)}header{border-bottom:1px solid var(--line);padding:16px 0}.nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+    .hero{padding:48px 0 32px}.kicker{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+    h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1.03;margin:10px 0 18px;max-width:820px}
+    .lead{max-width:760px;color:#bfccd8;font-size:17px}.meta{color:var(--muted);font-size:12px}
+    .notice{border:1px solid #6b5439;background:#291f16;color:#f4d5a9;padding:16px 18px;border-radius:12px;margin:22px 0}
+    section{padding:27px 0;border-top:1px solid var(--line)}h2{font-size:23px;margin:0 0 8px}h3{font-size:15px;margin:0 0 12px;color:#dce7f1}
+    .intro{color:var(--muted);font-size:13px;margin:0 0 18px}.group{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin-top:14px}
+    .checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.checks li{display:grid;grid-template-columns:20px 1fr;gap:10px;color:#d6e0e9;font-size:14px}
+    .checks li:before{content:"□";font-size:17px;line-height:1;color:var(--accent)}.checks strong{color:#fff}
+    .stop{border-left:3px solid #f0ad72;background:#f0ad7210;padding:16px 18px;margin-top:18px;border-radius:0 10px 10px 0;color:#d9c6b0;font-size:13px}
+    .cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:28px 0}
+    .cta h2{margin-bottom:5px}.cta p{margin:0;color:var(--muted);font-size:13px}
+    .button{display:inline-block;text-decoration:none;padding:12px 16px;border-radius:9px;background:var(--accent);color:#082019;font-weight:800;font-size:13px;white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}
+    @media(max-width:640px){.hero{padding:36px 0 24px}.cta{align-items:flex-start;flex-direction:column}.button{white-space:normal}}
+    @media print{ :root{color:#111;background:#fff}body{background:#fff;color:#111;font-size:10pt}.wrap{width:100%;max-width:none}header,.nav a,.cta,footer .meta{display:none!important}.hero{padding-top:0}h1{font-size:27pt;color:#111}.lead,.intro,.meta{color:#333}.notice,.group,.stop{background:#fff!important;color:#111!important;border:1px solid #aaa;break-inside:avoid}.group{padding:12px;margin-top:8px}section{padding:12px 0}h2{font-size:16pt;color:#111}.checks li{color:#111;font-size:9.5pt;break-inside:avoid}.checks li:before{color:#111}.cta{display:none}a{color:#111;text-decoration:none}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="integration-qa-ru.html">← Fintech Support &amp; QA</a><span><a href="payment-integration-checklist.html" lang="en">English version</a></span></div></header>
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">BLVXX / БЕСПЛАТНЫЙ ИНЖЕНЕРНЫЙ МАТЕРИАЛ</p>
+    <h1>Чек-лист проверки платёжной интеграции перед релизом</h1>
+    <p class="lead">20 практических проверок платёжного API, webhook и ledger перед выпуском или передачей проекта заказчику. Используйте материал для совместного обсуждения с разработкой, delivery и финансами — это не сертификация и не замена тестирования конкретной интеграции.</p>
+    <p class="meta">Версия 1.0 · Можно распечатать · Для проверки в sandbox/staging</p>
+    <div class="notice"><strong>Сначала безопасность:</strong> проверяйте только системы, которыми владеете или на тестирование которых получили явное разрешение. Используйте sandbox/staging и синтетические или обезличенные данные. Не запускайте реальные платежи, возвраты или записи в production по этому чек-листу.</div>
+  </div>
+
+  <section>
+    <h2>1. Объём, доступ и тестовые данные</h2>
+    <p class="intro">До первого запроса необходимо точно определить границы тестирования.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Есть письменное разрешение.</strong> Известны владелец системы, разрешённые endpoints, окно тестирования и контакт для остановки.</span></li>
+      <li><span><strong>Среда непроизводственная.</strong> Адреса sandbox/staging и тестовые доступы отделены от production.</span></li>
+      <li><span><strong>Данные безопасны.</strong> Не используются реальные данные карт, production-секреты и ненужные персональные данные клиентов.</span></li>
+      <li><span><strong>Объём ограничен.</strong> Зафиксированы один бизнес-поток, разрешённые API-методы/события, лимиты и запрещённые действия.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>2. Платёжный запрос и идемпотентность</h2>
+    <p class="intro">Тайм-аут или повтор запроса не должны создавать второй финансовый эффект.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Ключ идемпотентности стабилен.</strong> Повтор той же логической операции использует тот же ключ.</span></li>
+      <li><span><strong>Повтор безопасен.</strong> Повторный запрос не создаёт вторую оплату, заявку или проводку в ledger.</span></li>
+      <li><span><strong>Конфликт ключа отклоняется.</strong> Повторное использование ключа с другим payload отклоняется или обрабатывается согласно контракту провайдера.</span></li>
+      <li><span><strong>Проверен неоднозначный ответ.</strong> Если ответ потерян после фиксации операции, клиент может безопасно проверить итоговый статус до повтора.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>3. Доставка webhook и восстановление</h2>
+    <p class="intro">Успешный HTTP-ответ сам по себе не доказывает, что событие обработано правильно.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Проверка подписи определена.</strong> Неверные подписи отклоняются; секреты не попадают в логи и отчёты.</span></li>
+      <li><span><strong>Обработаны повторные event ID.</strong> Повторная доставка не запускает бизнес-эффект второй раз.</span></li>
+      <li><span><strong>Политика повторов ограничена.</strong> Для временных 5xx/тайм-аутов определены backoff, лимиты и финальное состояние.</span></li>
+      <li><span><strong>Ошибки разделены по типам.</strong> Некорректный payload и ошибки авторизации не приводят к бесконечным повторам.</span></li>
+      <li><span><strong>Учтён порядок событий.</strong> Задержанное или пришедшее не по порядку событие не должно незаметно откатывать более новый статус.</span></li>
+      <li><span><strong>Подтверждение после надёжного приёма.</strong> Получатель не подтверждает событие до его безопасного принятия в обработку.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>4. Статусы, суммы и сверка</h2>
+    <p class="intro">Состояния провайдера, приложения и бухгалтерских записей должны иметь согласованное сопоставление.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Сопоставлен жизненный цикл статусов.</strong> Pending, authorised, captured, failed, cancelled, refunded и reversed не смешиваются.</span></li>
+      <li><span><strong>Суммы хранятся в minor units.</strong> Правила разбора decimal, округления и конвертации документированы и проверены.</span></li>
+      <li><span><strong>Валюта указана явно.</strong> Коды валют проверяются; итоги разных валют не суммируются без правила FX.</span></li>
+      <li><span><strong>Обнаруживаются пропуски и дубли проводок.</strong> Записи провайдера и ledger сопоставляются по согласованному стабильному ключу.</span></li>
+      <li><span><strong>Учтены комиссии, возвраты и раздельные операции.</strong> Правило сверки объясняет, как эти строки относятся к исходному платежу.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>5. Наблюдаемость и передача в эксплуатацию</h2>
+    <p class="intro">Команда должна понимать, что произошло, и уметь безопасно восстановить работу.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Есть сквозная корреляция.</strong> ID события провайдера, внутренняя ссылка на платёж и request/correlation ID связываются между системами без раскрытия секретов.</span></li>
+      <li><span><strong>Неуспешные события видны.</strong> Мониторинг и уведомления покрывают исчерпание повторов, dead-letter и расхождения сверки.</span></li>
+      <li><span><strong>Повторная обработка контролируется.</strong> У оператора есть документированный и разрешённый способ проверки и повторной обработки без дублирования операции.</span></li>
+      <li><span><strong>Есть runbook и ответственный.</strong> Понятно, кто расследует расхождения и в какой момент нужно остановить обработку.</span></li>
+    </ul></div>
+    <div class="stop"><strong>Остановите релиз и разберитесь</strong>, если повтор запроса может дублировать финансовый эффект, успешная оплата может пропасть из ledger, статусы могут откатываться без правила или команда не может связать событие провайдера с внутренней записью.</div>
+  </section>
+
+  <section>
+    <h2>Решение о выпуске</h2>
+    <div class="group"><ul class="checks">
+      <li>Для каждого согласованного сценария зафиксированы результат и ссылка на доказательство.</li>
+      <li>Все критические/высокие находки исправлены или явно приняты ответственным владельцем.</li>
+      <li>Известные ограничения, непроверенные сценарии и остаточные риски зафиксированы.</li>
+      <li>Владельцы провайдера, разработки и финансов согласовали сопоставление статусов и правило сверки.</li>
+    </ul></div>
+    <p class="meta">Заполненный чек-лист не доказывает отсутствие дефектов. Он фиксирует, что вопросы были рассмотрены; фактическое поведение нужно проверять разрешёнными тестами и доказательствами.</p>
+  </section>
+
+  <div class="cta">
+    <div><h2>Нужна независимая вторая проверка?</h2><p>Посмотрите фиксированный пилот по платёжным/API-интеграциям и синтетические примеры webhook и CSV-отчётов.</p></div>
+    <a class="button" href="integration-qa-ru.html">Посмотреть QA-пилот</a>
+  </div>
+</main>
+<footer><div class="wrap">BLVXX · Независимая проверка платёжных и API-интеграций · <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform">Открыть QA-лабораторию</a></div></footer>
+</body>
+</html>
