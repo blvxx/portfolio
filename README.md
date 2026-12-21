@@ -4,7 +4,7 @@
 
 Инженерная лаборатория Артёма Калинина: инструменты надёжности интеграций, backend-системы, автоматизация QA, ETL, аналитика данных и support engineering. В центре — проекты, которые можно открыть, запустить, проверить по исходникам и тестам.
 
-**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Fintech Support & QA paid pilot](https://blvxx.github.io/portfolio/integration-qa.html)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx) · [Public project registry](docs/project-registry.json) · [Registry check workflow](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml)
+**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Fintech Support & QA paid pilot](https://blvxx.github.io/portfolio/integration-qa.html)** · **[Пилот Fintech QA на русском](https://blvxx.github.io/portfolio/integration-qa-ru.html)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx) · [Public project registry](docs/project-registry.json) · [Registry check workflow](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml)
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
@@ -60,7 +60,10 @@
 - journal.html — журнал изменений со ссылками на commits и CI.
 - case-studies.html — подробные инженерные разборы.
 - engineering-map.html — карта направлений и исходников.
-- integration-qa.html — клиентская страница услуги Fintech Support & QA с фиксированным пилотным объёмом и ограничениями.
+- integration-qa.html — английская клиентская страница услуги Fintech Support & QA с фиксированным пилотным объёмом и ограничениями.
+- integration-qa-ru.html — русскоязычная версия страницы для клиентов СНГ.
+- docs/SALES_KIT.md, docs/CLIENT_INTAKE.md, docs/PILOT_SOW_TEMPLATE.md — комплект материалов для первого пилота.
+- docs/CIS_PROSPECTS.md и docs/OUTREACH_PLAYBOOK.md — реестр партнёров вне РФ и правила permission-based outreach.
 - github-profile-readme.md — синхронизируемый исходник профильного README.
 - docs/ — roadmap, визуальная система и инструкции публикации.
 
