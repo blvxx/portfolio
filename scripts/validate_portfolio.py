@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "404.html")
+HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html", "404.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
@@ -35,6 +35,8 @@ EXPECTED_LANG = {
     "integration-qa-ru.html": "ru",
     "payment-integration-checklist.html": "en",
     "payment-integration-checklist-ru.html": "ru",
+    "security-data-handling.html": "en",
+    "security-data-handling-ru.html": "ru",
 }
 
 REQUIRED_IDS = {
@@ -46,6 +48,8 @@ REQUIRED_IDS = {
     "case-studies.html": {"hookstorm", "smartstock", "qa", "support", "backend", "wbops"},
     "engineering-map.html": {"model", "domains", "evidence", "supporting", "principles"},
     "ci-status.html": {"overview", "matrix", "notes"},
+    "security-data-handling.html": {"main-content"},
+    "security-data-handling-ru.html": {"main-content"},
 }
 
 
@@ -418,10 +422,10 @@ def main() -> int:
             errors.append(f"{filename}: required anchors missing: {', '.join(missing_ids)}")
         if filename in EXPECTED_LANG and parser.lang != EXPECTED_LANG[filename]:
             errors.append(f"{filename}: expected html lang={EXPECTED_LANG[filename]!r}, got {parser.lang!r}")
-        if filename == "integration-qa.html" and re.search(r"[\u0400-\u04FF]", source):
-            errors.append("integration-qa.html: Russian/Cyrillic text detected on the English service page")
-        if filename == "integration-qa.html" and "Payment Integration Assurance" not in parser.title_text:
-            errors.append("integration-qa.html: canonical service name missing from title")
+        if filename in {"integration-qa.html", "payment-integration-checklist.html", "security-data-handling.html"} and re.search(r"[\u0400-\u04FF]", source):
+            errors.append(f"{filename}: Russian/Cyrillic text detected on an English client page")
+        if filename in {"integration-qa.html", "security-data-handling.html"} and "blvxx" not in parser.title_text.lower():
+            errors.append(f"{filename}: blvxx brand missing from title")
         if not parser.title_text:
             errors.append(f"{filename}: missing title")
         if not parser.description:
@@ -517,7 +521,7 @@ def main() -> int:
         except (ET.ParseError, OSError) as exc:
             errors.append(f"sitemap.xml: invalid XML: {exc}")
             sitemap_urls = set()
-        for filename in ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html"):
+        for filename in ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html"):
             expected = "https://blvxx.github.io/portfolio/" if filename == "index.html" else f"https://blvxx.github.io/portfolio/{filename}"
             if expected not in sitemap_urls:
                 errors.append(f"sitemap.xml: missing {expected}")
