@@ -2,7 +2,7 @@
 
 **Status:** technically ready for qualified discovery and demonstration; not yet cleared for cross-border payment acceptance and not commercially validated.  
 **Public pages:** [English](https://blvxx.github.io/portfolio/integration-qa.html) · [Русский](https://blvxx.github.io/portfolio/integration-qa-ru.html) · [Release checklist EN](https://blvxx.github.io/portfolio/payment-integration-checklist.html) · [Чек-лист RU](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html)  
-**Evidence:** [QA lab](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [webhook scenario](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation) · [CSV reconciliation CLI](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py) · [sample report](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md) · [HookStorm](https://github.com/blvxx/HookStorm)
+**Evidence:** [QA lab](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [webhook scenario](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation) · [CSV reconciliation CLI](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py) · [HTML sample report](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.html) · [Markdown sample report](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md) · [HookStorm](https://github.com/blvxx/HookStorm)
 
 ## 1. Offer in one sentence
 
