@@ -98,3 +98,21 @@ The public service name is now blvxx Payment Integration Assurance across the EN
 Portfolio validation was expanded to include the English/Russian service pages and both release checklists. It now checks expected html lang, rejects Cyrillic text on the English service page, and includes the pages in local-link, anchor and sitemap validation. Portfolio validation #50794663921 passed. FinTech QA #50794165833 passed its quality, Compose smoke/recovery and browser E2E jobs. QA inventory #50795041789 passed.
 
 Still open: GitHub repository About/Website metadata has not been changed. The blvxx/portfolio Homepage field currently points to the GitHub profile, and blvxx/qa-engineering-labs points to the retired qa-engineering-portfolio URL. Both should be set to https://blvxx.github.io/portfolio/. The available GitHub connector can update repository files but does not expose a repository metadata write operation. A narrow-screen visual check and a real contact-channel check also remain manual. No payment corridor, paid customer, production integration or client case is claimed.
+
+
+## Security and data handling follow-up — 21 December 2026
+
+Published:
+- [Security & Data Handling (EN)](https://blvxx.github.io/portfolio/security-data-handling.html) and [RU](https://blvxx.github.io/portfolio/security-data-handling-ru.html).
+- [Client Data Handling Runbook](CLIENT_DATA_HANDLING_RUNBOOK.md).
+- [Security Readiness Checklist (EN)](SECURITY_READINESS_CHECKLIST.md) and [RU](SECURITY_READINESS_CHECKLIST_RU.md), including read-only Windows PowerShell checks.
+- Updated EN/RU SOW templates, client intake forms, execution runbook, README and AGENTS.md to make the security no-start gate explicit.
+
+Verification boundary:
+- The public pages and operational documents describe required boundaries; they do not prove that the operator's workstation is configured securely.
+- Device encryption, endpoint protection, Windows updates, firewall, screen lock, MFA, password manager, secure transfer channel, private storage and backup behaviour are not yet verified.
+- No client files, secrets, production credentials or personal customer data are accepted until these controls are checked and the engagement-specific route, storage location, retention, deletion and incident contacts are agreed in writing.
+- NDA/DPA/SOW legal review and the specific tax/banking/cross-border transaction review remain open.
+- No GDPR compliance, security certification, secure upload portal or approved subprocessor is claimed.
+
+Portfolio validation [#50801665115](https://github.com/blvxx/portfolio/actions/runs/50801665115) passed on the commit containing the new EN/RU pages and expanded page/language checks. Pages deployment [#50801665260](https://github.com/blvxx/portfolio/actions/runs/50801665260) completed successfully for that published page set.
