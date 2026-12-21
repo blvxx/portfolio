@@ -4,7 +4,7 @@ This playbook supports the CIS prospect register without treating published cont
 
 ## 1. Rule before email
 
-Because the service is operated from Spain, review the Spanish LSSI-CE Article 21 before sending promotional email. It prohibits advertising/promotional email or equivalent electronic messages that were not previously requested or expressly authorised, subject to the existing-customer exception described in the law. A public company email address is not, by itself, proof of permission.
+The applicable outreach rules depend on the provider's actual place of establishment, the sender's location, the recipient's country and the channel used. If Spanish LSSI-CE applies, Article 21 prohibits promotional email or equivalent electronic messages that were not previously requested or expressly authorised, subject to the existing-customer exception in the law. A public company email address is not, by itself, proof of permission. Do not assume that registering the business in another country resolves the rules where the service is actually established or carried on.
 
 - [BOE — Ley 34/2002, Article 21](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
 - [AEPD — resolution explaining the prior-consent rule](https://www.aepd.es/documento/e-05089-2021.pdf#page=4)
