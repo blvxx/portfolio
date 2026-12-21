@@ -2,6 +2,8 @@
 
 Operational checklist for delivering the €99 blvxx Payment Integration Assurance pilot consistently.
 
+Data-handling control design: [Client Data Handling Runbook](CLIENT_DATA_HANDLING_RUNBOOK.md) · [Security readiness checklist](SECURITY_READINESS_CHECKLIST.md) · [Public client-facing explanation](../security-data-handling.html).
+
 ## 0. No-start gate
 
 Do not start until all items are confirmed:
@@ -14,9 +16,12 @@ Do not start until all items are confirmed:
 - [ ] Synthetic or client-sanitised test data is ready.
 - [ ] Rate limits, time window, prohibited actions and stop contact are recorded.
 - [ ] Commercial terms, payment route and invoice details are confirmed.
-- [ ] Approved secure access and evidence-transfer channels are known.
+- [ ] Approved secure access and evidence-transfer channels are known and tested with dummy material only.
+- [ ] Workstation, account and storage controls in the Security Readiness Checklist have been verified and recorded.
+- [ ] Approved private working location, access list, retention deadline, deletion process and incident contact are written in the SOW.
+- [ ] Any third-party storage/transfer service or subprocessor is disclosed and approved where required.
 
-If any mandatory item is missing, pause and ask the client to resolve it. Do not improvise permissions.
+If any mandatory item is missing, pause and ask the client to resolve it. Do not improvise permissions. Until the workstation baseline and actual secure transfer/storage method are verified, accept no client files, secrets or customer data.
 
 ## 1. Prepare
 
