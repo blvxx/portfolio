@@ -277,3 +277,28 @@ html[data-theme="dark"] .hero-art-caption strong{color:#FBF7FF}
 html[data-theme="dark"] .hero-art-shell{background:#241936}
 html[data-theme="dark"] main pre{background:#171124;border-color:#51406F}
 html[data-theme="dark"] .brand::before{background:linear-gradient(145deg,#3A225E,#1D1530)}
+
+
+/* Keep secondary hero actions visibly secondary despite legacy page button rules. */
+main .button--secondary{
+  color:var(--text);
+  border-color:var(--line);
+  background:color-mix(in srgb,var(--surface) 90%,var(--accent-soft));
+  box-shadow:0 6px 16px rgba(67,43,117,.05);
+}
+main .button--secondary:hover{
+  color:var(--accent);
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:var(--accent-soft);
+}
+main .button--quiet{
+  color:var(--muted);
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+main .button--quiet:hover{
+  color:var(--accent);
+  border-color:transparent;
+  background:var(--accent-soft);
+}
