@@ -95,3 +95,17 @@
 - [x] Review all 12 public repositories' current main SHA and child-workflow evidence on 20 December 2026; current-main root workflows pass, while stale child targets and their source/workflow diffs are recorded in the public repository audit.
 
 **Resume rule:** continue from the latest public repository health report. Do not treat documentation-only CI success as proof that child application suites were retested; use each project's own workflow on its current main SHA.
+
+
+## Fintech Support & QA paid-pilot validation — 21 December 2026
+
+- [x] Package the FinTech QA lab as a separate public service page: https://blvxx.github.io/portfolio/integration-qa.html.
+- [x] Define a €99 introductory pilot: one authorised sandbox integration, one critical flow, up to 8 scenarios, a written evidence-backed report and 30-minute handover; state target turnaround and exclusions.
+- [x] Add an executable synthetic webhook replay → 503/retry → ledger mismatch scenario with JSON/Markdown report generation.
+- [x] Verify current FinTech code on main SHA `8673bec684444a67840a37d5f046b1b64029c84f`: run [50749916775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775) passed 23 API tests, 2 UI E2E tests and all three CI jobs; report artifact was uploaded.
+- [x] Record documentation-only follow-up on QA main SHA `9b6a149082103b5bb70ae959128bfa3e7496f16c`; QA inventory integrity run [50750664871](https://github.com/blvxx/qa-engineering-labs/actions/runs/50750664871) passed.
+- [ ] Contact 15–20 qualified integration agencies and SaaS products with individually tailored offers; do not send mass generic mail.
+- [ ] Convert at least one interested lead into a paid pilot, execute only in a client-authorised sandbox and capture the outcome.
+- [ ] Obtain written client permission before publishing any anonymised findings or testimonials.
+
+**Status:** service materials and CI evidence are ready; actual buyer demand and payment are unvalidated. Keep the synthetic example clearly separate from client results.
