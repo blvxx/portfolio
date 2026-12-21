@@ -27,13 +27,13 @@ A good initial partner is a development agency that wants an external QA check b
 | Business scope | One critical end-to-end business flow |
 | Test design | Up to 8 focused scenarios |
 | Environment | One client-authorised sandbox or staging environment |
-| Data comparison | Optional read-only provider/ledger CSV reconciliation, only where the agreed one-row-per-payment matching rule applies |\n| Delivery | Evidence-backed report, findings, residual risks and next steps |
+| Data comparison | Optional read-only comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, only where the agreed one-row-per-payment rule applies |\n| Delivery | Evidence-backed report, findings, residual risks and next steps |
 | Handover | One remote review of up to 30 minutes |
 | Target turnaround | Up to 3 business days after scope, access and data are ready |
 
 The €99 is the published reference price for the stated scope. Before the client accepts, agree the contract currency, invoice/settlement currency, exchange-rate source/date (if conversion is used), applicable tax treatment, payment route and who bears bank/intermediary fees. Do not promise EUR, local-currency settlement or a payment method until the receiving bank confirms the exact corridor.
 
-The CSV utility requires pre-pseudonymised identifiers, agreed matching rules and a private local workspace. It does not repair records or connect to live payment systems. See [CSV reconciliation safety and format](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md).\n\n### Explicit exclusions
+The CSV utility requires pre-pseudonymised identifiers, agreed matching rules and a private local workspace. The pilot limit is one export pair with up to 5,000 rows in each file; split journal lines, fees, refunds and partial captures require a separate mapping/scope. It does not repair records or connect to live payment systems. See [CSV reconciliation safety and format](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md).\n\n### Explicit exclusions
 
 No production transactions or writes; no testing without written authorisation; no code implementation or remediation; no penetration/load testing; no PCI DSS audit or regulatory certification; no 24/7 monitoring or SLA; no raw card data, production secrets or real customer personal data.
 
