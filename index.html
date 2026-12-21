@@ -54,7 +54,7 @@
   </header>
 
   <main id="main">
-    <section class="hero section--first" aria-labelledby="hero-title">
+    <section class="hero section--first" id="focus" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Python · Backend · Quality</p>
@@ -111,7 +111,7 @@
       </div>
     </section>
 
-    <div class="truth-note wrap reveal">
+    <div class="truth-note wrap reveal" id="transparency">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
       <p><strong>Инженерная честность.</strong> Учебные инциденты и данные синтетические. Количество тестов относится только к указанным наборам; зелёный CI подтверждает конкретный запуск, а не сертификацию или готовность внешней системы к production.</p>
     </div>
@@ -232,9 +232,11 @@
             <p>В портфолио явно разделены реализованный код, синтетические лаборатории, подготовленные функции и публичные релизы.</p>
             <p>Тестовые метрики относятся только к названным наборам. CI показывает результат конкретного workflow, а не сертификацию продукта.</p>
           </div>
-          <div class="stack-card">
-            <h3>Рабочий стек</h3>
-            <p>Python · FastAPI · REST API · pytest · Playwright · SQL · PostgreSQL · Linux · PowerShell · GitHub Actions</p>
+          <div class="stack-card" id="toolkit">
+            <h3>Инструменты в работе</h3>
+            <p><strong>Backend &amp; API:</strong> Python · FastAPI · REST · Postman · SQL · PostgreSQL · Redis</p>
+            <p><strong>QA automation:</strong> pytest · Playwright · API contracts · GitHub Actions</p>
+            <p><strong>Systems &amp; support:</strong> Windows · Linux · Active Directory · PowerShell · systemd · journalctl · Nginx · DNS · TLS · TCP/IP · VPN · Jira</p>
           </div>
         </aside>
       </div>
