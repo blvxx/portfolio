@@ -1,4 +1,4 @@
-# Statement of Work — Fintech Support & QA Pilot
+# Statement of Work — blvxx Payment Integration Assurance Pilot
 
 > Working template only. It is not a signed contract or legal advice. Complete it for each client and have the legal, tax, payment, confidentiality, liability and jurisdiction terms reviewed as appropriate.
 
@@ -48,7 +48,9 @@ Only the rows explicitly agreed by both parties are authorised for execution. Up
 
 ## 5. Deliverables
 
-- Agreed scenario matrix and execution results.\n- If expressly included: read-only provider/ledger CSV reconciliation for pseudonymised exports under the agreed matching rule, with totals by currency.\n- Redacted evidence and reproducible steps.
+- Agreed scenario matrix and execution results.
+- If expressly included: read-only provider/ledger CSV reconciliation for pseudonymised exports under the agreed matching rule, with totals by currency.
+- Redacted evidence and reproducible steps.
 - Findings register with severity, impact and limitations.
 - Residual-risk and next-action summary.
 - One remote handover session of up to 30 minutes.
@@ -58,7 +60,8 @@ The report describes the tested scope and observed behaviour only. It is not a g
 ## 6. Client responsibilities
 
 The Client will:
-- provide API/webhook documentation, expected business rules and sanitised examples;\n- if CSV reconciliation is included, provide agreed provider and ledger exports with pseudonymised IDs, the matching key, currency precision and documented fee/refund/split-entry treatment;
+- provide API/webhook documentation, expected business rules and sanitised examples;
+- if CSV reconciliation is included, provide agreed provider and ledger exports with pseudonymised IDs, the matching key, currency precision and documented fee/refund/split-entry treatment;
 - provide a sandbox/staging environment, test accounts and least-privilege access;
 - confirm legal authority for every target and action;
 - identify rate limits, test windows and prohibited operations;
@@ -101,7 +104,9 @@ No additional work or fee is authorised unless both parties agree a written chan
 
 ## 10. Confidentiality, data handling and retention
 
-- Approved data categories: [synthetic / sanitised test data only].\n- Approved export fields and matching rule (if CSV reconciliation is included): [list].\n- Confirmation that source identifiers have been pseudonymised before transfer: [yes / no].
+- Approved data categories: [synthetic / sanitised test data only].
+- Approved export fields and matching rule (if CSV reconciliation is included): [list].
+- Confirmation that source identifiers have been pseudonymised before transfer: [yes / no].
 - Approved transfer channel: [secure channel].
 - Approved evidence storage: [location / access controls].
 - Confidentiality terms or NDA: [reference / attach if required].
