@@ -162,16 +162,18 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 
 **Приоритет: P0. Перед активными продажами.**
 
-- [ ] Исправить англоязычную страницу: английский текст в навигации, футере, кнопках и всех общих элементах.
-- [ ] Устранить буквальные последовательности \n в Markdown-файлах коммерческой документации.
-- [ ] Обновить устаревшие CI-ссылки и числа в README, case studies, sales kit и клиентской странице; каждое число привязать к точному запуску и SHA.
+- [x] Исправить англоязычную страницу: навигация, футер, skip-link и доступные подписи теперь на английском.
+- [x] Устранить буквальные последовательности `\\n` в коммерческих Markdown-файлах Product Positioning, Go-to-Market и Sales Kit.
+- [x] Обновить FinTech CI-ссылки и тестовые числа в относящихся к продукту README и Sales Readiness Audit; подтверждённая база — run #50760458982 (39 pytest, 2 UI E2E), inventory #50760450299.
 - [ ] Устранить неверные repository Homepage URLs и описания.
-- [ ] Выбрать окончательное название услуги и синхронизировать его на EN/RU страницах, в README и документах.
+- [x] Утвердить рабочее название `blvxx Payment Integration Assurance` и синхронизировать его на EN/RU страницах, в README и коммерческих документах.
 - [ ] Проверить все CTA, mailto, внутренние якоря, sitemap и мобильную навигацию.
 - [ ] Убедиться, что на сайте нет неподтверждённых заявлений о клиентах, интеграциях, сертификатах, результатах или доступных способах оплаты.
 - [ ] Обновить страницу и CI-проверку, чтобы смешение языков и устаревшие ссылки обнаруживались до публикации.
 
-**Критерий готовности:** обе клиентские страницы целостны на соответствующем языке; все ссылки и коммерческие формулировки проверены; метрики и статусы подтверждаются текущими исходниками/CI; основной CTA приводит к реальному доступному каналу связи.
+**Незакрытые пункты:** GitHub Homepage metadata; ручная проверка внешних CTA и мобильных состояний; отдельное CI-правило для смешения языков и устаревших evidence links. GitHub Homepage для `blvxx/portfolio` сейчас указывает на `https://github.com/blvxx`, а для `blvxx/qa-engineering-labs` — на `https://github.com/blvxx/qa-engineering-portfolio`; целевое значение для обоих — `https://blvxx.github.io/portfolio/`. Доступный GitHub-коннектор может менять содержимое файлов, но не настройки About/Website.
+
+**Execution note (21 December 2026):** EN/RU service pages and README terminology have been aligned; commercial Markdown line breaks are fixed; the old 38-test README statement was corrected to 39. Portfolio and FinTech CI validation for the final commits is still being checked. Do not mark Stage 0 complete until the remaining items above are closed.
 
 ### Этап 1 — доверие, данные и операционная безопасность
 
