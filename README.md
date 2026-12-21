@@ -4,7 +4,7 @@
 
 Инженерная лаборатория Артёма Калинина: инструменты надёжности интеграций, backend-системы, автоматизация QA, ETL, аналитика данных и support engineering. В центре — проекты, которые можно открыть, запустить, проверить по исходникам и тестам.
 
-**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Fintech Support & QA paid pilot](https://blvxx.github.io/portfolio/integration-qa.html)** · **[Пилот Fintech QA на русском](https://blvxx.github.io/portfolio/integration-qa-ru.html)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx) · [Public project registry](docs/project-registry.json) · [Registry check workflow](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml)
+**[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Payment Integration Assurance pilot](https://blvxx.github.io/portfolio/integration-qa.html)** · **[Payment Integration Assurance — русский](https://blvxx.github.io/portfolio/integration-qa-ru.html)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx) · [Public project registry](docs/project-registry.json) · [Registry check workflow](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml)
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
@@ -60,7 +60,7 @@
 - journal.html — журнал изменений со ссылками на commits и CI.
 - case-studies.html — подробные инженерные разборы.
 - engineering-map.html — карта направлений и исходников.
-- integration-qa.html — английская клиентская страница услуги Fintech Support & QA с фиксированным пилотным объёмом и ограничениями.
+- integration-qa.html — английская клиентская страница услуги blvxx Payment Integration Assurance с фиксированным пилотным объёмом и ограничениями.
 - integration-qa-ru.html — русскоязычная версия страницы для клиентов СНГ.
 - payment-integration-checklist.html / payment-integration-checklist-ru.html — бесплатный печатный чек-лист релизной проверки платёжной интеграции.
 - docs/SALES_LAUNCH_CHECKLIST.md и docs/SALES_READINESS_AUDIT_2026-12-21.md — текущая проверка готовности к первому коммерческому пилоту.
