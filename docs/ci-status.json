@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T05:50:44+00:00",
+  "generated_at": "2026-12-21T07:18:37+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "ci_counts": {
-    "success": 11,
-    "in_progress": 1
+    "success": 10,
+    "in_progress": 2
   },
   "verification_counts": {
     "success": 12,
-    "stale": 18,
-    "in_progress": 1,
+    "stale": 17,
+    "in_progress": 2,
     "never_run": 7
   },
   "repositories": [
@@ -174,7 +174,7 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "a29c2495b53f7a0827fdc95da63cef79022147e2",
+      "current_sha": "5d09099d3eb756196b05c5243556c36be81a0eb2",
       "ci_state": "in_progress",
       "verification_targets": [
         {
@@ -184,21 +184,34 @@
           "scope": "HTML pages, links, metadata, assets, registry integrity and PowerShell board bootstrap tests.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "in_progress",
+          "current_sha_run": {
+            "workflow_id": 441585718,
+            "workflow_path": ".github/workflows/portfolio-validation.yml",
+            "workflow_name": "Portfolio validation",
+            "run_id": 50750079417,
+            "run_number": 351,
+            "status": "queued",
+            "conclusion": null,
+            "event": "push",
+            "head_sha": "5d09099d3eb756196b05c5243556c36be81a0eb2",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:18:30Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50750079417"
+          },
           "last_main_run": {
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 50628387202,
-            "run_number": 346,
-            "status": "completed",
-            "conclusion": "success",
+            "run_id": 50750079417,
+            "run_number": 351,
+            "status": "queued",
+            "conclusion": null,
             "event": "push",
-            "head_sha": "b8c3bacafab31430daf896df713f7d2c1933f129",
-            "exact_sha": false,
-            "created_at": "2026-12-20T13:00:25Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50628387202"
+            "head_sha": "5d09099d3eb756196b05c5243556c36be81a0eb2",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:18:30Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50750079417"
           }
         },
         {
@@ -208,34 +221,21 @@
           "scope": "Read-only public inventory, exact-SHA CI, PR hygiene and metadata health report.",
           "mode": "scheduled_or_manual",
           "purpose": "inventory",
-          "state": "in_progress",
-          "current_sha_run": {
-            "workflow_id": 459423145,
-            "workflow_path": ".github/workflows/project-registry.yml",
-            "workflow_name": "Public repository health",
-            "run_id": 50738289258,
-            "run_number": 73,
-            "status": "in_progress",
-            "conclusion": null,
-            "event": "schedule",
-            "head_sha": "a29c2495b53f7a0827fdc95da63cef79022147e2",
-            "exact_sha": true,
-            "created_at": "2026-12-21T05:50:35Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50738289258"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50738289258,
-            "run_number": 73,
+            "run_id": 50750074710,
+            "run_number": 74,
             "status": "in_progress",
             "conclusion": null,
-            "event": "schedule",
-            "head_sha": "a29c2495b53f7a0827fdc95da63cef79022147e2",
-            "exact_sha": true,
-            "created_at": "2026-12-21T05:50:35Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50738289258"
+            "event": "push",
+            "head_sha": "dde6901cbab5ce31b7e617bbc73ad6a5d25f1daf",
+            "exact_sha": false,
+            "created_at": "2026-12-21T07:18:28Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50750074710"
           }
         }
       ],
@@ -408,8 +408,8 @@
     {
       "repository": "blvxx/qa-engineering-labs",
       "default_branch": "main",
-      "current_sha": "d1cd51de13117fdcfe02f81a2fc012cb73c3b27c",
-      "ci_state": "success",
+      "current_sha": "8673bec684444a67840a37d5f046b1b64029c84f",
+      "ci_state": "in_progress",
       "verification_targets": [
         {
           "id": "qa-inventory",
@@ -418,34 +418,21 @@
           "scope": "Catalogue, paths, workflow ownership and evidence references only; does not execute every child suite.",
           "mode": "path_scoped",
           "purpose": "inventory",
-          "state": "success",
-          "current_sha_run": {
-            "workflow_id": 459156800,
-            "workflow_path": ".github/workflows/qa-inventory.yml",
-            "workflow_name": "QA project inventory integrity",
-            "run_id": 50628245404,
-            "run_number": 16,
-            "status": "completed",
-            "conclusion": "success",
-            "event": "push",
-            "head_sha": "d1cd51de13117fdcfe02f81a2fc012cb73c3b27c",
-            "exact_sha": true,
-            "created_at": "2026-12-20T12:59:02Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50628245404"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 459156800,
             "workflow_path": ".github/workflows/qa-inventory.yml",
             "workflow_name": "QA project inventory integrity",
-            "run_id": 50628245404,
-            "run_number": 16,
+            "run_id": 50749903680,
+            "run_number": 17,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "d1cd51de13117fdcfe02f81a2fc012cb73c3b27c",
-            "exact_sha": true,
-            "created_at": "2026-12-20T12:59:02Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50628245404"
+            "head_sha": "190ffb09a572d12975cb90596a320b343c18a246",
+            "exact_sha": false,
+            "created_at": "2026-12-21T07:17:14Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50749903680"
           }
         },
         {
@@ -503,21 +490,34 @@
           "scope": "API tests and Docker Compose payment-to-ledger service smoke.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "in_progress",
+          "current_sha_run": {
+            "workflow_id": 428872094,
+            "workflow_path": ".github/workflows/fintech-qa-platform.yml",
+            "workflow_name": "FinTech QA Engineering Platform",
+            "run_id": 50749916775,
+            "run_number": 20,
+            "status": "in_progress",
+            "conclusion": null,
+            "event": "push",
+            "head_sha": "8673bec684444a67840a37d5f046b1b64029c84f",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:17:19Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775"
+          },
           "last_main_run": {
             "workflow_id": 428872094,
             "workflow_path": ".github/workflows/fintech-qa-platform.yml",
             "workflow_name": "FinTech QA Engineering Platform",
-            "run_id": 50627474064,
-            "run_number": 13,
-            "status": "completed",
-            "conclusion": "success",
+            "run_id": 50749916775,
+            "run_number": 20,
+            "status": "in_progress",
+            "conclusion": null,
             "event": "push",
-            "head_sha": "2a3f2541cb26ea2e88486f92f4e71186e66c9140",
-            "exact_sha": false,
-            "created_at": "2026-12-20T12:51:05Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50627474064"
+            "head_sha": "8673bec684444a67840a37d5f046b1b64029c84f",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:17:19Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775"
           }
         },
         {
@@ -836,7 +836,7 @@
     {
       "repository": "blvxx/application-support-labs",
       "default_branch": "main",
-      "current_sha": "41fc2c86d9064d2ac11a98d9b972de48e48ad645",
+      "current_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -851,29 +851,29 @@
             "workflow_id": 458107235,
             "workflow_path": ".github/workflows/lab-inventory.yml",
             "workflow_name": "Lab inventory integrity",
-            "run_id": 50733923323,
-            "run_number": 117,
+            "run_id": 50749105257,
+            "run_number": 126,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "41fc2c86d9064d2ac11a98d9b972de48e48ad645",
+            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
             "exact_sha": true,
-            "created_at": "2026-12-21T05:16:14Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50733923323"
+            "created_at": "2026-12-21T07:11:37Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105257"
           },
           "last_main_run": {
             "workflow_id": 458107235,
             "workflow_path": ".github/workflows/lab-inventory.yml",
             "workflow_name": "Lab inventory integrity",
-            "run_id": 50733923323,
-            "run_number": 117,
+            "run_id": 50749105257,
+            "run_number": 126,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "41fc2c86d9064d2ac11a98d9b972de48e48ad645",
+            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
             "exact_sha": true,
-            "created_at": "2026-12-21T05:16:14Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50733923323"
+            "created_at": "2026-12-21T07:11:37Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105257"
           }
         },
         {
@@ -905,21 +905,34 @@
           "scope": "PostgreSQL-backed support QA tests and Docker Compose smoke.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "success",
+          "current_sha_run": {
+            "workflow_id": 428879907,
+            "workflow_path": ".github/workflows/fintech-support-qa-lab.yml",
+            "workflow_name": "Fintech Support QA Lab",
+            "run_id": 50749105396,
+            "run_number": 67,
+            "status": "completed",
+            "conclusion": "success",
+            "event": "push",
+            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:11:37Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105396"
+          },
           "last_main_run": {
             "workflow_id": 428879907,
             "workflow_path": ".github/workflows/fintech-support-qa-lab.yml",
             "workflow_name": "Fintech Support QA Lab",
-            "run_id": 50722811517,
-            "run_number": 65,
+            "run_id": 50749105396,
+            "run_number": 67,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "1bff37826c45fac35afde9a25c0a1dbfd5258884",
-            "exact_sha": false,
-            "created_at": "2026-12-21T03:40:42Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50722811517"
+            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
+            "exact_sha": true,
+            "created_at": "2026-12-21T07:11:37Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105396"
           }
         },
         {
