@@ -24,9 +24,7 @@ If any mandatory item is missing, pause and ask the client to resolve it. Do not
 2. Save the approved scope and scenario matrix outside public source control.
 3. Review API/webhook contracts and map the business flow.
 4. Identify expected idempotency key, event identity, retry policy and terminal statuses.
-5. Define reconciliation keys and amount/currency rules.
-6. Confirm what evidence can be retained and how long.
-7. Record a baseline state before running scenarios.
+5. Define reconciliation keys and amount/currency rules. For CSV comparisons, confirm whether one row per payment exists and how fees, refunds, partial captures and split journal lines are represented.\n6. If export reconciliation is agreed, request only the necessary columns and pseudonymise the same identifiers consistently in both exports before the files enter the workspace.\n7. Confirm what evidence can be retained and how long.\n8. Record a baseline state before running scenarios.
 
 ## 2. Execute
 
@@ -42,7 +40,7 @@ For each scenario:
 
 Do not retry blindly if the outcome is ambiguous. First determine whether the operation may already have completed and use the agreed read-only verification path.
 
-## 3. Severity guide
+### CSV export reconciliation sub-procedure (only when in scope)\n\n1. Confirm written authorisation and the exact exports and matching rule.\n2. Verify the one-row-per-payment assumption; do not treat split accounting lines as duplicates without understanding the client's model.\n3. Keep provider and ledger totals separate by currency; never add different currencies into one grand total.\n4. Review missing rows, duplicates, amount mismatches and currency mismatches against source rows.\n5. The tool report uses PAY-0001-style aliases and row references; keep the original exports in the client's approved private environment only.\n6. Never commit source exports or generated client evidence to the public QA repository.\n\nSee [export reconciliation documentation](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md).\n\n## 3. Severity guide
 
 | Severity | Working definition |
 |---|---|
