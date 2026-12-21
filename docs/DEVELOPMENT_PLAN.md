@@ -109,3 +109,12 @@
 - [ ] Obtain written client permission before publishing any anonymised findings or testimonials.
 
 **Status:** service materials and CI evidence are ready; actual buyer demand and payment are unvalidated. Keep the synthetic example clearly separate from client results.
+
+
+## Fintech QA product roadmap — 21 December 2026
+
+- [x] Create a dedicated product roadmap covering positioning, ICP, competitor benchmark, trust/security gates, delivery method, report format, technical milestones, commercial validation and maturity gates.
+- [ ] Execute the roadmap in priority order; do not treat planned features, provider support or commercial outcomes as implemented.
+- [ ] Revisit demand, delivery economics and competitor positioning using actual discovery conversations and paid-pilot evidence.
+
+The detailed source of truth is [docs/FINTECH_QA_PRODUCT_ROADMAP_RU.md](FINTECH_QA_PRODUCT_ROADMAP_RU.md). The roadmap complements this portfolio-wide engineering plan; the general remediation backlog remains separate.
