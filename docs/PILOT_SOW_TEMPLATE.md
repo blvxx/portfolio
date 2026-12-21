@@ -44,7 +44,7 @@ The Client confirms that it owns or is authorised to permit testing of the named
 | 7 | Reconciliation / amount or currency mismatch; optional CSV export comparison if agreed | | |
 | 8 | Recovery / repeat verification | | |
 
-Only the rows explicitly agreed by both parties are authorised for execution. Up to eight scenarios are included in the €99 pilot.
+Only the rows explicitly agreed by both parties are authorised for execution. Up to eight scenarios are included in the pilot. If CSV export reconciliation is included, it is limited to one provider export and one ledger export, up to 5,000 rows per file, with one row per payment ID and a written matching rule. Split journal entries, fees, refunds, partial captures and chargebacks are excluded unless separately scoped.
 
 ## 5. Deliverables
 
