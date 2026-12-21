@@ -65,7 +65,8 @@
 - docs/SALES_LAUNCH_CHECKLIST.md — статус готовности к первому коммерческому пилоту и оставшиеся бизнес-гейты.
 - docs/CLIENT_REPORT_TEMPLATE.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблон клиентского отчёта и регламент выполнения.
 - docs/SALES_KIT.md, docs/CLIENT_INTAKE.md, docs/PILOT_SOW_TEMPLATE.md — комплект материалов для первого пилота.
-- docs/CIS_PROSPECTS.md и docs/OUTREACH_PLAYBOOK.md — реестр партнёров вне РФ и правила permission-based outreach.
+- docs/CIS_PROSPECTS.md и docs/cis-prospect-pipeline.csv — реестр и рабочая воронка потенциальных партнёров вне РФ.
+- docs/OUTREACH_PLAYBOOK.md — permission-based outreach и шаблон сообщения после согласия.
 - github-profile-readme.md — синхронизируемый исходник профильного README.
 - docs/ — roadmap, визуальная система и инструкции публикации.
 
