@@ -209,13 +209,14 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 
 Разделить сценарии на версионируемые наборы:
 
-- [x] Сопоставить текущие 48 pytest-проверок и 2 browser E2E с каталогом `fintech-qa-platform/docs/test-cases.md`; отдельно перечислить отсутствующие проверки, чтобы документация не выдавала их за реализованные.
+- [x] Сопоставить текущие 65 pytest-проверок и 2 browser E2E с каталогом `fintech-qa-platform/docs/test-cases.md`; отдельно перечислить отсутствующие проверки, чтобы документация не выдавала их за реализованные.
 
 **Оговорка:** каталог фиксирует трассируемость существующей синтетической автоматизации. В демо реализована только линейная модель статусов с монотонной последовательностью событий; это не подтверждает поддержку provider-specific ветвлений, terminal states, полного lifecycle или проверки подписи webhook.
 
 - [ ] Payment lifecycle: create, authorize, capture, cancel/void, refund — только в рамках возможностей выбранной системы.
 - [ ] Idempotency: повтор того же запроса, повтор с изменённым payload, конфликт ключей и повтор после timeout.
-- [ ] Webhooks: валидная/невалидная подпись, replay, дубликат, задержка, отсутствие события, конфликт payload при одинаковом event ID.
+- [ ] Webhooks: provider-specific проверка подписи, replay storage, secret rotation, отсутствие события и конфликт payload остаются открытыми задачами; generic HMAC helper реализован отдельно и не подключён к runner.
+- [x] Добавить изолированный HMAC-SHA256 helper для raw-body + timestamp с constant-time compare и тестами окна времени; не считать это provider-specific интеграцией.
 - [x] Ordering/state transitions: синтетическая модель игнорирует событие с устаревшим sequence number и не допускает регрессию статуса при более новом sequence. Provider-specific ветвления, terminal states, отмена/возврат и resynchronisation остаются вне покрытия.
 - [ ] Retry/recovery: timeout, 5xx, rate limit, временная недоступность downstream, исчерпание попыток и безопасное восстановление.
 - [x] В synthetic webhook→sync demo реализовать и протестировать ограниченное правило retry: HTTP 408, 425, 429, 500, 502, 503 и 504 считаются повторяемыми; остальные non-2xx останавливают попытки; максимум три обращения. Реальные задержки/backoff, Retry-After и provider-specific правила остаются вне покрытия.
@@ -437,13 +438,13 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 - EN/RU страницы услуги и два печатных release checklist;
 - synthetic webhook-to-ledger demo;
 - read-only CSV reconciliation CLI с JSON/Markdown/HTML отчётами;
-- 48 pytest и 2 UI E2E в подтверждённом FinTech CI run [#50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206);
+- 65 pytest и 2 UI E2E в подтверждённом FinTech CI run [#50807573634](https://github.com/blvxx/qa-engineering-labs/actions/runs/50807573634);
 - Docker Compose smoke/recovery job и quality job;
 - шаблоны SOW, intake, report и execution runbook;
 - GTM, product positioning, prospect register и cross-border checklist.
 
 Проверенные запуски на момент фиксации:
-- [FinTech QA CI #50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206) — 48 pytest, Compose smoke/recovery и 2 UI E2E завершились успешно после добавления синтетической обработки out-of-order state events.
+- [FinTech QA CI #50807573634](https://github.com/blvxx/qa-engineering-labs/actions/runs/50807573634) — 65 pytest, Compose smoke/recovery и 2 UI E2E завершились успешно после добавления HMAC helper и сценариев out-of-order state events.
 - [FinTech QA CI #50760458982](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760458982) — quality, compose-smoke и ui-e2e завершились успешно.
 - [QA inventory #50760450299](https://github.com/blvxx/qa-engineering-labs/actions/runs/50760450299) — завершился успешно.
 - [Portfolio validation #50760051395](https://github.com/blvxx/portfolio/actions/runs/50760051395) — завершился успешно для проверенного commit.
