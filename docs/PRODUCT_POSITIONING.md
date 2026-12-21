@@ -1,6 +1,6 @@
-# Product Positioning — Payment & API Integration QA
+# Product Positioning — blvxx Payment Integration Assurance
 
-**Working service name:** Independent Payment & API Integration QA  
+**Working service name:** blvxx Payment Integration Assurance  
 **Commercial status:** offer and demo prepared; demand, conversion and repeat purchase are not yet validated.  
 **Primary geography:** CIS markets outside the Russian Federation, with partner-first focus on Kazakhstan, Uzbekistan and Armenia.
 
@@ -79,7 +79,10 @@ The price, contract currency, invoice/settlement currency, applicable taxes, exc
 1. A clear list of what was in scope and what was not.
 2. Expected and observed result for each agreed scenario.
 3. Reproducible findings with impact and evidence references.
-4. Provider-to-ledger reconciliation by currency when included in scope.\n5. A self-contained HTML report plus JSON/Markdown evidence when CSV reconciliation is included.\n6. A plain-language release/handover risk summary.\n7. A practical next-step list and a short results walkthrough.
+4. Provider-to-ledger reconciliation by currency when included in scope.
+5. A self-contained HTML report plus JSON/Markdown evidence when CSV reconciliation is included.
+6. A plain-language release/handover risk summary.
+7. A practical next-step list and a short results walkthrough.
 
 A clean result is a scoped statement about the tested cases, not a guarantee of defect absence.
 
