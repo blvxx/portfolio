@@ -1,4 +1,4 @@
-# Fintech Support & QA — Sales Kit
+# blvxx Payment Integration Assurance — Sales Kit
 
 **Status:** technically ready for qualified discovery and demonstration; not yet cleared for cross-border payment acceptance and not commercially validated.  
 **Public pages:** [English](https://blvxx.github.io/portfolio/integration-qa.html) · [Русский](https://blvxx.github.io/portfolio/integration-qa-ru.html) · [Release checklist EN](https://blvxx.github.io/portfolio/payment-integration-checklist.html) · [Чек-лист RU](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html)  
@@ -27,13 +27,16 @@ A good initial partner is a development agency that wants an external QA check b
 | Business scope | One critical end-to-end business flow |
 | Test design | Up to 8 focused scenarios |
 | Environment | One client-authorised sandbox or staging environment |
-| Data comparison | Optional read-only comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, only where the agreed one-row-per-payment rule applies |\n| Delivery | Client-ready self-contained HTML report plus JSON/Markdown evidence, findings, residual risks and next steps |
+| Data comparison | Optional read-only comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, only where the agreed one-row-per-payment rule applies |
+| Delivery | Client-ready self-contained HTML report plus JSON/Markdown evidence, findings, residual risks and next steps |
 | Handover | One remote review of up to 30 minutes |
 | Target turnaround | Up to 3 business days after scope, access and data are ready |
 
 The €99 is the published reference price for the stated scope. Before the client accepts, agree the contract currency, invoice/settlement currency, exchange-rate source/date (if conversion is used), applicable tax treatment, payment route and who bears bank/intermediary fees. Do not promise EUR, local-currency settlement or a payment method until the receiving bank confirms the exact corridor.
 
-The CSV utility requires pre-pseudonymised identifiers, agreed matching rules and a private local workspace. The pilot limit is one export pair with up to 5,000 rows in each file; split journal lines, fees, refunds and partial captures require a separate mapping/scope. It does not repair records or connect to live payment systems. See [CSV reconciliation safety and format](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md).\n\n### Explicit exclusions
+The CSV utility requires pre-pseudonymised identifiers, agreed matching rules and a private local workspace. The pilot limit is one export pair with up to 5,000 rows in each file; split journal lines, fees, refunds and partial captures require a separate mapping/scope. It does not repair records or connect to live payment systems. See [CSV reconciliation safety and format](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md).
+
+### Explicit exclusions
 
 No production transactions or writes; no testing without written authorisation; no code implementation or remediation; no penetration/load testing; no PCI DSS audit or regulatory certification; no 24/7 monitoring or SLA; no raw card data, production secrets or real customer personal data.
 
@@ -111,7 +114,13 @@ If the answer is no, thank them and do not follow up with a promotional message.
 
 Track the number of permissioned conversations, qualified discovery calls, proposals, paid pilots, delivery time, scope overruns, and client feedback. Do not use email volume or opens as the primary success metric. The first commercial milestone is one paid and safely delivered pilot—not a large unqualified lead list.
 
-## 11. Product positioning and next offer\n\n- [Product positioning](PRODUCT_POSITIONING.md) defines the primary agency buyer, fixed-scope pilot and follow-on offers.\n- [30-day go-to-market plan](GO_TO_MARKET_30_DAYS.md) defines the buyer validation experiment and weekly success metrics.\n- A reusable regression pack and CI integration are follow-on work, not included in the €99 pilot. Scope them only after a pilot confirms the customer's need.\n\n## 12. Launch gates still requiring owner input
+## 11. Product positioning and next offer
+
+- [Product positioning](PRODUCT_POSITIONING.md) defines the primary agency buyer, fixed-scope pilot and follow-on offers.
+- [30-day go-to-market plan](GO_TO_MARKET_30_DAYS.md) defines the buyer validation experiment and weekly success metrics.
+- A reusable regression pack and CI integration are follow-on work, not included in the €99 pilot. Scope them only after a pilot confirms the customer's need.
+
+## 12. Launch gates still requiring owner input
 
 - Complete [CROSS_BORDER_SALES_CHECKLIST.md](CROSS_BORDER_SALES_CHECKLIST.md) for the actual contracting party, client country and receiving-bank route.
 - Confirm the provider's contracting identity, tax regime, tax classification of the QA service and correct invoice wording with an accountant.
