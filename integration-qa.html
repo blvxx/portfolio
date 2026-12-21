@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c131e">
-  <meta name="description" content="Fintech Support & QA: fixed-scope independent testing for payment webhooks, API integrations and data synchronisation. Sandbox-only paid pilot.">
+  <meta name="description" content="Independent payment and API integration QA for software agencies and small fintech teams. Test webhook retries, duplicate events and provider-to-ledger consistency before handover.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fintech Support & QA — Integration Reliability Pilot">
   <meta property="og:description" content="Test duplicate events, failed syncs and payment-to-ledger consistency before release. Fixed scope, clear evidence and explicit limitations.">
@@ -119,7 +119,7 @@
         <div>
           <p class="eyebrow">BLVXX / FINTECH SUPPORT &amp; QA</p>
           <h1>Find integration failures <span>before users do.</span></h1>
-          <p class="lead">Independent, fixed-scope QA for payment webhooks, API integrations and system synchronisation. I test the failure paths that a happy-path check misses: duplicate events, retry behaviour, partial failures and financial data mismatches.</p>
+          <p class="lead">For software integration agencies and small fintech/SaaS teams: an independent check of one critical payment/API flow before release or customer handover. I test duplicate events, retries, partial failures, status drift and provider-to-ledger mismatches — then provide reproducible evidence, not just a pass/fail label.</p>
           <div class="actions">
             <a class="button primary" href="mailto:blvx8x@gmail.com?subject=Fintech%20Support%20%26%20QA%20%E2%80%94%20paid%20pilot">Discuss a €99 paid pilot</a>
             <a class="button" href="#demo">See the synthetic evidence ↓</a>
@@ -127,8 +127,8 @@
           </div>
         </div>
         <aside class="aside">
-          <strong>One integration.<br>One critical flow.</strong>
-          <p>A small, time-boxed engagement for a team that needs independent evidence before release or after an integration incident. Sandbox and test data only.</p>
+          <strong>Independent pre-handover QA.</strong>
+          <p>Built for teams that deliver integrations to their own customers and need a second check before release. Authorised sandbox/staging only.</p>
         </aside>
       </div>
     </section>
@@ -143,7 +143,7 @@
           <article class="card"><span class="num">01 / WEBHOOKS</span><h3>Delivery and idempotency</h3><p>Duplicate events, retries, delayed or out-of-order delivery, signature checks and acknowledgement behaviour.</p></article>
           <article class="card"><span class="num">02 / API</span><h3>Contracts and error paths</h3><p>Request/response schemas, validation, authentication boundaries, timeouts, rate limits and provider errors.</p></article>
           <article class="card"><span class="num">03 / SYNC</span><h3>Cross-system consistency</h3><p>Payment, order, subscription or account status mapped between the source provider and your application.</p></article>
-          <article class="card"><span class="num">04 / DATA</span><h3>Reconciliation</h3><p>Compare source records with internal records, amounts, currencies, statuses and missing or duplicate rows.</p></article>
+          <article class="card"><span class="num">04 / DATA</span><h3>Provider-to-ledger reconciliation</h3><p>Compare pseudonymised CSV exports by payment reference; flag missing rows, duplicates, amount and currency differences. Totals stay separate by currency.</p></article>
           <article class="card"><span class="num">05 / RECOVERY</span><h3>Failure and recovery</h3><p>Transient dependency failures, safe retry, partial completion and the evidence operators need to investigate.</p></article>
           <article class="card"><span class="num">06 / REPORT</span><h3>Actionable findings</h3><p>Reproduction steps, request/response evidence, business impact, severity and a focused retest recommendation.</p></article>
         </div>
@@ -182,6 +182,8 @@
               <a class="button" href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation">Open the scenario and expected output ↗</a>
               <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/webhook_reconciliation_demo.py">Review the report generator ↗</a>
               <a class="button" href="https://github.com/blvxx/HookStorm">HookStorm webhook test tool ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py">CSV reconciliation CLI ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md">Sample reconciliation report ↗</a>
             </div>
           </div>
         </div>
@@ -204,6 +206,7 @@
               <li>One critical business flow (for example: payment succeeded → internal order/ledger update).</li>
               <li>Up to 8 focused scenarios covering normal, duplicate, retry, failure and reconciliation paths.</li>
               <li>One client-authorised sandbox or staging environment.</li>
+              <li>Optional comparison of one pseudonymised provider export and one ledger export, where one row per payment is the agreed matching rule.</li>
               <li>A written report with executed checks, evidence, findings, residual risks and next actions.</li>
               <li>One remote handover call of up to 30 minutes.</li>
             </ul>
@@ -219,6 +222,7 @@
               <li>Any work beyond one integration, one flow or 8 scenarios requires a new written scope and price.</li>
               <li>The pilot may conclude with no defects found; absence of findings is not a guarantee of defect absence.</li>
             </ul>
+            <p class="note">After the pilot, a repeatable pytest/Postman regression pack and CI integration can be scoped separately if the customer has a recurring need. They are not included in this €99 pilot.</p>
           </aside>
         </div>
       </div>
