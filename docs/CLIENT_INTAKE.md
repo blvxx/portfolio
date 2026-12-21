@@ -1,6 +1,6 @@
 # Client Intake — blvxx Payment Integration Assurance Pilot
 
-Use this checklist before confirming a pilot. Do not request credentials or customer data in the initial conversation.
+Use this checklist before confirming a pilot. Do not request credentials or customer data in the initial conversation. Review the [public security and data-handling boundary](https://blvxx.github.io/portfolio/security-data-handling.html) and the internal [Client Data Handling Runbook](CLIENT_DATA_HANDLING_RUNBOOK.md).
 
 ## A. Business context
 
