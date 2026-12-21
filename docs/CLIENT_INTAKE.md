@@ -25,7 +25,7 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 | API or webhook documentation URL | |
 | Event types / API methods in scope | |
 | Known failure modes or recent symptoms | |
-| Correlation / transaction IDs available? | |
+| Correlation / transaction IDs available? | |\n| Is provider/ledger export reconciliation needed? | |\n| What stable matching key can be used after pseudonymisation? | |\n| Does each source have exactly one row per payment, or are there split entries, fees, refunds or partial captures? | |\n| Which currencies and minor-unit precision are present? | |
 
 ## C. Permission and safety gate
 
@@ -33,7 +33,7 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 - [ ] The exact base URL, endpoint and allowed actions are written down.
 - [ ] The environment is non-production.
 - [ ] Test accounts and sandbox tokens are used.
-- [ ] No real card numbers or production customer personal data are supplied.
+- [ ] No real card numbers or production customer personal data are supplied.\n- [ ] Any CSV exports are minimised and payment IDs are pseudonymised consistently in both files before transfer.
 - [ ] No production writes, settlement, refunds or irreversible side effects are permitted.
 - [ ] Rate limits, test windows and any prohibited actions are recorded.
 - [ ] The client identifies a contact who can stop the test immediately.
@@ -53,7 +53,7 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 | Approved evidence storage and transfer method | |
 | Retention / deletion requirement | |
 
-Never place secrets in this intake file, GitHub issues, ordinary email, screenshots or the public repository. Record only the fact that access was provisioned, not the credential itself.
+Never place secrets in this intake file, GitHub issues, ordinary email, screenshots or the public repository. Record only the fact that access was provisioned, not the credential itself. Do not upload client CSV exports or generated reports to this public repository; use a private local workspace.
 
 ## E. Pilot boundary
 
