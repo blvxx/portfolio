@@ -47,6 +47,11 @@
   }
   const year = document.getElementById('current-year');
   if (year) year.textContent = String(new Date().getFullYear());
+  const motionTargets = document.querySelectorAll('main .case, main .panel, main .entry, main .group, main .stat, main .step, main .support-item, main .card, main .feature, main .cta');
+  motionTargets.forEach((item, index) => {
+    if (!item.classList.contains('reveal')) item.classList.add('reveal');
+    item.style.setProperty('--reveal-delay', String((index % 4) * 55) + 'ms');
+  });
   const revealItems = document.querySelectorAll('.reveal');
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && 'IntersectionObserver' in window) {

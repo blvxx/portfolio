@@ -45,3 +45,17 @@ No third-party font request is made. The CSS prefers locally installed Manrope /
 ## Content rules
 
 Keep project scope, maturity, test counts and evidence links tied to their source repositories. Synthetic data and CI results must remain labelled with their scope. Replace `[ЗАПОЛНИТЬ: ...]` placeholders only after the owner confirms the missing detail.
+
+
+## Lavender product edition
+
+The portfolio's shared visual language follows a light lavender / violet direction inspired by the approved reference. The same shell must be used on every public page, including English service pages, technical case studies, CI evidence, the engineering map, journal, checklists and the 404 page.
+
+- Backgrounds use pale lilac atmospheric gradients; panels use white or translucent glass surfaces with purple-tinted borders and shadows.
+- The header is a floating glass navigation bar. The brand mark is a terminal glyph paired with the wordmark `blvxx`.
+- Primary actions use violet gradients; secondary actions use softly outlined glass surfaces.
+- Large editorial headings, generous rounded cards, subtle hover lift and low-amplitude reveal motion create hierarchy without obscuring technical content.
+- Dark mode uses deep plum / indigo surfaces and accessible lavender accents; it is not a separate design system.
+- Motion is decorative only. Every effect must respect `prefers-reduced-motion`; all page content remains readable without animation.
+- Page-specific HTML remains the source of truth for facts, test counts, scope, maturity, status and pricing. Decorative artwork never carries project metrics or claims.
+- Do not introduce invented counters, fake résumé downloads, fabricated testimonials, or placeholder claims of availability.
