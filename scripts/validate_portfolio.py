@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "integration-qa.html", "404.html")
+HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "404.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
@@ -30,9 +30,17 @@ EXPECTED_PUBLIC_REPOSITORIES = {
 }
 VALID_MATURITY = {"alpha", "local_mvp", "demo", "portfolio", "published"}
 
+EXPECTED_LANG = {
+    "integration-qa.html": "en",
+    "integration-qa-ru.html": "ru",
+    "payment-integration-checklist.html": "en",
+    "payment-integration-checklist-ru.html": "ru",
+}
+
 REQUIRED_IDS = {
     "index.html": {"focus", "projects", "services", "architecture", "approach", "toolkit", "transparency", "contact"},
-    "integration-qa.html": {"service", "coverage", "demo", "pilot", "process", "limits", "contact"},
+    "integration-qa.html": {"service", "coverage", "demo", "csv-demo", "pilot", "process", "limits", "contact"},
+    "integration-qa-ru.html": {"service", "coverage", "demo", "csv-demo", "pilot", "process", "limits", "contact"},
     "now.html": {"focus", "next"},
     "journal.html": {"log"},
     "case-studies.html": {"hookstorm", "smartstock", "qa", "support", "backend", "wbops"},
@@ -347,9 +355,12 @@ class PageParser(HTMLParser):
         self.in_title = False
         self.canonical: str | None = None
         self.description = False
+        self.lang: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "html":
+            self.lang = values.get("lang")
         element_id = values.get("id")
         if element_id:
             self.ids.append(element_id)
@@ -392,7 +403,8 @@ def main() -> int:
             continue
         parser = PageParser()
         try:
-            parser.feed(path.read_text(encoding="utf-8"))
+            source = path.read_text(encoding="utf-8")
+            parser.feed(source)
             parser.close()
         except (UnicodeDecodeError, ValueError) as exc:
             errors.append(f"Cannot parse {filename}: {exc}")
@@ -404,6 +416,12 @@ def main() -> int:
         missing_ids = sorted(REQUIRED_IDS.get(filename, set()) - set(parser.ids))
         if missing_ids:
             errors.append(f"{filename}: required anchors missing: {', '.join(missing_ids)}")
+        if filename in EXPECTED_LANG and parser.lang != EXPECTED_LANG[filename]:
+            errors.append(f"{filename}: expected html lang={EXPECTED_LANG[filename]!r}, got {parser.lang!r}")
+        if filename == "integration-qa.html" and re.search(r"[\\u0400-\\u04FF]", source):
+            errors.append("integration-qa.html: Russian/Cyrillic text detected on the English service page")
+        if filename == "integration-qa.html" and "Payment Integration Assurance" not in parser.title_text:
+            errors.append("integration-qa.html: canonical service name missing from title")
         if not parser.title_text:
             errors.append(f"{filename}: missing title")
         if not parser.description:
@@ -499,7 +517,7 @@ def main() -> int:
         except (ET.ParseError, OSError) as exc:
             errors.append(f"sitemap.xml: invalid XML: {exc}")
             sitemap_urls = set()
-        for filename in ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html"):
+        for filename in ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html"):
             expected = "https://blvxx.github.io/portfolio/" if filename == "index.html" else f"https://blvxx.github.io/portfolio/{filename}"
             if expected not in sitemap_urls:
                 errors.append(f"sitemap.xml: missing {expected}")
