@@ -24,6 +24,7 @@
 - [x] [Pilot statement-of-work template](PILOT_SOW_TEMPLATE.md).
 - [x] [Client report template](CLIENT_REPORT_TEMPLATE.md).
 - [x] [Pilot execution runbook](PILOT_EXECUTION_RUNBOOK.md).
+- [x] [Русская версия SOW](PILOT_SOW_TEMPLATE_RU.md), [анкета клиента](CLIENT_INTAKE_RU.md) и [шаблон отчёта](CLIENT_REPORT_TEMPLATE_RU.md).
 - [x] [CIS prospect register](CIS_PROSPECTS.md).
 - [x] [Permission-based outreach playbook](OUTREACH_PLAYBOOK.md).
 
