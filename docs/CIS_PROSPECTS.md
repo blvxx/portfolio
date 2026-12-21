@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | Crystal Spring | Kazakhstan · Almaty | info@crystalspring.kz · +7 747 748 2020 | Banking and fintech systems, payment solutions and integration work. Strategic QA/vendor relationship; likely longer procurement cycle. | [Contacts](https://crystalspring.kz/kontakty/) · [Company profile](https://crystalspring.kz/o-kompanii/) |
 | PayX | Armenia · Yerevan | info@payx.am · +374 55 522 225 | Payment products, integrations and business automation. Possible sandbox compatibility / partner-onboarding QA. | [Official site](https://payx.am/) |
-| ePay | Kyrgyzstan · Bishkek | office@epay.kg · +996 550 306407 | Public developer materials describe REST APIs, webhooks, SDKs and integration guides. Partner fit for API/webhook QA, but qualify actual external-vendor need. | [Contacts](https://epay.kg/contacts/) · [Developer/API overview](https://epay.kg/about/) |
+| ePay | Kyrgyzstan · Bishkek | Official contact form (no direct email/phone confirmed on the current contact page) | Public developer materials describe REST APIs, webhooks, SDKs and integration guides. Partner fit for API/webhook QA, but qualify actual external-vendor need. | [Contact form](https://epay.kg/contacts/) · [Developer/API overview](https://epay.kg/about/) |
 
 ## Qualification notes
 
