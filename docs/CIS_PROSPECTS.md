@@ -3,7 +3,7 @@
 **Scope:** CIS markets outside the Russian Federation.  
 **Purpose:** research record for permission-based business development; not a marketing distribution list.  
 **Last verified from official/public company pages:** 2026-12-21.  
-**Status:** technical fit is evidenced; buying intent and permission to receive marketing are not established.
+**Status:** technical fit is evidenced; buying intent and permission to receive marketing are not established. The editable pipeline is in [cis-prospect-pipeline.csv](cis-prospect-pipeline.csv).
 
 ## Priority 1 — software and integration partners
 
