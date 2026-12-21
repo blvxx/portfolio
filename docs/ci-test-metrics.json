@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T07:19:08+00:00",
-  "source_snapshot_generated_at": "2026-12-21T07:18:37+00:00",
+  "generated_at": "2026-12-21T07:24:59+00:00",
+  "source_snapshot_generated_at": "2026-12-21T07:24:31+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 12,
   "target_count": 38,
   "summary": {
-    "targets_with_reports": 23,
-    "total_test_executions": 7865,
-    "passed": 7598,
+    "targets_with_reports": 24,
+    "total_test_executions": 7890,
+    "passed": 7623,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -186,11 +186,11 @@
           "target_id": "portfolio-validation",
           "status": "in_progress",
           "run": {
-            "run_id": 50750079417,
-            "head_sha": "5d09099d3eb756196b05c5243556c36be81a0eb2",
+            "run_id": 50750893416,
+            "head_sha": "ea735fb0f6431724b22ba0b1cecbd5688ee8be3f",
             "exact_sha": true,
-            "created_at": "2026-12-21T07:18:30Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50750079417",
+            "created_at": "2026-12-21T07:24:11Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/50750893416",
             "conclusion": null
           },
           "metrics": null
@@ -438,16 +438,40 @@
         },
         {
           "target_id": "fintech-qa-platform",
-          "status": "in_progress",
+          "status": "available",
           "run": {
             "run_id": 50749916775,
             "head_sha": "8673bec684444a67840a37d5f046b1b64029c84f",
-            "exact_sha": true,
+            "exact_sha": false,
             "created_at": "2026-12-21T07:17:19Z",
             "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50749916775",
-            "conclusion": null
+            "conclusion": "success"
           },
-          "metrics": null
+          "artifact_count": 4,
+          "oversized_artifacts": 0,
+          "download_attempts": 4,
+          "downloaded_artifacts": 4,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 2,
+          "parse_warnings": 0,
+          "report_files": [
+            "allure-results/",
+            "junit.xml"
+          ],
+          "metrics": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 25,
+            "frameworks": [
+              "allure",
+              "junit"
+            ]
+          }
         },
         {
           "target_id": "booking-api-qa",
