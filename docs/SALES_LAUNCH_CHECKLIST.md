@@ -1,4 +1,4 @@
-# First-Sale Readiness — Fintech Support & QA
+# First-Sale Readiness — blvxx Payment Integration Assurance
 
 **Current stage:** technically ready for qualified discovery and demonstration; payment acceptance and cross-border contracting remain blocked until the provider-specific tax, bank and legal gates are closed.  
 **Primary segment:** software integration agencies and small product teams in CIS countries outside the Russian Federation.
@@ -14,15 +14,22 @@
 - [x] Russian landing page: [integration-qa-ru.html](https://blvxx.github.io/portfolio/integration-qa-ru.html).
 - [x] Free printable release checklists: [EN](https://blvxx.github.io/portfolio/payment-integration-checklist.html) · [RU](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html); both fetched successfully from GitHub Pages.
 - [x] Verified the Russian and English service pages render on GitHub Pages.
-- [x] Synthetic webhook reconciliation demo and automated report generation.\n- [x] Latest FinTech CI: [run 50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399) — 39 pytest tests, 2 UI E2E, Compose smoke/recovery; all jobs passed.\n- [x] Latest portfolio validation: [run 50759383414](https://github.com/blvxx/portfolio/actions/runs/50759383414) — page, navigation and sitemap validation passed.\n- [x] Local read-only provider-to-ledger CSV reconciliation CLI: missing/duplicate rows, amount/currency mismatches, separate currency totals and privacy-safe row references. Pilot boundary: one pseudonymised export pair, up to 5,000 rows per file, one row per payment ID.\n- [x] Self-contained HTML report generation, tested for escaping and with no external assets or network calls.\n- [x] CSV reconciliation included in FinTech CI with a separate downloadable synthetic report artifact.
+- [x] Synthetic webhook reconciliation demo and automated report generation.
+- [x] Latest FinTech CI: [run 50794165833](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833) — 39 pytest tests, 2 UI E2E, Compose smoke/recovery; all jobs passed.
+- [x] Latest portfolio validation: [run 50794663921](https://github.com/blvxx/portfolio/actions/runs/50794663921) — page, navigation and sitemap validation passed.
+- [x] Local read-only provider-to-ledger CSV reconciliation CLI: missing/duplicate rows, amount/currency mismatches, separate currency totals and privacy-safe row references. Pilot boundary: one pseudonymised export pair, up to 5,000 rows per file, one row per payment ID.
+- [x] Self-contained HTML report generation, tested for escaping and with no external assets or network calls.
+- [x] CSV reconciliation included in FinTech CI with a separate downloadable synthetic report artifact.
 - [x] Public QA source and HookStorm links.
 - [x] Public statement distinguishes synthetic demo from client work.
 
 ## Delivery kit
 
-- [x] [Sales kit](SALES_KIT.md).\n- [x] [Product positioning and offer ladder](PRODUCT_POSITIONING.md).
+- [x] [Sales kit](SALES_KIT.md).
+- [x] [Product positioning and offer ladder](PRODUCT_POSITIONING.md).
 - [x] [30-day go-to-market validation plan](GO_TO_MARKET_30_DAYS.md).
-- [x] Public checklist pages validated by Portfolio Actions [run 50760051395](https://github.com/blvxx/portfolio/actions/runs/50760051395).\n- [x] [30-day go-to-market validation plan](GO_TO_MARKET_30_DAYS.md).
+- [x] Public checklist pages validated by Portfolio Actions [run 50794663921](https://github.com/blvxx/portfolio/actions/runs/50794663921).
+- [x] [30-day go-to-market validation plan](GO_TO_MARKET_30_DAYS.md).
 - [x] [Client intake checklist](CLIENT_INTAKE.md).
 - [x] [Pilot statement-of-work template](PILOT_SOW_TEMPLATE.md).
 - [x] [Client report template](CLIENT_REPORT_TEMPLATE.md).
