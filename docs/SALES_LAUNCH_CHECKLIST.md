@@ -1,12 +1,13 @@
 # First-Sale Readiness — Fintech Support & QA
 
-**Current stage:** prepared for qualified discovery and a first scoped pilot; some provider/business setup gates remain open.  
+**Current stage:** technically ready for qualified discovery and demonstration; payment acceptance and cross-border contracting remain blocked until the provider-specific tax, bank and legal gates are closed.  
 **Primary segment:** software integration agencies and small product teams in CIS countries outside the Russian Federation.
 
 ## Product and proof
 
 - [x] Narrow service offer: one integration, one flow, up to 8 scenarios.
-- [x] Fixed introductory pilot price: €99, with payment/invoice/tax handling agreed before start.
+- [x] Published reference price: €99 for the defined scope.
+- [ ] Confirm invoice/settlement currency, any exchange-rate rule and applicable tax treatment before issuing the first offer.
 - [x] Explicit sandbox/staging-only boundary.
 - [x] Clear exclusions and client authorisation requirements.
 - [x] English landing page: [integration-qa.html](https://blvxx.github.io/portfolio/integration-qa.html).
@@ -29,20 +30,28 @@
 ## Market and outreach
 
 - [x] Prioritised CIS markets outside RF.
-- [x] 8 prospects have an official public contact route and a documented technical-fit rationale.
+- [x] 8 prospects have current official public contact routes and documented technical-fit rationales; the stale 2dev.kz record was removed and replaced with Alashed IT.
+- [ ] Requalify need, budget and external-partner fit with a human contact; technical fit is not purchase intent.
 - [ ] Obtain explicit permission before sending any promotional email; a public company mailbox is not consent.
 - [ ] Record consent before sending a service description.
 - [ ] Complete discovery with at least one qualified prospect.
 - [ ] Secure first paid pilot and record the actual outcome.
 
+## Cross-border setup — owner action required
+
+- [ ] Complete [Cross-Border Sales Checklist](CROSS_BORDER_SALES_CHECKLIST.md) for the actual provider, client country, banks and payment route.
+- [ ] Confirm contracting identity, tax regime, VAT/service classification and invoice wording with a qualified Russian accountant.
+- [ ] Confirm the receiving bank accepts the named client country, client bank, currency and payment purpose; screen all intermediaries.
+- [ ] Determine whether the provider or individual owner has tax-residence / establishment obligations in another country; do not infer this from IP registration or current IP address.
+- [ ] Check the recipient country's direct-marketing rules before initiating any systematic outreach.
+
 ## Business and legal operations — owner action required
 
 These details cannot safely be invented from the public engineering portfolio:
-- [ ] Confirm the legal contracting identity and whether the service may be invoiced as offered.
-- [ ] Confirm invoice format, tax treatment and payment method/currency for cross-border clients.
+- [ ] Publish or provide the correct provider legal details in the appropriate client-facing documents after confirming the legal and privacy requirements that apply.
 - [ ] Complete final contract language for governing law, liability, cancellation, confidentiality and data protection.
 - [ ] Decide where client artefacts are stored and retention/deletion period.
-- [ ] Publish a privacy notice with accurate controller details before adding a data-collecting web form.
+- [ ] Publish a privacy notice with accurate controller details before adding a data-collecting web form or non-essential tracking.
 - [ ] Confirm whether a professional liability policy or other client procurement requirement applies.
 
 Do not sign a statement of work with placeholders still present. Do not accept client data or credentials before the written safety and data-handling conditions are agreed.
