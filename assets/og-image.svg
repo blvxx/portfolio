@@ -1,27 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Артём Калинин — Python Developer</title>
-  <desc id="desc">Портфолио: Python Developer, Backend &amp; API, QA Automation.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFF"/><stop offset="1" stop-color="#EEF0F9"/></linearGradient>
-    <radialGradient id="glow" cx="82%" cy="17%" r="70%"><stop offset="0" stop-color="#CDD2FA" stop-opacity=".65"/><stop offset="1" stop-color="#CDD2FA" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <g opacity=".28" stroke="#B6BEDA" stroke-width="1"><path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/><path d="M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630"/></g>
-  <rect x="84" y="80" width="10" height="10" rx="5" fill="#237A64"/>
-  <text x="112" y="91" fill="#526073" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">BLVXX / ENGINEERING PORTFOLIO</text>
-  <text x="82" y="245" fill="#182230" font-family="Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-4">АРТЁМ КАЛИНИН</text>
-  <text x="86" y="321" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="34" font-weight="700">Python Developer · Backend &amp; API · QA</text>
-  <text x="86" y="382" fill="#526073" font-family="Arial, sans-serif" font-size="24">Разработка, автоматизация тестирования и диагностика систем.</text>
-  <g transform="translate(86 458)">
-    <rect width="230" height="54" rx="15" fill="#FFFFFF" stroke="#E0E5EF"/><text x="115" y="34" text-anchor="middle" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="18" font-weight="700">Python / API</text>
-    <rect x="248" width="200" height="54" rx="15" fill="#FFFFFF" stroke="#E0E5EF"/><text x="348" y="34" text-anchor="middle" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="18" font-weight="700">pytest / E2E</text>
-    <rect x="466" width="210" height="54" rx="15" fill="#FFFFFF" stroke="#E0E5EF"/><text x="571" y="34" text-anchor="middle" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="18" font-weight="700">Linux / SQL</text>
-  </g>
-  <g transform="translate(940 190)">
-    <circle cx="100" cy="100" r="100" fill="#FFFFFF" stroke="#D8DDF0" stroke-width="2"/>
-    <ellipse cx="100" cy="100" rx="128" ry="52" fill="none" stroke="#B7793F" stroke-width="2" transform="rotate(-28 100 100)"/>
-    <text x="100" y="119" text-anchor="middle" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="67" font-weight="700" letter-spacing="-5">АК</text>
-  </g>
-  <text x="1110" y="582" text-anchor="end" fill="#69778A" font-family="Arial, sans-serif" font-size="18">blvxx.github.io/portfolio</text>
-</svg>
+ <title id="title">blvxx — Python Developer · Backend &amp; API · QA Automation</title>
+ <desc id="desc">Бренд blvxx: Python, Backend &amp; API, QA Automation, инженерные проекты и проверяемые результаты.</desc>
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FAFBFF"/><stop offset="1" stop-color="#E9EAFE"/></linearGradient><radialGradient id="glow"><stop stop-color="#BEBBFA" stop-opacity=".72"/><stop offset="1" stop-color="#BEBBFA" stop-opacity="0"/></radialGradient><linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#827EF1"/><stop offset="1" stop-color="#4F5FC7"/></linearGradient></defs>
+ <rect width="1200" height="630" fill="url(#bg)"/><circle cx="1000" cy="110" r="400" fill="url(#glow)"/>
+ <g opacity=".28" stroke="#B6B9E8" stroke-width="1"><path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/><path d="M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630"/></g>
+ <rect x="84" y="82" width="11" height="11" rx="5.5" fill="#68B694"/><text x="116" y="94" fill="#526073" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="3">INDEPENDENT ENGINEERING</text>
+ <text x="82" y="260" fill="#1C2040" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-7">blvxx</text>
+ <text x="88" y="337" fill="#514FC1" font-family="Arial,sans-serif" font-size="34" font-weight="700">Python Developer · Backend &amp; API · QA Automation</text>
+ <text x="88" y="399" fill="#526073" font-family="Arial,sans-serif" font-size="25">Строю инструменты. Проверяю интеграции. Документирую факты.</text>
+ <g transform="translate(88 470)"><rect width="200" height="60" rx="18" fill="#fff" stroke="#DDDEF3"/><text x="100" y="38" text-anchor="middle" fill="#514FC1" font-family="Arial,sans-serif" font-size="20" font-weight="700">Python / API</text><rect x="218" width="200" height="60" rx="18" fill="#fff" stroke="#DDDEF3"/><text x="318" y="38" text-anchor="middle" fill="#514FC1" font-family="Arial,sans-serif" font-size="20" font-weight="700">pytest / E2E</text><rect x="436" width="200" height="60" rx="18" fill="#fff" stroke="#DDDEF3"/><text x="536" y="38" text-anchor="middle" fill="#514FC1" font-family="Arial,sans-serif" font-size="20" font-weight="700">Linux / SQL</text></g>
+ <g transform="translate(900 135)"><rect x="0" y="0" width="220" height="280" rx="24" fill="#20294A"/><rect x="12" y="12" width="196" height="256" rx="16" fill="#2C3761"/><circle cx="31" cy="32" r="5" fill="#D79D65"/><circle cx="47" cy="32" r="5" fill="#7DB99C"/><circle cx="63" cy="32" r="5" fill="#8C8AE8"/><path d="M34 79h85m-85 23h140m-140 23h112m-112 23h151m-151 23h91m-91 23h129" stroke="#AAAFF2" stroke-width="7" stroke-linecap="round"/><path d="M34 212h71m-71 23h115" stroke="#7BC5A8" stroke-width="7" stroke-linecap="round"/><path d="M105 0v-21m-23 21 23-21 23 21" fill="none" stroke="url(#purple)" stroke-width="5" stroke-linecap="round"/></g>
+ <text x="1112" y="584" text-anchor="end" fill="#69778A" font-family="Arial,sans-serif" font-size="18">blvxx.github.io/portfolio</text>
+ </svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title desc">
+<title id="title">blvxx engineering workspace</title>
+<desc id="desc">Светлая иллюстрация рабочего места разработчика: монитор с кодом, серверные блоки, растения и движущиеся сигналы между компонентами.</desc>
+<defs>
+ <linearGradient id="scene" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9FAFF"/><stop offset="1" stop-color="#E9EAFE"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202A4B"/><stop offset="1" stop-color="#303D70"/></linearGradient>
+ <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D7D8F4"/><stop offset="1" stop-color="#BFC2E9"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8786F5"/><stop offset="1" stop-color="#514CBF"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#C9C8FF" stop-opacity=".8"/><stop offset="1" stop-color="#C9C8FF" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".15"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8D8DE0" stroke-opacity=".13"/></pattern>
+</defs>
+<style>
+.float-a{animation:floatA 6s ease-in-out infinite}.float-b{animation:floatB 7s ease-in-out infinite}.packet{animation:packet 4.8s ease-in-out infinite}.packet.delay{animation-delay:-2.3s}.pulse{animation:pulse 2.8s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes packet{0%,100%{transform:translate(0,0);opacity:.5}50%{transform:translate(14px,-9px);opacity:1}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.float-a,.float-b,.packet,.pulse{animation:none!important}}
+</style>
+<rect x="8" y="8" width="624" height="454" rx="34" fill="url(#scene)" stroke="#D8DAF3" stroke-width="2"/>
+<rect x="8" y="8" width="624" height="454" rx="34" fill="url(#grid)"/>
+<circle cx="500" cy="106" r="155" fill="url(#glow)"/>
+<circle cx="105" cy="348" r="120" fill="url(#glow)" opacity=".55"/>
+<!-- window and distant skyline -->
+<g opacity=".9">
+ <rect x="38" y="36" width="562" height="194" rx="20" fill="#FDFDFF" stroke="#D8D9F0" stroke-width="2"/>
+ <path d="M38 118H600" stroke="#DFE1F6"/>
+ <path d="M72 193V145h25v48m10 0v-73h34v73m15 0v-47h22v47m15 0v-89h38v89m15 0v-60h29v60m14 0v-100h34v100m17 0v-49h23v49m18 0v-78h31v78m13 0v-113h38v113m17 0v-57h29v57" fill="#CBCDF0" opacity=".8"/>
+ <path d="M38 194H600" stroke="#AEB3DD" stroke-width="2"/>
+ <path d="M320 36v194M38 118h562" stroke="#E1E2F4"/>
+</g>
+<!-- monitor -->
+<g filter="url(#shadow)">
+ <rect x="194" y="95" width="334" height="216" rx="17" fill="#252D4D"/>
+ <rect x="205" y="106" width="312" height="194" rx="9" fill="url(#screen)"/>
+ <rect x="218" y="119" width="286" height="24" rx="6" fill="#38466F"/>
+ <circle cx="231" cy="131" r="4" fill="#E59C92"/><circle cx="245" cy="131" r="4" fill="#E4C27F"/><circle cx="259" cy="131" r="4" fill="#87C9A6"/>
+ <path d="M222 160h53m-53 17h87m-87 17h73m-73 17h111m-111 17h64m-64 17h96m-96 17h42" stroke="#9DAAF2" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+ <path d="M286 160h74m-40 34h97m-112 34h66m-42 34h103" stroke="#77D6C1" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+ <path d="M366 160h34m-4 51h72m-85 34h47" stroke="#DBA978" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+ <path d="M346 311v22m-44 0h88" stroke="#727AAE" stroke-width="10" stroke-linecap="round"/>
+</g>
+<!-- server stack -->
+<g class="float-b" filter="url(#shadow)">
+ <rect x="72" y="268" width="95" height="43" rx="10" fill="#FFFFFF" stroke="#C9CCEE" stroke-width="2"/>
+ <rect x="72" y="318" width="95" height="43" rx="10" fill="#FFFFFF" stroke="#C9CCEE" stroke-width="2"/>
+ <rect x="72" y="368" width="95" height="43" rx="10" fill="#FFFFFF" stroke="#C9CCEE" stroke-width="2"/>
+ <path d="M88 289h34m-34 50h34m-34 50h34" stroke="#7371DD" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="149" cy="289" r="5" fill="#68B99A"/><circle cx="149" cy="339" r="5" fill="#68B99A"/><circle cx="149" cy="389" r="5" fill="#D9A15F"/>
+</g>
+<!-- desk -->
+<path d="M46 416h552l-23 23H68Z" fill="url(#desk)" stroke="#B6B9E4" stroke-width="2"/>
+<path d="M97 439v14m451-14v14" stroke="#A6A9D9" stroke-width="8" stroke-linecap="round"/>
+<!-- terminal/laptop -->
+<g class="float-a" filter="url(#shadow)">
+ <path d="M267 352h194l20 56H248Z" fill="#E8E9FC" stroke="#B8BBE6" stroke-width="2"/>
+ <path d="M280 360h166l12 39H268Z" fill="#343C68"/>
+ <path d="M294 370h42m-42 10h77m-77 10h55" stroke="#AEB8F6" stroke-width="3" stroke-linecap="round"/>
+ <path d="M248 408h234l-12 9H260Z" fill="#C5C8EC"/>
+</g>
+<!-- plant -->
+<g class="float-b">
+ <path d="M553 411V300" stroke="#5E9D7C" stroke-width="5" stroke-linecap="round"/>
+ <path d="M553 352c-43-42-66-12-29 10 15 9 23 5 29-10Zm0-29c35-48 61-19 29 9-12 11-22 8-29-9Zm-1-21c-6-53-43-48-34-8 4 17 20 20 34 8Zm3 77c40-35 57-3 19 14-14 7-25 2-19-14Z" fill="#79B99A" stroke="#559474" stroke-width="2"/>
+ <path d="M529 409h49l-6 34h-37Z" fill="#D5B3A1" stroke="#B58B77" stroke-width="2"/>
+</g>
+<!-- signal paths and floating packets -->
+<path d="M167 287C210 235 220 211 270 198s105-31 147-10 73 35 108 7" fill="none" stroke="#8887E8" stroke-width="2" stroke-dasharray="5 7" opacity=".6"/>
+<g class="packet"><circle cx="221" cy="223" r="7" fill="#D99D62"/><circle cx="221" cy="223" r="14" fill="none" stroke="#D99D62" opacity=".35"/></g>
+<g class="packet delay"><circle cx="475" cy="194" r="6" fill="#6BAE9A"/><circle cx="475" cy="194" r="13" fill="none" stroke="#6BAE9A" opacity=".35"/></g>
+<g class="float-a"><rect x="440" y="55" width="122" height="36" rx="18" fill="#FFFFFF" stroke="#D5D6F1"/><circle cx="458" cy="73" r="5" fill="#65B492"/><path d="M473 73h71" stroke="#8A88DF" stroke-width="4" stroke-linecap="round"/></g>
+<g class="float-b"><rect x="38" y="72" width="115" height="34" rx="17" fill="#FFFFFF" stroke="#D5D6F1"/><path d="M55 89h30m-15-9 10 9-10 9" fill="none" stroke="#6664CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle class="pulse" cx="578" cy="251" r="6" fill="#C18DCA"/><circle class="pulse" cx="179" cy="246" r="4" fill="#D7A268"/>
+</svg>

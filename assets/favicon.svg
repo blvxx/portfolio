@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="17" fill="#F7F8FC" stroke="#E0E5EF" stroke-width="2"/>
-  <path d="M15 17h34" stroke="#B7793F" stroke-width="3" stroke-linecap="round"/>
-  <text x="32" y="43" text-anchor="middle" fill="#4F5FC7" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-2">АК</text>
-</svg>
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7774E8"/><stop offset="1" stop-color="#4F5FC7"/></linearGradient></defs>
+ <rect x="1" y="1" width="62" height="62" rx="18" fill="#F7F8FC" stroke="#D9DAF4" stroke-width="2"/>
+ <rect x="8" y="8" width="48" height="48" rx="14" fill="url(#g)"/>
+ <path d="M22 18v28m0-14c0-7 5-11 12-11 7 0 10 4 10 11s-4 11-10 11c-7 0-12-4-12-11Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="48" cy="18" r="3" fill="#D8A36F"/>
+ </svg>

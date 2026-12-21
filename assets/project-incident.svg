@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160" role="img" aria-labelledby="title desc">
+<title id="title">incident illustration</title><desc id="desc">Абстрактная векторная иллюстрация проекта incident.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8F0"/><stop offset="1" stop-color="#F7E8D8"/></linearGradient><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<style>.pulse{animation:pulse 2.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="5" y="5" width="170" height="150" rx="26" fill="url(#bg)"/><circle cx="145" cy="35" r="40" fill="url(#light)"/><path d="M18 127h144" stroke="#BFC1E7" stroke-opacity=".45" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="84" cy="77" r="42" stroke="#7774DF" stroke-width="7"/><path d="m115 108 35 35" stroke="#7774DF" stroke-width="11"/><path d="M53 82h15l8-19 12 35 10-18h18" stroke="#D39A5F" stroke-width="5"/><circle class="pulse" cx="84" cy="77" r="54" stroke="#9C9AE8" stroke-width="3"/></g>
+</svg>

@@ -1,8 +1,12 @@
-# Portfolio design system
+# blvxx visual system
+
+## Brand
+
+The public identity of this portfolio is **blvxx**. Do not publish a personal first name, surname, initials, portrait placeholder, or personal-name metadata anywhere on the site. Keep the positioning visible: Python Developer · Backend & API · QA Automation.
 
 ## Direction
 
-The portfolio uses a light-first engineering editorial style: warm-neutral whites, restrained indigo, a small warm bronze detail, clear evidence hierarchy and generous spacing. Dark mode is optional and follows `prefers-color-scheme` until a visitor chooses a theme manually.
+Light-first engineering editorial with a more expressive visual layer: warm-neutral whites, indigo/violet gradients, small warm details, original vector illustrations, subtle signal motion and generous spacing. Avoid generic stock photos, fake screenshots, invented counters and text baked into decorative imagery. The brand image is a local SVG illustration; factual project metrics stay in HTML text.
 
 ## Palette
 
@@ -19,7 +23,15 @@ The portfolio uses a light-first engineering editorial style: warm-neutral white
 
 ## Typography
 
-No third-party font request is made. The CSS prefers locally installed Manrope / Inter for display and body text and JetBrains Mono / IBM Plex Mono for technical details, then uses platform fallbacks (Segoe UI, system-ui, Cascadia Code, Consolas). No WOFF2 binaries are included: add only licensed local font files supplied by the owner to `assets/fonts/`, then define `@font-face` in `styles.css`. Do not add a remote Google Fonts import.
+No third-party font request is made. The CSS prefers locally installed Manrope / Inter for display and body text and JetBrains Mono / IBM Plex Mono for technical details, then uses platform fallbacks (Segoe UI, system-ui, Cascadia Code, Consolas). No WOFF2 binaries are included yet; add only licensed local font files supplied by the owner to `assets/fonts/`. Do not add a remote Google Fonts import.
+
+## Motion and illustration
+
+- `assets/hero-workspace.svg` is the large, responsive hero illustration. It contains only decorative art, not fake metrics or a fake product screenshot.
+- `assets/project-*.svg` are individual project motifs; keep their alt text empty when used as decoration.
+- The hero signal points, orbit, terminal caret and card hover/reveal effects use short, low-amplitude CSS/SVG animation.
+- All non-essential animation must stop under `prefers-reduced-motion: reduce`.
+- Do not use rasterised mockups containing generated or unreadable text; keep the interface and all facts as real HTML.
 
 ## Components
 

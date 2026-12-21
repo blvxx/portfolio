@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160" role="img" aria-labelledby="title desc">
+<title id="title">wbops illustration</title><desc id="desc">Абстрактная векторная иллюстрация проекта wbops.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4F5FF"/><stop offset="1" stop-color="#E6E7FC"/></linearGradient><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<style>.pulse{animation:pulse 2.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="5" y="5" width="170" height="150" rx="26" fill="url(#bg)"/><circle cx="145" cy="35" r="40" fill="url(#light)"/><path d="M18 127h144" stroke="#BFC1E7" stroke-opacity=".45" stroke-width="2"/><g stroke-linejoin="round"><path d="m30 80 38-23 38 23-38 23Z" fill="#fff" stroke="#7774DF" stroke-width="4"/><path d="M30 80v38l38 23v-38Zm76 0v38l-38 23v-38Z" fill="#DFE0F7" stroke="#7774DF" stroke-width="4"/><rect x="116" y="35" width="37" height="100" rx="8" fill="#fff" stroke="#7774DF" stroke-width="4"/><path d="M126 115V94m10 21V75m10 40V55" stroke="#70B89A" stroke-width="6" stroke-linecap="round"/><circle cx="134" cy="48" r="4" fill="#D49B62"/></g>
+</svg>

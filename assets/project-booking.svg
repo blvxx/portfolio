@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160" role="img" aria-labelledby="title desc">
+<title id="title">booking illustration</title><desc id="desc">Абстрактная векторная иллюстрация проекта booking.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9F6FF"/><stop offset="1" stop-color="#E9E4FF"/></linearGradient><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<style>.pulse{animation:pulse 2.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect x="5" y="5" width="170" height="150" rx="26" fill="url(#bg)"/><circle cx="145" cy="35" r="40" fill="url(#light)"/><path d="M18 127h144" stroke="#BFC1E7" stroke-opacity=".45" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="38" width="116" height="112" rx="15" fill="#fff" stroke="#7774DF" stroke-width="5"/><path d="M40 68h116" stroke="#B6B5E8" stroke-width="5"/><path d="M67 28v21m62-21v21" stroke="#D39A5F" stroke-width="6"/><path d="m68 106 18 17 42-42" stroke="#68B493" stroke-width="8"/><circle cx="85" cy="83" r="5" fill="#D8D8F4"/><circle cx="112" cy="83" r="5" fill="#D8D8F4"/></g>
+</svg>
