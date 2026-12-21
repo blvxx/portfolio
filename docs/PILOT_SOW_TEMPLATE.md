@@ -91,10 +91,12 @@ No timeline begins while required access, documentation, approvals or test data 
 
 ## 9. Fee and payment
 
-**Fixed pilot fee:** €99.  
+**Published reference pilot fee:** €99 equivalent for the defined scope.  
+**Contract fee and currency:** [state fixed amount and contract currency before signature].  
+**Exchange-rate source and date/rule (if applicable):** [complete before signature].  
 **Payment timing:** [complete before signature].  
-**Payment method and currency:** [confirm before signature].  
-**Invoice / tax treatment:** [confirm applicable treatment and details before signature].
+**Settlement method, receiving bank and fee allocation:** [confirm exact accepted corridor before signature].  
+**Invoice / tax treatment:** [confirm applicable treatment and details with the provider's accountant before signature].
 
 No additional work or fee is authorised unless both parties agree a written change.
 
