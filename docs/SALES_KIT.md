@@ -27,7 +27,7 @@ A good initial partner is a development agency that wants an external QA check b
 | Business scope | One critical end-to-end business flow |
 | Test design | Up to 8 focused scenarios |
 | Environment | One client-authorised sandbox or staging environment |
-| Data comparison | Optional read-only comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, only where the agreed one-row-per-payment rule applies |\n| Delivery | Evidence-backed report, findings, residual risks and next steps |
+| Data comparison | Optional read-only comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, only where the agreed one-row-per-payment rule applies |\n| Delivery | Client-ready self-contained HTML report plus JSON/Markdown evidence, findings, residual risks and next steps |
 | Handover | One remote review of up to 30 minutes |
 | Target turnaround | Up to 3 business days after scope, access and data are ready |
 
@@ -46,7 +46,7 @@ No production transactions or writes; no testing without written authorisation; 
 5. Residual-risk and next-action summary.
 6. Handover discussion up to 30 minutes.
 
-Use the [client report template](CLIENT_REPORT_TEMPLATE.md) and [pilot execution runbook](PILOT_EXECUTION_RUNBOOK.md) for consistent delivery.
+The CSV tool creates self-contained HTML, Markdown and JSON files. Use the [client report template](CLIENT_REPORT_TEMPLATE.md) for the engagement-level narrative and the [pilot execution runbook](PILOT_EXECUTION_RUNBOOK.md) for safe delivery.
 
 A pilot can legitimately conclude with no defects found. Never market a clean result as proof that the integration is defect-free.
 
