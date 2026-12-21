@@ -199,6 +199,10 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 
 **Текущий статус (21 декабря 2026):** создана публичная EN/RU страница безопасности, внутренний регламент и readiness checklist; требования добавлены в EN/RU SOW и intake, execution runbook получил дополнительные no-start gates. Публичные страницы и все шесть EN/RU клиентских страниц проходят проверку Portfolio CI. Это документированный контрольный дизайн, не подтверждение технической готовности реальной рабочей станции или канала обмена. Приём клиентских файлов, секретов и персональных данных по-прежнему заблокирован.
 
+
+
+**CI evidence (21 December 2026):** Portfolio validation [#50802123562](https://github.com/blvxx/portfolio/actions/runs/50802123562) passed for the current client-page/language/link validation set; the published security pages were deployed successfully in [Pages run #50801665260](https://github.com/blvxx/portfolio/actions/runs/50801665260). FinTech QA [#50801687185](https://github.com/blvxx/qa-engineering-labs/actions/runs/50801687185) passed quality, Compose smoke/recovery and UI E2E. These runs validate public pages and synthetic code; they do not verify the operator's workstation or authorise client-data intake.
+
 ### Этап 2 — единая методика тестирования платёжного потока
 
 **Приоритет: P1. Основной технический продукт.**
