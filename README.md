@@ -64,8 +64,8 @@
 - integration-qa-ru.html — русскоязычная версия страницы для клиентов СНГ.
 - docs/SALES_LAUNCH_CHECKLIST.md и docs/SALES_READINESS_AUDIT_2026-12-21.md — текущая проверка готовности к первому коммерческому пилоту.
 - docs/CROSS_BORDER_SALES_CHECKLIST.md — проверка договора, налогов, банковского маршрута и санкционных ограничений для трансграничной сделки.
-- docs/CLIENT_REPORT_TEMPLATE.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблон клиентского отчёта и регламент выполнения.
-- docs/SALES_KIT.md, docs/CLIENT_INTAKE.md, docs/PILOT_SOW_TEMPLATE.md — комплект материалов для первого пилота.
+- docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблоны отчёта на EN/RU и регламент выполнения.
+- docs/SALES_KIT.md, docs/CLIENT_INTAKE.md / docs/CLIENT_INTAKE_RU.md, docs/PILOT_SOW_TEMPLATE.md / docs/PILOT_SOW_TEMPLATE_RU.md — комплект материалов для первого пилота на EN/RU.
 - docs/CIS_PROSPECTS.md и docs/cis-prospect-pipeline.csv — реестр и рабочая воронка потенциальных партнёров вне РФ.
 - docs/OUTREACH_PLAYBOOK.md — permission-based outreach и шаблон сообщения после согласия.
 - github-profile-readme.md — синхронизируемый исходник профильного README.
