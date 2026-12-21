@@ -18,7 +18,11 @@ Keep Crystal Spring, PayX and ePay as secondary strategic prospects because they
 
 The editable records and source links are in [CIS_PROSPECTS.md](CIS_PROSPECTS.md) and [cis-prospect-pipeline.csv](cis-prospect-pipeline.csv). Recheck contact and payment route before approaching each account.
 
-## Public trust resource\n\nUse the [English payment integration checklist](https://blvxx.github.io/portfolio/payment-integration-checklist.html) or [Russian version](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html) as a useful non-promotional resource when an appropriate contact asks for technical context. It is not a lead-capture form and should not be used to justify unsolicited mass outreach.\n\n## Week 1 — qualify the pain
+## Public trust resource
+
+Use the [English payment integration checklist](https://blvxx.github.io/portfolio/payment-integration-checklist.html) or [Russian version](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html) as a useful non-promotional resource when an appropriate contact asks for technical context. It is not a lead-capture form and should not be used to justify unsolicited mass outreach.
+
+## Week 1 — qualify the pain
 
 - Re-read each official integration/service page and identify one product-specific integration.
 - Identify the role that owns delivery/handover; do not guess a personal email from a domain pattern.
