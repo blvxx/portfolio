@@ -9,11 +9,11 @@
 | Area | Result | Evidence / remaining work |
 |---|---|---|
 | English and Russian offer pages | PASS | Both pages were fetched successfully from GitHub Pages; language, metadata, scope and price are present. |
-| Synthetic integration demo | PASS | Reproducible local scenario, JSON/Markdown report and five focused tests. No real payment provider or client environment is connected. |
-| Portfolio CI validation | PASS | Workflow `50755117325`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully. |
-| QA repository inventory CI | PASS | Workflow `50750664871` completed successfully. |
+| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 39 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. |
+| Portfolio CI validation | PASS | Workflow `50759383414`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
+| QA repository inventory CI | PASS | Workflow `50759299775` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
-| CIS prospect list | PASS WITH CORRECTIONS | Eight public technical-fit records remain after re-verification. One stale domain was removed and replaced. Buying intent and permission are not established. |
+| CIS prospect list | PASS WITH CORRECTIONS | Eight technical-fit records remain. The stale 2dev.kz lead was removed, Alashed IT added, INNASOFT's published personal Gmail was flagged for confirmation, and ePay's unverified direct email/phone were removed in favour of its current contact form. Buying intent and permission are not established. |
 | Payment and tax onboarding | BLOCKED | Contracting identity, tax treatment, invoice currency, payment corridor and bank acceptance have not been independently confirmed. |
 | First paid pilot | NOT YET ACHIEVED | No paid client delivery or commercial validation is claimed. |
 
@@ -24,7 +24,7 @@
 - [English page](https://blvxx.github.io/portfolio/integration-qa.html)
 - [Russian page](https://blvxx.github.io/portfolio/integration-qa-ru.html)
 
-Both pages describe the same fixed scope: one integration, one critical flow, up to eight scenarios, one authorised sandbox/staging environment, written evidence-backed report and a handover review up to 30 minutes. The €99 price is visible on both pages. Tax, invoice and payment details are correctly left to written agreement before work begins.
+Both pages target integration agencies and small fintech/SaaS teams. They describe the same fixed scope: one integration, one critical flow, up to eight scenarios, one authorised sandbox/staging environment, a written evidence-backed report and a handover review up to 30 minutes. The €99 equivalent is a reference fee; invoice currency, payment route and tax treatment remain subject to written agreement. A CSV export comparison is optional, capped at one pseudonymised export pair of up to 5,000 rows per file and only under a one-row-per-payment matching rule.
 
 The pages are static and use email links rather than a web form or embedded checkout. There is no live booking/payment workflow. Do not describe the offer as “online checkout ready”.
 
@@ -37,12 +37,14 @@ The fixture and code in [QA Engineering Labs](https://github.com/blvxx/qa-engine
 - one intentionally seeded provider-to-ledger difference of 100 minor RUB units (1.00 RUB);
 - report status `ATTENTION_REQUIRED` because the fixture deliberately contains that mismatch.
 
-The script uses local files and Python's standard library. The test suite checks duplicate suppression, retry, reconciliation, conflicting replay rejection and report scope wording. The published demo is not evidence of a live PSP, bank, client or production integration. Generated report directories are now ignored by Git, and the public QA README explicitly prohibits storing client payloads, secrets or customer evidence in this repository; real client artefacts must live in an approved private workspace.
+The original webhook script uses local files and Python's standard library. The additional CSV tool reads only pre-pseudonymised exports; it never connects to payment rails, a bank, database or API and does not modify source records. It creates JSON, Markdown and a self-contained HTML report with no external assets, and its tests verify currency separation, missing/duplicate records, ID redaction and HTML escaping. The published demo and sample report are synthetic, not evidence of a live PSP, bank, client or production integration. Generated report directories are ignored by Git; real client artefacts must live in an approved private workspace.
 
 ### CI evidence and unrelated status
 
-- Portfolio page validation and public repository sync tests passed in GitHub Actions run [50755117325](https://github.com/blvxx/portfolio/actions/runs/50755117325).
-- QA project inventory integrity passed in run [50750664871](https://github.com/blvxx/qa-engineering-labs/actions/runs/50750664871).
+- Portfolio page validation and public repository sync tests passed in GitHub Actions run [50759383414](https://github.com/blvxx/portfolio/actions/runs/50759383414).
+- FinTech QA workflow [50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399) passed 39 pytest tests, 2 UI E2E tests, and all three quality / Compose / browser jobs. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
+- QA project inventory integrity passed in run [50759299775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759299775).
+- GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
 
 ## Prospect list corrections
