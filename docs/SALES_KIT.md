@@ -46,6 +46,8 @@ No production transactions or writes; no testing without written authorisation; 
 5. Residual-risk and next-action summary.
 6. Handover discussion up to 30 minutes.
 
+Use the [client report template](CLIENT_REPORT_TEMPLATE.md) and [pilot execution runbook](PILOT_EXECUTION_RUNBOOK.md) for consistent delivery.
+
 A pilot can legitimately conclude with no defects found. Never market a clean result as proof that the integration is defect-free.
 
 ## 5. Discovery questions
