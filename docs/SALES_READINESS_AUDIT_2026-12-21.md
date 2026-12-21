@@ -8,7 +8,7 @@
 
 | Area | Result | Evidence / remaining work |
 |---|---|---|
-| English and Russian offer pages | PASS | Both pages were fetched successfully from GitHub Pages; language, metadata, scope and price are present. |
+| English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
 | Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 39 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. |
 | Portfolio CI validation | PASS | Workflow `50759383414`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
 | QA repository inventory CI | PASS | Workflow `50759299775` completed successfully. |
@@ -41,7 +41,7 @@ The original webhook script uses local files and Python's standard library. The 
 
 ### CI evidence and unrelated status
 
-- Portfolio page validation and public repository sync tests passed in GitHub Actions run [50759383414](https://github.com/blvxx/portfolio/actions/runs/50759383414).
+- Portfolio page validation, navigation and sitemap checks passed after the checklist pages were added in GitHub Actions run [50760051395](https://github.com/blvxx/portfolio/actions/runs/50760051395).
 - FinTech QA workflow [50759186399](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759186399) passed 39 pytest tests, 2 UI E2E tests, and all three quality / Compose / browser jobs. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
 - QA project inventory integrity passed in run [50759299775](https://github.com/blvxx/qa-engineering-labs/actions/runs/50759299775).
 - GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
