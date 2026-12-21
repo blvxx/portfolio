@@ -1,4 +1,4 @@
-# Cross-Border Sales Checklist — Fintech Support & QA
+# Cross-Border Sales Checklist — blvxx Payment Integration Assurance
 
 Use this before accepting a project from a client in another country. It is an operations checklist, not legal, tax, banking or sanctions advice.
 
