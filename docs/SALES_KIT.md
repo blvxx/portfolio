@@ -1,7 +1,7 @@
 # blvxx Payment Integration Assurance — Sales Kit
 
 **Status:** technically ready for qualified discovery and demonstration; not yet cleared for cross-border payment acceptance and not commercially validated.  
-**Public pages:** [English](https://blvxx.github.io/portfolio/integration-qa.html) · [Русский](https://blvxx.github.io/portfolio/integration-qa-ru.html) · [Release checklist EN](https://blvxx.github.io/portfolio/payment-integration-checklist.html) · [Чек-лист RU](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html)  
+**Public pages:** [Service EN](https://blvxx.github.io/portfolio/integration-qa.html) · [Услуга RU](https://blvxx.github.io/portfolio/integration-qa-ru.html) · [Release checklist EN](https://blvxx.github.io/portfolio/payment-integration-checklist.html) · [Чек-лист RU](https://blvxx.github.io/portfolio/payment-integration-checklist-ru.html) · [Security & data handling EN](https://blvxx.github.io/portfolio/security-data-handling.html) · [Безопасность и данные RU](https://blvxx.github.io/portfolio/security-data-handling-ru.html)  
 **Evidence:** [QA lab](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [webhook scenario](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation) · [CSV reconciliation CLI](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py) · [HTML sample report](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.html) · [Markdown sample report](https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md) · [HookStorm](https://github.com/blvxx/HookStorm)
 
 ## 1. Offer in one sentence
@@ -65,7 +65,7 @@ Ask these before quoting anything beyond the fixed pilot:
 - What is the desired decision: release readiness, incident diagnosis, handover evidence or regression check?
 - Who can confirm written authority and approve the scope?
 
-Use [CLIENT_INTAKE.md](CLIENT_INTAKE.md). For export reconciliation, also establish the matching key, currency rules, fees/refunds/split-entry handling and whether one row per payment is valid. Do not ask for API secrets, full card numbers or production customer data in discovery.
+Use [CLIENT_INTAKE.md](CLIENT_INTAKE.md) and the [Client Data Handling Runbook](CLIENT_DATA_HANDLING_RUNBOOK.md). The [public data-handling page](https://blvxx.github.io/portfolio/security-data-handling.html) explains why no client files or credentials are accepted until an approved transfer/storage method and the workstation security baseline are verified. For export reconciliation, also establish the matching key, currency rules, fees/refunds/split-entry handling and whether one row per payment is valid. Do not ask for API secrets, full card numbers or production customer data in discovery.
 
 ## 6. Qualification rules
 
