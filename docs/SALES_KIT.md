@@ -1,6 +1,6 @@
 # Fintech Support & QA — Sales Kit
 
-**Status:** ready for controlled first-pilot discovery; not yet commercially validated.  
+**Status:** technically ready for qualified discovery and demonstration; not yet cleared for cross-border payment acceptance and not commercially validated.  
 **Public pages:** [English](https://blvxx.github.io/portfolio/integration-qa.html) · [Русский](https://blvxx.github.io/portfolio/integration-qa-ru.html)  
 **Evidence:** [QA lab](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform) · [synthetic webhook reconciliation scenario](https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform/scenarios/webhook-reconciliation) · [HookStorm](https://github.com/blvxx/HookStorm)
 
@@ -22,7 +22,7 @@ A good initial partner is a development agency that wants an external QA check b
 
 | Item | Included |
 |---|---|
-| Price | €99 fixed fee for the defined pilot |
+| Price | €99 reference fee for the defined pilot; contract amount, invoice currency, any conversion rule and tax treatment must be stated in writing before acceptance |
 | Systems | One integration between two systems |
 | Business scope | One critical end-to-end business flow |
 | Test design | Up to 8 focused scenarios |
@@ -31,7 +31,7 @@ A good initial partner is a development agency that wants an external QA check b
 | Handover | One remote review of up to 30 minutes |
 | Target turnaround | Up to 3 business days after scope, access and data are ready |
 
-The price, payment route, invoice and any applicable taxes must be agreed before work starts. Do not promise tax treatment, local currency settlement or a payment method until verified.
+The €99 is the published reference price for the stated scope. Before the client accepts, agree the contract currency, invoice/settlement currency, exchange-rate source/date (if conversion is used), applicable tax treatment, payment route and who bears bank/intermediary fees. Do not promise EUR, local-currency settlement or a payment method until the receiving bank confirms the exact corridor.
 
 ### Explicit exclusions
 
@@ -113,8 +113,9 @@ Track the number of permissioned conversations, qualified discovery calls, propo
 
 ## 11. Launch gates still requiring owner input
 
-- Confirm the legal contracting identity and the right to invoice for the service.
-- Confirm accepted payment methods and settlement currency.
+- Complete [CROSS_BORDER_SALES_CHECKLIST.md](CROSS_BORDER_SALES_CHECKLIST.md) for the actual contracting party, client country and receiving-bank route.
+- Confirm the provider's contracting identity, tax regime, tax classification of the QA service and correct invoice wording with an accountant.
+- Confirm that the receiving bank accepts the named sender bank, country, currency and payment purpose; identify any correspondent banks and screening requirements.
 - Prepare an NDA or confidentiality terms where the client requires them.
 - Agree the applicable contract jurisdiction and liability wording with qualified counsel.
 - Publish a privacy notice with the correct data-controller details before collecting personal data through a web form.
