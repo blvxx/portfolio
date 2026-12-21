@@ -418,7 +418,7 @@ def main() -> int:
             errors.append(f"{filename}: required anchors missing: {', '.join(missing_ids)}")
         if filename in EXPECTED_LANG and parser.lang != EXPECTED_LANG[filename]:
             errors.append(f"{filename}: expected html lang={EXPECTED_LANG[filename]!r}, got {parser.lang!r}")
-        if filename == "integration-qa.html" and re.search(r"[\\u0400-\\u04FF]", source):
+        if filename == "integration-qa.html" and re.search(r"[\u0400-\u04FF]", source):
             errors.append("integration-qa.html: Russian/Cyrillic text detected on the English service page")
         if filename == "integration-qa.html" and "Payment Integration Assurance" not in parser.title_text:
             errors.append("integration-qa.html: canonical service name missing from title")
