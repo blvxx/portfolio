@@ -67,7 +67,7 @@ The differentiation is the hand-off between systems:
 | Scenarios | Up to 8 agreed checks |
 | Environment | One authorised sandbox or staging environment |
 | Data | Synthetic or pseudonymised test data |
-| Reconciliation | Optional provider/ledger CSV comparison if it fits the agreed flow and one-row-per-payment rule |
+| Reconciliation | Optional read-only provider/ledger CSV comparison: one pseudonymised export pair, up to 5,000 rows per file, one row per payment ID and an agreed matching rule |
 | Deliverable | Scenario matrix, observed results, evidence, finding register, residual risks and next actions |
 | Handover | One remote review up to 30 minutes |
 | Target turnaround | Up to 3 business days after scope, access and data are ready |
@@ -79,9 +79,7 @@ The price, contract currency, invoice/settlement currency, applicable taxes, exc
 1. A clear list of what was in scope and what was not.
 2. Expected and observed result for each agreed scenario.
 3. Reproducible findings with impact and evidence references.
-4. Provider-to-ledger reconciliation by currency when included in scope.
-5. A plain-language release/handover risk summary.
-6. A practical next-step list and a short results walkthrough.
+4. Provider-to-ledger reconciliation by currency when included in scope.\n5. A self-contained HTML report plus JSON/Markdown evidence when CSV reconciliation is included.\n6. A plain-language release/handover risk summary.\n7. A practical next-step list and a short results walkthrough.
 
 A clean result is a scoped statement about the tested cases, not a guarantee of defect absence.
 
