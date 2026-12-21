@@ -104,6 +104,7 @@
       <a class="brand" href="index.html">blvxx<span>.</span></a>
       <nav aria-label="Service navigation">
         <a href="#demo">Demo</a>
+        <a href="#csv-demo">CSV check</a>
         <a href="#pilot">Pilot scope</a>
         <a href="#process">Process</a>
         <a href="#limits">Limits</a>
@@ -190,6 +191,43 @@
       </div>
     </section>
 
+    <section id="csv-demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">03 / Reconciliation example</p><h2>Compare provider and ledger exports</h2></div>
+          <p class="intro">A second synthetic example using two CSV files. It demonstrates how missing records, amount differences and multi-currency totals are reported without changing either source file.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-head">
+            <h3>Provider settlement → internal ledger</h3>
+            <span class="status">ATTENTION REQUIRED · synthetic sample</span>
+          </div>
+          <div class="demo-body">
+            <div class="metrics">
+              <div class="metric"><strong>5 + 5</strong><span>provider / ledger rows</span></div>
+              <div class="metric"><strong>3</strong><span>exact matches</span></div>
+              <div class="metric"><strong>3</strong><span>reconciliation findings</span></div>
+              <div class="metric"><strong>2</strong><span>currencies, reported separately</span></div>
+            </div>
+            <table aria-label="Synthetic provider to ledger export reconciliation">
+              <thead><tr><th>Currency</th><th>Provider total</th><th>Ledger total</th><th>Difference</th></tr></thead>
+              <tbody>
+                <tr><td>KZT</td><td>45.00</td><td>35.00</td><td>+10.00</td></tr>
+                <tr><td>RUB</td><td>278.00</td><td>297.00</td><td>−19.00</td></tr>
+              </tbody>
+            </table>
+            <div class="finding"><b>Three synthetic findings:</b> one amount mismatch, one provider row without a ledger posting, and one ledger row without a provider record. The report uses PAY-0001-style aliases and source row references; it does not expose the original payment identifiers.</div>
+            <p class="intro" style="max-width:none;margin-top:15px">This is file-level reconciliation on fictional data. It assumes one row per payment in each export. Split journal entries, fees, refunds and partial captures need separately agreed matching rules and are not silently treated as a match.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md">Read the sample report ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md">Input format and safety ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py">Inspect the CLI source ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="pilot">
       <div class="wrap">
         <div class="section-head">
@@ -206,7 +244,7 @@
               <li>One critical business flow (for example: payment succeeded → internal order/ledger update).</li>
               <li>Up to 8 focused scenarios covering normal, duplicate, retry, failure and reconciliation paths.</li>
               <li>One client-authorised sandbox or staging environment.</li>
-              <li>Optional comparison of one pseudonymised provider export and one ledger export, where one row per payment is the agreed matching rule.</li>
+              <li>Optional comparison of one pseudonymised provider export and one ledger export, up to 5,000 rows per file, where one row per payment is the agreed matching rule.</li>
               <li>A written report with executed checks, evidence, findings, residual risks and next actions.</li>
               <li>One remote handover call of up to 30 minutes.</li>
             </ul>
