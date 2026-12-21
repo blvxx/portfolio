@@ -13,13 +13,13 @@
 - [x] English landing page: [integration-qa.html](https://blvxx.github.io/portfolio/integration-qa.html).
 - [x] Russian landing page committed to main: [integration-qa-ru.html](https://blvxx.github.io/portfolio/integration-qa-ru.html).
 - [x] Verified the Russian and English service pages render on GitHub Pages.
-- [x] Synthetic webhook reconciliation demo and automated report generation.
+- [x] Synthetic webhook reconciliation demo and automated report generation.\n- [x] Local read-only provider-to-ledger CSV reconciliation CLI: missing/duplicate rows, amount/currency mismatches, separate currency totals and privacy-safe row references.\n- [x] CSV reconciliation included in FinTech CI with a separate downloadable synthetic report artifact.
 - [x] Public QA source and HookStorm links.
 - [x] Public statement distinguishes synthetic demo from client work.
 
 ## Delivery kit
 
-- [x] [Sales kit](SALES_KIT.md).
+- [x] [Sales kit](SALES_KIT.md).\n- [x] [Product positioning and offer ladder](PRODUCT_POSITIONING.md).\n- [x] [30-day go-to-market validation plan](GO_TO_MARKET_30_DAYS.md).
 - [x] [Client intake checklist](CLIENT_INTAKE.md).
 - [x] [Pilot statement-of-work template](PILOT_SOW_TEMPLATE.md).
 - [x] [Client report template](CLIENT_REPORT_TEMPLATE.md).
