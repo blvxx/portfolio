@@ -9,7 +9,7 @@
 | Area | Result | Evidence / remaining work |
 |---|---|---|
 | English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
-| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 48 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. The offline webhook simulator applies a bounded generic retry classification (selected 408/425/429/5xx statuses, max three attempts), stops on non-retryable responses, and ignores stale payment-state events so they cannot roll back a newer accepted state. |
+| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 65 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. The offline webhook simulator applies a bounded generic retry classification (selected 408/425/429/5xx statuses, max three attempts), ignores stale payment-state events, and rejects state regressions. A standalone generic HMAC-SHA256 helper validates raw-body signatures and timestamp tolerance but is not wired into the scenario runner. |
 | Portfolio CI validation | PASS | Workflow `50794862322`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
 | QA repository inventory CI | PASS | Workflow `50794314058` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
@@ -41,10 +41,14 @@ The fixture and code in [QA Engineering Labs](https://github.com/blvxx/qa-engine
 
 The original webhook script uses local files and Python's standard library. The additional CSV tool reads only pre-pseudonymised exports; it never connects to payment rails, a bank, database or API and does not modify source records. It creates JSON, Markdown and a self-contained HTML report with no external assets, and its tests verify currency separation, missing/duplicate records, ID redaction and HTML escaping. The published demo and sample report are synthetic, not evidence of a live PSP, bank, client or production integration. Generated report directories are ignored by Git; real client artefacts must live in an approved private workspace.
 
+### Generic HMAC signature helper
+
+A separate HMAC-SHA256 utility verifies the exact raw request body plus timestamp, compares digests with `hmac.compare_digest`, and enforces a timestamp window. Its tests use synthetic keys and payloads only. The helper is not connected to the webhook demo or to any provider; a real engagement still requires provider-specific header/canonicalisation rules, key rotation, and durable replay protection.
+
 ### CI evidence and unrelated status
 
 - Portfolio page validation, navigation and sitemap checks passed after the checklist pages were added in GitHub Actions run [50794862322](https://github.com/blvxx/portfolio/actions/runs/50794862322).
-- FinTech QA workflow [#50806163206](https://github.com/blvxx/qa-engineering-labs/actions/runs/50806163206) passed all 48 pytest tests, both UI E2E tests, and all three quality / Compose / browser jobs after the scenario catalogue, bounded retry and out-of-order state-event updates. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
+- FinTech QA workflow [#50807573634](https://github.com/blvxx/qa-engineering-labs/actions/runs/50807573634) passed all 65 pytest tests, both UI E2E tests, and all three quality / Compose / browser jobs after the scenario catalogue, bounded retry, out-of-order state-event and HMAC helper updates. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
 - QA project inventory integrity passed in run [50794314058](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058).
 - GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
