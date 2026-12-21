@@ -44,7 +44,7 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 - [ ] Rate limits, test windows and any prohibited actions are recorded.
 - [ ] The client identifies a contact who can stop the test immediately.
 
-**Do not begin execution unless all required boxes are checked and written authorisation is recorded.**
+**Do not begin execution unless all required boxes are checked and written authorisation is recorded. The operator's workstation/security baseline and the actual transfer/storage method must also be verified before any client data or credentials are received.**
 
 ## D. Data and access
 
@@ -56,10 +56,15 @@ Use this checklist before confirming a pilot. Do not request credentials or cust
 | Least-privilege access confirmed | |
 | Test window | |
 | Client emergency / stop contact | |
-| Approved evidence storage and transfer method | |
-| Retention / deletion requirement | |
+| Approved secure transfer channel (dummy-tested) | |
+| Approved private working location and access list | |
+| Third-party storage/transfer services or subprocessors disclosed | |
+| Incident contact and notification route | |
+| Approved evidence storage and report-transfer method | |
+| Retention deadline / deletion method | |
+| Backup/version-history limitations disclosed | |
 
-Never place secrets in this intake file, GitHub issues, ordinary email, screenshots or the public repository. Record only the fact that access was provisioned, not the credential itself. Do not upload client CSV exports or generated reports to this public repository; use a private local workspace.
+Never place secrets in this intake file, GitHub issues, ordinary email, screenshots or the public repository. Record only the fact that access was provisioned, not the credential itself. Do not upload client CSV exports or generated reports to this public repository; use only the approved private workspace recorded in the SOW. Do not copy client data into ChatGPT, public GitHub, public CI artifacts or an unapproved cloud sync location.
 
 ## E. Pilot boundary
 
