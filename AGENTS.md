@@ -21,6 +21,12 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 - Prefer one canonical case study per product and re-use links rather than copying long technical descriptions across pages.
 - Keep project maturity and limitations honest. A synthetic dataset, local MVP or manual test-design document is not a production deployment.
 
+## Client data boundary
+- Public FinTech QA fixtures and examples must remain synthetic. Never commit client exports, evidence, credentials, tokens, cookies, production logs or customer records to public repositories, Pages, issues or Actions artifacts.
+- Client material is not accepted until the Security Readiness Checklist is verified for the actual workstation and the engagement-specific transfer, storage, access, retention, deletion and incident controls are agreed in writing.
+- Treat the Client Data Handling Runbook as an operational gate, not evidence that a control is configured. Do not mark controls verified without direct evidence.
+- Do not claim GDPR compliance, security certification, encryption, a secure upload portal or approved subprocessors unless independently verified for the actual service setup.
+
 ## Automation safety
 - The repository health audit is read-only and uses least-privilege GitHub Actions permissions.
 - Do not add automatic merge, PR closure, branch deletion, permission changes, secret access, release publication or cross-repository writes without an explicit user request and a separate safety review.
