@@ -65,7 +65,9 @@ This is the durable work queue. The machine-readable registry keeps the next act
 - Add an exact-SHA evidence table for API Automation, Booking, Checkout, FinTech and DWH.
 - Review old PR #4 and either rebase its useful changes or close it as superseded.
 - Keep physical-device/mobile coverage labelled as design-only until actually executed.
-- Acceptance: each automated child lab has an owner workflow, supported runtime, deterministic test count, latest verified SHA and documented external dependency boundary.
+- Turn FinTech into a client-facing service demonstration: duplicate webhook delivery → transient sync error/retry → source-to-ledger discrepancy → written report, with synthetic-only boundaries explicit.
+- Validate the €99 paid-pilot offer with individually tailored outreach to 15–20 integration agencies and SaaS products; record replies, objections and the outcome. A green CI run or a positive reply is not a paid-pilot conversion.
+- Acceptance: each automated child lab has an owner workflow, supported runtime, deterministic test count, latest verified SHA and documented external dependency boundary; commercial validation requires at least one paid, client-authorised sandbox pilot or an explicit negative market-test result.
 
 ## P2 — technical depth and reproducibility
 
