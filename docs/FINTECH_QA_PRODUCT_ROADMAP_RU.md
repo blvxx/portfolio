@@ -209,7 +209,7 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 
 Разделить сценарии на версионируемые наборы:
 
-- [x] Сопоставить текущие 39 pytest-проверок и 2 browser E2E с каталогом `fintech-qa-platform/docs/test-cases.md`; отдельно перечислить отсутствующие проверки, чтобы документация не выдавала их за реализованные.
+- [x] Сопоставить текущие 42 pytest-проверки и 2 browser E2E с каталогом `fintech-qa-platform/docs/test-cases.md`; отдельно перечислить отсутствующие проверки, чтобы документация не выдавала их за реализованные.
 
 **Оговорка:** каталог фиксирует трассируемость уже существующей синтетической автоматизации. Он не означает, что весь lifecycle, подписи webhook, обработка событий по порядку или provider-specific сценарии уже реализованы.
 
@@ -218,6 +218,7 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 - [ ] Webhooks: валидная/невалидная подпись, replay, дубликат, задержка, отсутствие события, конфликт payload при одинаковом event ID.
 - [ ] Ordering/state transitions: события пришли не по порядку; старое событие не откатывает более новое состояние.
 - [ ] Retry/recovery: timeout, 5xx, rate limit, временная недоступность downstream, исчерпание попыток и безопасное восстановление.
+- [x] В synthetic webhook→sync demo реализовать и протестировать ограниченное правило retry: HTTP 408, 425, 429, 500, 502, 503 и 504 считаются повторяемыми; остальные non-2xx останавливают попытки; максимум три обращения. Реальные задержки/backoff, Retry-After и provider-specific правила остаются вне покрытия.
 - [ ] Financial invariants: сумма, валюта, точность, округление, единственность проводки и корректное итоговое состояние.
 - [ ] Reconciliation: пропущенная запись, лишняя запись, повтор, несовпадение суммы/валюты и корректная группировка итогов.
 - [ ] Negative and boundary cases: пустые поля, неверный тип, отрицательная/нулевая сумма там, где запрещено, неизвестный статус и некорректная схема.
@@ -436,7 +437,7 @@ Payment Provider → Webhook/API → Application/Order → Ledger/Settlement
 - EN/RU страницы услуги и два печатных release checklist;
 - synthetic webhook-to-ledger demo;
 - read-only CSV reconciliation CLI с JSON/Markdown/HTML отчётами;
-- 39 pytest и 2 UI E2E в подтверждённом FinTech CI run;
+- 42 pytest и 2 UI E2E в подтверждённом FinTech CI run #50804078470;
 - Docker Compose smoke/recovery job и quality job;
 - шаблоны SOW, intake, report и execution runbook;
 - GTM, product positioning, prospect register и cross-border checklist.

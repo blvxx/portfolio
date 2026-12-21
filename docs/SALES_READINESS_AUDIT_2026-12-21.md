@@ -9,7 +9,7 @@
 | Area | Result | Evidence / remaining work |
 |---|---|---|
 | English and Russian offer pages | PASS | Both service pages and two standalone printable checklists (23 technical checks + 4 release gates) were fetched successfully from GitHub Pages. |
-| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 39 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. |
+| Synthetic integration demo and export reconciliation | PASS | Webhook fixture plus a read-only CSV reconciliation CLI. The CLI reports missing/duplicate records, amount/currency mismatches, currency-separated totals, and produces JSON, Markdown and self-contained HTML. 42 pytest tests and 2 UI E2E tests passed; the demo uses synthetic data only. The offline webhook simulator now applies a bounded generic retry classification (selected 408/425/429/5xx statuses, max three attempts) and stops on non-retryable responses. |
 | Portfolio CI validation | PASS | Workflow `50794862322`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully after the latest bilingual page updates. |
 | QA repository inventory CI | PASS | Workflow `50794314058` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | English and Russian intake, SOW and report templates, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
@@ -42,7 +42,7 @@ The original webhook script uses local files and Python's standard library. The 
 ### CI evidence and unrelated status
 
 - Portfolio page validation, navigation and sitemap checks passed after the checklist pages were added in GitHub Actions run [50794862322](https://github.com/blvxx/portfolio/actions/runs/50794862322).
-- FinTech QA workflow [50794165833](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833) passed 39 pytest tests, 2 UI E2E tests, and all three quality / Compose / browser jobs. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
+- FinTech QA workflow [#50804078470](https://github.com/blvxx/qa-engineering-labs/actions/runs/50804078470) passed all 42 pytest tests, both UI E2E tests, and all three quality / Compose / browser jobs after the scenario catalogue and bounded retry updates. It uploaded webhook and CSV reconciliation evidence artifacts, including the HTML report.
 - QA project inventory integrity passed in run [50794314058](https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058).
 - GitHub Actions in the QA repository now use Node 24-compatible major releases; the latest quality job log contains no Node 20 deprecation warning.
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
