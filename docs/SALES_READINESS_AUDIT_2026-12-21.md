@@ -10,7 +10,7 @@
 |---|---|---|
 | English and Russian offer pages | PASS | Both pages were fetched successfully from GitHub Pages; language, metadata, scope and price are present. |
 | Synthetic integration demo | PASS | Reproducible local scenario, JSON/Markdown report and five focused tests. No real payment provider or client environment is connected. |
-| Portfolio CI validation | PASS | Workflow `50753524827`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully. |
+| Portfolio CI validation | PASS | Workflow `50755117325`: page/navigation/sitemap validation and PowerShell sync validation both completed successfully. |
 | QA repository inventory CI | PASS | Workflow `50750664871` completed successfully. |
 | Delivery documents | PASS WITH OPEN FIELDS | Intake, SOW, report template, sales kit and execution runbook exist; commercial/legal placeholders must be completed per client. |
 | CIS prospect list | PASS WITH CORRECTIONS | Eight public technical-fit records remain after re-verification. One stale domain was removed and replaced. Buying intent and permission are not established. |
@@ -41,7 +41,7 @@ The script uses local files and Python's standard library. The test suite checks
 
 ### CI evidence and unrelated status
 
-- Portfolio page validation and public repository sync tests passed in GitHub Actions run [50753524827](https://github.com/blvxx/portfolio/actions/runs/50753524827).
+- Portfolio page validation and public repository sync tests passed in GitHub Actions run [50755117325](https://github.com/blvxx/portfolio/actions/runs/50755117325).
 - QA project inventory integrity passed in run [50750664871](https://github.com/blvxx/qa-engineering-labs/actions/runs/50750664871).
 - The separate `dada-cloud/build` status previously reported a failure for the Telegram Business Assistant deployment. It is not the portfolio page validator or Fintech QA workflow and should not be represented as a Fintech QA failure.
 
