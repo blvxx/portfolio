@@ -72,7 +72,21 @@ Repeat this block for each finding.
 
 Evidence must be redacted. Never include API keys, access tokens, session cookies, full card numbers, production identifiers that expose customers, or unnecessary personal data.
 
-## 6. Optional provider-to-ledger export reconciliation\n\nComplete this section only if CSV reconciliation was explicitly included in the agreed scope.\n\n| Currency | Provider rows | Provider total | Ledger rows | Ledger total | Difference (provider − ledger) |\n|---|---:|---:|---:|---:|---:|\n| [RUB] | [count] | [amount] | [count] | [amount] | [amount] |\n\n- Matching key after pseudonymisation: [PAY-xxxx mapping / agreed stable key]\n- One-row-per-payment assumption confirmed by client: [yes / no]\n- Fees, refunds, partial captures and split journal lines: [rule / excluded]\n- Findings refer to source row numbers and report aliases; raw payment IDs are not included.\n- Different currencies are totalled separately.\n\n## 7. Residual risks and limitations
+## 6. Optional provider-to-ledger export reconciliation
+
+Complete this section only if CSV reconciliation was explicitly included in the agreed scope.
+
+| Currency | Provider rows | Provider total | Ledger rows | Ledger total | Difference (provider − ledger) |
+|---|---:|---:|---:|---:|---:|
+| [RUB] | [count] | [amount] | [count] | [amount] | [amount] |
+
+- Matching key after pseudonymisation: [PAY-xxxx mapping / agreed stable key]
+- One-row-per-payment assumption confirmed by client: [yes / no]
+- Fees, refunds, partial captures and split journal lines: [rule / excluded]
+- Findings refer to source row numbers and report aliases; raw payment IDs are not included.
+- Different currencies are totalled separately.
+
+## 7. Residual risks and limitations
 
 - [Untested scenario / unavailable dependency]
 - [Environment-specific limitation]
