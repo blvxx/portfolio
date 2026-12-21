@@ -66,7 +66,7 @@
     <div class="wrap top-inner">
       <a class="brand" href="index.html">blvxx<span>.</span></a>
       <nav aria-label="Навигация по услуге">
-        <a href="#demo">Демо</a><a href="#pilot">Пилот €99</a><a href="#process">Процесс</a><a href="#limits">Ограничения</a><a href="#contact">Контакт</a><a href="integration-qa.html" lang="en">EN</a>
+        <a href="#demo">Демо</a><a href="#csv-demo">Сверка CSV</a><a href="#pilot">Пилот €99</a><a href="#process">Процесс</a><a href="#limits">Ограничения</a><a href="#contact">Контакт</a><a href="integration-qa.html" lang="en">EN</a>
       </nav>
     </div>
   </header>
@@ -135,6 +135,43 @@
         </div>
       </div>
     </section>
+    <section id="csv-demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">03 / Пример сверки</p><h2>Сопоставление выгрузок провайдера и ledger</h2></div>
+          <p class="intro">Второй синтетический пример на двух CSV-файлах. Показывает пропуски, расхождения сумм и отдельные итоги по валютам, не изменяя исходные файлы.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-head">
+            <h3>Выписка провайдера → внутренний ledger</h3>
+            <span class="status">ATTENTION REQUIRED · синтетический пример</span>
+          </div>
+          <div class="demo-body">
+            <div class="metrics">
+              <div class="metric"><strong>5 + 5</strong><span>строк провайдера / ledger</span></div>
+              <div class="metric"><strong>3</strong><span>точных совпадения</span></div>
+              <div class="metric"><strong>3</strong><span>находки сверки</span></div>
+              <div class="metric"><strong>2</strong><span>валюты, итоги отдельно</span></div>
+            </div>
+            <table aria-label="Синтетическая сверка выгрузок провайдера и ledger">
+              <thead><tr><th>Валюта</th><th>Итого у провайдера</th><th>Итого в ledger</th><th>Разница</th></tr></thead>
+              <tbody>
+                <tr><td>KZT</td><td>45,00</td><td>35,00</td><td>+10,00</td></tr>
+                <tr><td>RUB</td><td>278,00</td><td>297,00</td><td>−19,00</td></tr>
+              </tbody>
+            </table>
+            <div class="finding"><b>Три синтетические находки:</b> одно расхождение суммы, одна строка провайдера без проводки в ledger и одна строка ledger без записи провайдера. В отчёте используются псевдонимы PAY-0001 и номера исходных строк; реальные ID платежей не раскрываются.</div>
+            <p class="intro" style="max-width:none;margin-top:15px">Это файловая сверка на вымышленных данных. Предполагается одна строка на платёж в каждой выгрузке. Раздельные бухгалтерские проводки, комиссии, возвраты и частичные списания требуют отдельного правила сопоставления и не считаются совпадением автоматически.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/samples/export-reconciliation-example.md">Пример отчёта ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/docs/export-reconciliation.md">Формат данных и безопасность ↗</a>
+              <a class="button" href="https://github.com/blvxx/qa-engineering-labs/blob/main/fintech-qa-platform/scripts/reconcile_exports.py">Исходный код CLI ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="pilot">
       <div class="wrap">
         <div class="section-head"><div><p class="kicker">03 / Первый заказ</p><h2>Небольшой платный пилот</h2></div><p class="intro">Фиксированный и ограниченный по объёму старт: сначала проверяем одну критическую интеграцию, затем обсуждаем необходимость более широкого QA.</p></div>
@@ -147,7 +184,7 @@
               <li>Один критический бизнес-поток, например: успешная оплата → обновление заказа или ledger.</li>
               <li>До 8 сценариев: штатный путь, дубль, повтор, ошибка и сверка.</li>
               <li>Одна тестовая среда sandbox/staging, предоставленная или письменно разрешённая заказчиком.</li>
-              <li>При необходимости — сверка одной обезличенной CSV-выгрузки провайдера и одной выгрузки ledger, если согласовано правило «одна строка на платёж».</li>
+              <li>При необходимости — сверка одной обезличенной CSV-выгрузки провайдера и одной выгрузки ledger (до 5 000 строк в каждом файле), если согласовано правило «одна строка на платёж».</li>
               <li>Письменный отчёт с проверками, доказательствами, находками, остаточными рисками и следующими действиями.</li>
               <li>Одна удалённая встреча по результатам до 30 минут.</li>
             </ul>
