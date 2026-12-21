@@ -90,3 +90,11 @@ These items are not defects in the demo code, but they prevent a responsible “
 **Not yet suitable:** sign the current SOW template with placeholders, accept client secrets/data, promise a particular settlement rail or start paid execution before all commercial, tax, bank and authorisation gates are completed.
 
 This is an operational engineering audit, not legal, tax, accounting or sanctions advice.
+
+## Follow-up audit — Phase 0 execution (21 December 2026)
+
+The public service name is now blvxx Payment Integration Assurance across the EN/RU service pages, product positioning, sales kit, client-facing QA README and delivery documents. The English service page's shared navigation, skip link and footer are now English. The identified literal \n formatting defects were corrected across the commercial Markdown documents and templates.
+
+Portfolio validation was expanded to include the English/Russian service pages and both release checklists. It now checks expected html lang, rejects Cyrillic text on the English service page, and includes the pages in local-link, anchor and sitemap validation. Portfolio validation #50794663921 passed. FinTech QA #50794165833 passed its quality, Compose smoke/recovery and browser E2E jobs. QA inventory #50795041789 passed.
+
+Still open: GitHub repository About/Website metadata has not been changed. The blvxx/portfolio Homepage field currently points to the GitHub profile, and blvxx/qa-engineering-labs points to the retired qa-engineering-portfolio URL. Both should be set to https://blvxx.github.io/portfolio/. The available GitHub connector can update repository files but does not expose a repository metadata write operation. A narrow-screen visual check and a real contact-channel check also remain manual. No payment corridor, paid customer, production integration or client case is claimed.
