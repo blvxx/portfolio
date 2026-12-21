@@ -1,6 +1,6 @@
 # Statement of Work — blvxx Payment Integration Assurance Pilot
 
-> Working template only. It is not a signed contract or legal advice. Complete it for each client and have the legal, tax, payment, confidentiality, liability and jurisdiction terms reviewed as appropriate.
+> Working template only. It is not a signed contract or legal advice. Complete it for each client and have the legal, tax, payment, confidentiality, liability and jurisdiction terms reviewed as appropriate. Review the [public security and data-handling boundary](https://blvxx.github.io/portfolio/security-data-handling.html) and [operational runbook](CLIENT_DATA_HANDLING_RUNBOOK.md) before approving any data transfer.
 
 ## 1. Parties
 
