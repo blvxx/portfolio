@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical 20-point checklist for reviewing payment API and webhook integrations before release or customer handover.">
+  <link rel="canonical" href="https://blvxx.github.io/portfolio/payment-integration-checklist.html">
+  <title>Payment Integration Release Checklist | blvxx</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8eef5;background:#0c131e;--muted:#9aabba;--line:#263647;--panel:#131f2d;--accent:#9ee7cf}
+    *{box-sizing:border-box}body{margin:0;line-height:1.55}.wrap{width:min(980px,calc(100% - 36px));margin:0 auto}
+    a{color:var(--accent)}header{border-bottom:1px solid var(--line);padding:16px 0}.nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+    .hero{padding:48px 0 32px}.kicker{color:var(--accent);font:11px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+    h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1.03;margin:10px 0 18px;max-width:820px}
+    .lead{max-width:760px;color:#bfccd8;font-size:17px}.meta{color:var(--muted);font-size:12px}
+    .notice{border:1px solid #6b5439;background:#291f16;color:#f4d5a9;padding:16px 18px;border-radius:12px;margin:22px 0}
+    section{padding:27px 0;border-top:1px solid var(--line)}h2{font-size:23px;margin:0 0 8px}h3{font-size:15px;margin:0 0 12px;color:#dce7f1}
+    .intro{color:var(--muted);font-size:13px;margin:0 0 18px}.group{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin-top:14px}
+    .checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.checks li{display:grid;grid-template-columns:20px 1fr;gap:10px;color:#d6e0e9;font-size:14px}
+    .checks li:before{content:"□";font-size:17px;line-height:1;color:var(--accent)}.checks strong{color:#fff}
+    .stop{border-left:3px solid #f0ad72;background:#f0ad7210;padding:16px 18px;margin-top:18px;border-radius:0 10px 10px 0;color:#d9c6b0;font-size:13px}
+    .cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:28px 0}
+    .cta h2{margin-bottom:5px}.cta p{margin:0;color:var(--muted);font-size:13px}
+    .button{display:inline-block;text-decoration:none;padding:12px 16px;border-radius:9px;background:var(--accent);color:#082019;font-weight:800;font-size:13px;white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}
+    @media(max-width:640px){.hero{padding:36px 0 24px}.cta{align-items:flex-start;flex-direction:column}.button{white-space:normal}}
+    @media print{ :root{color:#111;background:#fff}body{background:#fff;color:#111;font-size:10pt}.wrap{width:100%;max-width:none}header,.hero{padding:12px 0}header,.nav a,.cta,footer .meta{display:none!important}.hero{padding-top:0}h1{font-size:27pt;color:#111}.lead,.intro,.meta{color:#333}.notice,.group,.stop{background:#fff!important;color:#111!important;border:1px solid #aaa;break-inside:avoid}.group{padding:12px;margin-top:8px}section{padding:12px 0}h2{font-size:16pt;color:#111}.checks li{color:#111;font-size:9.5pt;break-inside:avoid}.checks li:before{color:#111}.cta{display:none}a{color:#111;text-decoration:none}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="integration-qa.html">← Fintech Support &amp; QA</a><span><a href="payment-integration-checklist-ru.html" lang="ru">Русская версия</a></span></div></header>
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">BLVXX / FREE ENGINEERING RESOURCE</p>
+    <h1>Payment integration release checklist</h1>
+    <p class="lead">20 practical checks for a payment API, webhook and ledger flow before release or customer handover. Use it as a discussion aid with engineering, delivery and finance — not as a certification or a substitute for testing the actual integration.</p>
+    <p class="meta">Version 1.0 · Printable checklist · Designed for sandbox/staging reviews</p>
+    <div class="notice"><strong>Safety first:</strong> perform checks only on systems you own or are explicitly authorised to test. Use sandbox/staging and synthetic or pseudonymised data. Do not trigger real payments, refunds or production writes while using this checklist.</div>
+  </div>
+
+  <section>
+    <h2>1. Scope, access and test data</h2>
+    <p class="intro">Make the test boundary explicit before sending any request.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Written authority exists.</strong> The team can name the system owner, approved endpoints, test window and stop-contact.</span></li>
+      <li><span><strong>Environment is non-production.</strong> Sandbox/staging base URLs and test credentials are clearly separated from production.</span></li>
+      <li><span><strong>Test data is safe.</strong> No real card data, production secrets or unnecessary customer personal data are used.</span></li>
+      <li><span><strong>Scope is bounded.</strong> One business flow, allowed API methods/events, rate limits and prohibited actions are documented.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>2. Payment request and idempotency</h2>
+    <p class="intro">A timeout or retry must not create a second financial side effect.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Idempotency key is stable.</strong> A retry of the same logical operation reuses the same key.</span></li>
+      <li><span><strong>Replay is safe.</strong> Repeating the same request does not create a second payment, order or ledger posting.</span></li>
+      <li><span><strong>Conflicting reuse is rejected.</strong> Reusing a key with a different payload is rejected or handled according to the provider contract.</span></li>
+      <li><span><strong>Ambiguous acknowledgement is covered.</strong> If the response is lost after the operation commits, the client can verify the final state before retrying.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>3. Webhook delivery and recovery</h2>
+    <p class="intro">A successful HTTP response alone does not prove that the event was processed correctly.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Signature validation is defined.</strong> Invalid signatures are rejected; secrets are never written to logs or reports.</span></li>
+      <li><span><strong>Duplicate event IDs are handled.</strong> Repeated deliveries do not repeat the business side effect.</span></li>
+      <li><span><strong>Retry policy is bounded.</strong> Transient 5xx/timeouts have documented backoff, limits and terminal handling.</span></li>
+      <li><span><strong>Non-retryable errors are distinguished.</strong> Invalid payloads or authentication failures do not loop indefinitely.</span></li>
+      <li><span><strong>Ordering is considered.</strong> Delayed or out-of-order events cannot silently revert a newer final status.</span></li>
+      <li><span><strong>Acknowledgement follows durable acceptance.</strong> The receiver does not acknowledge work that has not been safely accepted for processing.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>4. Status, amount and reconciliation</h2>
+    <p class="intro">Provider state, customer-facing state and accounting records must have an agreed mapping.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Status lifecycle is mapped.</strong> Pending, authorised, captured, failed, cancelled, refunded and reversed states are not conflated.</span></li>
+      <li><span><strong>Amounts use integer minor units.</strong> Decimal parsing, rounding and conversion rules are documented and tested.</span></li>
+      <li><span><strong>Currency is explicit.</strong> Currency codes are validated; totals from different currencies are never added together without a defined FX rule.</span></li>
+      <li><span><strong>Missing and duplicate postings are detectable.</strong> Provider and ledger records can be matched using an agreed stable key.</span></li>
+      <li><span><strong>Fees, refunds and split entries are modelled.</strong> The reconciliation rule explains how these rows relate to the original payment.</span></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>5. Observability and operational handover</h2>
+    <p class="intro">The team should be able to explain what happened and safely recover.</p>
+    <div class="group"><ul class="checks">
+      <li><span><strong>Correlation is possible.</strong> Provider event ID, internal payment reference and request/correlation ID can be traced across systems without exposing secrets.</span></li>
+      <li><span><strong>Failed events are visible.</strong> Monitoring/alerts cover retries exhausted, dead-letter queues and reconciliation differences.</span></li>
+      <li><span><strong>Replay is controlled.</strong> Operators have a documented, authorised way to inspect and replay a failed event without duplicating a transaction.</span></li>
+      <li><span><strong>Runbook and ownership exist.</strong> The on-call or delivery owner knows how to investigate a mismatch and when to stop processing.</span></li>
+    </ul></div>
+    <div class="stop"><strong>Stop the release and investigate</strong> if a retry can duplicate a financial side effect, a successful payment can disappear from the ledger, statuses can move backwards without a rule, or the team cannot trace a provider event to the internal record.</div>
+  </section>
+
+  <section>
+    <h2>Release decision</h2>
+    <div class="group"><ul class="checks">
+      <li><span>Every agreed scenario has an observed result and evidence reference.</span></li>
+      <li><span>All high/critical findings are fixed or explicitly accepted by the accountable owner.</span></li>
+      <li><span>Known limitations, untested paths and residual risks are recorded.</span></li>
+      <li><span>Provider, engineering and finance owners agree on the final status mapping and reconciliation rule.</span></li>
+    </ul></div>
+    <p class="meta">A completed checklist does not prove that a system is defect-free. It records that the listed questions were reviewed; actual behaviour must be verified with authorised tests and evidence.</p>
+  </section>
+
+  <div class="cta">
+    <div><h2>Need an independent second check?</h2><p>See the fixed-scope payment/API integration QA pilot and the synthetic webhook + CSV report examples.</p></div>
+    <a class="button" href="integration-qa.html">View the QA pilot</a>
+  </div>
+</main>
+<footer><div class="wrap">BLVXX · Independent Payment &amp; API Integration QA · <a href="https://github.com/blvxx/qa-engineering-labs/tree/main/fintech-qa-platform">Open the QA lab</a></div></footer>
+</body>
+</html>
