@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "owner": "blvxx",
   "scope": "Public repositories only. Private repositories are excluded from listing, API checks, reports and workflow artifacts.",
   "freshness": "Static project intent, maturity, known boundaries and next actions. Current branch, CI, issues and pull requests are resolved live by scripts/check_project_registry.py.",
@@ -197,21 +197,24 @@
       "name": "QA Engineering Labs",
       "category": "quality-engineering",
       "maturity": "portfolio",
-      "description": "Isolated QA labs for API, contract, checkout, FinTech integration and DWH data-quality testing.",
+      "description": "Isolated QA labs for API, contract, checkout, FinTech integration and DWH data-quality testing; the FinTech lab also provides a reproducible synthetic webhook-to-ledger service demonstration.",
       "limitations": [
         "Root inventory CI validates registry/path integrity, not every child suite; each automated lab has separate workflow evidence.",
+        "The FinTech webhook scenario is offline and synthetic; it does not connect to a real PSP, client endpoint or production ledger.",
+        "No paid customer pilot, client deployment, revenue or commercial demand has yet been independently verified.",
         "Some design-only mobile and device-test materials are not claims of physical-device execution."
       ],
       "license": "not_declared",
-      "last_reviewed_at": "2026-12-20",
-      "last_reviewed_sha": "d1cd51de13117fdcfe02f81a2fc012cb73c3b27c",
+      "last_reviewed_at": "2026-12-21",
+      "last_reviewed_sha": "9b6a149082103b5bb70ae959128bfa3e7496f16c",
       "automation_profile": "multi-lab-quality-engineering",
       "remediation_priority": "P1",
       "next_actions": [
-        "Refresh exact-SHA evidence for API Automation, Booking, Checkout and FinTech child workflows after reviewing their source/workflow diffs; the current main inventory and DWH jobs pass, but several child targets remain stale.",
+        "Run an evidence-led market test with 15–20 individually selected integration agencies and SaaS products; seek one paid, client-authorised sandbox pilot and record response/objection evidence without claiming demand before payment.",
+        "For the first paid pilot, adapt the synthetic webhook/retry/reconciliation checks to the client's actual documented contract in an explicitly authorised sandbox; publish a case study only with written permission.",
         "Keep deterministic API checks offline by default and live external/API or PostgreSQL integration checks explicitly opt-in or service-backed."
       ],
-      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit output for DWH unit and integration test suites and uploaded a dedicated artifact; the workflow passed. Existing API, FinTech, Booking and Checkout report publication remains intact; inventory validation is still kept separate from child-suite tests. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification. Follow-up 20 Dec: API Automation (40 deterministic tests on Python 3.10/3.12), Booking (31 tests), Checkout (24 Playwright tests), FinTech (18 API + 2 UI E2E plus Compose/recovery drill), and inventory validator all passed on main `2a3f254`; QA documentation and inventory validator passed again on documentation-only main `d1cd51d`.",
+      "review_scope": "Focused review on current main 3eefb9a05421ce077943dbf37bf54bdda17327c3: inventory workflow passed validator, project-path/workflow/evidence checks (run 50490412841). API and DWH test-lab improvements from PR #4 were already present on main and their workflows passed on source revision 7fc7ec0cdec19c9bd47800a87a4b0a0cb41c2b2f (runs 50456528060 and 50456528067); the now-redundant PR #4 was closed with an explanatory comment. Root inventory validation does not execute every child lab suite. This is a focused review, not a full line-by-line code review, penetration test or production-readiness certification. Added JUnit output for DWH unit and integration test suites and uploaded a dedicated artifact; the workflow passed. Existing API, FinTech, Booking and Checkout report publication remains intact; inventory validation is still kept separate from child-suite tests. Focused read-only cross-repository audit on 20 December 2026: confirmed public visibility, current main SHA, README/AGENTS guidance, workflow inventory, latest root/child Actions evidence and open issue/PR inventory. This is not a full line-by-line code review, penetration test or production-readiness certification. Follow-up 20 Dec: API Automation (40 deterministic tests on Python 3.10/3.12), Booking (31 tests), Checkout (24 Playwright tests), FinTech (18 API + 2 UI E2E plus Compose/recovery drill), and inventory validator all passed on main `2a3f254`; QA documentation and inventory validator passed again on documentation-only main `d1cd51d`. Focused FinTech service-packaging follow-up 21 Dec 2026: added a synthetic repeated-webhook → HTTP 503 retry → provider/ledger reconciliation scenario, JSON/Markdown report generation, five new pytest checks and CI artifact publication. Current FinTech code verification was run on main SHA `8673bec684444a67840a37d5f046b1b64029c84f` (run 50749916775: 23 API tests with zero failures/errors, 2 UI E2E tests, Compose smoke/recovery; report artifact uploaded). Later current-main SHA `9b6a149082103b5bb70ae959128bfa3e7496f16c` contains documentation-only follow-up and passed QA inventory integrity CI (run 50750664871). Published the €99 fixed-scope service page at https://blvxx.github.io/portfolio/integration-qa.html. Demo data remains synthetic and offline; no paid pilot or live provider/customer deployment is claimed.",
       "verification_targets": [
         {
           "id": "qa-inventory",
