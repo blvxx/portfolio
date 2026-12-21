@@ -62,6 +62,7 @@
 - engineering-map.html — карта направлений и исходников.
 - integration-qa.html — английская клиентская страница услуги Fintech Support & QA с фиксированным пилотным объёмом и ограничениями.
 - integration-qa-ru.html — русскоязычная версия страницы для клиентов СНГ.
+- payment-integration-checklist.html / payment-integration-checklist-ru.html — бесплатный печатный чек-лист релизной проверки платёжной интеграции.
 - docs/SALES_LAUNCH_CHECKLIST.md и docs/SALES_READINESS_AUDIT_2026-12-21.md — текущая проверка готовности к первому коммерческому пилоту.
 - docs/CROSS_BORDER_SALES_CHECKLIST.md — проверка договора, налогов, банковского маршрута и санкционных ограничений для трансграничной сделки.
 - docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблоны отчёта на EN/RU и регламент выполнения.
