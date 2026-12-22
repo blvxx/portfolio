@@ -26,4 +26,4 @@ Commercial services and client-facing work are kept separate:
 4. Keep services and independent products in a separate section.
 5. Check the rendered profile at https://github.com/blvxx after saving.
 
-The source copy of the current profile text is stored in [github-profile-readme.md](../github-profile-readme.md) in this repository.
+The profile README has a single source of truth in `blvxx/blvxx/README.md`; no mirrored copy is maintained in this repository.
