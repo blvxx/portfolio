@@ -31,7 +31,7 @@ This is the durable work queue. The machine-readable registry keeps the next act
 ## P1 — flagship reliability and product risks
 
 ### [HookStorm](https://github.com/blvxx/HookStorm)
-- Review the five currently open draft PRs without auto-merging or closing: #111 is dirty against `main`; #113 is stacked on #111 and its latest PR CI failed; #270 is clean against `main` with successful PR CI; #271 is dirty against `main` despite successful reported jobs; #274 is based on `feat/desktop-server-lifecycle`, not `main`. Re-check each diff, base branch and exact current-main CI before any owner-approved merge.
+- [x] Recheck all five open draft PRs against current main `b9d6e7a`: #111 is 29 ahead/218 behind; #113 is stacked on #111 (20 ahead/0 behind its base) and its latest PR CI failed; #270 is documentation-only (1 ahead/71 behind); #271 is the consolidated onboarding stream (23 ahead/71 behind); #274 is 8 ahead/1 behind its desktop-lifecycle base (the base is 5 ahead/71 behind main). No PR was merged, closed, retargeted or rebased. Exact review and next steps: [docs/PR_TRIAGE.md](https://github.com/blvxx/HookStorm/blob/main/docs/PR_TRIAGE.md).
 - Split large MCP server, UI, history and test modules by responsibility without changing public interfaces.
 - Complete keyboard-only, screen-reader, first-run, narrow viewport and real browser file-save acceptance.
 - Finish clean-machine Windows desktop acceptance and licensing/notices/SBOM review.

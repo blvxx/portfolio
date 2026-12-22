@@ -31,6 +31,7 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 
 ## Automation safety
 - The repository health audit is read-only and uses least-privilege GitHub Actions permissions.
+- The only approved branch-cleanup helper is `scripts/cleanup_hookstorm_duplicate_branches.ps1` for the four exact duplicate HookStorm refs documented in `docs/BRANCH_CLEANUP.md`. It must remain dry-run by default, require `-Apply` and exact repository confirmation, and verify visibility, PR references, protection and expected SHAs before deleting. Never broaden its allowlist or mass-delete non-main branches.
 - Do not add automatic merge, PR closure, branch deletion, permission changes, secret access, release publication or cross-repository writes without an explicit user request and a separate safety review.
 - Public repository discovery must be anonymous and public-only. Do not query detailed endpoints for private repositories.
 - Reports may contain public repository names, public PR/issue titles, branch SHAs, workflow summaries and aggregate metadata only.
