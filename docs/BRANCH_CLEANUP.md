@@ -4,11 +4,11 @@ The helper removes only four branch refs confirmed to share identical tip SHAs w
 
 ## Preview
 
-From the local `blvxx/portfolio` checkout in PowerShell 7, with GitHub CLI authenticated:
+From the local `blvxx/portfolio` checkout in Windows PowerShell 5.1 or PowerShell 7, with GitHub CLI authenticated:
 
 ```powershell
 git pull
-pwsh -File scripts/cleanup_hookstorm_duplicate_branches.ps1
+powershell -NoProfile -File scripts/cleanup_hookstorm_duplicate_branches.ps1
 ```
 
 The default is read-only. It verifies HookStorm's public visibility and `main` default branch, reads open PRs, confirms no candidate is a head/base, checks exact keep/candidate SHAs, and refuses protected or changed refs.
@@ -18,7 +18,7 @@ The default is read-only. It verifies HookStorm's public visibility and `main` d
 After reviewing the preview:
 
 ```powershell
-pwsh -File scripts/cleanup_hookstorm_duplicate_branches.ps1 -Apply -ConfirmRepository blvxx/HookStorm
+powershell -NoProfile -File scripts/cleanup_hookstorm_duplicate_branches.ps1 -Apply -ConfirmRepository blvxx/HookStorm
 ```
 
 The script rechecks each ref immediately before deletion and verifies the candidate is absent afterward. It stops on the first failure. Already completed deletions are not rolled back; the commits remain reachable from the matching keep branches.
