@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T15:38:18+00:00",
-  "source_snapshot_generated_at": "2026-12-22T15:37:27+00:00",
+  "generated_at": "2026-12-22T16:29:09+00:00",
+  "source_snapshot_generated_at": "2026-12-22T16:28:17+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -9,11 +9,11 @@
   "target_count": 39,
   "summary": {
     "targets_with_reports": 24,
-    "total_test_executions": 6825,
-    "passed": 6602,
+    "total_test_executions": 7932,
+    "passed": 7665,
     "failed": 0,
     "errors": 0,
-    "skipped": 223,
+    "skipped": 267,
     "flaky": 0
   },
   "repositories": [
@@ -29,25 +29,25 @@
             "exact_sha": true,
             "created_at": "2026-12-22T14:49:21Z",
             "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098807",
-            "conclusion": "failure"
+            "conclusion": "success"
           },
-          "artifact_count": 6,
+          "artifact_count": 7,
           "oversized_artifacts": 0,
-          "download_attempts": 6,
-          "downloaded_artifacts": 6,
+          "download_attempts": 7,
+          "downloaded_artifacts": 7,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 5,
+          "parsed_artifacts": 6,
           "parse_warnings": 0,
           "report_files": [
             "pytest.xml"
           ],
           "metrics": {
-            "total": 4180,
-            "passed": 3957,
+            "total": 5016,
+            "passed": 4749,
             "failed": 0,
             "errors": 0,
-            "skipped": 223,
+            "skipped": 267,
             "flaky": 0,
             "unique_test_cases": 836,
             "frameworks": [
@@ -186,11 +186,11 @@
           "target_id": "portfolio-validation",
           "status": "in_progress",
           "run": {
-            "run_id": 51098048705,
-            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
+            "run_id": 51109666129,
+            "head_sha": "8130efed5300092c82edacdd40ae7b8b60a6deb1",
             "exact_sha": true,
-            "created_at": "2026-12-22T15:37:16Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048705",
+            "created_at": "2026-12-22T16:28:04Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51109666129",
             "conclusion": null
           },
           "metrics": null
@@ -947,22 +947,22 @@
             "exact_sha": true,
             "created_at": "2026-12-22T14:49:16Z",
             "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176",
-            "conclusion": "failure"
+            "conclusion": "success"
           },
-          "artifact_count": 6,
+          "artifact_count": 7,
           "oversized_artifacts": 0,
-          "download_attempts": 6,
-          "downloaded_artifacts": 6,
+          "download_attempts": 7,
+          "downloaded_artifacts": 7,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 5,
+          "parsed_artifacts": 6,
           "parse_warnings": 0,
           "report_files": [
             "fluxus-lima-junit.xml"
           ],
           "metrics": {
-            "total": 1355,
-            "passed": 1355,
+            "total": 1626,
+            "passed": 1626,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
