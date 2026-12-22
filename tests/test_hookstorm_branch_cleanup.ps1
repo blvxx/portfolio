@@ -22,6 +22,6 @@ if ($source -notmatch '\[switch\]\$Apply') { throw "Missing explicit -Apply gate
 if ($source -notmatch '\$ConfirmRepository -cne \$Repository') { throw "Missing exact repo confirmation." }
 if ($source -notmatch 'gh pr list --repo \$Repository --state open') { throw "Open PR preflight is required." }
 if ($source -notmatch 'Unprotected') { throw "Protected branch check is required." }
-if ($source -notmatch 'ExpectedSha') { throw "Expected SHA checks are required." }
+if ($source -notmatch '\$branch\.commit\.sha -cne \$Sha') { throw "Expected SHA checks are required." }
 if ($source -notmatch 'HTTP 404') { throw "Cleanup must verify deletion with an explicit not-found response." }
 Write-Host "HookStorm duplicate branch cleanup checks passed."
