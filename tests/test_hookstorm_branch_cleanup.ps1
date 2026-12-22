@@ -23,4 +23,5 @@ if ($source -notmatch '\$ConfirmRepository -cne \$Repository') { throw "Missing 
 if ($source -notmatch 'gh pr list --repo \$Repository --state open') { throw "Open PR preflight is required." }
 if ($source -notmatch 'Unprotected') { throw "Protected branch check is required." }
 if ($source -notmatch 'ExpectedSha') { throw "Expected SHA checks are required." }
+if ($source -notmatch 'HTTP 404') { throw "Cleanup must verify deletion with an explicit not-found response." }
 Write-Host "HookStorm duplicate branch cleanup checks passed."
