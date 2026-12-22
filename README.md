@@ -98,7 +98,7 @@ python scripts/sync_repository_metadata.py --apply
 
 ## Первые запуски GitHub Actions
 
-Семь ранее не запускавшихся child-workflow можно безопасно проверить через локальный GitHub CLI. Сначала покажи список:
+Шесть ранее не запускавшихся child-workflow можно безопасно проверить через локальный GitHub CLI. Сначала покажи список:
 
 ```powershell
 py scripts/dispatch_never_run_workflows.py

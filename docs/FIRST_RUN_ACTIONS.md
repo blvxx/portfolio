@@ -1,6 +1,6 @@
 # First-run Actions for application-support-labs
 
-Seven verification targets in the public project registry had no recorded Actions run. Inspection on 22 December 2026 confirmed that all seven workflow files exist, are active, and declare `workflow_dispatch`. The registry's Support Data Analytics path was corrected to the actual `support-operations-analytics.yml` file.
+Six verification targets in the public project registry still have no recorded Actions run. The previously missing Support Data Analytics run now has a successful historical run; it is stale rather than never-run and is intentionally excluded from this first-run dispatcher. Inspection on 22 December 2026 confirmed that all six first-run workflow files exist, are active, and declare `workflow_dispatch`. The registry's Support Data Analytics path was corrected to the actual `support-operations-analytics.yml` file.
 
 These are isolated child-project checks using fixtures, local logs or a temporary PostgreSQL service. The first run is intentionally manual so the owner can inspect the targets before spending hosted-runner minutes.
 
@@ -29,7 +29,6 @@ The script submits dispatch events one by one to `main` and stops on the first f
 | Repository | Workflow | Purpose |
 |---|---|---|
 | `blvxx/application-support-labs` | `application-support-l2-lab.yml` | L2 log triage and unit/smoke tests |
-| `blvxx/application-support-labs` | `support-operations-analytics.yml` | PostgreSQL support operations analytics and report checks |
 | `blvxx/application-support-labs` | `help-desk-operations-lab.yml` | Windows PowerShell diagnostics checks |
 | `blvxx/application-support-labs` | `incident-lab.yml` | Focused analyzer smoke and pattern tests |
 | `blvxx/application-support-labs` | `incident-ops.yml` | Python 3.11/3.12 incident test matrix and report generation |

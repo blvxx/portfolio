@@ -19,7 +19,7 @@ class FirstRunWorkflowTests(unittest.TestCase):
         return {"path":path,"state":"active"}
 
     def test_exactly_seven_reviewed_targets_exist(self):
-        self.assertEqual(len(module.TARGETS),7)
+        self.assertEqual(len(module.TARGETS),6)
         self.assertTrue(all(t.repository.startswith("blvxx/") for t in module.TARGETS))
 
     def test_workflow_dispatch_detection(self):

@@ -30,7 +30,6 @@ class WorkflowTarget:
 
 TARGETS = (
     WorkflowTarget("blvxx/application-support-labs", ".github/workflows/application-support-l2-lab.yml", "Application Support L2 Lab"),
-    WorkflowTarget("blvxx/application-support-labs", ".github/workflows/support-operations-analytics.yml", "Support Data Analytics"),
     WorkflowTarget("blvxx/application-support-labs", ".github/workflows/help-desk-operations-lab.yml", "Help Desk Windows Diagnostics"),
     WorkflowTarget("blvxx/application-support-labs", ".github/workflows/incident-lab.yml", "Incident Lab Log Analyzer"),
     WorkflowTarget("blvxx/application-support-labs", ".github/workflows/incident-ops.yml", "Incident Operations Lab"),
