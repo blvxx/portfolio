@@ -99,7 +99,13 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Delete failed for $($pair.Delete): $($result -join ' ')" }
 
         $verify = & gh api "$ApiPrefix/branches/$encoded" 2>&1
-        if ($LASTEXITCODE -eq 0) { throw "Deletion could not be verified; $($pair.Delete) still exists." }
+        if ($LASTEXITCODE -eq 0) {
+            throw "Deletion could not be verified; $($pair.Delete) still exists."
+        }
+        $verifyText = $verify -join [Environment]::NewLine
+        if ($verifyText -notmatch '(?i)HTTP 404|404 Not Found') {
+            throw "Branch absence was not confirmed with HTTP 404 for $($pair.Delete): $verifyText"
+        }
         Write-Host "DELETED and verified: $($pair.Delete)"
     }
 
