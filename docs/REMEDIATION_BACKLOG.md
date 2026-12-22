@@ -121,9 +121,10 @@ This is the durable work queue. The machine-readable registry keeps the next act
 - [ ] After fixtures are approved, implement mappings one source family at a time with provenance, quarantine and idempotent replay tests.
 
 ### Actions — classify gaps accurately
-- [x] Review all seven targets previously marked `never_run`: each workflow exists and has `workflow_dispatch`; these are first-run evidence gaps, not missing workflow files.
+- [x] Review all seven targets previously marked `never_run`: all seven workflow files exist and have `workflow_dispatch`. Correct the stale Support Data Analytics registry path from nonexistent `data-analytics.yml` to `support-operations-analytics.yml`.
 - [x] Classify most stale targets as path-scoped/scheduled historical successes rather than CI failures. Record exact SHA and mode; do not make a workflow run on unrelated docs changes purely to clear a badge.
-- [ ] Run each never-run workflow once using `gh workflow run` after reviewing dependencies and cost. Review overlapping `incident-lab.yml` and `incident-ops.yml` triggers before consolidating; both watch `incident-lab/**` and should not be removed without comparing their distinct test scopes.
+- [x] Add `scripts/dispatch_never_run_workflows.py` and `docs/FIRST_RUN_ACTIONS.md`; preview is read-only and `--dispatch` is explicit. No workflow was dispatched during this audit.
+- [ ] Run each first-run workflow once after reviewing the preview. Keep `incident-lab.yml` (focused analyzer smoke/patterns) and `incident-ops.yml` (Python 3.11/3.12 suite plus CLI/report checks) separate until an intentional CI redesign preserves both evidence scopes.
 
 ### RXB — real-data validation
 - [ ] Obtain genuinely anonymized Wildberries seller exports and independently confirmed control totals. No real seller export was available in this audit, so no accuracy, savings or refund claim is supported yet.

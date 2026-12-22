@@ -96,6 +96,22 @@ python scripts/sync_repository_metadata.py --apply
 
 Скрипт использует локальную авторизацию GitHub CLI (`gh auth login`), не принимает и не печатает токены, проверяет каждый результат обратным GET и не включает приватные репозитории.
 
+## Первые запуски GitHub Actions
+
+Семь ранее не запускавшихся child-workflow можно безопасно проверить через локальный GitHub CLI. Сначала покажи список:
+
+```powershell
+py scripts/dispatch_never_run_workflows.py
+```
+
+После просмотра предварительной проверки запусти события отдельным флагом:
+
+```powershell
+py scripts/dispatch_never_run_workflows.py --dispatch
+```
+
+Подробности: [docs/FIRST_RUN_ACTIONS.md](docs/FIRST_RUN_ACTIONS.md).
+
 ## Проверка портфолио
 
 Для локальной проверки обязательных разделов, уникальности ID, внутренних якорей и alt-текста:
