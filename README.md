@@ -63,17 +63,11 @@
 - integration-qa.html — английская клиентская страница услуги blvxx Payment Integration Assurance с фиксированным пилотным объёмом и ограничениями.
 - integration-qa-ru.html — русскоязычная версия страницы для клиентов СНГ.
 - payment-integration-checklist.html / payment-integration-checklist-ru.html — бесплатный печатный чек-лист релизной проверки платёжной интеграции.
-- docs/SALES_LAUNCH_CHECKLIST.md и docs/SALES_READINESS_AUDIT_2026-12-21.md — текущая проверка готовности к первому коммерческому пилоту.
 - [Security & Data Handling (EN)](security-data-handling.html) / [Безопасность и обработка данных (RU)](security-data-handling-ru.html) — публичные границы данных, доступа, передачи и удаления.
 - [Client Data Handling Runbook](docs/CLIENT_DATA_HANDLING_RUNBOOK.md) и [Security Readiness Checklist EN](docs/SECURITY_READINESS_CHECKLIST.md) · [Чек-лист безопасности RU](docs/SECURITY_READINESS_CHECKLIST_RU.md) — обязательные проверки до приёма клиентских данных.
-- docs/CROSS_BORDER_SALES_CHECKLIST.md — проверка договора, налогов, банковского маршрута и санкционных ограничений для трансграничной сделки.
 - docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md и docs/PILOT_EXECUTION_RUNBOOK.md — шаблоны отчёта на EN/RU и регламент выполнения.
-- docs/SALES_KIT.md, docs/CLIENT_INTAKE.md / docs/CLIENT_INTAKE_RU.md, docs/PILOT_SOW_TEMPLATE.md / docs/PILOT_SOW_TEMPLATE_RU.md, docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md — комплект материалов для первого пилота на EN/RU.
+- docs/CLIENT_INTAKE.md / docs/CLIENT_INTAKE_RU.md, docs/PILOT_SOW_TEMPLATE.md / docs/PILOT_SOW_TEMPLATE_RU.md, docs/CLIENT_REPORT_TEMPLATE.md / docs/CLIENT_REPORT_TEMPLATE_RU.md — reusable delivery templates for scoped work.
 - [Дорожная карта Fintech QA](docs/FINTECH_QA_PRODUCT_ROADMAP_RU.md) — стратегия, этапы, критерии готовности, конкурентный обзор и коммерческая валидация.
-- docs/PRODUCT_POSITIONING.md и docs/GO_TO_MARKET_30_DAYS.md — позиционирование, лестница продукта и план проверки спроса.
-- docs/CIS_PROSPECTS.md и docs/cis-prospect-pipeline.csv — реестр и рабочая воронка потенциальных партнёров вне РФ.
-- docs/OUTREACH_PLAYBOOK.md — permission-based outreach и шаблон сообщения после согласия.
-- github-profile-readme.md — синхронизируемый исходник профильного README.
 - docs/ — roadmap, визуальная система и инструкции публикации.
 
 ## Инженерный процесс
