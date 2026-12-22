@@ -112,6 +112,8 @@ py scripts/dispatch_never_run_workflows.py --dispatch
 
 Подробности: [docs/FIRST_RUN_ACTIONS.md](docs/FIRST_RUN_ACTIONS.md).
 
+Для четырёх подтверждённых дублей веток HookStorm есть отдельный preview-first сценарий: [docs/BRANCH_CLEANUP.md](docs/BRANCH_CLEANUP.md).
+
 ## Проверка портфолио
 
 Для локальной проверки обязательных разделов, уникальности ID, внутренних якорей и alt-текста:

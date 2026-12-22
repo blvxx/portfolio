@@ -15,6 +15,9 @@ on:
       - "tests/test_repository_metadata_sync.py"
       - "scripts/dispatch_never_run_workflows.py"
       - "tests/test_dispatch_never_run_workflows.py"
+      - "scripts/cleanup_hookstorm_duplicate_branches.ps1"
+      - "tests/test_hookstorm_branch_cleanup.ps1"
+      - "docs/BRANCH_CLEANUP.md"
       - "docs/FIRST_RUN_ACTIONS.md"
       - "scripts/collect_ci_test_metrics.py"
       - "scripts/check_project_registry.py"
@@ -67,6 +70,9 @@ on:
       - "tests/test_repository_metadata_sync.py"
       - "scripts/dispatch_never_run_workflows.py"
       - "tests/test_dispatch_never_run_workflows.py"
+      - "scripts/cleanup_hookstorm_duplicate_branches.ps1"
+      - "tests/test_hookstorm_branch_cleanup.ps1"
+      - "docs/BRANCH_CLEANUP.md"
       - "docs/FIRST_RUN_ACTIONS.md"
       - "scripts/collect_ci_test_metrics.py"
       - "scripts/check_project_registry.py"
@@ -247,6 +253,9 @@ jobs:
           if ($previewSource -match 'SYNC_DIR=%LOCALAPPDATA%') {
             throw "Preview must not overwrite scripts used by the scheduled task."
           }
+      - name: Validate HookStorm duplicate-branch cleanup script
+        shell: pwsh
+        run: ./tests/test_hookstorm_branch_cleanup.ps1
       - name: Validate Windows PowerShell 5.1 compatibility
         shell: powershell
         run: |

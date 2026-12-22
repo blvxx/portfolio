@@ -106,7 +106,7 @@ This is the durable work queue. The machine-readable registry keeps the next act
 
 ### HookStorm — branch and PR review
 - [x] Recheck all 275 branches and five open draft PRs against current main `57bd5c1`; record branch tips, open-PR head/base set and dependencies in `docs/PR_TRIAGE.md`.
-- [x] Identify four duplicate branch-ref pairs with identical tip SHAs. No deletion was performed because browser write access is unavailable and the GitHub connector cannot delete refs. Preserve all other branches; many contain unique commits.
+- [x] Identify four duplicate branch-ref pairs with identical tip SHAs. The exact local cleanup script is `scripts/cleanup_hookstorm_duplicate_branches.ps1`; it is dry-run by default, checks public visibility, open PR references, protection and expected SHAs, then verifies each deletion. No branch was deleted from this audit session.
 - [x] Refresh `docs/MANUAL_WINDOWS_ACCEPTANCE.md` to the latest successful Windows review artifact (run 50630832867). Hosted Windows build, packaged app smoke, TLS and installer lifecycle checks passed; owner-led clean-machine UI, download, keyboard and screen-reader acceptance remains pending.
 - [ ] Rebase/port #271, #111, #113 and #274 in dependency order; #270 remains a focused documentation review. Do not merge any draft PR merely because its previous CI was green.
 
