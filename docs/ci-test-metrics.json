@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:23:16+00:00",
-  "source_snapshot_generated_at": "2026-12-22T17:22:41+00:00",
+  "generated_at": "2026-12-22T17:33:26+00:00",
+  "source_snapshot_generated_at": "2026-12-22T17:32:57+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 13,
   "target_count": 39,
   "summary": {
-    "targets_with_reports": 24,
-    "total_test_executions": 2983,
-    "passed": 2983,
+    "targets_with_reports": 22,
+    "total_test_executions": 2907,
+    "passed": 2907,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
@@ -24,49 +24,27 @@
           "target_id": "package-ci",
           "status": "in_progress",
           "run": {
-            "run_id": 51121185523,
-            "head_sha": "acaca9e983b6a40450509495fa427bcb80cbe1b4",
+            "run_id": 51123932382,
+            "head_sha": "b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2",
             "exact_sha": true,
-            "created_at": "2026-12-22T17:19:13Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/51121185523",
+            "created_at": "2026-12-22T17:31:41Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51123932382",
             "conclusion": null
           },
           "metrics": null
         },
         {
           "target_id": "ui-browser",
-          "status": "available",
+          "status": "in_progress",
           "run": {
-            "run_id": 51121185419,
-            "head_sha": "acaca9e983b6a40450509495fa427bcb80cbe1b4",
+            "run_id": 51123932307,
+            "head_sha": "b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2",
             "exact_sha": true,
-            "created_at": "2026-12-22T17:19:13Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/51121185419",
-            "conclusion": "success"
+            "created_at": "2026-12-22T17:31:41Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51123932307",
+            "conclusion": null
           },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "ui-browser-junit.xml"
-          ],
-          "metrics": {
-            "total": 9,
-            "passed": 9,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 9,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "metrics": null
         },
         {
           "target_id": "pages-build",
@@ -162,38 +140,16 @@
       "targets": [
         {
           "target_id": "portfolio-validation",
-          "status": "available",
+          "status": "in_progress",
           "run": {
-            "run_id": 51121860526,
-            "head_sha": "4e9cf166c97b7a7ebbc1560c649ac7640ce1e5f9",
-            "exact_sha": false,
-            "created_at": "2026-12-22T17:22:15Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51121860526",
-            "conclusion": "success"
+            "run_id": 51124183389,
+            "head_sha": "38c73bc24d8ea8fef9d4ff177f5799161926db00",
+            "exact_sha": true,
+            "created_at": "2026-12-22T17:32:48Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124183389",
+            "conclusion": null
           },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "portfolio-validation-junit.xml"
-          ],
-          "metrics": {
-            "total": 67,
-            "passed": 67,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 67,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "metrics": null
         },
         {
           "target_id": "public-repository-health",
