@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "owner": "blvxx",
   "scope": "Public repositories only. Private repositories are excluded from listing, API checks, reports and workflow artifacts.",
   "freshness": "Static project intent, maturity, known boundaries and next actions. Current branch, CI, issues and pull requests are resolved live by scripts/check_project_registry.py.",
@@ -595,6 +595,40 @@
           "name": "SmartStock Python CI",
           "workflow_path": ".github/workflows/tests.yml",
           "scope": "Python unit/integration tests, PostgreSQL-backed ETL and schema/migration checks.",
+          "mode": "every_main_push",
+          "purpose": "quality"
+        }
+      ]
+    },
+    {
+      "repository": "blvxx/RXB",
+      "name": "RXB",
+      "category": "fintech-legaltech",
+      "maturity": "local_mvp",
+      "description": "Local-first prototype for reviewing Wildberries financial reports, checking report completeness and flagging marketplace deductions for manual verification.",
+      "limitations": [
+        "Prototype only; flagged rows are review candidates, not proven marketplace errors or guaranteed refunds.",
+        "Current adapter and report-validation workflow are Wildberries-focused; Ozon support is not implemented.",
+        "Real seller exports and independent user demand have not yet been validated; public fixtures are synthetic or documentation-shaped.",
+        "Not legal, accounting or tax advice; no automated claims or seller-account write operations."
+      ],
+      "license": "not_declared",
+      "last_reviewed_at": "2026-12-22",
+      "last_reviewed_sha": "0779d65161c0a9caccfff5b9985da0a4feeb7dba",
+      "automation_profile": "python-local-fintech-prototype",
+      "remediation_priority": "P2",
+      "next_actions": [
+        "Validate report completeness and deduction rules against several genuinely anonymized seller exports before making accuracy or savings claims.",
+        "Run structured seller interviews and a manual paid-pilot test before investing in Ozon support or larger automation.",
+        "Keep every flagged amount traceable to source rows and preserve manual review before any claim or financial conclusion."
+      ],
+      "review_scope": "Inventory-level review on current main: public README, AGENTS.md, CI workflow and latest successful CI run 50864426140 were checked. This confirms the repository's declared prototype scope and CI evidence only; it is not a line-by-line financial-rule or adapter audit, validation against live seller exports, legal/accounting review or production-readiness certification.",
+      "verification_targets": [
+        {
+          "id": "rxb-ci",
+          "name": "RXB Python quality and tests",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Python 3.11/3.12 lint, Ruff formatting, pytest and pip-audit.",
           "mode": "every_main_push",
           "purpose": "quality"
         }
