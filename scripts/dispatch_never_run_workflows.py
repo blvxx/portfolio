@@ -13,18 +13,19 @@ import json
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
 from typing import Any, Callable
 
 OWNER = "blvxx"
 DEFAULT_BRANCH = "main"
 
 
-@dataclass(frozen=True)
 class WorkflowTarget:
-    repository: str
-    workflow: str
-    label: str
+    """Immutable-by-convention value object for one reviewed workflow target."""
+
+    def __init__(self, repository: str, workflow: str, label: str) -> None:
+        self.repository = repository
+        self.workflow = workflow
+        self.label = label
 
 
 TARGETS = (
