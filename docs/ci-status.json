@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:32:57+00:00",
+  "generated_at": "2026-12-22T17:36:13+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -11,8 +11,8 @@
   },
   "verification_counts": {
     "in_progress": 3,
-    "stale": 19,
-    "success": 11,
+    "success": 12,
+    "stale": 18,
     "never_run": 6
   },
   "repositories": [
@@ -66,15 +66,15 @@
           "scope": "Chromium browser regression for the local desktop/web UI.",
           "mode": "every_main_push",
           "purpose": "quality",
-          "state": "in_progress",
+          "state": "success",
           "current_sha_run": {
             "workflow_id": 458697115,
             "workflow_path": ".github/workflows/ui-browser.yml",
             "workflow_name": "Local UI browser tests",
             "run_id": 51123932307,
             "run_number": 71,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "event": "push",
             "head_sha": "b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2",
             "exact_sha": true,
@@ -87,8 +87,8 @@
             "workflow_name": "Local UI browser tests",
             "run_id": 51123932307,
             "run_number": 71,
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "event": "push",
             "head_sha": "b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2",
             "exact_sha": true,
@@ -174,7 +174,7 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "38c73bc24d8ea8fef9d4ff177f5799161926db00",
+      "current_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
       "ci_state": "in_progress",
       "verification_targets": [
         {
@@ -189,29 +189,29 @@
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 51124183389,
-            "run_number": 437,
-            "status": "in_progress",
+            "run_id": 51124904693,
+            "run_number": 439,
+            "status": "queued",
             "conclusion": null,
             "event": "push",
-            "head_sha": "38c73bc24d8ea8fef9d4ff177f5799161926db00",
+            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
             "exact_sha": true,
-            "created_at": "2026-12-22T17:32:48Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51124183389"
+            "created_at": "2026-12-22T17:36:03Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904693"
           },
           "last_main_run": {
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 51124183389,
-            "run_number": 437,
-            "status": "in_progress",
+            "run_id": 51124904693,
+            "run_number": 439,
+            "status": "queued",
             "conclusion": null,
             "event": "push",
-            "head_sha": "38c73bc24d8ea8fef9d4ff177f5799161926db00",
+            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
             "exact_sha": true,
-            "created_at": "2026-12-22T17:32:48Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51124183389"
+            "created_at": "2026-12-22T17:36:03Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904693"
           }
         },
         {
@@ -221,21 +221,34 @@
           "scope": "Read-only public inventory, exact-SHA CI, PR hygiene and metadata health report.",
           "mode": "scheduled_or_manual",
           "purpose": "inventory",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "in_progress",
+          "current_sha_run": {
+            "workflow_id": 459423145,
+            "workflow_path": ".github/workflows/project-registry.yml",
+            "workflow_name": "Public repository health",
+            "run_id": 51124904548,
+            "run_number": 90,
+            "status": "in_progress",
+            "conclusion": null,
+            "event": "push",
+            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
+            "exact_sha": true,
+            "created_at": "2026-12-22T17:36:03Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904548"
+          },
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 51124057599,
-            "run_number": 88,
+            "run_id": 51124904548,
+            "run_number": 90,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "3088ae71918373766d2e996fdd3572e7b87d5d51",
-            "exact_sha": false,
-            "created_at": "2026-12-22T17:32:14Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51124057599"
+            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
+            "exact_sha": true,
+            "created_at": "2026-12-22T17:36:03Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904548"
           }
         }
       ],

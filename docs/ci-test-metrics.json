@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:33:26+00:00",
-  "source_snapshot_generated_at": "2026-12-22T17:32:57+00:00",
+  "generated_at": "2026-12-22T17:36:56+00:00",
+  "source_snapshot_generated_at": "2026-12-22T17:36:13+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 13,
   "target_count": 39,
   "summary": {
-    "targets_with_reports": 22,
-    "total_test_executions": 2907,
-    "passed": 2907,
+    "targets_with_reports": 23,
+    "total_test_executions": 2916,
+    "passed": 2916,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
@@ -35,16 +35,38 @@
         },
         {
           "target_id": "ui-browser",
-          "status": "in_progress",
+          "status": "available",
           "run": {
             "run_id": 51123932307,
             "head_sha": "b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2",
             "exact_sha": true,
             "created_at": "2026-12-22T17:31:41Z",
             "url": "https://github.com/blvxx/HookStorm/actions/runs/51123932307",
-            "conclusion": null
+            "conclusion": "success"
           },
-          "metrics": null
+          "artifact_count": 1,
+          "oversized_artifacts": 0,
+          "download_attempts": 1,
+          "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
+          "parse_warnings": 0,
+          "report_files": [
+            "ui-browser-junit.xml"
+          ],
+          "metrics": {
+            "total": 9,
+            "passed": 9,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 9,
+            "frameworks": [
+              "junit"
+            ]
+          }
         },
         {
           "target_id": "pages-build",
@@ -142,11 +164,11 @@
           "target_id": "portfolio-validation",
           "status": "in_progress",
           "run": {
-            "run_id": 51124183389,
-            "head_sha": "38c73bc24d8ea8fef9d4ff177f5799161926db00",
+            "run_id": 51124904693,
+            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
             "exact_sha": true,
-            "created_at": "2026-12-22T17:32:48Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51124183389",
+            "created_at": "2026-12-22T17:36:03Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904693",
             "conclusion": null
           },
           "metrics": null
