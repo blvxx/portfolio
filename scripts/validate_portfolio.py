@@ -101,6 +101,25 @@ def validate_project_registry(errors: list[str]) -> None:
                 errors.append(f"docs/project-registry.json: {name} missing {field}")
         if entry.get("maturity") not in VALID_MATURITY:
             errors.append(f"docs/project-registry.json: {name} has invalid maturity")
+
+        metadata = entry.get("github_metadata")
+        if not isinstance(metadata, dict):
+            errors.append(f"docs/project-registry.json: {name} must declare github_metadata")
+        else:
+            description = metadata.get("description")
+            homepage = metadata.get("homepage")
+            topics = metadata.get("topics")
+            if not isinstance(description, str) or not description.strip() or len(description) > 350:
+                errors.append(f"docs/project-registry.json: {name} has invalid GitHub description (1–350 chars required)")
+            if not isinstance(homepage, str) or (homepage and not homepage.startswith("https://")):
+                errors.append(f"docs/project-registry.json: {name} has invalid GitHub homepage; use HTTPS or empty string")
+            if not isinstance(topics, list) or not 1 <= len(topics) <= 20:
+                errors.append(f"docs/project-registry.json: {name} must declare 1–20 GitHub topics")
+            elif len(set(topics)) != len(topics) or not all(
+                isinstance(topic, str) and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?", topic)
+                for topic in topics
+            ):
+                errors.append(f"docs/project-registry.json: {name} has invalid GitHub topic slugs")
         if not isinstance(entry.get("limitations"), list) or not entry.get("limitations"):
             errors.append(f"docs/project-registry.json: {name} must disclose known limitations")
         if not re.fullmatch(r"[0-9a-f]{40}", str(entry.get("last_reviewed_sha", ""))):

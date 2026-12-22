@@ -102,6 +102,38 @@ This is the durable work queue. The machine-readable registry keeps the next act
 - Automate child-lab inventory and exact-SHA workflow evidence without forcing all environments into one dependency set.
 - Acceptance: a reviewer can reproduce the diagnosis using synthetic evidence and distinguish verified facts from hypotheses.
 
+## 22 December 2026 — focused follow-up audit
+
+### HookStorm — branch and PR review
+- [x] Recheck all 275 branches and five open draft PRs against current main `57bd5c1`; record branch tips, open-PR head/base set and dependencies in `docs/PR_TRIAGE.md`.
+- [x] Identify four duplicate branch-ref pairs with identical tip SHAs. No deletion was performed because browser write access is unavailable and the GitHub connector cannot delete refs. Preserve all other branches; many contain unique commits.
+- [x] Refresh `docs/MANUAL_WINDOWS_ACCEPTANCE.md` to the latest successful Windows review artifact (run 50630832867). Hosted Windows build, packaged app smoke, TLS and installer lifecycle checks passed; owner-led clean-machine UI, download, keyboard and screen-reader acceptance remains pending.
+- [ ] Rebase/port #271, #111, #113 and #274 in dependency order; #270 remains a focused documentation review. Do not merge any draft PR merely because its previous CI was green.
+
+### Fluxus Lima — workbook and desktop acceptance
+- [x] Review `docs/xlsx-compatibility.md`, XLSX preflight tests, formula-correction guardrails and desktop distribution boundaries.
+- [x] Verify latest main CI and browser E2E success (runs 51087078176 and 51087078117); earlier desktop bundle run 50654001573 remains applicable to runtime sources because subsequent six commits changed only CI, docs, README and a demo script.
+- [ ] Validate an anonymized real seller workbook on a clean Windows/macOS machine. Current bundles are unsigned/not notarized and remain pilot artifacts, not production installers.
+
+### WB Operations Intelligence — canonical mapping safety
+- [x] Review typed source landings, identifier crosswalks, architecture and `WILDBERRIES_NORMALIZATION_V1.md`.
+- [ ] Keep provider-to-canonical writes blocked until real anonymized source fixtures establish order lifecycle, sale/return direction, amount/currency semantics, warehouse identity and stock metric/effective-time rules. Never map WB stock `quantity` to physical `on_hand` without a verified contract.
+- [ ] After fixtures are approved, implement mappings one source family at a time with provenance, quarantine and idempotent replay tests.
+
+### Actions — classify gaps accurately
+- [x] Review all seven targets previously marked `never_run`: each workflow exists and has `workflow_dispatch`; these are first-run evidence gaps, not missing workflow files.
+- [x] Classify most stale targets as path-scoped/scheduled historical successes rather than CI failures. Record exact SHA and mode; do not make a workflow run on unrelated docs changes purely to clear a badge.
+- [ ] Run each never-run workflow once using `gh workflow run` after reviewing dependencies and cost. Review overlapping `incident-lab.yml` and `incident-ops.yml` triggers before consolidating; both watch `incident-lab/**` and should not be removed without comparing their distinct test scopes.
+
+### RXB — real-data validation
+- [ ] Obtain genuinely anonymized Wildberries seller exports and independently confirmed control totals. No real seller export was available in this audit, so no accuracy, savings or refund claim is supported yet.
+- [ ] Preserve the source file locally; record safe aggregate checks and row-level provenance in private working notes. Do not commit commercial source payloads to the public repository.
+
+### Public GitHub metadata
+- [x] Add a reviewed metadata plan for the exact 13 public repositories to `docs/project-registry.json`.
+- [x] Add a dry-run-first GitHub CLI synchronizer. `--apply` is required for writes; every repo is preflighted as public with `main` default branch and every change is read-back verified.
+- [ ] Apply the preview after reviewing it in the authenticated Windows GitHub CLI session; private repositories are not part of the allowlist.
+
 ## P3 — focus and presentation
 
 ### [Web Development Services](https://github.com/blvxx/Web-Development-Services)

@@ -67,7 +67,22 @@
           "mode": "path_scoped",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Local-first Python CLI for testing webhook reliability: retries, duplicates, ordering, signatures, fault injection and evidence reports.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#hookstorm",
+        "topics": [
+          "python",
+          "webhooks",
+          "reliability",
+          "testing",
+          "developer-tools",
+          "idempotency",
+          "cli",
+          "mcp",
+          "alpha"
+        ]
+      }
     },
     {
       "repository": "blvxx/portfolio",
@@ -106,7 +121,22 @@
           "mode": "scheduled_or_manual",
           "purpose": "inventory"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "blvxx engineering portfolio: flagship projects, case studies, verified CI evidence, services and development notes.",
+        "homepage": "https://blvxx.github.io/portfolio/",
+        "topics": [
+          "portfolio",
+          "engineering",
+          "python",
+          "backend",
+          "qa-automation",
+          "api-testing",
+          "github-pages",
+          "case-studies",
+          "published"
+        ]
+      }
     },
     {
       "repository": "blvxx/blvxx",
@@ -144,7 +174,21 @@
           "mode": "path_scoped",
           "purpose": "asset_generation"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "GitHub profile for blvxx — Python backend, API integrations, QA automation, data engineering and application support.",
+        "homepage": "https://blvxx.github.io/portfolio/",
+        "topics": [
+          "profile",
+          "python-developer",
+          "backend-development",
+          "qa-automation",
+          "data-engineering",
+          "application-support",
+          "portfolio",
+          "published"
+        ]
+      }
     },
     {
       "repository": "blvxx/python-backend-projects",
@@ -190,7 +234,23 @@
           "mode": "path_scoped",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Python backend portfolio with FastAPI, REST APIs, async workflows, PostgreSQL/Redis persistence and AI assistant prototypes.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#backend",
+        "topics": [
+          "python",
+          "fastapi",
+          "backend",
+          "rest-api",
+          "postgresql",
+          "redis",
+          "integrations",
+          "automation",
+          "ai-assistant",
+          "portfolio"
+        ]
+      }
     },
     {
       "repository": "blvxx/qa-engineering-labs",
@@ -267,7 +327,22 @@
       ],
       "verification_gaps": [
         "Case-study material without a dedicated workflow is not counted as an executed child suite."
-      ]
+      ],
+      "github_metadata": {
+        "description": "Runnable QA engineering labs for API, contract, Playwright, payment integration and data-quality testing.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#qa",
+        "topics": [
+          "qa-engineering",
+          "test-automation",
+          "pytest",
+          "playwright",
+          "api-testing",
+          "integration-testing",
+          "data-quality",
+          "postgresql",
+          "portfolio"
+        ]
+      }
     },
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
@@ -334,7 +409,22 @@
       ],
       "verification_gaps": [
         "The deprecated Dashboard workflow is intentionally excluded from the matrix because it only points to the canonical pipeline and does not execute validation."
-      ]
+      ],
+      "github_metadata": {
+        "description": "Reproducible analytics portfolio with Python, SQL, ETL, open datasets and interactive dashboards.",
+        "homepage": "https://blvxx.github.io/Data-Analytics-Projects-Dashboards/",
+        "topics": [
+          "data-analytics",
+          "python",
+          "sql",
+          "pandas",
+          "duckdb",
+          "plotly",
+          "etl",
+          "dashboards",
+          "portfolio"
+        ]
+      }
     },
     {
       "repository": "blvxx/E2E-Automation",
@@ -373,7 +463,21 @@
           "mode": "path_scoped",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Playwright and Vitest browser automation labs with cross-browser regression, accessibility and frontend test evidence.",
+        "homepage": "https://blvxx.github.io/E2E-Automation/",
+        "topics": [
+          "playwright",
+          "e2e-testing",
+          "test-automation",
+          "javascript",
+          "vitest",
+          "accessibility",
+          "cross-browser-testing",
+          "portfolio"
+        ]
+      }
     },
     {
       "repository": "blvxx/Web-Development-Services",
@@ -403,7 +507,21 @@
           "mode": "path_scoped",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Client-facing web development showcase: responsive websites, landing pages, redesigns and JavaScript interfaces.",
+        "homepage": "https://blvxx.github.io/Web-Development-Services/",
+        "topics": [
+          "web-development",
+          "html",
+          "css",
+          "javascript",
+          "responsive-design",
+          "landing-pages",
+          "portfolio",
+          "services"
+        ]
+      }
     },
     {
       "repository": "blvxx/application-support-labs",
@@ -501,7 +619,22 @@
       ],
       "verification_gaps": [
         "games-support-casebook and support-operations-analytics have no dedicated CI workflow in the current workflow directory; inventory validation does not imply these areas were executed."
-      ]
+      ],
+      "github_metadata": {
+        "description": "Runnable application support labs for Windows/Linux troubleshooting, SQL, log analysis, incident response and runbooks.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#support",
+        "topics": [
+          "application-support",
+          "linux",
+          "windows",
+          "powershell",
+          "incident-management",
+          "log-analysis",
+          "sql",
+          "troubleshooting",
+          "portfolio"
+        ]
+      }
     },
     {
       "repository": "blvxx/WB-Operations-Intelligence",
@@ -533,7 +666,22 @@
           "mode": "every_main_push",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Local-first marketplace operations analytics MVP with CSV imports, stock signals, reconciliation and read-only Wildberries API staging.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#wbops",
+        "topics": [
+          "wildberries",
+          "marketplace-analytics",
+          "inventory-management",
+          "python",
+          "fastapi",
+          "streamlit",
+          "sqlite",
+          "data-quality",
+          "local-mvp"
+        ]
+      }
     },
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
@@ -567,7 +715,23 @@
           "mode": "every_main_push",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Local-first alpha for auditing CSV/XLSX catalogs, comparing exports and checking marketplace templates. No seller-account connection.",
+        "homepage": "",
+        "topics": [
+          "excel",
+          "csv",
+          "xlsx",
+          "data-quality",
+          "wildberries",
+          "ozon",
+          "catalog-management",
+          "python",
+          "local-first",
+          "alpha"
+        ]
+      }
     },
     {
       "repository": "blvxx/SmartStock-ERP-Analytics",
@@ -598,7 +762,23 @@
           "mode": "every_main_push",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Synthetic ERP analytics demo with Python ETL, data quality, SQLite/PostgreSQL, inventory planning, forecasting and Streamlit.",
+        "homepage": "https://blvxx.github.io/portfolio/case-studies.html#smartstock",
+        "topics": [
+          "erp-analytics",
+          "python",
+          "etl",
+          "sql",
+          "postgresql",
+          "sqlite",
+          "inventory-management",
+          "forecasting",
+          "streamlit",
+          "demo"
+        ]
+      }
     },
     {
       "repository": "blvxx/RXB",
@@ -632,7 +812,22 @@
           "mode": "every_main_push",
           "purpose": "quality"
         }
-      ]
+      ],
+      "github_metadata": {
+        "description": "Local MVP for reviewing Wildberries financial reports, checking export completeness and flagging deduction rows for human verification.",
+        "homepage": "",
+        "topics": [
+          "wildberries",
+          "fintech",
+          "seller-analytics",
+          "financial-reconciliation",
+          "python",
+          "local-first",
+          "csv",
+          "xlsx",
+          "local-mvp"
+        ]
+      }
     }
   ],
   "policy": {
