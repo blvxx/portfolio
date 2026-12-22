@@ -13,6 +13,10 @@ on:
       - "scripts/collect_ci_test_metrics.py"
       - "tests/test_ci_test_metrics.py"
       - "scripts/validate_portfolio.py"
+      - "scripts/sync_repository_metadata.py"
+      - "scripts/dispatch_never_run_workflows.py"
+      - "tests/test_repository_metadata_sync.py"
+      - "tests/test_dispatch_never_run_workflows.py"
       - ".github/workflows/project-registry.yml"
   schedule:
     - cron: "23 */6 * * *"
