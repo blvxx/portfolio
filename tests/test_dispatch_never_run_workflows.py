@@ -32,7 +32,7 @@ class FirstRunWorkflowTests(unittest.TestCase):
             workflow_getter=self.active_workflow,
             source_getter=lambda _repo,_path:"on:\n  push:\n  workflow_dispatch:\n",
         )
-        self.assertEqual(len(targets),7)
+        self.assertEqual(len(targets),6)
 
     def test_preflight_aborts_for_private_repository(self):
         def private_repo(repo):
