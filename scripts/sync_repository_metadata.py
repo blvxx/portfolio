@@ -152,14 +152,21 @@ def print_plan(plans) -> int:
 
 
 def patch_and_verify(repo: str, desired: dict[str, Any], patcher=run_gh, fetcher=fetch_repository) -> None:
+    # GitHub has separate endpoints: PATCH repository details, then PUT all topics.
+    details = {"description": desired["description"], "homepage": desired["homepage"]}
     patcher(
         ["gh", "api", "--method", "PATCH", f"repos/{repo}", "--input", "-"],
-        json.dumps(desired, ensure_ascii=False),
+        json.dumps(details, ensure_ascii=False),
+    )
+    patcher(
+        ["gh", "api", "--method", "PUT", f"repos/{repo}/topics", "--input", "-"],
+        json.dumps({"names": desired["topics"]}, ensure_ascii=False),
     )
     verified = current_metadata(fetcher(repo))
     if verified != desired:
         raise MetadataSyncError(
-            f"{repo}: read-back verification failed; stop and inspect before retrying"
+            f"{repo}: read-back verification failed; one or both updates may have applied. "
+            "Stop and inspect before retrying."
         )
 
 
