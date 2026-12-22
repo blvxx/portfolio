@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T11:53:57+00:00",
-  "source_snapshot_generated_at": "2026-12-21T11:53:11+00:00",
+  "generated_at": "2026-12-22T15:38:18+00:00",
+  "source_snapshot_generated_at": "2026-12-22T15:37:27+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
-  "repository_count": 12,
-  "target_count": 38,
+  "repository_count": 13,
+  "target_count": 39,
   "summary": {
     "targets_with_reports": 24,
-    "total_test_executions": 7906,
-    "passed": 7639,
+    "total_test_executions": 6825,
+    "passed": 6602,
     "failed": 0,
     "errors": 0,
-    "skipped": 267,
+    "skipped": 223,
     "flaky": 0
   },
   "repositories": [
@@ -24,30 +24,30 @@
           "target_id": "package-ci",
           "status": "available",
           "run": {
-            "run_id": 50631347463,
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "run_id": 51087098807,
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347463",
-            "conclusion": "success"
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098807",
+            "conclusion": "failure"
           },
-          "artifact_count": 7,
+          "artifact_count": 6,
           "oversized_artifacts": 0,
-          "download_attempts": 7,
-          "downloaded_artifacts": 7,
+          "download_attempts": 6,
+          "downloaded_artifacts": 6,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 6,
+          "parsed_artifacts": 5,
           "parse_warnings": 0,
           "report_files": [
             "pytest.xml"
           ],
           "metrics": {
-            "total": 5016,
-            "passed": 4749,
+            "total": 4180,
+            "passed": 3957,
             "failed": 0,
             "errors": 0,
-            "skipped": 267,
+            "skipped": 223,
             "flaky": 0,
             "unique_test_cases": 836,
             "frameworks": [
@@ -59,11 +59,11 @@
           "target_id": "ui-browser",
           "status": "available",
           "run": {
-            "run_id": 50631347464,
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "run_id": 51087098773,
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347464",
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098773",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -186,11 +186,11 @@
           "target_id": "portfolio-validation",
           "status": "in_progress",
           "run": {
-            "run_id": 50794663921,
-            "head_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+            "run_id": 51098048705,
+            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:53:00Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50794663921",
+            "created_at": "2026-12-22T15:37:16Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048705",
             "conclusion": null
           },
           "metrics": null
@@ -209,11 +209,11 @@
           "target_id": "profile-readme",
           "status": "available",
           "run": {
-            "run_id": 50516092252,
-            "head_sha": "d7491714e965711d8321e79e97ea5692f0ac0587",
+            "run_id": 51087051055,
+            "head_sha": "a8fbfddb6fb43ce177fae5966928b8486891bc77",
             "exact_sha": true,
-            "created_at": "2026-12-19T17:15:54Z",
-            "url": "https://github.com/blvxx/blvxx/actions/runs/50516092252",
+            "created_at": "2026-12-22T14:49:08Z",
+            "url": "https://github.com/blvxx/blvxx/actions/runs/51087051055",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -254,11 +254,11 @@
           "target_id": "telegram-business-assistant",
           "status": "available",
           "run": {
-            "run_id": 50650798144,
-            "head_sha": "9d61f1ef4402722933e1e9533c281428e6dbe324",
-            "exact_sha": false,
-            "created_at": "2026-12-20T16:32:08Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50650798144",
+            "run_id": 51087836101,
+            "head_sha": "46014156e354dfc0b370c966b55fa16a1702cda7",
+            "exact_sha": true,
+            "created_at": "2026-12-22T14:52:38Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087836101",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -289,11 +289,11 @@
           "target_id": "ai-support-triage",
           "status": "available",
           "run": {
-            "run_id": 50654855063,
-            "head_sha": "53c92a9d85ba4ea7d0c0ea518fa759df59629199",
-            "exact_sha": true,
-            "created_at": "2026-12-20T17:10:15Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50654855063",
+            "run_id": 51087030152,
+            "head_sha": "1c9cf0f89b0b3369adcf1e36cb9a285a77df889e",
+            "exact_sha": false,
+            "created_at": "2026-12-22T14:49:03Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087030152",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -324,11 +324,11 @@
           "target_id": "ai-business-assistant",
           "status": "available",
           "run": {
-            "run_id": 50650798215,
-            "head_sha": "9d61f1ef4402722933e1e9533c281428e6dbe324",
+            "run_id": 51087030077,
+            "head_sha": "1c9cf0f89b0b3369adcf1e36cb9a285a77df889e",
             "exact_sha": false,
-            "created_at": "2026-12-20T16:32:08Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50650798215",
+            "created_at": "2026-12-22T14:49:03Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087030077",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -440,11 +440,11 @@
           "target_id": "fintech-qa-platform",
           "status": "available",
           "run": {
-            "run_id": 50794165833,
-            "head_sha": "6e894eec7e1e3f51dbf71e7e3dbbd66a7548f399",
+            "run_id": 50808052575,
+            "head_sha": "345e1a9fbf1ed923c52af0fc9367e842b7332c09",
             "exact_sha": false,
-            "created_at": "2026-12-21T11:49:56Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833",
+            "created_at": "2026-12-21T13:11:04Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50808052575",
             "conclusion": "success"
           },
           "artifact_count": 5,
@@ -460,13 +460,13 @@
             "junit.xml"
           ],
           "metrics": {
-            "total": 41,
-            "passed": 41,
+            "total": 67,
+            "passed": 67,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
             "flaky": 0,
-            "unique_test_cases": 41,
+            "unique_test_cases": 67,
             "frameworks": [
               "allure",
               "junit"
@@ -552,11 +552,11 @@
           "target_id": "analytics-root-ci",
           "status": "available",
           "run": {
-            "run_id": 50624312276,
-            "head_sha": "936061ec569ae5753017702fbb30cec473c5bcbe",
+            "run_id": 51096851742,
+            "head_sha": "00ccb87bd312da91729a4f6315cd89877eec8f1f",
             "exact_sha": true,
-            "created_at": "2026-12-20T12:20:12Z",
-            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276",
+            "created_at": "2026-12-22T15:32:03Z",
+            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/51096851742",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -704,11 +704,11 @@
           "target_id": "todo-playwright",
           "status": "available",
           "run": {
-            "run_id": 50481643068,
-            "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
+            "run_id": 51086961613,
+            "head_sha": "f87c6a0c6ec43e27c8ae07feaca781b9934d2776",
             "exact_sha": true,
-            "created_at": "2026-12-19T11:26:32Z",
-            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50481643068",
+            "created_at": "2026-12-22T14:48:44Z",
+            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/51086961613",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -781,11 +781,11 @@
           "target_id": "web-portfolio",
           "status": "available",
           "run": {
-            "run_id": 50490436931,
-            "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
+            "run_id": 51086970829,
+            "head_sha": "fb27901220f9663fb9a6e3400cb7b4c36e87c160",
             "exact_sha": true,
-            "created_at": "2026-12-19T13:00:44Z",
-            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931",
+            "created_at": "2026-12-22T14:48:47Z",
+            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/51086970829",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -838,7 +838,7 @@
           "run": {
             "run_id": 50749105396,
             "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
-            "exact_sha": true,
+            "exact_sha": false,
             "created_at": "2026-12-21T07:11:37Z",
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105396",
             "conclusion": "success"
@@ -942,12 +942,12 @@
           "target_id": "fluxus-ci",
           "status": "available",
           "run": {
-            "run_id": 50654001658,
-            "head_sha": "9a1fda162ff72d77e60a971fc7d84143b3e852e5",
+            "run_id": 51087078176,
+            "head_sha": "b05481b291c839f73314b23bd2809e9f481133af",
             "exact_sha": true,
-            "created_at": "2026-12-20T17:02:15Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50654001658",
-            "conclusion": "success"
+            "created_at": "2026-12-22T14:49:16Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176",
+            "conclusion": "failure"
           },
           "artifact_count": 6,
           "oversized_artifacts": 0,
@@ -955,14 +955,14 @@
           "downloaded_artifacts": 6,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 6,
+          "parsed_artifacts": 5,
           "parse_warnings": 0,
           "report_files": [
             "fluxus-lima-junit.xml"
           ],
           "metrics": {
-            "total": 1626,
-            "passed": 1626,
+            "total": 1355,
+            "passed": 1355,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
@@ -982,11 +982,11 @@
           "target_id": "smartstock-python-ci",
           "status": "available",
           "run": {
-            "run_id": 50645840967,
-            "head_sha": "42fd45751f5b63881cd577171cfe86cc1bb4099d",
+            "run_id": 51087089248,
+            "head_sha": "350963a6532a5712b3eccf6212bbc74da263d9ed",
             "exact_sha": true,
-            "created_at": "2026-12-20T15:46:06Z",
-            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50645840967",
+            "created_at": "2026-12-22T14:49:19Z",
+            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/51087089248",
             "conclusion": "success"
           },
           "artifact_count": 1,
@@ -1012,6 +1012,26 @@
               "junit"
             ]
           }
+        }
+      ]
+    },
+    {
+      "repository": "blvxx/RXB",
+      "targets": [
+        {
+          "target_id": "rxb-ci",
+          "status": "no_artifacts",
+          "run": {
+            "run_id": 50864426140,
+            "head_sha": "0779d65161c0a9caccfff5b9985da0a4feeb7dba",
+            "exact_sha": true,
+            "created_at": "2026-12-21T18:01:45Z",
+            "url": "https://github.com/blvxx/RXB/actions/runs/50864426140",
+            "conclusion": "success"
+          },
+          "artifact_count": 0,
+          "oversized_artifacts": 0,
+          "metrics": null
         }
       ]
     }

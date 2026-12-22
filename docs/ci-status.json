@@ -1,17 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T11:53:11+00:00",
+  "generated_at": "2026-12-22T15:37:27+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
-  "repository_count": 12,
+  "repository_count": 13,
   "ci_counts": {
-    "success": 11,
-    "in_progress": 1
+    "failure": 2,
+    "in_progress": 1,
+    "success": 10
   },
   "verification_counts": {
-    "success": 13,
-    "stale": 16,
+    "failure": 2,
+    "success": 11,
+    "stale": 17,
     "in_progress": 2,
     "never_run": 7
   },
@@ -19,8 +21,8 @@
     {
       "repository": "blvxx/HookStorm",
       "default_branch": "main",
-      "current_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
-      "ci_state": "success",
+      "current_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
+      "ci_state": "failure",
       "verification_targets": [
         {
           "id": "package-ci",
@@ -29,34 +31,34 @@
           "scope": "Lint, Python 3.11–3.14 tests, Windows/macOS, MCP and artifact round-trip.",
           "mode": "every_main_push",
           "purpose": "quality",
-          "state": "success",
+          "state": "failure",
           "current_sha_run": {
             "workflow_id": 431634810,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 50631347463,
-            "run_number": 1505,
+            "run_id": 51087098807,
+            "run_number": 1507,
             "status": "completed",
-            "conclusion": "success",
+            "conclusion": "failure",
             "event": "push",
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347463"
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098807"
           },
           "last_main_run": {
             "workflow_id": 431634810,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 50631347463,
-            "run_number": 1505,
+            "run_id": 51087098807,
+            "run_number": 1507,
             "status": "completed",
-            "conclusion": "success",
+            "conclusion": "failure",
             "event": "push",
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347463"
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098807"
           }
         },
         {
@@ -71,29 +73,29 @@
             "workflow_id": 458697115,
             "workflow_path": ".github/workflows/ui-browser.yml",
             "workflow_name": "Local UI browser tests",
-            "run_id": 50631347464,
-            "run_number": 62,
+            "run_id": 51087098773,
+            "run_number": 64,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347464"
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098773"
           },
           "last_main_run": {
             "workflow_id": 458697115,
             "workflow_path": ".github/workflows/ui-browser.yml",
             "workflow_name": "Local UI browser tests",
-            "run_id": 50631347464,
-            "run_number": 62,
+            "run_id": 51087098773,
+            "run_number": 64,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "cd36d556c1779f721948a32b79644eab230a7a0c",
+            "head_sha": "57bd5c1c38c9fe113c0dbb232edb73064889d160",
             "exact_sha": true,
-            "created_at": "2026-12-20T13:29:02Z",
-            "url": "https://github.com/blvxx/HookStorm/actions/runs/50631347464"
+            "created_at": "2026-12-22T14:49:21Z",
+            "url": "https://github.com/blvxx/HookStorm/actions/runs/51087098773"
           }
         },
         {
@@ -174,7 +176,7 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+      "current_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
       "ci_state": "in_progress",
       "verification_targets": [
         {
@@ -189,29 +191,29 @@
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 50794663921,
-            "run_number": 398,
+            "run_id": 51098048705,
+            "run_number": 423,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:53:00Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50794663921"
+            "created_at": "2026-12-22T15:37:16Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048705"
           },
           "last_main_run": {
             "workflow_id": 441585718,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Portfolio validation",
-            "run_id": 50794663921,
-            "run_number": 398,
+            "run_id": 51098048705,
+            "run_number": 423,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:53:00Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50794663921"
+            "created_at": "2026-12-22T15:37:16Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048705"
           }
         },
         {
@@ -226,29 +228,29 @@
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50794663912,
-            "run_number": 77,
+            "run_id": 51098048643,
+            "run_number": 83,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:53:00Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50794663912"
+            "created_at": "2026-12-22T15:37:16Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048643"
           },
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 50794663912,
-            "run_number": 77,
+            "run_id": 51098048643,
+            "run_number": 83,
             "status": "in_progress",
             "conclusion": null,
             "event": "push",
-            "head_sha": "69c2ec5224a61a7ba60554132ea3602177125410",
+            "head_sha": "fdbd1d2d4a6426c6abcb7d287b40412ee186151a",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:53:00Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/50794663912"
+            "created_at": "2026-12-22T15:37:16Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51098048643"
           }
         }
       ],
@@ -257,7 +259,7 @@
     {
       "repository": "blvxx/blvxx",
       "default_branch": "main",
-      "current_sha": "d7491714e965711d8321e79e97ea5692f0ac0587",
+      "current_sha": "a8fbfddb6fb43ce177fae5966928b8486891bc77",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -272,29 +274,29 @@
             "workflow_id": 460176408,
             "workflow_path": ".github/workflows/profile-readme-validation.yml",
             "workflow_name": "Profile README validation",
-            "run_id": 50516092252,
-            "run_number": 7,
+            "run_id": 51087051055,
+            "run_number": 9,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "d7491714e965711d8321e79e97ea5692f0ac0587",
+            "head_sha": "a8fbfddb6fb43ce177fae5966928b8486891bc77",
             "exact_sha": true,
-            "created_at": "2026-12-19T17:15:54Z",
-            "url": "https://github.com/blvxx/blvxx/actions/runs/50516092252"
+            "created_at": "2026-12-22T14:49:08Z",
+            "url": "https://github.com/blvxx/blvxx/actions/runs/51087051055"
           },
           "last_main_run": {
             "workflow_id": 460176408,
             "workflow_path": ".github/workflows/profile-readme-validation.yml",
             "workflow_name": "Profile README validation",
-            "run_id": 50516092252,
-            "run_number": 7,
+            "run_id": 51087051055,
+            "run_number": 9,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "d7491714e965711d8321e79e97ea5692f0ac0587",
+            "head_sha": "a8fbfddb6fb43ce177fae5966928b8486891bc77",
             "exact_sha": true,
-            "created_at": "2026-12-19T17:15:54Z",
-            "url": "https://github.com/blvxx/blvxx/actions/runs/50516092252"
+            "created_at": "2026-12-22T14:49:08Z",
+            "url": "https://github.com/blvxx/blvxx/actions/runs/51087051055"
           }
         },
         {
@@ -327,7 +329,7 @@
     {
       "repository": "blvxx/python-backend-projects",
       "default_branch": "main",
-      "current_sha": "53c92a9d85ba4ea7d0c0ea518fa759df59629199",
+      "current_sha": "46014156e354dfc0b370c966b55fa16a1702cda7",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -337,21 +339,34 @@
           "scope": "Telegram assistant lint, tests, PostgreSQL backup/restore, Prometheus validation and Docker build.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "stale",
-          "current_sha_run": null,
+          "state": "success",
+          "current_sha_run": {
+            "workflow_id": 428875918,
+            "workflow_path": ".github/workflows/telegram-business-assistant.yml",
+            "workflow_name": "Telegram Business Assistant",
+            "run_id": 51087836101,
+            "run_number": 71,
+            "status": "completed",
+            "conclusion": "success",
+            "event": "push",
+            "head_sha": "46014156e354dfc0b370c966b55fa16a1702cda7",
+            "exact_sha": true,
+            "created_at": "2026-12-22T14:52:38Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087836101"
+          },
           "last_main_run": {
             "workflow_id": 428875918,
             "workflow_path": ".github/workflows/telegram-business-assistant.yml",
             "workflow_name": "Telegram Business Assistant",
-            "run_id": 50650798144,
-            "run_number": 44,
+            "run_id": 51087836101,
+            "run_number": 71,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "9d61f1ef4402722933e1e9533c281428e6dbe324",
-            "exact_sha": false,
-            "created_at": "2026-12-20T16:32:08Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50650798144"
+            "head_sha": "46014156e354dfc0b370c966b55fa16a1702cda7",
+            "exact_sha": true,
+            "created_at": "2026-12-22T14:52:38Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087836101"
           }
         },
         {
@@ -361,34 +376,21 @@
           "scope": "Support triage agent tests and static/runtime checks; not live model quality or spend.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "success",
-          "current_sha_run": {
-            "workflow_id": 428875917,
-            "workflow_path": ".github/workflows/ai-support-triage-agent.yml",
-            "workflow_name": "AI Support Triage Agent",
-            "run_id": 50654855063,
-            "run_number": 33,
-            "status": "completed",
-            "conclusion": "success",
-            "event": "push",
-            "head_sha": "53c92a9d85ba4ea7d0c0ea518fa759df59629199",
-            "exact_sha": true,
-            "created_at": "2026-12-20T17:10:15Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50654855063"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 428875917,
             "workflow_path": ".github/workflows/ai-support-triage-agent.yml",
             "workflow_name": "AI Support Triage Agent",
-            "run_id": 50654855063,
-            "run_number": 33,
+            "run_id": 51087030152,
+            "run_number": 34,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "53c92a9d85ba4ea7d0c0ea518fa759df59629199",
-            "exact_sha": true,
-            "created_at": "2026-12-20T17:10:15Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50654855063"
+            "head_sha": "1c9cf0f89b0b3369adcf1e36cb9a285a77df889e",
+            "exact_sha": false,
+            "created_at": "2026-12-22T14:49:03Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087030152"
           }
         },
         {
@@ -404,15 +406,15 @@
             "workflow_id": 429143515,
             "workflow_path": ".github/workflows/ai-business-assistant.yml",
             "workflow_name": "AI Business Assistant Prototype CI",
-            "run_id": 50650798215,
-            "run_number": 38,
+            "run_id": 51087030077,
+            "run_number": 39,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "9d61f1ef4402722933e1e9533c281428e6dbe324",
+            "head_sha": "1c9cf0f89b0b3369adcf1e36cb9a285a77df889e",
             "exact_sha": false,
-            "created_at": "2026-12-20T16:32:08Z",
-            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/50650798215"
+            "created_at": "2026-12-22T14:49:03Z",
+            "url": "https://github.com/blvxx/python-backend-projects/actions/runs/51087030077"
           }
         }
       ],
@@ -421,7 +423,7 @@
     {
       "repository": "blvxx/qa-engineering-labs",
       "default_branch": "main",
-      "current_sha": "4ab9d3d555a413283d963fedaac4da0b49128ea5",
+      "current_sha": "a20ce4e4cc4ccd765ae338131b9662df37ee94a2",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -436,29 +438,29 @@
             "workflow_id": 459156800,
             "workflow_path": ".github/workflows/qa-inventory.yml",
             "workflow_name": "QA project inventory integrity",
-            "run_id": 50794314058,
-            "run_number": 36,
+            "run_id": 51086983490,
+            "run_number": 39,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "4ab9d3d555a413283d963fedaac4da0b49128ea5",
+            "head_sha": "a20ce4e4cc4ccd765ae338131b9662df37ee94a2",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:50:49Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058"
+            "created_at": "2026-12-22T14:48:50Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/51086983490"
           },
           "last_main_run": {
             "workflow_id": 459156800,
             "workflow_path": ".github/workflows/qa-inventory.yml",
             "workflow_name": "QA project inventory integrity",
-            "run_id": 50794314058,
-            "run_number": 36,
+            "run_id": 51086983490,
+            "run_number": 39,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "4ab9d3d555a413283d963fedaac4da0b49128ea5",
+            "head_sha": "a20ce4e4cc4ccd765ae338131b9662df37ee94a2",
             "exact_sha": true,
-            "created_at": "2026-12-21T11:50:49Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50794314058"
+            "created_at": "2026-12-22T14:48:50Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/51086983490"
           }
         },
         {
@@ -522,15 +524,15 @@
             "workflow_id": 428872094,
             "workflow_path": ".github/workflows/fintech-qa-platform.yml",
             "workflow_name": "FinTech QA Engineering Platform",
-            "run_id": 50794165833,
-            "run_number": 47,
+            "run_id": 50808052575,
+            "run_number": 66,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "6e894eec7e1e3f51dbf71e7e3dbbd66a7548f399",
+            "head_sha": "345e1a9fbf1ed923c52af0fc9367e842b7332c09",
             "exact_sha": false,
-            "created_at": "2026-12-21T11:49:56Z",
-            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833"
+            "created_at": "2026-12-21T13:11:04Z",
+            "url": "https://github.com/blvxx/qa-engineering-labs/actions/runs/50808052575"
           }
         },
         {
@@ -589,7 +591,7 @@
     {
       "repository": "blvxx/Data-Analytics-Projects-Dashboards",
       "default_branch": "main",
-      "current_sha": "936061ec569ae5753017702fbb30cec473c5bcbe",
+      "current_sha": "00ccb87bd312da91729a4f6315cd89877eec8f1f",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -604,29 +606,29 @@
             "workflow_id": 428973543,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "portfolio-ci",
-            "run_id": 50624312276,
-            "run_number": 144,
+            "run_id": 51096851742,
+            "run_number": 146,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "936061ec569ae5753017702fbb30cec473c5bcbe",
+            "head_sha": "00ccb87bd312da91729a4f6315cd89877eec8f1f",
             "exact_sha": true,
-            "created_at": "2026-12-20T12:20:12Z",
-            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276"
+            "created_at": "2026-12-22T15:32:03Z",
+            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/51096851742"
           },
           "last_main_run": {
             "workflow_id": 428973543,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "portfolio-ci",
-            "run_id": 50624312276,
-            "run_number": 144,
+            "run_id": 51096851742,
+            "run_number": 146,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "936061ec569ae5753017702fbb30cec473c5bcbe",
+            "head_sha": "00ccb87bd312da91729a4f6315cd89877eec8f1f",
             "exact_sha": true,
-            "created_at": "2026-12-20T12:20:12Z",
-            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/50624312276"
+            "created_at": "2026-12-22T15:32:03Z",
+            "url": "https://github.com/blvxx/Data-Analytics-Projects-Dashboards/actions/runs/51096851742"
           }
         },
         {
@@ -733,7 +735,7 @@
     {
       "repository": "blvxx/E2E-Automation",
       "default_branch": "main",
-      "current_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
+      "current_sha": "f87c6a0c6ec43e27c8ae07feaca781b9934d2776",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -748,29 +750,29 @@
             "workflow_id": 424742634,
             "workflow_path": ".github/workflows/playwright.yml",
             "workflow_name": "Playwright Tests",
-            "run_id": 50481643068,
-            "run_number": 85,
+            "run_id": 51086961613,
+            "run_number": 86,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
+            "head_sha": "f87c6a0c6ec43e27c8ae07feaca781b9934d2776",
             "exact_sha": true,
-            "created_at": "2026-12-19T11:26:32Z",
-            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50481643068"
+            "created_at": "2026-12-22T14:48:44Z",
+            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/51086961613"
           },
           "last_main_run": {
             "workflow_id": 424742634,
             "workflow_path": ".github/workflows/playwright.yml",
             "workflow_name": "Playwright Tests",
-            "run_id": 50481643068,
-            "run_number": 85,
+            "run_id": 51086961613,
+            "run_number": 86,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "a272e2c1eb6c561c384d04c91f3a3c000b1b2080",
+            "head_sha": "f87c6a0c6ec43e27c8ae07feaca781b9934d2776",
             "exact_sha": true,
-            "created_at": "2026-12-19T11:26:32Z",
-            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/50481643068"
+            "created_at": "2026-12-22T14:48:44Z",
+            "url": "https://github.com/blvxx/E2E-Automation/actions/runs/51086961613"
           }
         },
         {
@@ -803,7 +805,7 @@
     {
       "repository": "blvxx/Web-Development-Services",
       "default_branch": "main",
-      "current_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
+      "current_sha": "fb27901220f9663fb9a6e3400cb7b4c36e87c160",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -818,29 +820,29 @@
             "workflow_id": 427330513,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Web Portfolio Validation",
-            "run_id": 50490436931,
-            "run_number": 97,
+            "run_id": 51086970829,
+            "run_number": 98,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
+            "head_sha": "fb27901220f9663fb9a6e3400cb7b4c36e87c160",
             "exact_sha": true,
-            "created_at": "2026-12-19T13:00:44Z",
-            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931"
+            "created_at": "2026-12-22T14:48:47Z",
+            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/51086970829"
           },
           "last_main_run": {
             "workflow_id": 427330513,
             "workflow_path": ".github/workflows/portfolio-validation.yml",
             "workflow_name": "Web Portfolio Validation",
-            "run_id": 50490436931,
-            "run_number": 97,
+            "run_id": 51086970829,
+            "run_number": 98,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "5bc455a7403ad395b70cb56d5a936530203e09e9",
+            "head_sha": "fb27901220f9663fb9a6e3400cb7b4c36e87c160",
             "exact_sha": true,
-            "created_at": "2026-12-19T13:00:44Z",
-            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/50490436931"
+            "created_at": "2026-12-22T14:48:47Z",
+            "url": "https://github.com/blvxx/Web-Development-Services/actions/runs/51086970829"
           }
         }
       ],
@@ -849,7 +851,7 @@
     {
       "repository": "blvxx/application-support-labs",
       "default_branch": "main",
-      "current_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
+      "current_sha": "75463d9b94baa5ca6ceb8de9607f098be9a1b30f",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -864,29 +866,29 @@
             "workflow_id": 458107235,
             "workflow_path": ".github/workflows/lab-inventory.yml",
             "workflow_name": "Lab inventory integrity",
-            "run_id": 50749105257,
-            "run_number": 126,
+            "run_id": 51087796753,
+            "run_number": 132,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
+            "head_sha": "75463d9b94baa5ca6ceb8de9607f098be9a1b30f",
             "exact_sha": true,
-            "created_at": "2026-12-21T07:11:37Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105257"
+            "created_at": "2026-12-22T14:52:28Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/51087796753"
           },
           "last_main_run": {
             "workflow_id": 458107235,
             "workflow_path": ".github/workflows/lab-inventory.yml",
             "workflow_name": "Lab inventory integrity",
-            "run_id": 50749105257,
-            "run_number": 126,
+            "run_id": 51087796753,
+            "run_number": 132,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
+            "head_sha": "75463d9b94baa5ca6ceb8de9607f098be9a1b30f",
             "exact_sha": true,
-            "created_at": "2026-12-21T07:11:37Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105257"
+            "created_at": "2026-12-22T14:52:28Z",
+            "url": "https://github.com/blvxx/application-support-labs/actions/runs/51087796753"
           }
         },
         {
@@ -918,21 +920,8 @@
           "scope": "PostgreSQL-backed support QA tests and Docker Compose smoke.",
           "mode": "path_scoped",
           "purpose": "quality",
-          "state": "success",
-          "current_sha_run": {
-            "workflow_id": 428879907,
-            "workflow_path": ".github/workflows/fintech-support-qa-lab.yml",
-            "workflow_name": "Fintech Support QA Lab",
-            "run_id": 50749105396,
-            "run_number": 67,
-            "status": "completed",
-            "conclusion": "success",
-            "event": "push",
-            "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
-            "exact_sha": true,
-            "created_at": "2026-12-21T07:11:37Z",
-            "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105396"
-          },
+          "state": "stale",
+          "current_sha_run": null,
           "last_main_run": {
             "workflow_id": 428879907,
             "workflow_path": ".github/workflows/fintech-support-qa-lab.yml",
@@ -943,7 +932,7 @@
             "conclusion": "success",
             "event": "push",
             "head_sha": "9ee8245f7a43090a6641700816ef82a0ab526f14",
-            "exact_sha": true,
+            "exact_sha": false,
             "created_at": "2026-12-21T07:11:37Z",
             "url": "https://github.com/blvxx/application-support-labs/actions/runs/50749105396"
           }
@@ -1057,8 +1046,8 @@
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
       "default_branch": "main",
-      "current_sha": "9a1fda162ff72d77e60a971fc7d84143b3e852e5",
-      "ci_state": "success",
+      "current_sha": "b05481b291c839f73314b23bd2809e9f481133af",
+      "ci_state": "failure",
       "verification_targets": [
         {
           "id": "fluxus-ci",
@@ -1067,34 +1056,34 @@
           "scope": "Python 3.11–3.14 matrix, Linux/Windows/macOS tests and packaging checks.",
           "mode": "every_main_push",
           "purpose": "quality",
-          "state": "success",
+          "state": "failure",
           "current_sha_run": {
             "workflow_id": 435680864,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 50654001658,
-            "run_number": 327,
+            "run_id": 51087078176,
+            "run_number": 333,
             "status": "completed",
-            "conclusion": "success",
+            "conclusion": "failure",
             "event": "push",
-            "head_sha": "9a1fda162ff72d77e60a971fc7d84143b3e852e5",
+            "head_sha": "b05481b291c839f73314b23bd2809e9f481133af",
             "exact_sha": true,
-            "created_at": "2026-12-20T17:02:15Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50654001658"
+            "created_at": "2026-12-22T14:49:16Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176"
           },
           "last_main_run": {
             "workflow_id": 435680864,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 50654001658,
-            "run_number": 327,
+            "run_id": 51087078176,
+            "run_number": 333,
             "status": "completed",
-            "conclusion": "success",
+            "conclusion": "failure",
             "event": "push",
-            "head_sha": "9a1fda162ff72d77e60a971fc7d84143b3e852e5",
+            "head_sha": "b05481b291c839f73314b23bd2809e9f481133af",
             "exact_sha": true,
-            "created_at": "2026-12-20T17:02:15Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/50654001658"
+            "created_at": "2026-12-22T14:49:16Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176"
           }
         }
       ],
@@ -1103,7 +1092,7 @@
     {
       "repository": "blvxx/SmartStock-ERP-Analytics",
       "default_branch": "main",
-      "current_sha": "42fd45751f5b63881cd577171cfe86cc1bb4099d",
+      "current_sha": "350963a6532a5712b3eccf6212bbc74da263d9ed",
       "ci_state": "success",
       "verification_targets": [
         {
@@ -1118,29 +1107,75 @@
             "workflow_id": 440996209,
             "workflow_path": ".github/workflows/tests.yml",
             "workflow_name": "Python CI",
-            "run_id": 50645840967,
-            "run_number": 360,
+            "run_id": 51087089248,
+            "run_number": 361,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "42fd45751f5b63881cd577171cfe86cc1bb4099d",
+            "head_sha": "350963a6532a5712b3eccf6212bbc74da263d9ed",
             "exact_sha": true,
-            "created_at": "2026-12-20T15:46:06Z",
-            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50645840967"
+            "created_at": "2026-12-22T14:49:19Z",
+            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/51087089248"
           },
           "last_main_run": {
             "workflow_id": 440996209,
             "workflow_path": ".github/workflows/tests.yml",
             "workflow_name": "Python CI",
-            "run_id": 50645840967,
-            "run_number": 360,
+            "run_id": 51087089248,
+            "run_number": 361,
             "status": "completed",
             "conclusion": "success",
             "event": "push",
-            "head_sha": "42fd45751f5b63881cd577171cfe86cc1bb4099d",
+            "head_sha": "350963a6532a5712b3eccf6212bbc74da263d9ed",
             "exact_sha": true,
-            "created_at": "2026-12-20T15:46:06Z",
-            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/50645840967"
+            "created_at": "2026-12-22T14:49:19Z",
+            "url": "https://github.com/blvxx/SmartStock-ERP-Analytics/actions/runs/51087089248"
+          }
+        }
+      ],
+      "verification_gaps": []
+    },
+    {
+      "repository": "blvxx/RXB",
+      "default_branch": "main",
+      "current_sha": "0779d65161c0a9caccfff5b9985da0a4feeb7dba",
+      "ci_state": "success",
+      "verification_targets": [
+        {
+          "id": "rxb-ci",
+          "name": "RXB Python quality and tests",
+          "workflow_path": ".github/workflows/ci.yml",
+          "scope": "Python 3.11/3.12 lint, Ruff formatting, pytest and pip-audit.",
+          "mode": "every_main_push",
+          "purpose": "quality",
+          "state": "success",
+          "current_sha_run": {
+            "workflow_id": 462506657,
+            "workflow_path": ".github/workflows/ci.yml",
+            "workflow_name": "CI",
+            "run_id": 50864426140,
+            "run_number": 129,
+            "status": "completed",
+            "conclusion": "success",
+            "event": "push",
+            "head_sha": "0779d65161c0a9caccfff5b9985da0a4feeb7dba",
+            "exact_sha": true,
+            "created_at": "2026-12-21T18:01:45Z",
+            "url": "https://github.com/blvxx/RXB/actions/runs/50864426140"
+          },
+          "last_main_run": {
+            "workflow_id": 462506657,
+            "workflow_path": ".github/workflows/ci.yml",
+            "workflow_name": "CI",
+            "run_id": 50864426140,
+            "run_number": 129,
+            "status": "completed",
+            "conclusion": "success",
+            "event": "push",
+            "head_sha": "0779d65161c0a9caccfff5b9985da0a4feeb7dba",
+            "exact_sha": true,
+            "created_at": "2026-12-21T18:01:45Z",
+            "url": "https://github.com/blvxx/RXB/actions/runs/50864426140"
           }
         }
       ],
