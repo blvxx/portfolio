@@ -101,8 +101,15 @@ class RepositoryMetadataTests(unittest.TestCase):
                 "topics": desired["topics"],
             }
         module.patch_and_verify("blvxx/example", desired, patcher=patcher, fetcher=fetcher)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][0][2], "PATCH")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][0][3], "PATCH")
+        self.assertEqual(calls[0][1], {
+            "description": desired["description"],
+            "homepage": desired["homepage"],
+        })
+        self.assertEqual(calls[1][0][3], "PUT")
+        self.assertEqual(calls[1][0][4], "repos/blvxx/example/topics")
+        self.assertEqual(calls[1][1], {"names": desired["topics"]})
 
     def test_patch_verification_fails_when_github_returns_other_values(self):
         desired = module.metadata_payload(self.entry())
