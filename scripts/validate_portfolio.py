@@ -27,6 +27,7 @@ EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/WB-Operations-Intelligence",
     "blvxx/Fluxus-Lima-Excel.CSV",
     "blvxx/SmartStock-ERP-Analytics",
+    "blvxx/RXB",
 }
 VALID_MATURITY = {"alpha", "local_mvp", "demo", "portfolio", "published"}
 
