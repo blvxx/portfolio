@@ -4,9 +4,21 @@
 
 ## Current shape
 
-A multi-page static engineering portfolio with a main landing page, six technical case studies, project map, Now page, engineering journal, GitHub profile README source and supporting service/engineering pages.
+A multi-page static engineering portfolio with a main landing page, six technical case studies, project map, Now page, engineering journal and supporting service/engineering pages. The GitHub profile README has a single source of truth in blvxx/blvxx/README.md.
 
 The portfolio is a publishing surface, not the source of truth for application code. Technical details remain in their owning repositories; the site links to those implementations and to dated verification runs.
+
+## Cleanup follow-up — 22 December 2026
+
+The public working tree was cleaned without rewriting Git history or touching private repositories:
+
+- Removed the retired NovaSkill dashboard, its validator and workflow, and its sitemap entry.
+- Removed the incomplete Emergent source snapshot and the stale mirrored GitHub profile README.
+- Removed internal CIS prospect registers and the retired sales / go-to-market research documents from the current public tree.
+- Kept the client-facing integration service pages and reusable delivery/security templates.
+- The removed files may still be reachable through historical commits; this cleanup only changes the current default branch.
+
+The deployed Apps Script endpoint and local Windows environment file are outside GitHub and were not changed by this repository cleanup.
 
 ## Verified public-repository review
 
