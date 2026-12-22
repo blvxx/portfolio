@@ -1,7 +1,7 @@
 # Public repository remediation backlog
 
-**Baseline:** 20 December 2026  
-**Scope:** all 12 public repositories in docs/project-registry.json. Private repositories are deliberately excluded.
+**Baseline:** 22 December 2026  
+**Scope:** all 13 public repositories in docs/project-registry.json. Private repositories are deliberately excluded.
 
 This is the durable work queue. The machine-readable registry keeps the next actions attached to each repository; this document explains why the work matters and what constitutes completion.
 
@@ -17,7 +17,7 @@ This is the durable work queue. The machine-readable registry keeps the next act
 ### Independent Engineering Portfolio — [repository](https://github.com/blvxx/portfolio)
 - Replace manually copied current SHA and CI claims with live public repository checks.
 - Keep project intent, maturity, limitations and next actions in a single registry.
-- [x] Reconcile public test-count claims against JUnit evidence: WB Operations has 182 tests per Python 3.11/3.12 job plus 6 Windows backup tests; QA API Automation has 40 deterministic tests plus 27 opt-in live checks; Data Analytics root CI has 35 tests. Update the portfolio claims and direct CI links (20 December 2026).
+- [x] Reconcile public test-count claims against JUnit evidence: WB Operations has 177 tests per Python 3.11/3.12 job plus a separate Windows backup/restore suite; QA API Automation has 40 deterministic tests plus 27 opt-in live checks; Data Analytics root CI has 35 tests. Update the portfolio claims and direct CI links against the latest successful WB Operations run (22 December 2026).
 - Make the health workflow distinguish exact-SHA CI failure, no current run, an in-progress workflow and a changed SHA requiring human review.
 - Do not treat API outage as proof a repository is broken; report it as an inspection warning.
 - [x] Make stale-PR detection commit-aware when an aged PR is freshly touched: when `updated_at` is recent, the checker reads the head commit timestamp only from a head repository confirmed public. Label-only metadata updates no longer hide old branches; private/deleted/unavailable head repositories are reported as an incomplete activity check. Regression tests cover stale commits, recent commits and the private-head boundary. Review/comment events are not yet considered as activity.
@@ -88,6 +88,12 @@ This is the durable work queue. The machine-readable registry keeps the next act
 - Add Python/SQL/dashboard parity tests for shared KPIs and cohort definitions.
 - Preserve aggregate-only public report contracts.
 - Acceptance: a fresh run from declared sources reproduces the same metric definitions and records dataset provenance.
+
+### [RXB — разбор удержаний](https://github.com/blvxx/RXB)
+- Validate report completeness and deduction rules against several genuinely anonymized Wildberries seller exports before making accuracy or savings claims.
+- Run structured seller interviews and a manual paid-pilot test before investing in Ozon support or larger automation.
+- Keep every flagged amount traceable to source rows and preserve manual review before any claim or financial conclusion.
+- Acceptance: an anonymized real export can be processed reproducibly, the reviewer can trace every flagged row to its source, and a seller can understand the limits without being promised a refund.
 
 ### [Application Support Labs](https://github.com/blvxx/application-support-labs)
 - Prioritise the L2 API/SQL incident lab and the end-to-end incident investigation lab.
