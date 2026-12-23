@@ -209,6 +209,16 @@ const projects: Project[] = [
   },
 ];
 
+const caseStudyLinks: Record<string, string> = {
+  'Fluxus Lima': 'https://blvxx.github.io/portfolio/case-studies.html#fluxus',
+  HookStorm: 'https://blvxx.github.io/portfolio/case-studies.html#hookstorm',
+  'QA Engineering Labs': 'https://blvxx.github.io/portfolio/case-studies.html#qa',
+  'WB Operations Intelligence': 'https://blvxx.github.io/portfolio/case-studies.html#wbops',
+  'SmartStock ERP Analytics': 'https://blvxx.github.io/portfolio/case-studies.html#smartstock',
+  'Python Backend Projects': 'https://blvxx.github.io/portfolio/case-studies.html#backend',
+  'Application Support Labs': 'https://blvxx.github.io/portfolio/case-studies.html#support',
+};
+
 const filters = [
   { id: 'all', ru: 'Все', en: 'All' },
   { id: 'backend', ru: 'Backend', en: 'Backend' },
@@ -349,7 +359,7 @@ export default function Projects({ t, lang }: ProjectsProps) {
                     {t('projects.code')}
                   </a>
                   <a
-                    href={project.detailUrl}
+                    href={caseStudyLinks[project.name] ?? project.detailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="project-action-secondary"
