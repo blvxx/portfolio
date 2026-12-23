@@ -16,16 +16,16 @@ Dark mode is the default. Light mode remains available as a readable Fuji Pitlan
 
 | Token | Midnight Circuit | Light / Pitlane | Usage |
 |---|---|---|---|
-| \`--bg\` | \`#090B12\` | \`#F3F1EB\` | Page background |
-| \`--bg-alt\` | \`#101521\` | \`#E9E6DE\` | Alternate sections |
-| \`--surface\` | \`#151A26\` | \`#FFFFFF\` | Cards and panels |
-| \`--surface-raised\` | \`#1A2130\` | \`#FBFAF7\` | Elevated surfaces |
-| \`--fg\` | \`#F3F4F8\` | \`#171B24\` | Primary text |
-| \`--fg-soft\` | \`#A7B0C2\` | \`#59616F\` | Supporting text |
-| \`--fg-mute\` | \`#748096\` | \`#7D8794\` | Metadata |
-| \`--line\` | \`#283143\` | \`#DEDBD3\` | Borders and grid |
-| \`--accent\` | \`#9B7BFF\` | \`#7256DC\` | Brand violet |
-| \`--signal\` | \`#B8F05B\` | \`#7D982D\` | Small status/checkpoint accents |
+| `--bg` | `#090B12` | `#F3F1EB` | Page background |
+| `--bg-alt` | `#101521` | `#E9E6DE` | Alternate sections |
+| `--surface` | `#151A26` | `#FFFFFF` | Cards and panels |
+| `--surface-raised` | `#1A2130` | `#FBFAF7` | Elevated surfaces |
+| `--fg` | `#F3F4F8` | `#171B24` | Primary text |
+| `--fg-soft` | `#A7B0C2` | `#59616F` | Supporting text |
+| `--fg-mute` | `#748096` | `#7D8794` | Metadata |
+| `--line` | `#283143` | `#DEDBD3` | Borders and grid |
+| `--accent` | `#9B7BFF` | `#7256DC` | Brand violet |
+| `--signal` | `#B8F05B` | `#7D982D` | Small status/checkpoint accents |
 
 Violet is the primary interaction color. Lime is reserved for small signals, active checkpoints, or verified status marks; do not use it for large text surfaces.
 
@@ -50,24 +50,24 @@ Use large, condensed-feeling display hierarchy for headlines and compact upperca
 
 ## Components and tokens
 
-Shared CSS tokens are defined in \`src/index.css\`; the Tailwind brand palette and font stacks live in \`tailwind.config.js\`.
+Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and font stacks live in `tailwind.config.js`.
 
-- \`.wrap\`: centered 1280px page container.
-- \`.kicker\`: section index and eyebrow label.
-- \`.card\` / \`.card-hover\`: shared project, case study, and service surfaces.
-- \`.btn-primary\` / \`.btn-ghost\`: consistent action hierarchy.
-- \`.brand-lockup\`: BX mark and blvxx Performance Lab wordmark.
-- \`.hero-section\` / \`.hero-photo-frame\`: responsive hero composition.
-- \`.reveal\`: low-amplitude scroll reveal.
+- `.wrap`: centered 1280px page container.
+- `.kicker`: section index and eyebrow label.
+- `.card` / `.card-hover`: shared project, case study, and service surfaces.
+- `.btn-primary` / `.btn-ghost`: consistent action hierarchy.
+- `.brand-lockup`: BX mark and blvxx Performance Lab wordmark.
+- `.hero-section` / `.hero-photo-frame`: responsive hero composition.
+- `.reveal`: low-amplitude scroll reveal.
 
 ## Motion, accessibility, and performance
 
-- Respect \`prefers-reduced-motion: reduce\`; reveal and decorative route motion must not be required to understand content.
+- Respect `prefers-reduced-motion: reduce`; reveal and decorative route motion must not be required to understand content.
 - Keep visible keyboard focus and sufficient contrast.
 - Keep the hero image meaningful with localized alt text. Decorative SVG overlays are hidden from assistive technology.
 - Keep mobile navigation controls touch-friendly and the hero composition stacked on narrow screens.
 - Avoid invented speed, horsepower, lap-time, uptime, or test-result counters. Use real project evidence only.
-- The hero photograph is currently sourced from Pexels. Review its availability/licensing and consider moving an approved optimized copy into \`public/\` before relying on it permanently.
+- The hero photograph is currently sourced from Pexels. Review its availability/licensing and consider moving an approved optimized copy into `public/` before relying on it permanently.
 
 ## Content rules
 

@@ -13,7 +13,7 @@ const dict: Record<Lang, Record<string, string>> = {
     'nav.contact': 'Контакты',
     'hero.badge': 'BLVXX Performance Lab / Independent Engineering',
     'hero.headlineTop': 'Инженерия',
-    'hero.headlineBottom': 'без компромиссов.',
+    'hero.headlineBottom': 'в движении.',
     'hero.role': 'Python Developer · Backend & API · QA Automation',
     'hero.lead':
       'Создаю инструменты, API и автоматизированные системы. Проверяю надёжность, нахожу слабые места и подтверждаю результат кодом, тестами и CI.',
@@ -79,7 +79,7 @@ const dict: Record<Lang, Record<string, string>> = {
     'nav.contact': 'Contact',
     'hero.badge': 'BLVXX Performance Lab / Independent Engineering',
     'hero.headlineTop': 'Engineering',
-    'hero.headlineBottom': 'without limits.',
+    'hero.headlineBottom': 'in motion.',
     'hero.role': 'Python Developer · Backend & API · QA Automation',
     'hero.lead':
       'I build tools, APIs and automated systems. I probe reliability, find weak points, and prove outcomes with code, tests and CI.',
