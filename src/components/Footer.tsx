@@ -9,8 +9,6 @@ export default function Footer({ t }: { t: (key: string) => string }) {
           © {year} blvxx · {t('footer.rights')}
         </p>
         <nav className="flex flex-wrap items-center justify-center gap-4" aria-label="Footer navigation">
-          <a href="journal.html" className="font-mono text-xs text-[var(--fg-mute)] hover:text-brand-600">{t('nav.journal')}</a>
-          <a href="now.html" className="font-mono text-xs text-[var(--fg-mute)] hover:text-brand-600">{t('footer.now')}</a>
           <a
             href="https://github.com/blvxx/portfolio"
             target="_blank"

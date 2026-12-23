@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "ci-status.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html", "404.html")
+HTML_FILES = ("index.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
@@ -419,7 +419,7 @@ class PageParser(HTMLParser):
 
 REACT_ANCHORS = {
     "focus", "projects", "case-studies", "fluxus", "qa", "hookstorm",
-    "engineering-map", "ci-evidence", "services", "about", "contact",
+    "smartstock", "wbops", "backend", "support", "engineering-map", "ci-evidence", "services", "about", "contact",
 }
 
 
@@ -427,14 +427,14 @@ REACT_REQUIRED_MARKERS = {
     "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
     "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "images.pexels.com", 'href="#projects"'),
     "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyLinks"),
-    "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs"),
+    "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs", "smartstock", "wbops", "backend", "support"),
     "src/components/EngineeringMap.tsx": ('id="engineering-map"', "FastAPI", "Playwright", "PostgreSQL"),
     "src/components/CiEvidence.tsx": ('id="ci-evidence"', "github.com/", "workflow.purpose[language]"),
     "src/components/Services.tsx": ('id="services"', "services.backendTitle", "services.qaTitle"),
     "src/components/About.tsx": ('id="about"', "PostgreSQL", "GitHub Actions"),
     "src/components/Contact.tsx": ('id="contact"', "blvx8x@gmail.com", "t.me/blvlxx"),
-    "src/components/Header.tsx": ("#projects", "#case-studies", "#engineering-map", "#ci-evidence", "#services", "journal.html"),
-    "src/components/Footer.tsx": ("journal.html", "now.html", "github.com/blvxx/portfolio"),
+    "src/components/Header.tsx": ("#projects", "#case-studies", "#engineering-map", "#ci-evidence", "#services", "#contact"),
+    "src/components/Footer.tsx": ("github.com/blvxx/portfolio",),
     "src/i18n.ts": ("'nav.projects'", "'nav.caseStudies'", "'nav.services'", "'contact.title'"),
     "src/index.css": ("prefers-reduced-motion", ".reveal.is-visible"),
 }
@@ -592,7 +592,7 @@ def main() -> int:
         except (ET.ParseError, OSError) as exc:
             errors.append(f"sitemap.xml: invalid XML: {exc}")
             sitemap_urls = set()
-        for filename in ("index.html", "now.html", "journal.html", "case-studies.html", "engineering-map.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html"):
+        for filename in ("index.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html"):
             expected = "https://blvxx.github.io/portfolio/" if filename == "index.html" else f"https://blvxx.github.io/portfolio/{filename}"
             if expected not in sitemap_urls:
                 errors.append(f"sitemap.xml: missing {expected}")

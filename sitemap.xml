@@ -6,31 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://blvxx.github.io/portfolio/now.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blvxx.github.io/portfolio/ci-status.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blvxx.github.io/portfolio/journal.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://blvxx.github.io/portfolio/case-studies.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blvxx.github.io/portfolio/engineering-map.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://blvxx.github.io/portfolio/integration-qa.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

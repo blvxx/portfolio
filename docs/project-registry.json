@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "owner": "blvxx",
   "scope": "Public repositories only. Private repositories are excluded from listing, API checks, reports and workflow artifacts.",
   "freshness": "Static project intent, maturity, known boundaries and next actions. Current branch, CI, issues and pull requests are resolved live by scripts/check_project_registry.py.",
@@ -90,10 +90,11 @@
       "name": "Independent Engineering Portfolio",
       "category": "portfolio",
       "maturity": "published",
-      "description": "Static public engineering portfolio with case studies, project map, Now page and engineering journal.",
+      "description": "React + TypeScript + Vite engineering portfolio with project case studies, Engineering Map, CI evidence and focused service resources.",
       "limitations": [
-        "External repository and CI freshness is not checked by the existing static HTML validator; the new live registry check is read-only.",
-        "Accessibility, real-device and Lighthouse reviews remain manual."
+        "External repository and CI freshness is not checked by the homepage itself; the separate read-only registry audit provides this evidence.",
+        "Accessibility, real-device and Lighthouse reviews remain manual.",
+        "The Hero photograph currently depends on its original external Pexels URL."
       ],
       "license": "not_declared",
       "last_reviewed_at": "2026-12-20",

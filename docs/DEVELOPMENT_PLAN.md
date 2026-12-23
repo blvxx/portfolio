@@ -136,3 +136,15 @@ The live site remains on the existing deployment until all review and acceptance
 - [ ] Revisit demand, delivery economics and competitor positioning using actual discovery conversations and paid-pilot evidence.
 
 The detailed source of truth is [docs/FINTECH_QA_PRODUCT_ROADMAP_RU.md](FINTECH_QA_PRODUCT_ROADMAP_RU.md). The roadmap complements this portfolio-wide engineering plan; the general remediation backlog remains separate.
+
+
+## Retire the old standalone portfolio pages — 23 December 2026
+
+- [x] Make React + Vite the only published homepage.
+- [x] Move the former project case-study content into the React Case Studies section.
+- [x] Replace old page links in project cards and client-service navigation with React homepage anchors.
+- [x] Stop copying retired Now, Journal, old Case Studies, Engineering Map, CI Status and legacy website-development pages into `dist/`.
+- [x] Remove the retired standalone portfolio HTML files from the repository.
+- [x] Keep the current Integration QA, payment checklist and security/data-handling pages as supporting service resources.
+- [x] Update sitemap, validator, CI output guards and README to describe the actual published routes.
+- [ ] Review the final site on desktop and a real mobile device.

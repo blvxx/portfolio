@@ -35,8 +35,12 @@ jobs:
       - name: Vite production build
         run: npm run build
 
-      - name: Verify static output
+      - name: Verify static output and retired routes
         run: |
           test -s dist/index.html
           test -d dist/assets
-          echo "Static output is present and non-empty."
+          test -s dist/404.html
+          for retired in now.html journal.html case-studies.html engineering-map.html ci-status.html website-development.html; do
+            test ! -e "dist/$retired"
+          done
+          echo "React output is present; retired standalone pages are absent."
