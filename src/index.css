@@ -372,6 +372,568 @@
     }
   }
 
+
+  .case-studies-section {
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 52% 32% at 90% 4%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+      var(--bg-alt);
+  }
+
+  .dark .case-studies-section {
+    background:
+      radial-gradient(ellipse 52% 32% at 90% 4%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      var(--bg-alt);
+  }
+
+  .case-section-eyebrow {
+    color: var(--accent-strong);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .case-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.75rem 1rem;
+    color: var(--fg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .case-all-link:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .case-study-list {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .case-study-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1.35rem;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    background: var(--surface);
+  }
+
+  .case-study-featured {
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+    box-shadow: 0 24px 70px -58px rgba(20, 15, 50, 0.5);
+  }
+
+  .case-study-featured::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--signal), transparent 85%);
+  }
+
+  .case-study-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .case-study-title-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .case-study-number {
+    display: inline-grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--bg-alt);
+    color: var(--accent-strong);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .case-study-category {
+    color: var(--accent-strong);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+  }
+
+  .case-study-title {
+    margin-top: 0.32rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.13;
+  }
+
+  .case-study-status {
+    display: inline-flex;
+    margin-top: 0.72rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.28rem 0.6rem;
+    color: var(--fg-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+  }
+
+  .case-study-illustration {
+    width: 5.2rem;
+    height: 4.6rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+    border-radius: 0.8rem;
+  }
+
+  .case-study-summary {
+    max-width: 65rem;
+    margin: 1.25rem 0 1.45rem;
+    color: var(--fg-soft);
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+
+  .case-study-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .case-study-panel {
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1rem 1.05rem;
+    background: color-mix(in srgb, var(--bg-alt) 42%, var(--surface));
+  }
+
+  .case-study-panel > p:last-child {
+    margin-top: 0.48rem;
+    color: var(--fg);
+    font-size: 0.82rem;
+    line-height: 1.72;
+  }
+
+  .case-study-label {
+    color: var(--fg-mute);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .case-study-architecture {
+    margin-top: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.95rem;
+    padding: 1rem;
+    background: var(--bg);
+  }
+
+  .case-study-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .case-study-micro {
+    color: var(--fg-mute);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.57rem;
+    letter-spacing: 0.1em;
+  }
+
+  .case-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-flow-step {
+    position: relative;
+    display: flex;
+    min-height: 4.1rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    padding: 0.65rem 0.72rem;
+    background: var(--surface);
+  }
+
+  .case-flow-step:not(:last-child)::after {
+    content: '›';
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: -0.52rem;
+    width: 0.5rem;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .case-flow-index {
+    color: var(--accent-strong);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.54rem;
+    font-weight: 700;
+  }
+
+  .case-flow-label {
+    color: var(--fg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .case-study-bottom {
+    margin-top: 1.25rem;
+  }
+
+  .case-study-list {
+    display: grid;
+    gap: 0.56rem;
+    margin: 0.72rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-study-bottom .case-study-list {
+    margin-top: 0.72rem;
+  }
+
+  .case-study-list li {
+    position: relative;
+    padding-left: 1rem;
+    color: var(--fg-soft);
+    font-size: 0.76rem;
+    line-height: 1.65;
+  }
+
+  .case-study-list li::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    left: 0.05rem;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 2px;
+    background: var(--signal);
+  }
+
+  .case-study-boundaries li::before {
+    background: #d29b4d;
+  }
+
+  .case-study-screens {
+    margin-top: 1.35rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.15rem;
+  }
+
+  .case-study-screen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.8rem;
+  }
+
+  .case-study-screen-grid figure {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--bg);
+  }
+
+  .case-study-screen-grid a {
+    display: block;
+    overflow: hidden;
+  }
+
+  .case-study-screen-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.35s ease;
+  }
+
+  .case-study-screen-grid a:hover img {
+    transform: scale(1.025);
+  }
+
+  .case-study-screen-grid figcaption {
+    border-top: 1px solid var(--line);
+    padding: 0.55rem 0.7rem;
+    color: var(--fg-mute);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.57rem;
+  }
+
+  .case-study-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.1rem;
+    align-items: end;
+    border-top: 1px solid var(--line);
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+  }
+
+  .case-study-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    margin-top: 0.65rem;
+  }
+
+  .case-study-tags span {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    padding: 0.32rem 0.5rem;
+    color: var(--fg-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.57rem;
+  }
+
+  .case-study-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .case-study-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.58rem 0.78rem;
+    color: var(--fg-soft);
+    font-size: 0.68rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .case-study-link:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .case-study-link-primary {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+    color: var(--accent-strong);
+  }
+
+  .case-proof {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.65rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .case-proof > svg:first-child {
+    color: var(--signal);
+  }
+
+  .case-proof-warning > svg:first-child {
+    color: #d29b4d;
+  }
+
+  .case-proof strong,
+  .case-proof small {
+    display: block;
+  }
+
+  .case-proof strong {
+    font-size: 0.63rem;
+    line-height: 1.4;
+  }
+
+  .case-proof small {
+    margin-top: 0.18rem;
+    color: var(--fg-mute);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.52rem;
+    line-height: 1.45;
+  }
+
+  .case-proof:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .case-supporting-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 3rem 0 1.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-supporting-heading h3 {
+    margin-top: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .case-supporting-heading p:last-child {
+    margin-top: 0.35rem;
+    color: var(--fg-soft);
+    font-size: 0.82rem;
+  }
+
+  .case-supporting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .case-study-supporting {
+    padding: 1.25rem;
+  }
+
+  .case-study-supporting .case-study-illustration {
+    width: 3.8rem;
+    height: 3.4rem;
+  }
+
+  .case-study-supporting .case-study-title {
+    font-size: 1.35rem;
+  }
+
+  .case-study-supporting .case-study-columns,
+  .case-study-supporting .case-study-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-study-supporting .case-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study-supporting .case-flow-step:last-child {
+    grid-column: span 2;
+  }
+
+  .case-study-supporting .case-flow-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .case-study-supporting .case-study-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-study-supporting .case-study-actions {
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 1100px) {
+    .case-study-supporting {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-study-supporting .case-study-footer {
+      margin-top: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .case-study-columns,
+    .case-study-footer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-study-actions {
+      justify-content: flex-start;
+    }
+
+    .case-flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-flow-step:last-child {
+      grid-column: span 2;
+    }
+
+    .case-flow-step:not(:last-child)::after {
+      display: none;
+    }
+
+    .case-supporting-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .case-study-number {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+
+    .case-study-illustration {
+      width: 3.7rem;
+      height: 3.4rem;
+    }
+
+    .case-study-screen-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-study-title {
+      font-size: 1.3rem;
+    }
+  }
+
   .brand-lockup {
     display: inline-flex;
     align-items: center;
