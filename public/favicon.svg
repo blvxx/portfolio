@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#20103F"/>
-  <g transform="translate(8 16)">
-    <path d="M4 22 L14 10 Q17 6 23 6 H32 Q38 6 43 10 L48 14 Q52 16 52 20 V23 Q52 25 50 25 H6 Q4 25 4 22 Z" fill="#B7A6F0"/>
-    <path d="M16 12 Q18 9 23 9 H27 V15 H14 Z" fill="#20103F"/>
-    <path d="M29 9 H32 Q37 9 41 12 L43 15 H29 Z" fill="#20103F"/>
-    <circle cx="15" cy="25" r="5" fill="#0d0a12" stroke="#B7A6F0" stroke-width="1.6"/>
-    <circle cx="41" cy="25" r="5" fill="#0d0a12" stroke="#B7A6F0" stroke-width="1.6"/>
-  </g>
-  <path d="M6 50 Q14 46 24 49 T44 49" stroke="#7C55DB" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="3 6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">blvxx Performance Lab</title>
+  <desc id="desc">BX monogram with a violet racing line and lime checkpoint.</desc>
+  <rect width="64" height="64" rx="15" fill="#090B12"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#9B7BFF" stroke-opacity=".5"/>
+  <path d="M9 45 C18 45 18 35 29 35 S43 42 55 25" fill="none" stroke="#B8F05B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+  <circle cx="55" cy="25" r="3.5" fill="#B8F05B"/>
+  <text x="32" y="29" text-anchor="middle" fill="#F3F4F8" font-family="Space Grotesk, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-2">BX</text>
 </svg>

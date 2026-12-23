@@ -2,60 +2,73 @@
 
 ## Brand
 
-The public identity of this portfolio is **blvxx**. Do not publish a personal first name, surname, initials, portrait placeholder, or personal-name metadata anywhere on the site. Keep the positioning visible: Python Developer · Backend & API · QA Automation.
+The public identity is **blvxx**. Do not publish a personal first name, surname, initials, portrait placeholder, or personal-name metadata in the visual brand. The site positions the work as Python development, Backend & API, and QA Automation.
 
 ## Direction
 
-Light-first engineering editorial with a more expressive visual layer: warm-neutral whites, indigo/violet gradients, small warm details, original vector illustrations, subtle signal motion and generous spacing. Avoid generic stock photos, fake screenshots, invented counters and text baked into decorative imagery. The React homepage uses a Japanese drift-car photograph as the brand image; the original local SVG artwork remains available to legacy pages. Factual project metrics stay in HTML text.
+**BLVXX PERFORMANCE LAB — Midnight Circuit.** The visual language combines a professional engineering portfolio with restrained Japanese motorsport references: night-track atmosphere, telemetry markings, route-line graphics, racing-number hierarchy, and a compact technical mono layer. The car is an art direction device; engineering evidence remains the primary content.
 
-## Palette
+The balance is approximately 70% engineering portfolio, 20% JDM motorsport, and 10% telemetry. Avoid turning the site into a game HUD, cyberpunk poster, or car fan page.
 
-| Token | Light | Purpose |
-|---|---|---|
-| `--bg` | `#F7F8FC` | Page background |
-| `--surface` | `#FFFFFF` | Cards and surfaces |
-| `--surface-2` | `#F0F2F9` | Soft section background |
-| `--text` | `#182230` | Main text |
-| `--muted` | `#526073` | Supporting text |
-| `--accent` | `#4F5FC7` | Primary action / links |
-| `--accent-warm` | `#B7793F` | Small emphasis only |
-| `--line` | `#E0E5EF` | Borders |
+## Color system
+
+Dark mode is the default. Light mode remains available as a readable Fuji Pitlane-inspired alternative.
+
+| Token | Midnight Circuit | Light / Pitlane | Usage |
+|---|---|---|---|
+| \`--bg\` | \`#090B12\` | \`#F3F1EB\` | Page background |
+| \`--bg-alt\` | \`#101521\` | \`#E9E6DE\` | Alternate sections |
+| \`--surface\` | \`#151A26\` | \`#FFFFFF\` | Cards and panels |
+| \`--surface-raised\` | \`#1A2130\` | \`#FBFAF7\` | Elevated surfaces |
+| \`--fg\` | \`#F3F4F8\` | \`#171B24\` | Primary text |
+| \`--fg-soft\` | \`#A7B0C2\` | \`#59616F\` | Supporting text |
+| \`--fg-mute\` | \`#748096\` | \`#7D8794\` | Metadata |
+| \`--line\` | \`#283143\` | \`#DEDBD3\` | Borders and grid |
+| \`--accent\` | \`#9B7BFF\` | \`#7256DC\` | Brand violet |
+| \`--signal\` | \`#B8F05B\` | \`#7D982D\` | Small status/checkpoint accents |
+
+Violet is the primary interaction color. Lime is reserved for small signals, active checkpoints, or verified status marks; do not use it for large text surfaces.
 
 ## Typography
 
-No third-party font request is made. The React build uses system font stacks (Segoe UI / Inter / system-ui and Cascadia Code / Consolas), then falls back to platform defaults. No WOFF2 binaries are included; do not add a remote Google Fonts import.
+- Display: Space Grotesk, with system fallbacks.
+- Body: DM Sans, with system fallbacks.
+- Technical labels: IBM Plex Mono, with system fallbacks.
+- Remote Google Fonts are progressively enhanced; all text remains readable using local system fallbacks.
 
-## Motion and illustration
+Use large, condensed-feeling display hierarchy for headlines and compact uppercase mono labels for section indices, status hints, and technical metadata. Do not render important content as part of an image.
 
-- Legacy static pages may still use `assets/hero-workspace.svg`. The React homepage Hero uses the approved Japanese drift-car photo with a restrained violet treatment; the current source references the Pexels image directly and should be moved to a local, reviewed asset before treating the dependency as permanent.
-- `assets/project-*.svg` are individual project motifs; keep their alt text empty when used as decoration.
-- The hero signal points, orbit, terminal caret and card hover/reveal effects use short, low-amplitude CSS/SVG animation.
-- All non-essential animation must stop under `prefers-reduced-motion: reduce`.
-- Do not use rasterised mockups containing generated or unreadable text; keep the interface and all facts as real HTML.
+## Visual motifs
 
-## Components
+- Hero: Japanese drift-car photography with restrained violet shadow treatment, a route/checkpoint overlay, and a small engineering readout.
+- Navigation: compact brand lockup, translucent sticky surface, clear active/hover states, and a persistent language/theme control.
+- Sections: numbered engineering sections, thin technical separators, subtle grid texture, and consistent card surfaces.
+- Projects: racing-number-like sequence and status labels, but real names, scope, maturity, and repository evidence remain explicit.
+- CI Evidence: real GitHub Actions links and accurate statuses only. Decorative treatment must not imply a live telemetry feed.
+- Engineering Map: diagrams and dependency lines may borrow track-map language without obscuring relationships.
+- Contact: clear action panel; no fabricated availability, customer logos, metrics, or testimonials.
 
-- Shared page shell: `.site-header`, `.site-nav`, `.site-footer`.
-- Primary actions: `.button--primary`; secondary actions: `.button--secondary` / `.button--quiet`.
-- Project evidence: `.project-card`, `.mini-project`, `.project-proof`.
-- Architecture previews: `.diagram-card` with `.diagram-visual` dark backing for existing dark SVG assets.
-- Theme selector: `assets/site.js` + `html[data-theme]` tokens.
-- Scroll reveal: `.reveal`; disabled under `prefers-reduced-motion`.
+## Components and tokens
+
+Shared CSS tokens are defined in \`src/index.css\`; the Tailwind brand palette and font stacks live in \`tailwind.config.js\`.
+
+- \`.wrap\`: centered 1280px page container.
+- \`.kicker\`: section index and eyebrow label.
+- \`.card\` / \`.card-hover\`: shared project, case study, and service surfaces.
+- \`.btn-primary\` / \`.btn-ghost\`: consistent action hierarchy.
+- \`.brand-lockup\`: BX mark and blvxx Performance Lab wordmark.
+- \`.hero-section\` / \`.hero-photo-frame\`: responsive hero composition.
+- \`.reveal\`: low-amplitude scroll reveal.
+
+## Motion, accessibility, and performance
+
+- Respect \`prefers-reduced-motion: reduce\`; reveal and decorative route motion must not be required to understand content.
+- Keep visible keyboard focus and sufficient contrast.
+- Keep the hero image meaningful with localized alt text. Decorative SVG overlays are hidden from assistive technology.
+- Keep mobile navigation controls touch-friendly and the hero composition stacked on narrow screens.
+- Avoid invented speed, horsepower, lap-time, uptime, or test-result counters. Use real project evidence only.
+- The hero photograph is currently sourced from Pexels. Review its availability/licensing and consider moving an approved optimized copy into \`public/\` before relying on it permanently.
 
 ## Content rules
 
-Keep project scope, maturity, test counts and evidence links tied to their source repositories. Synthetic data and CI results must remain labelled with their scope. Replace `[ЗАПОЛНИТЬ: ...]` placeholders only after the owner confirms the missing detail.
-
-
-## Lavender product edition
-
-The portfolio's shared visual language follows a light lavender / violet direction inspired by the approved reference. The same shell must be used on every public page, including English service pages, technical case studies, CI evidence, the engineering map, journal, checklists and the 404 page.
-
-- Backgrounds use pale lilac atmospheric gradients; panels use white or translucent glass surfaces with purple-tinted borders and shadows.
-- The header is a floating glass navigation bar. The brand mark is a terminal glyph paired with the wordmark `blvxx`.
-- Primary actions use violet gradients; secondary actions use softly outlined glass surfaces.
-- Large editorial headings, generous rounded cards, subtle hover lift and low-amplitude reveal motion create hierarchy without obscuring technical content.
-- Dark mode uses deep plum / indigo surfaces and accessible lavender accents; it is not a separate design system.
-- Motion is decorative only. Every effect must respect `prefers-reduced-motion`; all page content remains readable without animation.
-- Page-specific HTML remains the source of truth for facts, test counts, scope, maturity, status and pricing. Decorative artwork never carries project metrics or claims.
-- Do not introduce invented counters, fake résumé downloads, fabricated testimonials, or placeholder claims of availability.
+Project scope, maturity, test counts, and evidence links must stay tied to the source repositories. Synthetic data and CI results must remain labelled with their scope. Prototypes must not be presented as commercial deployments; live integrations are claimed only after they have actually been connected and verified.

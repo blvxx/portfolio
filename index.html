@@ -4,27 +4,36 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#20103F" />
-    <meta name="color-scheme" content="light dark" />
-    <title>blvxx — Python Developer · Backend & API · QA Automation</title>
-    <meta name="description" content="Инструменты, API и автоматизированные системы: разработка, проверка надёжности, интеграционное тестирование. Проекты, тесты и инженерные разборы." />
+    <meta name="theme-color" content="#090B12" />
+    <meta name="color-scheme" content="dark light" />
+    <title>blvxx — Performance Lab | Python · Backend · QA</title>
+    <meta name="description" content="BLVXX Performance Lab: Python-разработка, backend и API, QA automation, инженерные проекты, тесты и проверяемые CI-доказательства." />
     <link rel="canonical" href="https://blvxx.github.io/portfolio/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://blvxx.github.io/portfolio/" />
-    <meta property="og:title" content="blvxx — Python Developer · Backend & API · QA Automation" />
-    <meta property="og:description" content="Создаю инструменты, API и автоматизированные системы. Проверяю их надёжность и довожу до рабочего состояния." />
+    <meta property="og:title" content="blvxx — Performance Lab | Python · Backend · QA" />
+    <meta property="og:description" content="Build · Probe · Verify. Инженерные проекты, backend, интеграции и автоматизация тестирования." />
     <meta property="og:image" content="https://blvxx.github.io/portfolio/og-image.svg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="blvxx — Python Developer · Backend & API · QA Automation" />
-    <meta name="twitter:description" content="Инструменты, API, автоматизация и инженерные разборы." />
+    <meta name="twitter:title" content="blvxx — Performance Lab" />
+    <meta name="twitter:description" content="Python · Backend & API · QA Automation" />
     <meta name="twitter:image" content="https://blvxx.github.io/portfolio/og-image.svg" />
     <script>
       (function () {
-        var theme = localStorage.getItem('blvxx-theme');
-        if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        if (theme === 'dark') document.documentElement.classList.add('dark');
+        var theme = 'dark';
+        try {
+          var savedTheme = window.localStorage.getItem('blvxx-theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+        } catch {
+          // Dark is the brand default when browser storage is unavailable.
+        }
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
   </head>
