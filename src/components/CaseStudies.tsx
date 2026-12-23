@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, FileText, Play, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { ArrowUpRight, Github, Play, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { Reveal } from './Projects';
 
 type Language = 'ru' | 'en';
@@ -546,13 +546,13 @@ function CaseCard({ item, language, isFeatured }: { item: CaseStudy; language: L
       <div className="case-study-columns case-study-bottom">
         <section>
           <p className="case-study-label">{copy.outputs}</p>
-          <ul className="case-study-list">
+          <ul className="case-bullet-list">
             {item.outputs.map((entry) => <li key={entry[language]}>{entry[language]}</li>)}
           </ul>
         </section>
         <section>
           <p className="case-study-label">{copy.boundaries}</p>
-          <ul className="case-study-list case-study-boundaries">
+          <ul className="case-bullet-list case-study-boundaries">
             {item.boundaries.map((entry) => <li key={entry[language]}>{entry[language]}</li>)}
           </ul>
         </section>
@@ -629,7 +629,7 @@ export default function CaseStudies({ t, lang }: { t: (key: string) => string; l
           <p className="mt-4 max-w-3xl text-[var(--fg-soft)]">{t('cases.subtitle')}</p>
         </Reveal>
 
-        <div className="case-study-list">
+        <div className="case-study-stack">
           {featured.map((item) => (
             <Reveal key={item.id}>
               <CaseCard item={item} language={language} isFeatured />
