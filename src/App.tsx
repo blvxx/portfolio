@@ -19,10 +19,10 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Projects t={t} lang={lang} />
-        <CaseStudies t={t} lang={lang} />
-        <EngineeringMap t={t} lang={lang} />
-        <CiEvidence t={t} lang={lang} />
         <Services t={t} />
+        <CaseStudies t={t} lang={lang} />
+        <CiEvidence t={t} lang={lang} />
+        <EngineeringMap t={t} lang={lang} />
         <About t={t} lang={lang} />
         <Contact t={t} />
       </main>
