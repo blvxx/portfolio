@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:12:39+00:00",
-  "source_snapshot_generated_at": "2026-12-23T06:11:43+00:00",
+  "generated_at": "2026-12-23T12:07:38+00:00",
+  "source_snapshot_generated_at": "2026-12-23T12:06:54+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 13,
   "target_count": 39,
   "summary": {
-    "targets_with_reports": 25,
-    "total_test_executions": 7163,
-    "passed": 6940,
+    "targets_with_reports": 24,
+    "total_test_executions": 7096,
+    "passed": 6873,
     "failed": 0,
     "errors": 0,
     "skipped": 223,
@@ -184,38 +184,16 @@
       "targets": [
         {
           "target_id": "portfolio-validation",
-          "status": "available",
+          "status": "in_progress",
           "run": {
-            "run_id": 51124904693,
-            "head_sha": "8f0af34e8cf9e8525148741829cdf02243369ea4",
-            "exact_sha": false,
-            "created_at": "2026-12-22T17:36:03Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51124904693",
-            "conclusion": "success"
+            "run_id": 51328117408,
+            "head_sha": "4434553718679feb54308d47153a4d5fe5823e7a",
+            "exact_sha": true,
+            "created_at": "2026-12-23T12:06:42Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51328117408",
+            "conclusion": null
           },
-          "artifact_count": 1,
-          "oversized_artifacts": 0,
-          "download_attempts": 1,
-          "downloaded_artifacts": 1,
-          "failed_downloads": 0,
-          "download_errors": {},
-          "parsed_artifacts": 1,
-          "parse_warnings": 0,
-          "report_files": [
-            "portfolio-validation-junit.xml"
-          ],
-          "metrics": {
-            "total": 67,
-            "passed": 67,
-            "failed": 0,
-            "errors": 0,
-            "skipped": 0,
-            "flaky": 0,
-            "unique_test_cases": 67,
-            "frameworks": [
-              "junit"
-            ]
-          }
+          "metrics": null
         },
         {
           "target_id": "public-repository-health",
