@@ -26,25 +26,34 @@ export default function Hero({ t }: HeroProps) {
           <p className="hero-lead">{t('hero.lead')}</p>
 
           <div className="hero-actions">
-            <a href="#projects" className="btn-primary">
-              {t('hero.viewProjects')}
+            <a href="#contact" className="btn-primary">
+              {t('hero.discuss')}
               <ArrowRight className="h-4 w-4" />
+            </a>
+            <a href="#projects" className="btn-ghost">
+              {t('hero.viewProjects')}
             </a>
             <a
               href="https://github.com/blvxx"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost"
+              className="hero-github-link"
             >
               <Github className="h-4 w-4" />
               GitHub
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-mute)]">
+          <div className="hero-service-tags" aria-label={t('hero.offerLabel')}>
+            <span>{t('hero.offerApi')}</span>
+            <span>{t('hero.offerQa')}</span>
+            <span>{t('hero.offerData')}</span>
+          </div>
+
+          <div className="hero-caption">
             <span>{t('hero.caption')}</span>
-            <span className="hidden h-1 w-1 rounded-full bg-[var(--signal)] sm:block" />
-            <span className="text-[var(--accent)]">Build / Test / Verify</span>
+            <span className="hero-caption-separator" />
+            <span className="hero-caption-accent">Build / Test / Verify</span>
           </div>
         </div>
 
@@ -78,13 +87,43 @@ export default function Hero({ t }: HeroProps) {
                 </linearGradient>
               </defs>
               <g fill="none" stroke="url(#route-gradient)" strokeLinecap="round">
-                <path d="M-20 520 C 150 460, 180 560, 330 485 S 520 360, 610 410 S 770 460, 940 300" strokeWidth="2.5" strokeDasharray="8 12" className="drift-line" />
-                <path d="M-10 552 C 160 495, 190 590, 350 510 S 530 390, 630 438" strokeWidth="1" opacity="0.45" />
+                <path
+                  d="M-20 520 C 130 450, 180 560, 300 500 S 350 470, 380 470"
+                  strokeWidth="2.5"
+                  strokeDasharray="8 12"
+                  className="drift-line"
+                />
+                <path
+                  d="M-10 552 C 145 492, 195 588, 315 525 S 360 495, 390 492"
+                  strokeWidth="1"
+                  opacity="0.45"
+                />
               </g>
-              <circle cx="610" cy="410" r="7" fill="#B8F05B" stroke="#090B12" strokeWidth="4" />
-              <circle cx="610" cy="410" r="17" fill="none" stroke="#B8F05B" strokeOpacity="0.55" />
-              <g fill="#FFFFFF" opacity="0.8" fontFamily="IBM Plex Mono, monospace" fontSize="12" letterSpacing="2">
-                <text x="635" y="405">CHECKPOINT 01</text>
+              <circle cx="380" cy="470" r="8" fill="#B8F05B" stroke="#090B12" strokeWidth="4" />
+              <circle cx="380" cy="470" r="19" fill="none" stroke="#B8F05B" strokeOpacity="0.58" strokeWidth="2" />
+              <g>
+                <rect
+                  x="400"
+                  y="448"
+                  width="150"
+                  height="38"
+                  rx="10"
+                  fill="#090B12"
+                  fillOpacity="0.76"
+                  stroke="#B8F05B"
+                  strokeOpacity="0.24"
+                />
+                <text
+                  x="415"
+                  y="472"
+                  fill="#FFFFFF"
+                  opacity="0.9"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="12"
+                  letterSpacing="1.5"
+                >
+                  CHECKPOINT 01
+                </text>
               </g>
             </svg>
 
@@ -111,7 +150,7 @@ export default function Hero({ t }: HeroProps) {
                   Photo: Jvxhn Visuals / Pexels
                 </a>
               </span>
-              <span className="flex items-center gap-2">
+              <span className="hero-photo-signature">
                 <Terminal className="h-4 w-4 text-[#B8F05B]" />
                 0xBLVXX
               </span>
