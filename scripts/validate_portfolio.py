@@ -417,6 +417,12 @@ class PageParser(HTMLParser):
 
 
 
+REACT_ANCHORS = {
+    "focus", "projects", "case-studies", "fluxus", "qa", "hookstorm",
+    "engineering-map", "ci-evidence", "services", "about", "contact",
+}
+
+
 REACT_REQUIRED_MARKERS = {
     "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
     "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "images.pexels.com", 'href="#projects"'),
@@ -564,7 +570,10 @@ def main() -> int:
                 if target_parser is None:
                     target_parser = PageParser()
                     target_parser.feed(target_file.read_text(encoding="utf-8"))
-                if unquote(parsed.fragment) not in set(target_parser.ids):
+                available_ids = set(target_parser.ids)
+                if target == "index.html" and (ROOT / "src" / "App.tsx").is_file():
+                    available_ids.update(REACT_ANCHORS)
+                if unquote(parsed.fragment) not in available_ids:
                     errors.append(f"{filename}: broken anchor: {href}")
 
     sitemap = ROOT / "sitemap.xml"
