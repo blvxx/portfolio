@@ -9,27 +9,28 @@ export default function Contact({ t }: ContactProps) {
   const links = [
     { icon: Github, label: 'GitHub', href: 'https://github.com/blvxx' },
     { icon: Send, label: 'Telegram', href: 'https://t.me/blvlxx' },
-    { icon: Mail, label: 'blvx8x@gmail.com', href: 'mailto:blvx8x@gmail.com' },
+    { icon: Mail, label: 'blvx8x@gmail.com', href: 'mailto:blvx8x@gmail.com?subject=Engineering%20task%20-%20blvxx' },
   ];
 
   return (
     <section id="contact" className="wrap py-20 lg:py-28">
       <Reveal>
-        <div className="rounded-3xl bg-brand-950 px-6 py-14 text-center text-white sm:px-12 lg:py-20">
-          <p className="kicker !text-brand-300">{t('contact.kicker')}</p>
-          <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold tracking-tightest sm:text-5xl">
-            {t('contact.title')}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-brand-100/80">{t('contact.lead')}</p>
+        <div className="contact-panel">
+          <div className="contact-panel-copy">
+            <p className="kicker !text-brand-300">{t('contact.kicker')}</p>
+            <h2>{t('contact.title')}</h2>
+            <p>{t('contact.lead')}</p>
+            <span>{t('contact.note')}</span>
+          </div>
 
-          <div className="mx-auto mt-9 flex max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="contact-panel-actions">
             {links.map(({ icon: Icon, label, href }) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold transition-all hover:border-brand-300 hover:bg-white/5 hover:-translate-y-0.5"
+                className="contact-action"
               >
                 <Icon className="h-4 w-4" />
                 {label}
