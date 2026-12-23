@@ -6,7 +6,7 @@ The public identity of this portfolio is **blvxx**. Do not publish a personal fi
 
 ## Direction
 
-Light-first engineering editorial with a more expressive visual layer: warm-neutral whites, indigo/violet gradients, small warm details, original vector illustrations, subtle signal motion and generous spacing. Avoid generic stock photos, fake screenshots, invented counters and text baked into decorative imagery. The brand image is a local SVG illustration; factual project metrics stay in HTML text.
+Light-first engineering editorial with a more expressive visual layer: warm-neutral whites, indigo/violet gradients, small warm details, original vector illustrations, subtle signal motion and generous spacing. Avoid generic stock photos, fake screenshots, invented counters and text baked into decorative imagery. The React homepage uses a Japanese drift-car photograph as the brand image; the original local SVG artwork remains available to legacy pages. Factual project metrics stay in HTML text.
 
 ## Palette
 
