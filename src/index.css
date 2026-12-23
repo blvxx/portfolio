@@ -1156,6 +1156,9 @@
     display: block;
     margin-top: 0.18em;
     color: var(--accent);
+    /* Keep the long Russian word and its final dot inside the hero column. */
+    transform: scaleX(0.9);
+    transform-origin: left top;
   }
 
   .dark .hero-title span {
