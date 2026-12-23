@@ -414,7 +414,7 @@
     color: var(--accent-strong);
   }
 
-  .case-study-list {
+  .case-study-stack {
     display: grid;
     gap: 1.25rem;
     margin-top: 2.5rem;
@@ -624,7 +624,7 @@
     margin-top: 1.25rem;
   }
 
-  .case-study-list {
+  .case-bullet-list {
     display: grid;
     gap: 0.56rem;
     margin: 0.72rem 0 0;
@@ -632,11 +632,11 @@
     list-style: none;
   }
 
-  .case-study-bottom .case-study-list {
+  .case-study-bottom .case-bullet-list {
     margin-top: 0.72rem;
   }
 
-  .case-study-list li {
+  .case-bullet-list li {
     position: relative;
     padding-left: 1rem;
     color: var(--fg-soft);
@@ -644,7 +644,7 @@
     line-height: 1.65;
   }
 
-  .case-study-list li::before {
+  .case-bullet-list li::before {
     content: '';
     position: absolute;
     top: 0.55rem;
