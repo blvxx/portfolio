@@ -426,7 +426,7 @@ REACT_ANCHORS = {
 REACT_REQUIRED_MARKERS = {
     "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
     "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "images.pexels.com", 'href="#projects"'),
-    "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyLinks"),
+    "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyId"),
     "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs", "smartstock", "wbops", "backend", "support"),
     "src/components/EngineeringMap.tsx": ('id="engineering-map"', "FastAPI", "Playwright", "PostgreSQL"),
     "src/components/CiEvidence.tsx": ('id="ci-evidence"', "github.com/", "workflow.purpose[language]"),
