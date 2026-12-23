@@ -13,9 +13,12 @@ interface Project {
   stack: string[];
   status: Localized;
   url: string;
-  detailUrl: string;
   evidenceUrl: string;
+  caseStudyId: string;
   featured?: boolean;
+  visual?: string;
+  visualTitle?: Localized;
+  visualAlt?: Localized;
   proof?: Localized;
 }
 
@@ -24,6 +27,12 @@ const projects: Project[] = [
     name: 'Fluxus Lima',
     category: 'data',
     featured: true,
+    visual: 'assets/showcase-fluxus.svg',
+    visualTitle: { ru: 'Качество товарного каталога', en: 'Product catalog quality' },
+    visualAlt: {
+      ru: 'Схема Fluxus Lima: импорт каталога, проверка правил, предпросмотр исправлений и отчёт.',
+      en: 'Fluxus Lima workflow: catalog import, rule checks, correction preview and report.',
+    },
     desc: {
       ru: 'Локальный инструмент качества товарных каталогов: аудит CSV/XLSX, сравнение снимков и проверка шаблонов маркетплейсов.',
       en: 'A local-first product-catalog quality tool for CSV/XLSX audits, snapshot comparison and marketplace-template preflight.',
@@ -43,13 +52,19 @@ const projects: Project[] = [
     stack: ['Python', 'CSV / XLSX', 'Local UI', 'TOML Rules'],
     status: { ru: 'Alpha · локальное приложение', en: 'Alpha · local app' },
     url: 'https://github.com/blvxx/Fluxus-Lima-Excel.CSV',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#fluxus',
     evidenceUrl: 'https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions',
+    caseStudyId: 'fluxus',
   },
   {
     name: 'HookStorm',
     category: 'backend',
     featured: true,
+    visual: 'assets/showcase-hookstorm.svg',
+    visualTitle: { ru: 'Надёжность webhook-интеграций', en: 'Webhook integration reliability' },
+    visualAlt: {
+      ru: 'Схема HookStorm: событие, webhook-получатель, повторная доставка и отчёт.',
+      en: 'HookStorm flow: event, webhook receiver, retry delivery and report.',
+    },
     desc: {
       ru: 'Local-first CLI и браузерная консоль для проверки webhook-получателей в контролируемых условиях отказа.',
       en: 'A local-first CLI and browser console for testing webhook receivers under controlled failure conditions.',
@@ -69,13 +84,19 @@ const projects: Project[] = [
     stack: ['Python CLI', 'YAML Scenarios', 'Fault Injection', 'JUnit / HTML'],
     status: { ru: 'Alpha · исходники 0.1.0a5', en: 'Alpha · source 0.1.0a5' },
     url: 'https://github.com/blvxx/HookStorm',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#hookstorm',
     evidenceUrl: 'https://github.com/blvxx/HookStorm/actions',
+    caseStudyId: 'hookstorm',
   },
   {
     name: 'RXB — разбор удержаний',
     category: 'data',
     featured: true,
+    visual: 'assets/showcase-rxb.svg',
+    visualTitle: { ru: 'Финансовая сверка отчётов', en: 'Financial report review' },
+    visualAlt: {
+      ru: 'Иллюстрация RXB: строки отчёта, правила проверки и кандидаты на ручную проверку.',
+      en: 'RXB illustration: report rows, validation rules and candidates for manual review.',
+    },
     desc: {
       ru: 'Прототип финансовой проверки отчётов Wildberries: ищет строки, которые стоит перепроверить, и объясняет сработавшие правила.',
       en: 'A financial-review prototype for Wildberries reports that flags rows for manual review and explains which rules matched.',
@@ -95,12 +116,19 @@ const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'CSV / XLSX / JSON', 'pytest'],
     status: { ru: 'Прототип · 0.1.0', en: 'Prototype · 0.1.0' },
     url: 'https://github.com/blvxx/RXB',
-    detailUrl: 'https://github.com/blvxx/RXB#readme',
     evidenceUrl: 'https://github.com/blvxx/RXB/actions',
+    caseStudyId: 'rxb',
   },
   {
     name: 'QA Engineering Labs',
     category: 'qa',
+    featured: true,
+    visual: 'assets/showcase-qa.svg',
+    visualTitle: { ru: 'API, E2E и качество данных', en: 'API, E2E and data quality' },
+    visualAlt: {
+      ru: 'Схема QA Engineering Labs: API, браузерные тесты, база данных и CI.',
+      en: 'QA Engineering Labs map: API, browser tests, database checks and CI.',
+    },
     desc: {
       ru: 'Набор самостоятельных QA-лабораторий: API, контрактные проверки, checkout, FinTech-интеграции и качество данных.',
       en: 'A set of independent QA labs covering APIs, contract checks, checkout, FinTech integrations and data quality.',
@@ -120,8 +148,8 @@ const projects: Project[] = [
     stack: ['pytest', 'Playwright', 'PostgreSQL', 'GitHub Actions'],
     status: { ru: 'Исполняемые QA-лабы', en: 'Runnable QA labs' },
     url: 'https://github.com/blvxx/qa-engineering-labs',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#qa',
     evidenceUrl: 'https://github.com/blvxx/qa-engineering-labs/actions',
+    caseStudyId: 'qa',
   },
   {
     name: 'WB Operations Intelligence',
@@ -141,8 +169,8 @@ const projects: Project[] = [
     stack: ['Python', 'SQLite', 'Streamlit', 'FastAPI'],
     status: { ru: 'Local-first MVP', en: 'Local-first MVP' },
     url: 'https://github.com/blvxx/WB-Operations-Intelligence',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#wbops',
     evidenceUrl: 'https://github.com/blvxx/WB-Operations-Intelligence/actions',
+    caseStudyId: 'wbops',
   },
   {
     name: 'SmartStock ERP Analytics',
@@ -162,8 +190,8 @@ const projects: Project[] = [
     stack: ['Python', 'pandas', 'SQLite / PostgreSQL', 'Streamlit'],
     status: { ru: 'Синтетическое демо', en: 'Synthetic demo' },
     url: 'https://github.com/blvxx/SmartStock-ERP-Analytics',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#smartstock',
     evidenceUrl: 'https://github.com/blvxx/SmartStock-ERP-Analytics/actions',
+    caseStudyId: 'smartstock',
   },
   {
     name: 'Python Backend Projects',
@@ -183,8 +211,8 @@ const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis'],
     status: { ru: 'В разработке', en: 'In development' },
     url: 'https://github.com/blvxx/python-backend-projects',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#backend',
     evidenceUrl: 'https://github.com/blvxx/python-backend-projects/actions',
+    caseStudyId: 'backend',
   },
   {
     name: 'Application Support Labs',
@@ -204,30 +232,20 @@ const projects: Project[] = [
     stack: ['Linux', 'PowerShell', 'SQL', 'systemd / journalctl'],
     status: { ru: 'Исполняемые лаборатории', en: 'Runnable labs' },
     url: 'https://github.com/blvxx/application-support-labs',
-    detailUrl: 'https://blvxx.github.io/portfolio/case-studies.html#support',
     evidenceUrl: 'https://github.com/blvxx/application-support-labs/actions',
+    caseStudyId: 'support',
   },
 ];
 
-const caseStudyLinks: Record<string, string> = {
-  'Fluxus Lima': 'https://blvxx.github.io/portfolio/case-studies.html#fluxus',
-  HookStorm: 'https://blvxx.github.io/portfolio/case-studies.html#hookstorm',
-  'QA Engineering Labs': 'https://blvxx.github.io/portfolio/case-studies.html#qa',
-  'WB Operations Intelligence': 'https://blvxx.github.io/portfolio/case-studies.html#wbops',
-  'SmartStock ERP Analytics': 'https://blvxx.github.io/portfolio/case-studies.html#smartstock',
-  'Python Backend Projects': 'https://blvxx.github.io/portfolio/case-studies.html#backend',
-  'Application Support Labs': 'https://blvxx.github.io/portfolio/case-studies.html#support',
-};
-
 const filters = [
-  { id: 'all', ru: 'Все', en: 'All' },
+  { id: 'all', ru: 'Все направления', en: 'All areas' },
   { id: 'backend', ru: 'Backend', en: 'Backend' },
   { id: 'qa', ru: 'QA', en: 'QA' },
   { id: 'data', ru: 'Данные', en: 'Data' },
   { id: 'support', ru: 'Поддержка', en: 'Support' },
 ];
 
-function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -250,7 +268,7 @@ function Reveal({ children, className = '' }: { children: React.ReactNode; class
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} ${className}`}>
+    <div ref={ref} className={'reveal ' + (visible ? 'is-visible ' : '') + className}>
       {children}
     </div>
   );
@@ -264,7 +282,26 @@ interface ProjectsProps {
 export default function Projects({ t, lang }: ProjectsProps) {
   const [filter, setFilter] = useState('all');
   const language: Language = lang === 'en' ? 'en' : 'ru';
-  const visible = filter === 'all' ? projects : projects.filter((project) => project.category === filter);
+  const featured = projects.filter((project) => project.featured);
+  const supporting = projects.filter((project) => !project.featured);
+  const visibleSupporting =
+    filter === 'all' ? supporting : projects.filter((project) => project.category === filter);
+
+  const renderLinks = (project: Project) => (
+    <div className="project-card-actions">
+      <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-action-primary">
+        <Github className="h-4 w-4" />
+        {t('projects.code')}
+      </a>
+      <a href={'#' + project.caseStudyId} className="project-action-secondary">
+        {t('projects.readMore')}
+        <ArrowUpRight className="h-3.5 w-3.5" />
+      </a>
+      <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="project-action-evidence">
+        {t('projects.evidence')}
+      </a>
+    </div>
+  );
 
   return (
     <section id="projects" className="wrap py-20 lg:py-28">
@@ -274,63 +311,44 @@ export default function Projects({ t, lang }: ProjectsProps) {
           <h2 className="font-display text-3xl font-bold tracking-tightest sm:text-5xl">
             {t('projects.title')}
           </h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={language === 'ru' ? 'Фильтр проектов' : 'Project filters'}>
-            {filters.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={filter === item.id}
-                onClick={() => setFilter(item.id)}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
-                  filter === item.id
-                    ? 'border-brand-600 bg-brand-600 text-white'
-                    : 'border-[var(--line)] text-[var(--fg-soft)] hover:border-brand-400 hover:text-brand-600'
-                }`}
-              >
-                {language === 'ru' ? item.ru : item.en}
-              </button>
-            ))}
-          </div>
+          <a href="#case-studies" className="project-section-link">
+            {t('projects.caseStudies')}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
         <p className="mt-4 max-w-3xl text-[var(--fg-soft)]">{t('projects.subtitle')}</p>
       </Reveal>
 
-      <div className="project-grid mt-12">
-        {visible.map((project, index) => {
-          const isLead = filter === 'all' && index === 0;
-          const isFeatured = Boolean(project.featured);
-          return (
-            <Reveal
-              key={project.name}
-              className={`project-grid-item ${isLead ? 'project-grid-lead' : ''}`}
-            >
-              <article className={`project-card card card-hover flex h-full flex-col p-6 ${isFeatured ? 'project-card-featured' : ''} ${isLead ? 'project-card-lead xl:p-8' : ''}`}>
+      <div className="featured-showcase-grid mt-10">
+        {featured.map((project, index) => (
+          <Reveal key={project.name} className="featured-showcase-item">
+            <article className="featured-showcase-card card">
+              <div className="featured-showcase-visual">
+                <img
+                  src={project.visual}
+                  alt={project.visualAlt?.[language] ?? project.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="featured-showcase-overlay">
+                  <span>{project.visualTitle?.[language] ?? project.name}</span>
+                  <span>{String(index + 1).padStart(2, '0')} / 04</span>
+                </div>
+              </div>
+
+              <div className="featured-showcase-body">
                 <div className="project-card-topline">
                   <span className="project-card-index">
-                    {String(projects.findIndex((item) => item.name === project.name) + 1).padStart(2, '0')} / {project.category.toUpperCase()}
+                    {project.category.toUpperCase()} / FEATURED
                   </span>
                   <span className="project-card-status">{project.status[language]}</span>
                 </div>
+                <h3 className="featured-showcase-title">{project.name}</h3>
+                <p className="featured-showcase-description">{project.desc[language]}</p>
 
-                <div className="project-card-heading">
-                  <h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--fg-soft)]">
-                    {project.desc[language]}
-                  </p>
-                </div>
-
-                <div className="project-card-block">
-                  <p className="project-card-label">{t('projects.problem')}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--fg)]">
-                    {project.problem[language]}
-                  </p>
-                </div>
-
-                <div className="project-card-outcome">
-                  <span className="project-card-outcome-mark" aria-hidden="true">↗</span>
-                  <p className="text-sm leading-relaxed">{project.outcome[language]}</p>
+                <div className="featured-showcase-outcome">
+                  <span>{t('projects.deliverableLabel')}</span>
+                  <p>{project.outcome[language]}</p>
                 </div>
 
                 {project.proof && (
@@ -340,49 +358,66 @@ export default function Projects({ t, lang }: ProjectsProps) {
                   </p>
                 )}
 
-                <div className="mt-5 flex flex-wrap gap-1.5">
+                <div className="project-tech-list">
                   {project.stack.map((technology) => (
-                    <span key={technology} className="project-tech">
-                      {technology}
-                    </span>
+                    <span key={technology} className="project-tech">{technology}</span>
                   ))}
                 </div>
+                {renderLinks(project)}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
 
-                <div className="project-card-actions mt-auto">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-action-primary"
-                  >
-                    <Github className="h-4 w-4" />
-                    {t('projects.code')}
-                  </a>
-                  <a
-                    href={caseStudyLinks[project.name] ?? project.detailUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-action-secondary"
-                  >
-                    {t('projects.readMore')}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                  <a
-                    href={project.evidenceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-action-evidence"
-                  >
-                    {t('projects.evidence')}
-                  </a>
+      <div className="project-catalog">
+        <Reveal>
+          <div className="project-catalog-heading">
+            <div>
+              <p className="kicker">{t('projects.catalogKicker')}</p>
+              <h3>{t('projects.catalogTitle')}</h3>
+            </div>
+            <div className="project-filter-group" role="group" aria-label={language === 'ru' ? 'Фильтр проектов' : 'Project filters'}>
+              {filters.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={filter === item.id}
+                  onClick={() => setFilter(item.id)}
+                  className={'project-filter ' + (filter === item.id ? 'is-active' : '')}
+                >
+                  {language === 'ru' ? item.ru : item.en}
+                </button>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="project-catalog-grid mt-6">
+          {visibleSupporting.map((project) => (
+            <Reveal key={project.name}>
+              <article className="project-catalog-card card card-hover">
+                <div className="project-card-topline">
+                  <span className="project-card-index">{project.category.toUpperCase()}</span>
+                  <span className="project-card-status">{project.status[language]}</span>
                 </div>
+                <h4>{project.name}</h4>
+                <p className="project-catalog-description">{project.desc[language]}</p>
+                <p className="project-catalog-outcome">{project.outcome[language]}</p>
+                <div className="project-tech-list">
+                  {project.stack.map((technology) => (
+                    <span key={technology} className="project-tech">{technology}</span>
+                  ))}
+                </div>
+                {renderLinks(project)}
               </article>
             </Reveal>
-          );
-        })}
+          ))}
+          {visibleSupporting.length === 0 && (
+            <p className="project-catalog-empty">{t('projects.empty')}</p>
+          )}
+        </div>
       </div>
     </section>
   );
 }
-
-export { Reveal };
