@@ -123,10 +123,10 @@ const caseStudyLinks: Record<string, string> = {
   'Fluxus Lima': '#fluxus',
   'QA Engineering Labs': '#qa',
   HookStorm: '#hookstorm',
-  'WB Operations Intelligence': 'case-studies.html#wbops',
-  'SmartStock ERP Analytics': 'case-studies.html#smartstock',
-  'Python Backend Projects': 'case-studies.html#backend',
-  'Application Support Labs': 'case-studies.html#support',
+  'WB Operations Intelligence': '#wbops',
+  'SmartStock ERP Analytics': '#smartstock',
+  'Python Backend Projects': '#backend',
+  'Application Support Labs': '#support',
 };
 
 const filters = [

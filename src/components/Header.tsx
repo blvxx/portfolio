@@ -70,7 +70,6 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
               {label}
             </a>
           ))}
-          <a href="journal.html" className="text-sm font-medium text-[var(--fg-soft)] transition-colors hover:text-brand-600 dark:hover:text-brand-300">{t('nav.journal')}</a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -99,7 +98,7 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
       {open && (
         <nav className="border-t border-[var(--line)] bg-[var(--bg)] xl:hidden" aria-label="Mobile navigation">
           <div className="wrap flex flex-col py-3">
-            {[...links, ['journal.html', t('nav.journal')]].map(([href, label]) => (
+            {links.map(([href, label]) => (
               <a
                 key={href}
                 href={href}

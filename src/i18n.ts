@@ -9,7 +9,6 @@ const dict: Record<Lang, Record<string, string>> = {
     'nav.map': 'Карта навыков',
     'nav.ci': 'CI Evidence',
     'nav.services': 'Направления',
-    'nav.journal': 'Журнал',
     'nav.about': 'Обо мне',
     'nav.contact': 'Контакты',
     'hero.badge': 'Independent Developer / Engineering Portfolio',
@@ -63,7 +62,6 @@ const dict: Record<Lang, Record<string, string>> = {
     'contact.title': 'Есть задача? Обсудим.',
     'contact.lead': 'GitHub, Telegram или почта — отвечаю быстро.',
     'footer.rights': 'Все права защищены',
-    'footer.now': 'Сейчас',
   },
   en: {
     'nav.projects': 'Projects',
@@ -71,7 +69,6 @@ const dict: Record<Lang, Record<string, string>> = {
     'nav.map': 'Engineering Map',
     'nav.ci': 'CI Evidence',
     'nav.services': 'Services',
-    'nav.journal': 'Journal',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'hero.badge': 'Independent Developer / Engineering Portfolio',
@@ -125,7 +122,6 @@ const dict: Record<Lang, Record<string, string>> = {
     'contact.title': 'Have a task? Let’s talk.',
     'contact.lead': 'GitHub, Telegram or email.',
     'footer.rights': 'All rights reserved',
-    'footer.now': 'Now',
   },
 };
 

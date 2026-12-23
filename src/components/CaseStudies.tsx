@@ -57,7 +57,75 @@ const cases = [
     stack: ['Python CLI', 'YAML', 'SQLite', 'HTML Reports'],
     repo: 'https://github.com/blvxx/HookStorm',
     evidence: 'https://github.com/blvxx/HookStorm/tree/main/docs',
+  },  {
+    id: 'smartstock',
+    number: '04',
+    name: 'SmartStock ERP Analytics',
+    category: 'ERP ANALYTICS / ETL',
+    summary: {
+      ru: 'Аналитический конвейер для ERP-выгрузок: от контроля качества исходных данных до витрин запасов и планирования закупок.',
+      en: 'An analytics pipeline for ERP exports, from source-data quality gates to inventory marts and procurement planning.',
+    },
+    details: {
+      ru: ['Синтетические 1C-style CSV fixtures и Python ETL', 'Data-quality gates, архив исходников и replay detection', 'SQLite/PostgreSQL, ABC/XYZ и backtesting прогноза'],
+      en: ['Synthetic 1C-style CSV fixtures and Python ETL', 'Data-quality gates, source archive and replay detection', 'SQLite/PostgreSQL, ABC/XYZ and forecast backtesting'],
+    },
+    stack: ['Python', 'pandas', 'SQLite / PostgreSQL', 'Streamlit'],
+    repo: 'https://github.com/blvxx/SmartStock-ERP-Analytics',
+    evidence: 'https://github.com/blvxx/SmartStock-ERP-Analytics/tree/main/docs',
   },
+  {
+    id: 'wbops',
+    number: '05',
+    name: 'WB Operations Intelligence',
+    category: 'MARKETPLACE OPERATIONS / DATA QA',
+    summary: {
+      ru: 'Локальная аналитика операций маркетплейса с проверкой CSV-выгрузок, сигналами по остаткам и сверкой данных.',
+      en: 'Local-first marketplace operations analytics with CSV validation, stock signals and reconciliation.',
+    },
+    details: {
+      ru: ['Импорт CSV и строгая проверка качества строк', 'SQLite, KPI, stock-cover signals и ledger reconciliation', 'Read-only API exports; каноническая нормализация и расписание синхронизации ещё не завершены'],
+      en: ['CSV import and strict row-level quality checks', 'SQLite, KPIs, stock-cover signals and ledger reconciliation', 'Read-only API exports; canonical normalization and scheduled sync are not yet complete'],
+    },
+    stack: ['Python', 'SQLite', 'Streamlit', 'FastAPI'],
+    repo: 'https://github.com/blvxx/WB-Operations-Intelligence',
+    evidence: 'https://github.com/blvxx/WB-Operations-Intelligence/tree/main/docs',
+  },
+  {
+    id: 'backend',
+    number: '06',
+    name: 'Python Backend Projects',
+    category: 'BACKEND / AUTOMATION',
+    summary: {
+      ru: 'Набор backend-проектов и прототипов: от Telegram Business Assistant до инструментов поддержки с проверяемыми источниками.',
+      en: 'A collection of backend projects and prototypes, from a Telegram Business Assistant to source-grounded support tools.',
+    },
+    details: {
+      ru: ['Telegram Business Assistant: PostgreSQL/Redis, transactional outbox и worker', 'AI Support Triage с проверкой источников и human approval', 'SME Assistant — deterministic FastAPI prototype, не hosted AI service'],
+      en: ['Telegram Business Assistant: PostgreSQL/Redis, transactional outbox and worker', 'AI Support Triage with source checks and human approval', 'SME Assistant is a deterministic FastAPI prototype, not a hosted AI service'],
+    },
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis'],
+    repo: 'https://github.com/blvxx/python-backend-projects',
+    evidence: 'https://github.com/blvxx/python-backend-projects/tree/main/docs',
+  },
+  {
+    id: 'support',
+    number: '07',
+    name: 'Application Support Labs',
+    category: 'APPLICATION SUPPORT / L2',
+    summary: {
+      ru: 'Практические L2-лаборатории для расследования инцидентов: корреляция логов, метрики API, read-only SQL и RCA.',
+      en: 'Practical L2 labs for incident investigation: log correlation, API metrics, read-only SQL and RCA.',
+    },
+    details: {
+      ru: ['JSONL log triage, correlation IDs, p95 и HTTP 5xx', 'Read-only PostgreSQL diagnostics и Linux/Windows runbooks', 'Синтетические сценарии и явные границы учебной среды'],
+      en: ['JSONL log triage, correlation IDs, p95 and HTTP 5xx', 'Read-only PostgreSQL diagnostics and Linux/Windows runbooks', 'Synthetic scenarios with explicit training-environment boundaries'],
+    },
+    stack: ['Linux', 'PowerShell', 'SQL', 'systemd / journalctl'],
+    repo: 'https://github.com/blvxx/application-support-labs',
+    evidence: 'https://github.com/blvxx/application-support-labs/tree/main/docs',
+  },
+
 ];
 
 export default function CaseStudies({ t, lang }: CaseStudiesProps) {
