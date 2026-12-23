@@ -1,286 +1,35 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F7F8FC">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="blvxx — Python Developer · Backend & API · QA Automation. Python, REST API, pytest, Playwright, SQL, Linux и диагностика инцидентов. Код, тесты и инженерные разборы.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="blvxx — Python Developer · Backend & API · QA Automation">
-  <meta property="og:description" content="Backend и API, QA automation, инженерная диагностика. Открытые проекты, тесты, CI и разборы решений.">
-  <meta property="og:url" content="https://blvxx.github.io/portfolio/">
-  <meta property="og:image" content="https://blvxx.github.io/portfolio/assets/og-image.svg">
-  <meta property="og:image:type" content="image/svg+xml">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="blvxx — Python Developer, Backend & API, QA Automation">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="blvxx — Python Developer · Backend & API · QA Automation">
-  <meta name="twitter:description" content="Открытые инженерные проекты, тесты и разборы: Python, Backend, API и QA Automation.">
-  <meta name="twitter:image" content="https://blvxx.github.io/portfolio/assets/og-image.svg">
-  <link rel="canonical" href="https://blvxx.github.io/portfolio/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="assets/site.js" defer></script>
-  <title>blvxx — Python Developer · Backend & API · QA Automation</title>
-</head>
-<body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
-
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="index.html" aria-label="blvxx — главная">blvxx</a>
-      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span>Меню</span>
-      </button>
-      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
-        <a href="#projects">Проекты</a>
-        <a href="case-studies.html">Разборы</a>
-        <a href="#services">Услуги</a>
-        <a href="#about">Обо мне</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <div class="site-header__actions">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" title="Переключить тему" aria-pressed="false">
-          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
-        </button>
-        <a class="button button--small button--primary" href="#contact">Написать <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero section--first" id="focus" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Python · Backend · Quality</p>
-          <h1 id="hero-title">blvxx</h1>
-          <p class="hero-role">Python Developer <span>·</span> Backend &amp; API <span>·</span> QA Automation</p>
-          <p class="hero-lead">Разрабатываю backend и API, автоматизирую проверки и разбираю технические сбои. Соединяю опыт Application Support L1/L2 с Python, SQL, Linux и инженерной практикой тестирования.</p>
-          <div class="hero-actions">
-            <a class="button button--primary" href="#about">Обо мне <span aria-hidden="true">↗</span></a>
-            <a class="button button--secondary" href="https://t.me/blvlxx" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
-            <a class="button button--quiet" href="https://github.com/blvxx" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-tags" aria-label="Ключевые направления">
-            <span>Python</span><span>FastAPI</span><span>REST API</span><span>pytest</span><span>Playwright</span><span>PostgreSQL</span><span>Linux</span>
-          </div>
-        </div>
-
-        <aside class="hero-visual hero-visual--illustrated reveal" aria-label="Иллюстрация инженерного рабочего пространства и подтверждённый фрагмент Support L2 Lab">
-          <div class="hero-art-shell">
-            <img class="hero-art" src="assets/hero-workspace.svg" alt="Векторная иллюстрация рабочего места blvxx: монитор с кодом, серверные блоки, растения и сигнальные потоки между компонентами." width="640" height="470" fetchpriority="high" decoding="async">
-            <div class="hero-art-caption"><span>BLVXX / ENGINEERING LAB</span><strong>Build · Probe · Verify</strong></div>
-          </div>
-          <div class="terminal-card terminal-card--floating" aria-label="Подтверждённый фрагмент результатов Application Support L2 Lab">
-            <div class="terminal-card__bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>support-l2 / sample report</span><span>JSONL</span></div>
-            <div class="terminal-card__body">
-              <p class="terminal-command"><span aria-hidden="true">$</span> python application-support-l2-lab/src/log_triage.py<br><em>--input application-support-l2-lab/samples/payment-api.jsonl</em></p>
-              <div class="terminal-row"><span>p95 latency</span><strong>2 200 ms</strong></div>
-              <div class="terminal-row"><span>HTTP 5xx rate</span><strong>42.86%</strong></div>
-              <div class="terminal-row"><span>dataset</span><strong class="terminal-ok">synthetic</strong></div>
-              <p class="terminal-footnote">Показатели воспроизводимого учебного набора, не production SLO.</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="proof-strip" aria-label="Проверяемые инженерные результаты">
-      <div class="wrap proof-grid">
-        <div class="proof-item"><strong>31</strong><span>pytest-кейс<br>Booking API</span></div>
-        <div class="proof-item"><strong>177</strong><span>pytest-тестов<br>WB Operations · Python 3.11/3.12</span></div>
-        <div class="proof-item"><strong>24</strong><span>Playwright-сценария<br>Checkout Regression</span></div>
-        <div class="proof-item"><strong>10</strong><span>Linux support<br>сценариев</span></div>
-        <div class="proof-item"><strong>0.1.0a4</strong><span>публичная Alpha<br>HookStorm</span></div>
-      </div>
-    </section>
-
-    <div class="truth-note wrap reveal" id="transparency">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
-      <p><strong>Инженерная честность.</strong> Учебные инциденты и данные синтетические. Количество тестов относится только к указанным наборам; зелёный CI подтверждает конкретный запуск, а не сертификацию или готовность внешней системы к production.</p>
-    </div>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="section-kicker">01 / Флагманские работы</p><h2 id="projects-title">Начни отсюда</h2></div>
-          <p>Три проекта, которые лучше всего показывают мой подход: создавать инструменты, проверять поведение систем и объяснять инженерные решения.</p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="project-card project-card--featured reveal">
-            <div class="project-card__top"><span class="project-type">OPEN SOURCE · PYTHON CLI</span><span class="status-pill">Public Alpha</span></div>
-            <div class="project-card__heading"><img class="project-card__art" src="assets/project-hookstorm.svg" alt="Иллюстрация доставки webhook-событий между сервисами." width="180" height="160" loading="lazy" decoding="async"><h3>HookStorm</h3></div>
-            <p class="project-card__summary">Проверка webhook-интеграций на повторы, дубликаты, порядок доставки, подписи и неоднозначные подтверждения.</p>
-            <div class="project-proof"><strong>v0.1.0a4</strong><span>последний опубликованный pre-release</span></div>
-            <ul class="project-points"><li>YAML-сценарии, локальная история и отчёты HTML / JSON / JUnit.</li><li>Локальный инструмент для тестирования выбранного приёмника, не production relay или hosted SaaS.</li></ul>
-            <div class="project-links"><a href="case-studies.html#hookstorm">Разбор проекта <span>↗</span></a><a href="https://github.com/blvxx/HookStorm">Исходный код <span>↗</span></a><a href="https://github.com/blvxx/HookStorm/actions">CI <span>↗</span></a></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__top"><span class="project-type">APPLICATION SUPPORT · L2</span><span class="status-pill status-pill--soft">Synthetic lab</span></div>
-            <div class="project-card__heading"><img class="project-card__art" src="assets/project-support.svg" alt="Иллюстрация серверов и сигнала мониторинга." width="180" height="160" loading="lazy" decoding="async"><h3>Application Support L2 Lab</h3></div>
-            <p class="project-card__summary">Разбор нестабильного Payment API: корреляция логов, latency, HTTP 5xx и безопасная диагностика состояния данных.</p>
-            <div class="project-proof"><strong>9</strong><span>unit-тестов в L2 Lab</span></div>
-            <ul class="project-points"><li>p95 latency, HTTP 5xx rate, PostgreSQL read-only SQL и RCA.</li><li>Синтетические JSONL-логи и воспроизводимый сценарий расследования.</li></ul>
-            <div class="project-links"><a href="case-studies.html#support">Разбор <span>↗</span></a><a href="https://github.com/blvxx/application-support-labs/tree/main/application-support-l2-lab">Код и материалы <span>↗</span></a><a href="https://github.com/blvxx/application-support-labs/actions">CI <span>↗</span></a></div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__top"><span class="project-type">API TESTING · E2E</span><span class="status-pill status-pill--soft">Runnable cases</span></div>
-            <div class="project-card__heading"><img class="project-card__art" src="assets/project-booking.svg" alt="Иллюстрация API-бронирования с календарём и отметкой проверки." width="180" height="160" loading="lazy" decoding="async"><h3>QA / Booking API</h3></div>
-            <p class="project-card__summary">Контрактное тестирование API бронирования и автоматизация критичных пользовательских сценариев оформления заказа.</p>
-            <div class="project-proof"><strong>31 + 24</strong><span>pytest-кейса и Playwright-сценария</span></div>
-            <ul class="project-points"><li>Валидация, авторизация, идемпотентность и переходы состояний.</li><li>Checkout Regression: корзина, цены, скидки и остатки.</li></ul>
-            <div class="project-links"><a href="case-studies.html#qa">Разбор <span>↗</span></a><a href="https://github.com/blvxx/qa-engineering-labs/tree/main/qa-cases/api-contract-negative">Booking API <span>↗</span></a><a href="https://github.com/blvxx/qa-engineering-labs/actions/workflows/qa-booking-api.yml">CI <span>↗</span></a></div>
-          </article>
-        </div>
-        <p class="section-tail"><a class="text-link" href="case-studies.html">Все инженерные разборы <span>↗</span></a></p>
-      </div>
-    </section>
-
-    <section class="section section--tint" id="more-projects" aria-labelledby="more-projects-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="section-kicker">02 / Портфолио</p><h2 id="more-projects-title">Ещё проекты</h2></div>
-          <p>Короткий обзор остальных направлений. Детали реализации, ограничения и CI — на страницах проектов и в инженерных разборах.</p>
-        </div>
-        <div class="more-grid">
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">DATA · STREAMLIT</span><img class="mini-project__art" src="assets/project-smartstock.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>SmartStock</h3><p>ETL, аналитические витрины, прогноз спроса и Streamlit для данных складских операций.</p><a href="case-studies.html#smartstock">Разбор и код <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">MARKETPLACE · QA</span><img class="mini-project__art" src="assets/project-wbops.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>WB Operations Intelligence</h3><p>Операционная аналитика, сверка остатков и тестируемые правила качества данных.</p><a href="https://github.com/blvxx/WB-Operations-Intelligence">Репозиторий · 177 pytest-тестов <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">ANALYTICS</span><img class="mini-project__art" src="assets/project-analytics.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Data Analytics</h3><p>Пять аналитических кейсов с проектами, дашбордами и разбором данных.</p><a href="https://blvxx.github.io/Data-Analytics-Projects-Dashboards/">Открыть дашборды <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">DATA QUALITY</span><img class="mini-project__art" src="assets/project-fluxus.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Fluxus Lima</h3><p>Контроль качества товарных каталогов и проверка табличных данных.</p><a href="https://github.com/blvxx/Fluxus-Lima-Excel.CSV">Репозиторий <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">INCIDENT · RCA</span><img class="mini-project__art" src="assets/project-incident.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Incident Investigation</h3><p>Разбор платёжного webhook-сценария: факты, временная шкала, гипотезы и RCA.</p><a href="https://github.com/blvxx/application-support-labs/tree/main/incident-lab">Кейс расследования <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">LINUX · SUPPORT</span><img class="mini-project__art" src="assets/project-linux.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Linux Support Lab</h3><p>Десять практических сценариев диагностики Linux, сервисов и сетевых проблем.</p><a href="https://github.com/blvxx/application-support-labs/tree/main/support-engineering-lab">Лаборатория <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">SERVICE DESK</span><img class="mini-project__art" src="assets/project-helpdesk.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Help Desk Lab</h3><p>Восемь кейсов первой линии: приём обращения, приоритизация и эскалация.</p><a href="https://github.com/blvxx/application-support-labs/tree/main/help-desk-operations-lab">Кейсы и материалы <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">PYTHON · BACKEND</span><img class="mini-project__art" src="assets/project-backend.svg" alt="" aria-hidden="true" width="90" height="80" loading="lazy" decoding="async"></div><h3>Python Backend Projects</h3><p>Набор backend-проектов и интеграций с API, автоматизацией и данными.</p><a href="https://github.com/blvxx/python-backend-projects">Репозиторий <span>↗</span></a></article>
-          <article class="mini-project reveal"><div class="mini-project__top"><span class="mini-project__type">FINTECH · LOCAL MVP</span></div><h3>RXB — Разбор удержаний</h3><p>Локальный прототип проверки отчётов Wildberries: полнота выгрузки, кандидаты на ручную проверку и XLSX-отчёт. Точность ещё проверяется на обезличенных выгрузках продавцов.</p><a href="https://github.com/blvxx/RXB">Исходный код · ограничения <span>↗</span></a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="approach" aria-labelledby="approach-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="section-kicker">03 / Метод</p><h2 id="approach-title">Как я работаю</h2></div>
-          <p>Сначала факты и влияние на пользователя, затем проверяемая причина и безопасное решение. Не маскирую гипотезу под установленный факт.</p>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item reveal"><span class="timeline-number">01</span><div><h3>Влияние</h3><p>Что сломано, кого затронуло и насколько критичен сценарий.</p></div></li>
-          <li class="timeline-item reveal"><span class="timeline-number">02</span><div><h3>Факты</h3><p>Логи, статусы, запросы, временная шкала и недавние изменения.</p></div></li>
-          <li class="timeline-item reveal"><span class="timeline-number">03</span><div><h3>Причина</h3><p>Проверка гипотез по слоям: сеть, API, приложение, база и зависимости.</p></div></li>
-          <li class="timeline-item reveal"><span class="timeline-number">04</span><div><h3>Проверка</h3><p>Воспроизведение, тест исправления и контроль побочных эффектов.</p></div></li>
-          <li class="timeline-item reveal"><span class="timeline-number">05</span><div><h3>Документация</h3><p>Итог, ограничения, RCA, эскалация и шаги профилактики.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section--tint" id="architecture" aria-labelledby="architecture-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="section-kicker">04 / Архитектура</p><h2 id="architecture-title">Схемы инженерных процессов</h2></div>
-          <p>Три схемы для быстрого знакомства с подходом к расследованию, QA и webhook-проверкам. Оригинальные SVG имеют тёмный холст — он сохранён внутри контрастной подложки.</p>
-        </div>
-        <div class="diagram-grid">
-          <article class="diagram-card reveal">
-            <div class="diagram-visual"><img src="https://raw.githubusercontent.com/blvxx/application-support-labs/main/docs/incident-investigation-flow.svg" alt="Схема расследования инцидента: обращение, диагностика, корреляция данных, восстановление и RCA" loading="lazy" decoding="async"></div>
-            <div class="diagram-caption"><h3>Incident Investigation</h3><p>От первичного сигнала до обоснованного RCA.</p><a href="https://github.com/blvxx/application-support-labs/blob/main/docs/incident-investigation-flow.svg">Открыть SVG <span>↗</span></a></div>
-          </article>
-          <article class="diagram-card reveal">
-            <div class="diagram-visual"><img src="https://raw.githubusercontent.com/blvxx/qa-engineering-labs/main/docs/qa-quality-gates.svg" alt="Схема QA quality gates: требования, тест-дизайн, выполнение, доказательства и решение о выпуске" loading="lazy" decoding="async"></div>
-            <div class="diagram-caption"><h3>QA Quality Gates</h3><p>От критериев приёмки к доказательствам качества.</p><a href="https://github.com/blvxx/qa-engineering-labs/blob/main/docs/qa-quality-gates.svg">Открыть SVG <span>↗</span></a></div>
-          </article>
-          <article class="diagram-card reveal">
-            <div class="diagram-visual"><img src="https://raw.githubusercontent.com/blvxx/HookStorm/main/docs/webhook-test-lifecycle.svg" alt="Схема HookStorm: сценарий, отправитель, модель отказов, получатель, проверки и отчёт" loading="lazy" decoding="async"></div>
-            <div class="diagram-caption"><h3>HookStorm Lifecycle</h3><p>Как сценарий превращается в воспроизводимый отчёт.</p><a href="https://github.com/blvxx/HookStorm/blob/main/docs/webhook-test-lifecycle.svg">Открыть SVG <span>↗</span></a></div>
-          </article>
-        </div>
-        <p class="section-tail"><a class="text-link" href="engineering-map.html">Карта всей инженерной системы и остальные схемы <span>↗</span></a></p>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-copy reveal">
-          <p class="section-kicker">05 / О бренде</p>
-          <h2 id="about-title">Инженерный подход без лишнего шума</h2>
-          <p>blvxx — инженерная практика на стыке Python-разработки, backend и API, QA Automation и Application Support L1/L2. В центре — диагностика, приоритизация, SQL, Linux, анализ логов и автоматизация повторяемых проверок.</p>
-          <p>Мне важно, чтобы результат можно было запустить, проверить и объяснить: от теста и CI до схемы архитектуры и понятного отчёта.</p>
-          <a class="text-link" href="https://github.com/blvxx">Проверить открытые проекты на GitHub <span>↗</span></a>
-        </div>
-        <aside class="about-side reveal">
-          <div class="honesty-card">
-            <span class="honesty-card__label">TRANSPARENCY / 01</span>
-            <h3>Что подтверждено</h3>
-            <p>В портфолио явно разделены реализованный код, синтетические лаборатории, подготовленные функции и публичные релизы.</p>
-            <p>Тестовые метрики относятся только к названным наборам. CI показывает результат конкретного workflow, а не сертификацию продукта.</p>
-          </div>
-          <div class="stack-card" id="toolkit">
-            <h3>Инструменты в работе</h3>
-            <p><strong>Backend &amp; API:</strong> Python · FastAPI · REST · Postman · SQL · PostgreSQL · Redis</p>
-            <p><strong>QA automation:</strong> pytest · Playwright · API contracts · GitHub Actions</p>
-            <p><strong>Systems &amp; support:</strong> Windows · Linux · Active Directory · PowerShell · systemd · journalctl · Nginx · DNS · TLS · TCP/IP · VPN · Jira</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--tint" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="section-kicker">06 / Услуги</p><h2 id="services-title">Чем могу быть полезен</h2></div>
-          <p>Два отдельных направления — техническая проверка интеграций и разработка сайтов. У каждого своя страница и понятный объём работ.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card service-card--primary reveal">
-            <span class="service-card__eyebrow">INTEGRATION QA / PILOT</span>
-            <h3>Проверка API и webhook-интеграций</h3>
-            <p>Проверка повторов событий, сбоев синхронизации, обработки ошибок и расхождений данных с письменным отчётом по результатам.</p>
-            <div class="service-price"><strong>€99</strong><span>вводный пилот</span></div>
-            <p class="service-boundary">Только sandbox/staging и синтетические или очищенные тестовые данные. Полные границы и ограничения — на странице услуги.</p>
-            <div class="service-links"><a class="button button--primary" href="integration-qa-ru.html">Условия пилота <span>↗</span></a><a class="text-link" href="integration-qa.html" lang="en">English page <span>↗</span></a></div>
-          </article>
-          <article class="service-card reveal">
-            <span class="service-card__eyebrow">WEB DEVELOPMENT</span>
-            <h3>Веб-разработка</h3>
-            <p>Отдельная витрина сайтов и digital-услуг: примеры, форматы и условия вынесены за пределы инженерного портфолио.</p>
-            <a class="text-link" href="https://blvxx.github.io/Web-Development-Services/">Открыть витрину веб-разработки <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-panel reveal">
-          <div class="contact-copy">
-            <p class="section-kicker">07 / Контакты</p>
-            <h2 id="contact-title">Есть задача? Давайте обсудим.</h2>
-            <p>Напишите, какую роль закрываете или какую интеграцию нужно проверить. Полезно сразу приложить стек, ссылку на проект и короткое описание задачи.</p>
-          </div>
-          <div class="contact-actions">
-            <a class="contact-link contact-link--primary" href="mailto:blvx8x@gmail.com">blvx8x@gmail.com <span>↗</span></a>
-            <a class="contact-link" href="https://t.me/blvlxx" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
-            <a class="contact-link" href="https://github.com/blvxx" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div class="site-footer__brand"><a class="brand" href="index.html">blvxx</a><span>blvxx · Python Developer</span></div>
-      <nav class="footer-nav" aria-label="Дополнительные страницы">
-        <a href="now.html">Сейчас</a><a href="journal.html">Журнал</a><a href="engineering-map.html">Карта системы</a><a href="ci-status.html">CI Evidence</a><a href="case-studies.html">Разборы</a><a href="https://github.com/blvxx/portfolio">Исходники сайта</a>
-      </nav>
-      <span class="footer-copyright">© <span id="current-year">2026</span> blvxx</span>
-    </div>
-  </footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20103F" />
+    <meta name="color-scheme" content="light dark" />
+    <title>blvxx — Python Developer · Backend & API · QA Automation</title>
+    <meta name="description" content="Инструменты, API и автоматизированные системы: разработка, проверка надёжности, интеграционное тестирование. Проекты, тесты и инженерные разборы." />
+    <link rel="canonical" href="https://blvxx.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blvxx.github.io/portfolio/" />
+    <meta property="og:title" content="blvxx — Python Developer · Backend & API · QA Automation" />
+    <meta property="og:description" content="Создаю инструменты, API и автоматизированные системы. Проверяю их надёжность и довожу до рабочего состояния." />
+    <meta property="og:image" content="https://blvxx.github.io/portfolio/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="blvxx — Python Developer · Backend & API · QA Automation" />
+    <meta name="twitter:description" content="Инструменты, API, автоматизация и инженерные разборы." />
+    <meta name="twitter:image" content="https://blvxx.github.io/portfolio/og-image.svg" />
+    <script>
+      (function () {
+        var theme = localStorage.getItem('blvxx-theme');
+        if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -23,11 +23,11 @@ Light-first engineering editorial with a more expressive visual layer: warm-neut
 
 ## Typography
 
-No third-party font request is made. The CSS prefers locally installed Manrope / Inter for display and body text and JetBrains Mono / IBM Plex Mono for technical details, then uses platform fallbacks (Segoe UI, system-ui, Cascadia Code, Consolas). No WOFF2 binaries are included yet; add only licensed local font files supplied by the owner to `assets/fonts/`. Do not add a remote Google Fonts import.
+No third-party font request is made. The React build uses system font stacks (Segoe UI / Inter / system-ui and Cascadia Code / Consolas), then falls back to platform defaults. No WOFF2 binaries are included; do not add a remote Google Fonts import.
 
 ## Motion and illustration
 
-- `assets/hero-workspace.svg` is the large, responsive hero illustration. It contains only decorative art, not fake metrics or a fake product screenshot.
+- Legacy static pages may still use `assets/hero-workspace.svg`. The React homepage Hero uses the approved Japanese drift-car photo with a restrained violet treatment; the current source references the Pexels image directly and should be moved to a local, reviewed asset before treating the dependency as permanent.
 - `assets/project-*.svg` are individual project motifs; keep their alt text empty when used as decoration.
 - The hero signal points, orbit, terminal caret and card hover/reveal effects use short, low-amplitude CSS/SVG animation.
 - All non-essential animation must stop under `prefers-reduced-motion: reduce`.
