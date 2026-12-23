@@ -5,7 +5,7 @@ interface HeroProps {
 }
 
 const HERO_PHOTO =
-  'https://images.pexels.com/photos/41651681/pexels-photo-41651681.jpeg?auto=compress&cs=tinysrgb&w=1600';
+  'https://images.pexels.com/photos/15646673/pexels-photo-15646673.jpeg?auto=compress&cs=tinysrgb&w=1800';
 
 export default function Hero({ t }: HeroProps) {
   return (
@@ -102,6 +102,14 @@ export default function Hero({ t }: HeroProps) {
               <span>
                 {t('hero.photoLabel')}
                 <strong>Build · Probe · Verify</strong>
+                <a
+                  className="hero-photo-credit"
+                  href="https://www.pexels.com/photo/nissan-silvia-s14-on-drifting-on-a-track-15646673/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Photo: Jvxhn Visuals / Pexels
+                </a>
               </span>
               <span className="flex items-center gap-2">
                 <Terminal className="h-4 w-4 text-[#B8F05B]" />
