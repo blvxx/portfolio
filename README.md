@@ -25,7 +25,7 @@ npm run build
 python scripts/validate_portfolio.py
 ```
 
-GitHub Pages публикует содержимое `dist/` через workflow `.github/workflows/deploy-pages.yml`. Для этого в Settings → Pages источник должен быть установлен на GitHub Actions. Публичный адрес остаётся `https://blvxx.github.io/portfolio/`.
+GitHub Pages публикует содержимое `dist/` через workflow `.github/workflows/deploy-pages.yml`. В Settings → Pages источник должен быть установлен на GitHub Actions. Публикация запускается автоматически при push в `main`; при необходимости её также можно запустить вручную через Actions → Deploy to GitHub Pages → Run workflow (ветка `main`). Публичный адрес остаётся `https://blvxx.github.io/portfolio/`.
 
 
 ## Сильнейшие проекты
