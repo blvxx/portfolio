@@ -425,7 +425,7 @@ REACT_ANCHORS = {
 
 REACT_REQUIRED_MARKERS = {
     "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
-    "src/components/Hero.tsx": ('id="focus"', "HERO_BRAND_IMAGE", "hero-brand-showcase", "blvxx-brand-header.webp", 'href="#projects"'),
+    "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "hero-photo-frame", "images.pexels.com", 'href="#projects"'),
     "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyId"),
     "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs", "smartstock", "wbops", "backend", "support"),
     "src/components/EngineeringMap.tsx": ('id="engineering-map"', "FastAPI", "Playwright", "PostgreSQL"),
@@ -458,15 +458,6 @@ def validate_react_source(errors: list[str]) -> None:
             if marker not in source:
                 errors.append(f"{relative_path}: required React marker missing: {marker}")
 
-    brand_asset = ROOT / "src" / "assets" / "blvxx-brand-header.webp"
-    try:
-        with brand_asset.open("rb") as image_file:
-            signature = image_file.read(12)
-    except OSError as exc:
-        errors.append(f"Missing BLVXX hero image asset: {exc}")
-    else:
-        if len(signature) != 12 or signature[:4] != b"RIFF" or signature[8:12] != b"WEBP":
-            errors.append("src/assets/blvxx-brand-header.webp: invalid WebP file header")
 
 
 
