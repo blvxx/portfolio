@@ -13,7 +13,7 @@ const dict: Record<Lang, Record<string, string>> = {
     'nav.contact': 'Контакт',
     'hero.badge': 'BLVXX Performance Lab / Independent Engineering',
     'hero.headlineTop': 'Инженерия',
-    'hero.headlineBottom': 'в движении.',
+    'hero.headlineBottom': 'в движении',
     'hero.role': 'Python Developer · Backend & API · QA Automation',
     'hero.lead': 'Создаю backend-инструменты, API и интеграции для бизнес-процессов — затем проверяю их на сбои, граничные случаи и качество данных. Показываю не обещания, а код, тесты и воспроизводимые результаты.',
     'hero.discuss': 'Обсудить задачу',
