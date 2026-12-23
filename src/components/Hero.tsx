@@ -99,32 +99,6 @@ export default function Hero({ t }: HeroProps) {
                   opacity="0.45"
                 />
               </g>
-              <circle cx="380" cy="470" r="8" fill="#B8F05B" stroke="#090B12" strokeWidth="4" />
-              <circle cx="380" cy="470" r="19" fill="none" stroke="#B8F05B" strokeOpacity="0.58" strokeWidth="2" />
-              <g>
-                <rect
-                  x="400"
-                  y="448"
-                  width="150"
-                  height="38"
-                  rx="10"
-                  fill="#090B12"
-                  fillOpacity="0.76"
-                  stroke="#B8F05B"
-                  strokeOpacity="0.24"
-                />
-                <text
-                  x="415"
-                  y="472"
-                  fill="#FFFFFF"
-                  opacity="0.9"
-                  fontFamily="IBM Plex Mono, monospace"
-                  fontSize="12"
-                  letterSpacing="1.5"
-                >
-                  CHECKPOINT 01
-                </text>
-              </g>
             </svg>
 
             <div className="hero-readout">
