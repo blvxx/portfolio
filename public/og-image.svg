@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20103F"/>
+      <stop offset="1" stop-color="#472683"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity="0.25" stroke="#B7A6F0" stroke-width="2" fill="none">
+    <path d="M-50 500 Q 300 430 700 480 T 1250 440" stroke-dasharray="8 14"/>
+    <path d="M-50 560 Q 350 490 800 540 T 1250 500" stroke-dasharray="8 14"/>
+  </g>
+  <g transform="translate(700 300) scale(6.5)">
+    <path d="M4 22 L14 10 Q17 6 23 6 H32 Q38 6 43 10 L48 14 Q52 16 52 20 V23 Q52 25 50 25 H6 Q4 25 4 22 Z" fill="#E9E5FB"/>
+    <path d="M16 12 Q18 9 23 9 H27 V15 H14 Z" fill="#20103F"/>
+    <path d="M29 9 H32 Q37 9 41 12 L43 15 H29 Z" fill="#20103F"/>
+    <circle cx="15" cy="25" r="5" fill="#0d0a12" stroke="#B7A6F0" stroke-width="1.6"/>
+    <circle cx="41" cy="25" r="5" fill="#0d0a12" stroke="#B7A6F0" stroke-width="1.6"/>
+  </g>
+  <text x="80" y="180" font-family="Manrope, sans-serif" font-size="88" font-weight="800" fill="#FAFAF7" letter-spacing="-2">blvxx</text>
+  <text x="82" y="236" font-family="JetBrains Mono, monospace" font-size="26" fill="#B7A6F0" letter-spacing="6">PYTHON · BACKEND · QA AUTOMATION</text>
+</svg>

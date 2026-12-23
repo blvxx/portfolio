@@ -3,3 +3,11 @@ project-registry-status.json
 repository-health-report.json
 __pycache__/
 *.py[cod]
+
+# React / Vite build outputs
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example

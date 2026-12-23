@@ -2,6 +2,24 @@
 
 **Plan date:** 2026-12-18
 
+## React portfolio migration — 23 December 2026
+
+**Status:** implementation prepared on `feat/portfolio-react-redesign`; not merged or published.
+
+- [x] Add React + TypeScript + Vite shell while keeping the static GitHub Pages output.
+- [x] Add Hero with the approved drift-car visual, project cards, case studies, Engineering Map, CI Evidence, services, About and Contact sections.
+- [x] Preserve legacy HTML pages, styles, assets, docs, robots and sitemap through a post-build copy step.
+- [x] Add Node quality checks and a GitHub Pages deployment workflow.
+- [x] Adapt the page validator to check the React shell and source components while retaining validation of legacy pages.
+- [ ] Review the integrated Preview on desktop and mobile.
+- [ ] Verify all legacy URLs and internal anchors after the production build.
+- [ ] Switch Pages source from branch root to GitHub Actions only after the integration PR is accepted.
+- [ ] Run full portfolio validation and deploy smoke against the exact merge commit.
+
+The live site remains on the existing deployment until all review and acceptance steps pass.
+
+
+
 ## P0 — trust and content freshness
 
 - [ ] Complete a full review of every flagship repository, including open PRs and release state; record the exact revision checked.

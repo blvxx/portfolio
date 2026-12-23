@@ -6,6 +6,28 @@
 
 **[Открыть инженерную лабораторию](https://blvxx.github.io/portfolio/)** · **[Payment Integration Assurance pilot](https://blvxx.github.io/portfolio/integration-qa.html)** · **[Payment Integration Assurance — русский](https://blvxx.github.io/portfolio/integration-qa-ru.html)** · **[Now / Текущая работа](https://blvxx.github.io/portfolio/now.html)** · **[Engineering Journal](https://blvxx.github.io/portfolio/journal.html)** · **[Engineering Case Studies](https://blvxx.github.io/portfolio/case-studies.html)** · **[Engineering System Map](https://blvxx.github.io/portfolio/engineering-map.html)** · [GitHub profile](https://github.com/blvxx) · [Public project registry](docs/project-registry.json) · [Registry check workflow](https://github.com/blvxx/portfolio/actions/workflows/project-registry.yml)
 
+
+## Локальная разработка сайта
+
+Главная страница собирается из React + TypeScript + Vite в статический сайт для GitHub Pages. Старые HTML-страницы, документы, изображения и sitemap сохраняются и копируются в `dist/` при production-сборке.
+
+```bash
+npm ci
+npm run dev
+```
+
+Проверки перед публикацией:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+python scripts/validate_portfolio.py
+```
+
+GitHub Pages публикует содержимое `dist/` через workflow `.github/workflows/deploy-pages.yml`. Для этого в Settings → Pages источник должен быть установлен на GitHub Actions. Публичный адрес остаётся `https://blvxx.github.io/portfolio/`.
+
+
 ## Сильнейшие проекты
 
 Сначала — наиболее глубокие и проверяемые реализации. Концепты, локальные прототипы и проекты на синтетических данных явно отделены от опубликованных продуктов и live-систем.

@@ -41,7 +41,7 @@ EXPECTED_LANG = {
 }
 
 REQUIRED_IDS = {
-    "index.html": {"focus", "projects", "services", "architecture", "approach", "toolkit", "transparency", "contact"},
+    "index.html": {"root"},
     "integration-qa.html": {"service", "coverage", "demo", "csv-demo", "pilot", "process", "limits", "contact"},
     "integration-qa-ru.html": {"service", "coverage", "demo", "csv-demo", "pilot", "process", "limits", "contact"},
     "now.html": {"focus", "next"},
@@ -415,12 +415,58 @@ class PageParser(HTMLParser):
             self.title_text += data.strip()
 
 
+
+
+REACT_ANCHORS = {
+    "focus", "projects", "case-studies", "fluxus", "qa", "hookstorm",
+    "engineering-map", "ci-evidence", "services", "about", "contact",
+}
+
+
+REACT_REQUIRED_MARKERS = {
+    "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
+    "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "images.pexels.com", 'href="#projects"'),
+    "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyLinks"),
+    "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs"),
+    "src/components/EngineeringMap.tsx": ('id="engineering-map"', "FastAPI", "Playwright", "PostgreSQL"),
+    "src/components/CiEvidence.tsx": ('id="ci-evidence"', "github.com/", "workflow.purpose[language]"),
+    "src/components/Services.tsx": ('id="services"', "services.backendTitle", "services.qaTitle"),
+    "src/components/About.tsx": ('id="about"', "PostgreSQL", "GitHub Actions"),
+    "src/components/Contact.tsx": ('id="contact"', "blvx8x@gmail.com", "t.me/blvlxx"),
+    "src/components/Header.tsx": ("#projects", "#case-studies", "#engineering-map", "#ci-evidence", "#services", "journal.html"),
+    "src/components/Footer.tsx": ("journal.html", "now.html", "github.com/blvxx/portfolio"),
+    "src/i18n.ts": ("'nav.projects'", "'nav.caseStudies'", "'nav.services'", "'contact.title'"),
+    "src/index.css": ("prefers-reduced-motion", ".reveal.is-visible"),
+}
+
+
+def validate_react_source(errors: list[str]) -> None:
+    """Validate visible React sections when index.html is a Vite shell."""
+    if not (ROOT / "src" / "App.tsx").is_file():
+        return
+    for relative_path, markers in REACT_REQUIRED_MARKERS.items():
+        path = ROOT / relative_path
+        if not path.is_file():
+            errors.append(f"Missing React portfolio source: {relative_path}")
+            continue
+        try:
+            source = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append(f"Cannot read React portfolio source {relative_path}: {exc}")
+            continue
+        for marker in markers:
+            if marker not in source:
+                errors.append(f"{relative_path}: required React marker missing: {marker}")
+
+
+
 def main() -> int:
     errors: list[str] = []
     pages: dict[str, PageParser] = {}
     validate_project_registry(errors)
     validate_ci_status_snapshot(errors)
     validate_ci_test_metrics_snapshot(errors)
+    validate_react_source(errors)
 
     for filename in HTML_FILES:
         path = ROOT / filename
@@ -524,7 +570,10 @@ def main() -> int:
                 if target_parser is None:
                     target_parser = PageParser()
                     target_parser.feed(target_file.read_text(encoding="utf-8"))
-                if unquote(parsed.fragment) not in set(target_parser.ids):
+                available_ids = set(target_parser.ids)
+                if target == "index.html" and (ROOT / "src" / "App.tsx").is_file():
+                    available_ids.update(REACT_ANCHORS)
+                if unquote(parsed.fragment) not in available_ids:
                     errors.append(f"{filename}: broken anchor: {href}")
 
     sitemap = ROOT / "sitemap.xml"
