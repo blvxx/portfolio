@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T11:32:42+00:00",
-  "source_snapshot_generated_at": "2026-12-24T11:31:52+00:00",
+  "generated_at": "2026-12-24T14:03:44+00:00",
+  "source_snapshot_generated_at": "2026-12-24T14:03:10+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
   "repository_count": 13,
   "target_count": 39,
   "summary": {
-    "targets_with_reports": 24,
-    "total_test_executions": 7932,
-    "passed": 7665,
+    "targets_with_reports": 25,
+    "total_test_executions": 8173,
+    "passed": 7906,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -184,16 +184,38 @@
       "targets": [
         {
           "target_id": "portfolio-validation",
-          "status": "in_progress",
+          "status": "available",
           "run": {
-            "run_id": 51575970488,
-            "head_sha": "fb0c3771ebc3c398a4d41e565fdc6ac04abca8af",
+            "run_id": 51577924586,
+            "head_sha": "a559611b89737eca8a83d7f41dc4e5393618d6dc",
             "exact_sha": true,
-            "created_at": "2026-12-24T11:31:35Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51575970488",
-            "conclusion": null
+            "created_at": "2026-12-24T11:43:52Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51577924586",
+            "conclusion": "success"
           },
-          "metrics": null
+          "artifact_count": 1,
+          "oversized_artifacts": 0,
+          "download_attempts": 1,
+          "downloaded_artifacts": 1,
+          "failed_downloads": 0,
+          "download_errors": {},
+          "parsed_artifacts": 1,
+          "parse_warnings": 0,
+          "report_files": [
+            "portfolio-validation-junit.xml"
+          ],
+          "metrics": {
+            "total": 67,
+            "passed": 67,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "unique_test_cases": 67,
+            "frameworks": [
+              "junit"
+            ]
+          }
         },
         {
           "target_id": "public-repository-health",
@@ -957,11 +979,11 @@
           "target_id": "fluxus-ci",
           "status": "available",
           "run": {
-            "run_id": 51087078176,
-            "head_sha": "b05481b291c839f73314b23bd2809e9f481133af",
+            "run_id": 51599092120,
+            "head_sha": "de8fe415b9da6a8f4ad48dae5304632d9a287c17",
             "exact_sha": true,
-            "created_at": "2026-12-22T14:49:16Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176",
+            "created_at": "2026-12-24T13:54:43Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51599092120",
             "conclusion": "success"
           },
           "artifact_count": 7,
@@ -976,13 +998,13 @@
             "fluxus-lima-junit.xml"
           ],
           "metrics": {
-            "total": 1626,
-            "passed": 1626,
+            "total": 1800,
+            "passed": 1800,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
             "flaky": 0,
-            "unique_test_cases": 271,
+            "unique_test_cases": 300,
             "frameworks": [
               "junit"
             ]
