@@ -7,9 +7,9 @@ interface ContactProps {
 
 export default function Contact({ t }: ContactProps) {
   const links = [
-    { icon: Github, label: 'GitHub', href: 'https://github.com/blvxx' },
-    { icon: Send, label: 'Telegram', href: 'https://t.me/blvlxx' },
-    { icon: Mail, label: 'blvx8x@gmail.com', href: 'mailto:blvx8x@gmail.com?subject=Engineering%20task%20-%20blvxx' },
+    { icon: Send, label: 'contact.telegram', href: 'https://t.me/blvlxx', primary: true },
+    { icon: Mail, label: 'contact.email', href: 'mailto:blvx8x@gmail.com?subject=Engineering%20task%20-%20blvxx' },
+    { icon: Github, label: 'contact.github', href: 'https://github.com/blvxx' },
   ];
 
   return (
@@ -24,16 +24,16 @@ export default function Contact({ t }: ContactProps) {
           </div>
 
           <div className="contact-panel-actions">
-            {links.map(({ icon: Icon, label, href }) => (
+            {links.map(({ icon: Icon, label, href, primary }) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="contact-action"
+                className={'contact-action' + (primary ? ' contact-action-primary' : '')}
               >
                 <Icon className="h-4 w-4" />
-                {label}
+                {t(label)}
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
               </a>
             ))}

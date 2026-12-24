@@ -2239,6 +2239,17 @@
     background: rgba(255,255,255,.06);
   }
 
+  .contact-action-primary {
+    border-color: rgba(184, 240, 91, 0.62);
+    background: rgba(184, 240, 91, 0.1);
+    color: #e1f7a8;
+  }
+
+  .contact-action-primary:hover {
+    border-color: #c6f05d;
+    background: rgba(184, 240, 91, 0.17);
+  }
+
   @media (min-width: 640px) {
     .project-catalog-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
