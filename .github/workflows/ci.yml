@@ -32,6 +32,9 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: WCAG AA design token contrast
+        run: python scripts/check_design_contrast.py
+
       - name: Vite production build
         run: npm run build
 

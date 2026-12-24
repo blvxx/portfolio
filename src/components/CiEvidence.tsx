@@ -29,7 +29,7 @@ export default function CiEvidence({ t, lang }: CiEvidenceProps) {
               <article className="card flex h-full flex-col p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300">GitHub Actions</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent-strong)]">GitHub Actions</p>
                     <h3 className="mt-2 font-display text-xl font-bold">{workflow.name}</h3>
                   </div>
                   <Github className="h-5 w-5 shrink-0 text-[var(--fg-mute)]" />

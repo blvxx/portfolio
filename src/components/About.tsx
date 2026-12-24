@@ -41,7 +41,7 @@ export default function About({ t, lang }: SectionProps) {
           {items.map(([title, text], i) => (
             <Reveal key={title}>
               <div className="card h-full p-6">
-                <span className="font-display text-4xl font-bold text-brand-200 dark:text-brand-800">
+                <span className="font-display text-4xl font-bold text-[var(--accent-strong)]">
                   0{i + 1}
                 </span>
                 <h3 className="mt-3 text-lg font-bold">{title}</h3>
@@ -60,7 +60,7 @@ export default function About({ t, lang }: SectionProps) {
               {stack.map((s) => (
                 <span
                   key={s}
-                  className="rounded-lg border border-[var(--line)] bg-white px-3.5 py-1.5 font-mono text-xs text-[var(--fg-soft)] transition-colors hover:border-brand-400 hover:text-brand-600 dark:bg-night"
+                  className="rounded-lg border border-[var(--line)] bg-white px-3.5 py-1.5 font-mono text-xs text-[var(--fg-soft)] transition-colors hover:border-brand-400 hover:text-brand-600 dark:bg-night dark:hover:text-brand-300"
                 >
                   {s}
                 </span>

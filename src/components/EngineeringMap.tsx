@@ -51,7 +51,7 @@ export default function EngineeringMap({ t, lang }: EngineeringMapProps) {
           ))}
           <Reveal>
             <article className="flex h-full min-h-[190px] flex-col justify-between rounded-2xl border border-brand-200 bg-brand-50 p-6 dark:border-brand-900 dark:bg-brand-950/50">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300">{t('map.principleLabel')}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">{t('map.principleLabel')}</p>
               <p className="font-display text-xl font-bold leading-snug text-brand-950 dark:text-brand-100">{t('map.principle')}</p>
             </article>
           </Reveal>

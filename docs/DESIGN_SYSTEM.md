@@ -12,20 +12,21 @@ The balance is approximately 70% engineering portfolio, 20% JDM motorsport, and 
 
 ## Color system
 
-Dark mode is the default. Light mode remains available as a readable Fuji Pitlane-inspired alternative.
+Dark mode is the default. Light mode remains available as a readable Fuji Pitlane-inspired alternative. The values below match the active CSS tokens in `src/index.css`.
 
 | Token | Midnight Circuit | Light / Pitlane | Usage |
 |---|---|---|---|
-| `--bg` | `#090B12` | `#F3F1EB` | Page background |
-| `--bg-alt` | `#101521` | `#E9E6DE` | Alternate sections |
-| `--surface` | `#151A26` | `#FFFFFF` | Cards and panels |
-| `--surface-raised` | `#1A2130` | `#FBFAF7` | Elevated surfaces |
-| `--fg` | `#F3F4F8` | `#171B24` | Primary text |
-| `--fg-soft` | `#A7B0C2` | `#59616F` | Supporting text |
-| `--fg-mute` | `#748096` | `#7D8794` | Metadata |
-| `--line` | `#283143` | `#DEDBD3` | Borders and grid |
-| `--accent` | `#9B7BFF` | `#7256DC` | Brand violet |
-| `--signal` | `#B8F05B` | `#7D982D` | Small status/checkpoint accents |
+| `--bg` | `#101116` | `#F5F4F0` | Page background |
+| `--bg-alt` | `#171923` | `#ECE9E2` | Alternate sections |
+| `--surface` | `#1C202B` | `#FFFFFF` | Cards and panels |
+| `--surface-raised` | `#232837` | `#FBFAF7` | Elevated surfaces |
+| `--fg` | `#F5F6F8` | `#181820` | Primary text |
+| `--fg-soft` | `#ADB4C2` | `#565B68` | Supporting text |
+| `--fg-mute` | `#939DAD` | `#626977` | Metadata and secondary labels |
+| `--accent` | `#A78BFA` | `#7653E8` | Brand violet |
+| `--accent-strong` | `#BEA8FF` | `#5E3BCD` | Text links and emphasis |
+| `--on-accent` | `#101116` | `#FFFFFF` | Text on accent-filled controls |
+| `--signal` | `#C6F05D` | `#BBD94D` | Small status/checkpoint accents |
 
 Violet is the primary interaction color. Lime is reserved for small signals, active checkpoints, or verified status marks; do not use it for large text surfaces.
 
@@ -35,6 +36,8 @@ Violet is the primary interaction color. Lime is reserved for small signals, act
 - Body: DM Sans, with system fallbacks.
 - Technical labels: IBM Plex Mono, with system fallbacks.
 - Remote Google Fonts are progressively enhanced; all text remains readable using local system fallbacks.
+- Primary case-study and service descriptions use approximately 14–15 px text with generous line height.
+- Technical metadata remains compact but uses higher-contrast colors and a minimum size around 10 px; avoid placing essential information in tiny labels.
 
 Use large, condensed-feeling display hierarchy for headlines and compact uppercase mono labels for section indices, status hints, and technical metadata. Do not render important content as part of an image.
 
@@ -55,7 +58,7 @@ Use large, condensed-feeling display hierarchy for headlines and compact upperca
 Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and font stacks live in `tailwind.config.js`.
 
 - `.wrap`: centered 1280px page container.
-- `.kicker`: section index and eyebrow label.
+- `.kicker`: section index and eyebrow label; uses `--accent-strong` in both themes for consistent contrast.
 - `.card` / `.card-hover`: shared project, case study, and service surfaces.
 - `.btn-primary` / `.btn-ghost`: consistent action hierarchy.
 - `.brand-lockup`: BX mark and blvxx Performance Lab wordmark.
@@ -66,7 +69,10 @@ Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and
 ## Motion, accessibility, and performance
 
 - Respect `prefers-reduced-motion: reduce`; reveal and decorative route motion must not be required to understand content.
-- Keep visible keyboard focus and sufficient contrast.
+- Normal text and interactive text color pairs are checked against WCAG AA's 4.5:1 contrast threshold by `scripts/check_design_contrast.py`; the check runs in CI.
+- Use `--fg-mute` for secondary text only; its value must remain readable on all four page/card surfaces.
+- Active controls use `--on-accent` instead of assuming white text works on violet in both themes.
+- Keep visible keyboard focus with a 2 px `--accent-strong` outline.
 - Keep the hero image meaningful with localized alt text. Decorative SVG overlays are hidden from assistive technology.
 - Keep mobile navigation controls touch-friendly and the hero composition stacked on narrow screens.
 - Avoid invented speed, horsepower, lap-time, uptime, or test-result counters. Use real project evidence only.

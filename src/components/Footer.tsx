@@ -13,7 +13,7 @@ export default function Footer({ t }: { t: (key: string) => string }) {
             href="https://github.com/blvxx/portfolio"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-[var(--fg-mute)] transition-colors hover:text-brand-600"
+            className="font-mono text-xs text-[var(--fg-mute)] transition-colors hover:text-brand-600 dark:hover:text-brand-300"
           >
             github.com/blvxx/portfolio
           </a>
