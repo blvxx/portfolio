@@ -1,0 +1,169 @@
+name: Capture flagship project evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/capture-project-evidence.yml"
+      - "scripts/capture_project_evidence.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  capture-build:
+    name: Capture real project screens and build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@v4
+
+      - name: Check out HookStorm source at verified main SHA
+        uses: actions/checkout@v4
+        with:
+          repository: blvxx/HookStorm
+          ref: b9d6e7a2e25d5e3cd17d121e0f9adbba034d6fb2
+          path: .evidence-sources/hookstorm
+          persist-credentials: false
+
+      - name: Check out Fluxus Lima source at verified main SHA
+        uses: actions/checkout@v4
+        with:
+          repository: blvxx/Fluxus-Lima-Excel.CSV
+          ref: b05481b291c839f73314b23bd2809e9f481133af
+          path: .evidence-sources/fluxus
+          persist-credentials: false
+
+      - name: Check out QA Engineering Labs source at verified main SHA
+        uses: actions/checkout@v4
+        with:
+          repository: blvxx/qa-engineering-labs
+          ref: a20ce4e4cc4ccd765ae338131b9662df37ee94a2
+          path: .evidence-sources/qa
+          persist-credentials: false
+
+      - name: Check out RXB source at verified main SHA
+        uses: actions/checkout@v4
+        with:
+          repository: blvxx/RXB
+          ref: 0779d65161c0a9caccfff5b998fe7dba
+          path: .evidence-sources/rxb
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: .evidence-sources/fluxus/package-lock.json
+
+      - name: Install image capture tooling
+        run: |
+          python -m pip install --disable-pip-version-check Pillow playwright
+
+      - name: Generate the actual HookStorm loopback demo report
+        working-directory: .evidence-sources/hookstorm
+        run: |
+          python -m pip install .
+          mkdir -p "$RUNNER_TEMP/project-evidence"
+          hookstorm demo --format html --output "$RUNNER_TEMP/project-evidence/hookstorm-demo-report.html"
+
+      - name: Install Fluxus Lima and run its real Chromium E2E suite
+        working-directory: .evidence-sources/fluxus
+        run: |
+          python -m venv "$RUNNER_TEMP/fluxus-venv"
+          "$RUNNER_TEMP/fluxus-venv/bin/python" -m pip install .
+          npm install --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          echo "$RUNNER_TEMP/fluxus-venv/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/fluxus-venv/bin:$PATH"
+          python tests/e2e/create_fixtures.py
+          npm run test:e2e
+
+      - name: Locate Chromium installed by the Fluxus Playwright workflow
+        run: |
+          CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' | head -n 1)"
+          if [ -z "$CHROME_BIN" ]; then
+            echo "Could not locate the installed Chromium binary."
+            exit 1
+          fi
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+
+      - name: Capture actual screens and optimize into WebP
+        run: |
+          python scripts/capture_project_evidence.py \
+            --sources "$GITHUB_WORKSPACE/.evidence-sources" \
+            --generated "$RUNNER_TEMP/project-evidence"
+
+      - name: Remove temporary source checkouts
+        if: always()
+        run: rm -rf .evidence-sources .evidence-capture
+
+      - name: Commit PNG masters and WebP evidence assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source-assets/png-originals/case-studies/evidence public/images/case-studies/evidence
+          if git diff --cached --quiet; then
+            echo "Project evidence assets are already up to date."
+          else
+            git commit -m "docs(evidence): capture real project UI and report screens"
+            git push origin HEAD:main
+          fi
+
+      - name: Install portfolio dependencies
+        run: npm ci
+
+      - name: Verify portfolio TypeScript and lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Verify contrast and portfolio structure
+        run: |
+          python scripts/check_design_contrast.py
+          python scripts/validate_portfolio.py
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Verify captured evidence is included in the public build
+        run: |
+          for image in hookstorm-cli-report fluxus-playwright-report rxb-upload-ui qa-payment-ui; do
+            test -s "dist/images/case-studies/evidence/$image.webp"
+          done
+          test ! -e dist/source-assets
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy evidence-enabled portfolio
+    needs: capture-build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
