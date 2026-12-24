@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T14:03:44+00:00",
-  "source_snapshot_generated_at": "2026-12-24T14:03:10+00:00",
+  "generated_at": "2026-12-24T23:03:12+00:00",
+  "source_snapshot_generated_at": "2026-12-24T23:02:37+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -9,8 +9,8 @@
   "target_count": 39,
   "summary": {
     "targets_with_reports": 25,
-    "total_test_executions": 8173,
-    "passed": 7906,
+    "total_test_executions": 8048,
+    "passed": 7781,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -188,7 +188,7 @@
           "run": {
             "run_id": 51577924586,
             "head_sha": "a559611b89737eca8a83d7f41dc4e5393618d6dc",
-            "exact_sha": true,
+            "exact_sha": false,
             "created_at": "2026-12-24T11:43:52Z",
             "url": "https://github.com/blvxx/portfolio/actions/runs/51577924586",
             "conclusion": "success"
@@ -979,32 +979,32 @@
           "target_id": "fluxus-ci",
           "status": "available",
           "run": {
-            "run_id": 51599092120,
-            "head_sha": "de8fe415b9da6a8f4ad48dae5304632d9a287c17",
+            "run_id": 51648088375,
+            "head_sha": "e96f92904965e08102b672ab13a6eab14df46dd4",
             "exact_sha": true,
-            "created_at": "2026-12-24T13:54:43Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51599092120",
-            "conclusion": "success"
+            "created_at": "2026-12-24T18:55:54Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51648088375",
+            "conclusion": "failure"
           },
-          "artifact_count": 7,
+          "artifact_count": 6,
           "oversized_artifacts": 0,
-          "download_attempts": 7,
-          "downloaded_artifacts": 7,
+          "download_attempts": 6,
+          "downloaded_artifacts": 6,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 6,
+          "parsed_artifacts": 5,
           "parse_warnings": 0,
           "report_files": [
             "fluxus-lima-junit.xml"
           ],
           "metrics": {
-            "total": 1800,
-            "passed": 1800,
+            "total": 1675,
+            "passed": 1675,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
             "flaky": 0,
-            "unique_test_cases": 300,
+            "unique_test_cases": 335,
             "frameworks": [
               "junit"
             ]
