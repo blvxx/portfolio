@@ -29,6 +29,7 @@ interface CaseStudy {
   demo?: string;
   evidence: Proof[];
   illustration: string;
+  cover?: { src: string; alt: Localized };
   featured?: boolean;
   screenshots?: { src: string; alt: Localized; caption: Localized }[];
 }
@@ -87,13 +88,10 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-fluxus.svg',
-    screenshots: [
-      {
-        src: portfolioImages.caseStudies.fluxus,
-        alt: { ru: 'Иллюстрация к кейсу Fluxus Lima: качество товарного каталога.', en: 'Fluxus Lima project visual: product catalog quality.' },
-        caption: { ru: 'Fluxus Lima · DATA QUALITY', en: 'Fluxus Lima · DATA QUALITY' },
-      },
-    ],
+    cover: {
+      src: portfolioImages.caseStudies.fluxus,
+      alt: { ru: 'Обложка кейса Fluxus Lima: качество товарного каталога.', en: 'Fluxus Lima case cover: product catalog quality.' },
+    },
     featured: true,
   },
   {
@@ -149,13 +147,10 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-hookstorm.svg',
-    screenshots: [
-      {
-        src: portfolioImages.caseStudies.hookstorm,
-        alt: { ru: 'Иллюстрация к кейсу HookStorm: надёжность webhook-интеграций.', en: 'HookStorm project visual: webhook integration reliability.' },
-        caption: { ru: 'HookStorm · WEBHOOK RELIABILITY', en: 'HookStorm · WEBHOOK RELIABILITY' },
-      },
-    ],
+    cover: {
+      src: portfolioImages.caseStudies.hookstorm,
+      alt: { ru: 'Обложка кейса HookStorm: надёжность webhook-интеграций.', en: 'HookStorm case cover: webhook integration reliability.' },
+    },
     featured: true,
   },
   {
@@ -205,13 +200,10 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-analytics.svg',
-    screenshots: [
-      {
-        src: portfolioImages.caseStudies.rxb,
-        alt: { ru: 'Иллюстрация к прототипу RXB: анализ финансовых отчётов.', en: 'RXB prototype visual: financial report review.' },
-        caption: { ru: 'RXB · FINANCIAL REVIEW', en: 'RXB · FINANCIAL REVIEW' },
-      },
-    ],
+    cover: {
+      src: portfolioImages.caseStudies.rxb,
+      alt: { ru: 'Обложка прототипа RXB: анализ финансовых отчётов.', en: 'RXB prototype cover: financial report review.' },
+    },
     featured: true,
   },
   {
@@ -267,12 +259,11 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-incident.svg',
+    cover: {
+      src: portfolioImages.caseStudies.qa,
+      alt: { ru: 'Обложка кейса QA Engineering Labs: API, E2E и интеграционные проверки.', en: 'QA Engineering Labs case cover: API, E2E and integration testing.' },
+    },
     screenshots: [
-      {
-        src: portfolioImages.caseStudies.qa,
-        alt: { ru: 'Иллюстрация к набору QA Engineering Labs: API, E2E и интеграционные проверки.', en: 'QA Engineering Labs project visual: API, E2E and integration testing.' },
-        caption: { ru: 'QA Engineering Labs · INTEGRATION QA', en: 'QA Engineering Labs · INTEGRATION QA' },
-      },
       {
         src: 'https://raw.githubusercontent.com/blvxx/qa-engineering-labs/main/fintech-qa-platform/docs/screenshots/payment-ui.png',
         alt: { ru: 'Скриншот интерфейса FinTech QA demo', en: 'Screenshot of the FinTech QA demo interface' },
@@ -497,7 +488,7 @@ const labels = {
     source: 'Исходный код',
     demo: 'Демо / walkthrough',
     all: 'Все проекты',
-    screenshots: 'Иллюстрации и скриншоты проекта',
+    screenshots: 'Скриншоты демо',
     featured: 'Флагманский кейс',
   },
   en: {
@@ -514,7 +505,7 @@ const labels = {
     source: 'Source code',
     demo: 'Demo / walkthrough',
     all: 'All projects',
-    screenshots: 'Project visuals and demo screenshots',
+    screenshots: 'Demo screenshots',
     featured: 'Featured case',
   },
 };
@@ -534,20 +525,29 @@ function ArchitectureFlow({ steps, language }: { steps: Localized[]; language: L
 
 function CaseCard({ item, language, isFeatured }: { item: CaseStudy; language: Language; isFeatured: boolean }) {
   const copy = labels[language];
+  const header = (
+    <div className={'case-study-header' + (item.cover ? ' case-study-cover-header' : '')}>
+      <div className="case-study-title-group">
+        <span className="case-study-number">{item.number}</span>
+        <div>
+          <p className="case-study-category">{item.category}</p>
+          <h3 className="case-study-title">{item.name}</h3>
+          <span className="case-study-status">{item.status[language]}</span>
+        </div>
+      </div>
+      <img className="case-study-illustration" src={item.illustration} alt="" loading="lazy" decoding="async" />
+    </div>
+  );
 
   return (
     <article id={item.id} className={'case-study-card card' + (isFeatured ? ' case-study-featured' : ' case-study-supporting')}>
-      <div className="case-study-header">
-        <div className="case-study-title-group">
-          <span className="case-study-number">{item.number}</span>
-          <div>
-            <p className="case-study-category">{item.category}</p>
-            <h3 className="case-study-title">{item.name}</h3>
-            <span className="case-study-status">{item.status[language]}</span>
-          </div>
+      {item.cover ? (
+        <div className="case-study-cover">
+          <img className="case-study-cover-image" src={item.cover.src} alt={item.cover.alt[language]} loading="lazy" decoding="async" />
+          <div className="case-study-cover-shade" aria-hidden="true" />
+          {header}
         </div>
-        <img className="case-study-illustration" src={item.illustration} alt="" loading="lazy" decoding="async" />
-      </div>
+      ) : header}
 
       <p className="case-study-summary">{item.summary[language]}</p>
 
