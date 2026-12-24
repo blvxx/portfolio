@@ -19,4 +19,10 @@ export const portfolioImages = {
     qa: publicImage('images/services/service-qa.webp'),
     support: publicImage('images/services/service-support.webp'),
   },
+  caseStudyEvidence: {
+    hookstormReport: publicImage('images/case-studies/evidence/hookstorm-cli-report.webp'),
+    fluxusPlaywrightReport: publicImage('images/case-studies/evidence/fluxus-playwright-report.webp'),
+    rxbUploadUi: publicImage('images/case-studies/evidence/rxb-upload-ui.webp'),
+    qaPaymentUi: publicImage('images/case-studies/evidence/qa-payment-ui.webp'),
+  },
 } as const;

@@ -30,9 +30,12 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 - Original PNG masters belong in `source-assets/png-originals/`; this directory is not copied into `dist/` or GitHub Pages.
 - `src/assets/portfolio-images.ts` is the canonical URL registry for React image usage. It must use `import.meta.env.BASE_URL` so paths work under the GitHub Pages `/portfolio/` base.
 - Keep the hero image eager and high priority; keep supporting imagery lazy-loaded. Decorative images use empty alt text only when adjacent text already communicates the same purpose.
-- Keep production WebP files at or below 600 KiB. Use `scripts/optimize_portfolio_images.py` and the dedicated image workflow to regenerate derivatives and the report from archived originals.
+- Keep production WebP files at or below 600 KiB. Use `scripts/optimize_portfolio_images.py` and the dedicated image workflow to regenerate design assets; use `scripts/capture_project_evidence.py` and its pinned-source workflow for genuine project UI and report captures.
 - Moving or adding images requires updates to `docs/ASSET_CATALOG.md`, the source archive, path registry, `scripts/validate_portfolio.py` and the CI production-output check.
 - The root `assets/` directory contains existing shared SVG/static resources used by the build. Do not move them without updating every consumer and `scripts/copy-legacy-pages.mjs`.
+- Project evidence screenshots must come from real application HTML, actual test reports or source-repository captures at pinned commits. Never design or generate mock interface screenshots and describe them as real product evidence.
+- Label synthetic FinTech screens as synthetic. Label RXB's empty upload screen as a UI capture only; never imply that it proves an actual seller report was analysed.
+- Keep client/customer data, credentials and production records out of public evidence. All four public capture sources are pinned and reviewed in `docs/EVIDENCE_CATALOG.md`.
 - Public FinTech QA fixtures and examples must remain synthetic. Never commit client exports, evidence, credentials, tokens, cookies, production logs or customer records to public repositories, Pages, issues or Actions artifacts.
 - Client material is not accepted until the Security Readiness Checklist is verified for the actual workstation and the engagement-specific transfer, storage, access, retention, deletion and incident controls are agreed in writing.
 - Treat the Client Data Handling Runbook as an operational gate, not evidence that a control is configured. Do not mark controls verified without direct evidence.

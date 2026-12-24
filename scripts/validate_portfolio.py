@@ -25,6 +25,10 @@ PORTFOLIO_IMAGE_FILES = (
     "public/images/services/service-data.webp",
     "public/images/services/service-qa.webp",
     "public/images/services/service-support.webp",
+    "public/images/case-studies/evidence/hookstorm-cli-report.webp",
+    "public/images/case-studies/evidence/fluxus-playwright-report.webp",
+    "public/images/case-studies/evidence/rxb-upload-ui.webp",
+    "public/images/case-studies/evidence/qa-payment-ui.webp",
 )
 SOURCE_PNG_BACKUP_FILES = (
     "source-assets/png-originals/hero/hero.png",
@@ -37,6 +41,10 @@ SOURCE_PNG_BACKUP_FILES = (
     "source-assets/png-originals/services/service-data.png",
     "source-assets/png-originals/services/service-qa.png",
     "source-assets/png-originals/services/service-support.png",
+    "source-assets/png-originals/case-studies/evidence/hookstorm-cli-report.png",
+    "source-assets/png-originals/case-studies/evidence/fluxus-playwright-report.png",
+    "source-assets/png-originals/case-studies/evidence/rxb-upload-ui.png",
+    "source-assets/png-originals/case-studies/evidence/qa-payment-ui.png",
 )
 MAX_PORTFOLIO_IMAGE_BYTES = 600 * 1024
 MAX_SOURCE_BACKUP_BYTES = 5 * 1024 * 1024
