@@ -67,8 +67,6 @@ REQUIRED_IDS = {
 }
 
 
-def validate_project_registry(errors: list[str]) -> None:
-
 def validate_portfolio_images(errors: list[str]) -> None:
     """Check that canonical portfolio images exist and fit the per-file size budget."""
     for filename in PORTFOLIO_IMAGE_FILES:
@@ -85,6 +83,7 @@ def validate_portfolio_images(errors: list[str]) -> None:
             )
 
 
+def validate_project_registry(errors: list[str]) -> None:
     path = ROOT / "docs" / "project-registry.json"
     if not path.is_file():
         errors.append("Missing docs/project-registry.json")
