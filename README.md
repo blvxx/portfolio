@@ -79,14 +79,16 @@ GitHub Pages публикует содержимое `dist/` через workflow
 Подробная схема каталогов, границ ответственности и потока публикации: [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md).
 
 - `src/` — React-компоненты и локализованное содержимое главной страницы.
-- `src/assets/portfolio-images.ts` — единый реестр URL изображений с GitHub Pages base path.
-- `public/images/` — изображения сайта, сгруппированные по ролям: `hero/`, `case-studies/`, `services/`.
+- `src/assets/portfolio-images.ts` — единый реестр WebP URL с GitHub Pages base path.
+- `public/images/` — оптимизированные WebP для сайта: `hero/`, `case-studies/`, `services/`.
+- `source-assets/png-originals/` — исходные PNG-мастера; каталог не попадает в production build.
+- `docs/ASSET_OPTIMIZATION_REPORT.md` — размеры, разрешения и фактическая экономия после конвертации.
 - `assets/` — существующие SVG и общие статические ресурсы, сохраняемые текущим build helper.
 - `public/` — favicon, Open Graph image, 404 и изображения, копируемые Vite в `dist/`.
 - `docs/` — аудит, планы, service runbooks, реестр проектов, архитектура и каталог изображений.
 - `scripts/` — проверки, автоматизация, обслуживание реестра и копирование дополнительных страниц.
 - `tests/` — регрессионные тесты Python и PowerShell.
-- `.github/workflows/` — CI, GitHub Pages deployment и read-only registry audit.
+- `.github/workflows/` — CI, GitHub Pages deployment, WebP asset optimization и read-only registry audit.
 - Корневые `integration-qa*.html`, `payment-integration-*.html`, `security-data-handling*.html` — поддерживаемые отдельные страницы услуг, пилота и безопасности.
 
 ## Инженерный процесс

@@ -41,6 +41,19 @@ jobs:
           test -d dist/assets
           test -s dist/404.html
           for image in \
+            images/hero/hero.webp \
+            images/hero/pit.webp \
+            images/case-studies/bay-fluxus.webp \
+            images/case-studies/bay-hookstorm.webp \
+            images/case-studies/bay-qa.webp \
+            images/case-studies/bay-rxb.webp \
+            images/services/service-api.webp \
+            images/services/service-data.webp \
+            images/services/service-qa.webp \
+            images/services/service-support.webp; do
+            test -s "dist/$image"
+          done
+          for image in \
             images/hero/hero.png \
             images/hero/pit.png \
             images/case-studies/bay-fluxus.png \
@@ -51,9 +64,10 @@ jobs:
             images/services/service-data.png \
             images/services/service-qa.png \
             images/services/service-support.png; do
-            test -s "dist/$image"
+            test ! -e "dist/$image"
           done
+          test ! -e dist/source-assets
           for retired in now.html journal.html case-studies.html engineering-map.html ci-status.html website-development.html; do
             test ! -e "dist/$retired"
           done
-          echo "React output is present; retired standalone pages are absent."
+          echo "Optimized WebP output is present; source PNG backups and retired standalone pages are absent from Pages."

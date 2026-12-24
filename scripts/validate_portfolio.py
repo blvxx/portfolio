@@ -15,18 +15,31 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = ("index.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
 PORTFOLIO_IMAGE_FILES = (
-    "public/images/hero/hero.png",
-    "public/images/hero/pit.png",
-    "public/images/case-studies/bay-fluxus.png",
-    "public/images/case-studies/bay-hookstorm.png",
-    "public/images/case-studies/bay-qa.png",
-    "public/images/case-studies/bay-rxb.png",
-    "public/images/services/service-api.png",
-    "public/images/services/service-data.png",
-    "public/images/services/service-qa.png",
-    "public/images/services/service-support.png",
+    "public/images/hero/hero.webp",
+    "public/images/hero/pit.webp",
+    "public/images/case-studies/bay-fluxus.webp",
+    "public/images/case-studies/bay-hookstorm.webp",
+    "public/images/case-studies/bay-qa.webp",
+    "public/images/case-studies/bay-rxb.webp",
+    "public/images/services/service-api.webp",
+    "public/images/services/service-data.webp",
+    "public/images/services/service-qa.webp",
+    "public/images/services/service-support.webp",
 )
-MAX_PORTFOLIO_IMAGE_BYTES = 5 * 1024 * 1024
+SOURCE_PNG_BACKUP_FILES = (
+    "source-assets/png-originals/hero/hero.png",
+    "source-assets/png-originals/hero/pit.png",
+    "source-assets/png-originals/case-studies/bay-fluxus.png",
+    "source-assets/png-originals/case-studies/bay-hookstorm.png",
+    "source-assets/png-originals/case-studies/bay-qa.png",
+    "source-assets/png-originals/case-studies/bay-rxb.png",
+    "source-assets/png-originals/services/service-api.png",
+    "source-assets/png-originals/services/service-data.png",
+    "source-assets/png-originals/services/service-qa.png",
+    "source-assets/png-originals/services/service-support.png",
+)
+MAX_PORTFOLIO_IMAGE_BYTES = 600 * 1024
+MAX_SOURCE_BACKUP_BYTES = 5 * 1024 * 1024
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
     "blvxx/portfolio",
@@ -68,19 +81,46 @@ REQUIRED_IDS = {
 
 
 def validate_portfolio_images(errors: list[str]) -> None:
-    """Check that canonical portfolio images exist and fit the per-file size budget."""
+    """Verify optimized public WebP assets and the archived lossless PNG sources."""
     for filename in PORTFOLIO_IMAGE_FILES:
         path = ROOT / filename
         if not path.is_file():
-            errors.append(f"Missing portfolio image: {filename}")
+            errors.append(f"Missing optimized portfolio image: {filename}")
             continue
         size = path.stat().st_size
         if size <= 0:
             errors.append(f"Portfolio image is empty: {filename}")
         elif size > MAX_PORTFOLIO_IMAGE_BYTES:
             errors.append(
-                f"Portfolio image exceeds 5 MiB: {filename} ({size / 1024 / 1024:.2f} MiB)"
+                f"Portfolio WebP exceeds 600 KiB: {filename} ({size / 1024:.0f} KiB)"
             )
+        else:
+            with path.open("rb") as image_file:
+                signature = image_file.read(12)
+            if signature[:4] != b"RIFF" or signature[8:12] != b"WEBP":
+                errors.append(f"Portfolio image is not a valid WebP file: {filename}")
+
+    for filename in SOURCE_PNG_BACKUP_FILES:
+        path = ROOT / filename
+        if not path.is_file():
+            errors.append(f"Missing original PNG backup: {filename}")
+            continue
+        size = path.stat().st_size
+        if size <= 0 or size > MAX_SOURCE_BACKUP_BYTES:
+            errors.append(f"Original PNG backup has an invalid size: {filename}")
+            continue
+        with path.open("rb") as image_file:
+            signature = image_file.read(8)
+        if signature != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"Original image backup is not a valid PNG: {filename}")
+
+    public_images = ROOT / "public" / "images"
+    leftover_pngs = sorted(path.relative_to(ROOT).as_posix() for path in public_images.rglob("*.png"))
+    if leftover_pngs:
+        errors.append(
+            "Unoptimized PNG files remain in the public image directory: "
+            + ", ".join(leftover_pngs)
+        )
 
 
 def validate_project_registry(errors: list[str]) -> None:

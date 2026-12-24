@@ -6,7 +6,7 @@ on:
     paths:
       - "scripts/optimize_portfolio_images.py"
       - ".github/workflows/optimize-portfolio-images.yml"
-      - "public/images/**/*.png"
+      - "source-assets/png-originals/**/*.png"
   workflow_dispatch:
 
 permissions:
@@ -46,5 +46,5 @@ jobs:
             echo "All WebP derivatives are already up to date."
             exit 0
           fi
-          git commit -m "build(assets): generate optimized WebP images [skip ci]"
+          git commit -m "build(assets): refresh optimized WebP images [skip ci]"
           git push origin HEAD:main
