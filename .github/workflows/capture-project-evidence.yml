@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: capture-project-evidence
   cancel-in-progress: true
 
 jobs:
