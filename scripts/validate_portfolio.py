@@ -454,7 +454,7 @@ REACT_ANCHORS = {
 
 REACT_REQUIRED_MARKERS = {
     "src/App.tsx": ("<Header", "<Hero", "<Projects", "<CaseStudies", "<EngineeringMap", "<CiEvidence", "<Services", "<About", "<Contact", "<Footer"),
-    "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "hero-photo-frame", "images.pexels.com", 'href="#projects"'),
+    "src/components/Hero.tsx": ('id="focus"', "HERO_PHOTO", "hero-photo-frame", "portfolioImages.hero", 'href="#projects"'),
     "src/components/Projects.tsx": ('id="projects"', "Fluxus Lima", "QA Engineering Labs", "HookStorm", "caseStudyId"),
     "src/components/CaseStudies.tsx": ('id="case-studies"', "fluxus", "hookstorm", "QA Engineering Labs", "smartstock", "wbops", "backend", "support"),
     "src/components/EngineeringMap.tsx": ('id="engineering-map"', "FastAPI", "Playwright", "PostgreSQL"),
