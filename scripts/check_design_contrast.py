@@ -82,12 +82,19 @@ def main() -> int:
     for step, background, label in (
         (600, "#FFFFFF", "light CI/domain brand label on card"),
         (300, palettes["dark"]["surface"], "dark CI/domain brand label on card"),
-        (600, "#F4F0FF", "light Engineering Map principle label on tinted surface"),
     ):
         if step not in brand:
             errors.append(f"Tailwind brand palette is missing step {step}")
             continue
         check_pair(errors, label, brand[step], background)
+
+    # Engineering Map uses the stronger semantic accent token on its tinted panel.
+    check_pair(
+        errors,
+        "light Engineering Map principle label on tinted surface",
+        palettes["light"]["accent-strong"],
+        "#F4F0FF",
+    )
 
     for step, foreground, label in (
         (500, "#090B12", "dark primary button text"),
