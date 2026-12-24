@@ -93,6 +93,27 @@
 }
 
 @layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(calc(-100% - 1rem));
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
   .wrap {
     @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
@@ -1145,8 +1166,8 @@
 
   .theme-toggle {
     display: inline-grid;
-    width: 2.55rem;
-    height: 2.55rem;
+    width: 2.75rem;
+    height: 2.75rem;
     place-items: center;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -1829,6 +1850,7 @@
   }
 
   .project-filter {
+    min-height: 2.75rem;
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 0.45rem 0.75rem;

@@ -74,7 +74,7 @@ Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and
 - Active controls use `--on-accent` instead of assuming white text works on violet in both themes.
 - Keep visible keyboard focus with a 2 px `--accent-strong` outline.
 - Keep the hero image meaningful with localized alt text. Decorative SVG overlays are hidden from assistive technology.
-- Keep mobile navigation controls touch-friendly and the hero composition stacked on narrow screens.
+- Keep interactive targets at least 44 px where practical, including language/theme controls and project filters. Provide a visible-on-focus “skip to content” link and keep the hero composition stacked on narrow screens.
 - Avoid invented speed, horsepower, lap-time, uptime, or test-result counters. Use real project evidence only.
 - Portfolio-owned raster assets live in `public/images/`; their canonical runtime paths are centralized in `src/assets/portfolio-images.ts`. See `docs/ASSET_CATALOG.md` for ownership, usage and size rules.
 

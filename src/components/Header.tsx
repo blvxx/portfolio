@@ -80,7 +80,7 @@ export default function Header({ lang, setLang, t }: HeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={() => setLang(lang === 'ru' ? 'en' : 'ru')}
-            className="flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="min-h-11 flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             aria-label={lang === 'ru' ? 'Switch language to English' : 'Переключить язык на русский'}
           >
             <Languages className="h-3.5 w-3.5" />

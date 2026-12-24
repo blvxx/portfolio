@@ -15,8 +15,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <a className="skip-link" href="#main-content">
+        {lang === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}
+      </a>
       <Header lang={lang} setLang={setLang} t={t} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero t={t} />
         <Projects t={t} lang={lang} />
         <Services t={t} />
