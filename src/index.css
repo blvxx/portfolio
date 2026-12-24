@@ -1799,8 +1799,30 @@
     display: flex;
     height: 100%;
     flex-direction: column;
+    overflow: hidden;
     padding: 1.35rem;
     border-radius: 1.25rem;
+  }
+
+  .service-offer-visual {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin: -1.35rem -1.35rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-alt);
+  }
+
+  .service-offer-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .service-offer-card:hover .service-offer-visual img {
+    transform: scale(1.025);
   }
 
   .service-offer-featured {
@@ -1918,13 +1940,44 @@
   }
 
   .service-process {
+    position: relative;
+    isolation: isolate;
     display: grid;
     gap: 1.5rem;
+    overflow: hidden;
     margin-top: 2rem;
     border: 1px solid var(--line);
     border-radius: 1.35rem;
     padding: clamp(1.2rem, 3vw, 2rem);
     background: color-mix(in srgb, var(--surface) 82%, transparent);
+  }
+
+  .service-process-backdrop {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .service-process-backdrop img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.24;
+  }
+
+  .service-process-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--surface) 82%, transparent));
+  }
+
+  .service-process > :not(.service-process-backdrop) {
+    position: relative;
+    z-index: 1;
   }
 
   .service-process-heading h3 {

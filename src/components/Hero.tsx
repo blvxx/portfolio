@@ -1,11 +1,11 @@
 import { Activity, ArrowRight, Github, Terminal } from 'lucide-react';
+import { portfolioImages } from '../assets/portfolio-images';
 
 interface HeroProps {
   t: (key: string) => string;
 }
 
-const HERO_PHOTO =
-  'https://images.pexels.com/photos/15646673/pexels-photo-15646673.jpeg?auto=compress&cs=tinysrgb&w=1800';
+const HERO_PHOTO = portfolioImages.hero;
 
 export default function Hero({ t }: HeroProps) {
   return (
@@ -115,14 +115,7 @@ export default function Hero({ t }: HeroProps) {
               <span>
                 {t('hero.photoLabel')}
                 <strong>Build · Probe · Verify</strong>
-                <a
-                  className="hero-photo-credit"
-                  href="https://www.pexels.com/photo/nissan-silvia-s14-on-drifting-on-a-track-15646673/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Photo: Jvxhn Visuals / Pexels
-                </a>
+                <span className="hero-photo-credit">BLVXX / PERFORMANCE LAB</span>
               </span>
               <span className="hero-photo-signature">
                 <Terminal className="h-4 w-4 text-[#B8F05B]" />

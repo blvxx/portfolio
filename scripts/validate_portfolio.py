@@ -14,6 +14,19 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = ("index.html", "integration-qa.html", "integration-qa-ru.html", "payment-integration-checklist.html", "payment-integration-checklist-ru.html", "security-data-handling.html", "security-data-handling-ru.html")
 SVG_FILES = ("docs/engineering-system-map.svg",)
+PORTFOLIO_IMAGE_FILES = (
+    "public/images/hero/hero.png",
+    "public/images/hero/pit.png",
+    "public/images/case-studies/bay-fluxus.png",
+    "public/images/case-studies/bay-hookstorm.png",
+    "public/images/case-studies/bay-qa.png",
+    "public/images/case-studies/bay-rxb.png",
+    "public/images/services/service-api.png",
+    "public/images/services/service-data.png",
+    "public/images/services/service-qa.png",
+    "public/images/services/service-support.png",
+)
+MAX_PORTFOLIO_IMAGE_BYTES = 5 * 1024 * 1024
 EXPECTED_PUBLIC_REPOSITORIES = {
     "blvxx/HookStorm",
     "blvxx/portfolio",
@@ -55,6 +68,23 @@ REQUIRED_IDS = {
 
 
 def validate_project_registry(errors: list[str]) -> None:
+
+def validate_portfolio_images(errors: list[str]) -> None:
+    """Check that canonical portfolio images exist and fit the per-file size budget."""
+    for filename in PORTFOLIO_IMAGE_FILES:
+        path = ROOT / filename
+        if not path.is_file():
+            errors.append(f"Missing portfolio image: {filename}")
+            continue
+        size = path.stat().st_size
+        if size <= 0:
+            errors.append(f"Portfolio image is empty: {filename}")
+        elif size > MAX_PORTFOLIO_IMAGE_BYTES:
+            errors.append(
+                f"Portfolio image exceeds 5 MiB: {filename} ({size / 1024 / 1024:.2f} MiB)"
+            )
+
+
     path = ROOT / "docs" / "project-registry.json"
     if not path.is_file():
         errors.append("Missing docs/project-registry.json")
@@ -465,6 +495,7 @@ def main() -> int:
     errors: list[str] = []
     pages: dict[str, PageParser] = {}
     validate_project_registry(errors)
+    validate_portfolio_images(errors)
     validate_ci_status_snapshot(errors)
     validate_ci_test_metrics_snapshot(errors)
     validate_react_source(errors)
@@ -605,7 +636,7 @@ def main() -> int:
 
     total_ids = sum(len(parser.ids) for parser in pages.values())
     total_links = sum(len(parser.links) for parser in pages.values())
-    print(f"OK: {len(pages)} HTML pages, {total_ids} IDs, {total_links} local/external links; metadata, anchors and sitemap validated.")
+    print(f"OK: {len(pages)} HTML pages, {total_ids} IDs, {total_links} local/external links; metadata, anchors, sitemap and {len(PORTFOLIO_IMAGE_FILES)} portfolio images validated.")
     return 0
 
 

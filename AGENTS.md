@@ -24,6 +24,14 @@ Read README.md, docs/REPOSITORY_OPERATING_SYSTEM.md, docs/REMEDIATION_BACKLOG.md
 - Keep project maturity and limitations honest. A synthetic dataset, local MVP or manual test-design document is not a production deployment.
 
 ## Client data boundary
+
+## Static asset organization
+- Site-owned raster images belong in `public/images/`, grouped by role (`hero/`, `case-studies/`, `services/`). Do not leave standalone PNG/JPG/WebP files at the repository root.
+- `src/assets/portfolio-images.ts` is the canonical URL registry for React image usage. It must use `import.meta.env.BASE_URL` so paths work under the GitHub Pages `/portfolio/` base.
+- Keep the hero image eager and high priority; keep supporting imagery lazy-loaded. Decorative images use empty alt text only when adjacent text already communicates the same purpose.
+- Keep each raster file at or below 5 MiB. Prefer optimized WebP for future replacements.
+- Moving or adding images requires updates to `docs/ASSET_CATALOG.md`, the path registry, `scripts/validate_portfolio.py` and the CI production-output check.
+- The root `assets/` directory contains existing shared SVG/static resources used by the build. Do not move them without updating every consumer and `scripts/copy-legacy-pages.mjs`.
 - Public FinTech QA fixtures and examples must remain synthetic. Never commit client exports, evidence, credentials, tokens, cookies, production logs or customer records to public repositories, Pages, issues or Actions artifacts.
 - Client material is not accepted until the Security Readiness Checklist is verified for the actual workstation and the engagement-specific transfer, storage, access, retention, deletion and incident controls are agreed in writing.
 - Treat the Client Data Handling Runbook as an operational gate, not evidence that a control is configured. Do not mark controls verified without direct evidence.

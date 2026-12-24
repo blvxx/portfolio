@@ -9,7 +9,7 @@
 
 ## Локальная разработка сайта
 
-Главная страница — React + TypeScript + Vite, визуальная система BLVXX PERFORMANCE LAB / Midnight Circuit. Тёмная тема Midnight Circuit включена по умолчанию; светлая Fuji Pitlane доступна переключателем. Визуальный язык использует Space Grotesk, DM Sans, IBM Plex Mono, графитовые поверхности, фиолетовый инженерный акцент и небольшие лаймовые сигналы. React-приложение собирается в `dist/`; дополнительно копируются только актуальные страницы услуг, чек-листы, материалы по безопасности, документы, изображения и sitemap. Устаревшие самостоятельные страницы старого портфолио больше не публикуются.
+Главная страница — React + TypeScript + Vite, визуальная система BLVXX PERFORMANCE LAB / Midnight Circuit. Тёмная тема Midnight Circuit включена по умолчанию; светлая Fuji Pitlane доступна переключателем. Визуальный язык использует Space Grotesk, DM Sans, IBM Plex Mono, графитовые поверхности, фиолетовый инженерный акцент и небольшие лаймовые сигналы. React-приложение собирается в `dist/`; Vite копирует `public/` (включая `public/images/`), а отдельный build helper добавляет поддерживаемые страницы услуг, чек-листы, материалы по безопасности, общие статические ресурсы, документы и sitemap. Устаревшие самостоятельные страницы старого портфолио больше не публикуются.
 
 ```bash
 npm ci
@@ -74,14 +74,20 @@ GitHub Pages публикует содержимое `dist/` через workflow
 
 [Web Development & SMM Services](https://blvxx.github.io/Web-Development-Services/) — отдельная клиентская витрина сайтов, редизайна, доработок и digital-услуг; не смешивается с инженерной лабораторией.
 
-## Структура репозитория
+## Карта репозитория
 
-- `src/` — React-компоненты главной страницы, проекты, Case Studies, Engineering Map, CI Evidence, Services, About и Contact.
-- `public/` — favicon, Open Graph image и фирменная страница 404.
-- `integration-qa.html` / `integration-qa-ru.html` — клиентская страница Payment Integration Assurance на английском и русском.
-- `payment-integration-checklist.html` / `payment-integration-checklist-ru.html` — чек-листы релизной проверки платёжной интеграции.
-- `security-data-handling.html` / `security-data-handling-ru.html` — правила обработки данных, доступа, передачи и удаления.
-- `docs/` — аудит, планы, service runbooks, реестр проектов и инженерная документация.
+Подробная схема каталогов, границ ответственности и потока публикации: [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md).
+
+- `src/` — React-компоненты и локализованное содержимое главной страницы.
+- `src/assets/portfolio-images.ts` — единый реестр URL изображений с GitHub Pages base path.
+- `public/images/` — изображения сайта, сгруппированные по ролям: `hero/`, `case-studies/`, `services/`.
+- `assets/` — существующие SVG и общие статические ресурсы, сохраняемые текущим build helper.
+- `public/` — favicon, Open Graph image, 404 и изображения, копируемые Vite в `dist/`.
+- `docs/` — аудит, планы, service runbooks, реестр проектов, архитектура и каталог изображений.
+- `scripts/` — проверки, автоматизация, обслуживание реестра и копирование дополнительных страниц.
+- `tests/` — регрессионные тесты Python и PowerShell.
+- `.github/workflows/` — CI, GitHub Pages deployment и read-only registry audit.
+- Корневые `integration-qa*.html`, `payment-integration-*.html`, `security-data-handling*.html` — поддерживаемые отдельные страницы услуг, пилота и безопасности.
 
 ## Инженерный процесс
 

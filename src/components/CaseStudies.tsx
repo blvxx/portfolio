@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, Play, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { Reveal } from './Projects';
+import { portfolioImages } from '../assets/portfolio-images';
 
 type Language = 'ru' | 'en';
 type Localized = Record<Language, string>;
@@ -86,6 +87,13 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-fluxus.svg',
+    screenshots: [
+      {
+        src: portfolioImages.caseStudies.fluxus,
+        alt: { ru: 'Иллюстрация к кейсу Fluxus Lima: качество товарного каталога.', en: 'Fluxus Lima project visual: product catalog quality.' },
+        caption: { ru: 'Fluxus Lima · DATA QUALITY', en: 'Fluxus Lima · DATA QUALITY' },
+      },
+    ],
     featured: true,
   },
   {
@@ -141,6 +149,13 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-hookstorm.svg',
+    screenshots: [
+      {
+        src: portfolioImages.caseStudies.hookstorm,
+        alt: { ru: 'Иллюстрация к кейсу HookStorm: надёжность webhook-интеграций.', en: 'HookStorm project visual: webhook integration reliability.' },
+        caption: { ru: 'HookStorm · WEBHOOK RELIABILITY', en: 'HookStorm · WEBHOOK RELIABILITY' },
+      },
+    ],
     featured: true,
   },
   {
@@ -190,6 +205,13 @@ const caseStudies: CaseStudy[] = [
       },
     ],
     illustration: '/portfolio/assets/project-analytics.svg',
+    screenshots: [
+      {
+        src: portfolioImages.caseStudies.rxb,
+        alt: { ru: 'Иллюстрация к прототипу RXB: анализ финансовых отчётов.', en: 'RXB prototype visual: financial report review.' },
+        caption: { ru: 'RXB · FINANCIAL REVIEW', en: 'RXB · FINANCIAL REVIEW' },
+      },
+    ],
     featured: true,
   },
   {
@@ -246,6 +268,11 @@ const caseStudies: CaseStudy[] = [
     ],
     illustration: '/portfolio/assets/project-incident.svg',
     screenshots: [
+      {
+        src: portfolioImages.caseStudies.qa,
+        alt: { ru: 'Иллюстрация к набору QA Engineering Labs: API, E2E и интеграционные проверки.', en: 'QA Engineering Labs project visual: API, E2E and integration testing.' },
+        caption: { ru: 'QA Engineering Labs · INTEGRATION QA', en: 'QA Engineering Labs · INTEGRATION QA' },
+      },
       {
         src: 'https://raw.githubusercontent.com/blvxx/qa-engineering-labs/main/fintech-qa-platform/docs/screenshots/payment-ui.png',
         alt: { ru: 'Скриншот интерфейса FinTech QA demo', en: 'Screenshot of the FinTech QA demo interface' },
@@ -470,7 +497,7 @@ const labels = {
     source: 'Исходный код',
     demo: 'Демо / walkthrough',
     all: 'Все проекты',
-    screenshots: 'Фрагменты реальной демонстрации',
+    screenshots: 'Иллюстрации и скриншоты проекта',
     featured: 'Флагманский кейс',
   },
   en: {
@@ -487,7 +514,7 @@ const labels = {
     source: 'Source code',
     demo: 'Demo / walkthrough',
     all: 'All projects',
-    screenshots: 'Real demo screenshots',
+    screenshots: 'Project visuals and demo screenshots',
     featured: 'Featured case',
   },
 };

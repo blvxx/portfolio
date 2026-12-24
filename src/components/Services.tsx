@@ -1,5 +1,6 @@
 import { ArrowUpRight, Code2, Database, Network, ShieldCheck } from 'lucide-react';
 import { Reveal } from './Projects';
+import { portfolioImages } from '../assets/portfolio-images';
 
 interface ServicesProps {
   t: (key: string) => string;
@@ -13,6 +14,7 @@ const services = [
     text: 'services.backendText',
     deliverable: 'services.backendDeliverable',
     tags: ['Python', 'FastAPI', 'REST API'],
+    image: portfolioImages.services.api,
   },
   {
     number: '02',
@@ -21,6 +23,7 @@ const services = [
     text: 'services.qaText',
     deliverable: 'services.qaDeliverable',
     tags: ['pytest', 'Playwright', 'Postman', 'Webhooks'],
+    image: portfolioImages.services.qa,
     featured: true,
   },
   {
@@ -30,6 +33,7 @@ const services = [
     text: 'services.dataText',
     deliverable: 'services.dataDeliverable',
     tags: ['CSV / XLSX', 'SQL', 'PostgreSQL'],
+    image: portfolioImages.services.data,
   },
   {
     number: '04',
@@ -38,6 +42,7 @@ const services = [
     text: 'services.supportText',
     deliverable: 'services.supportDeliverable',
     tags: ['Linux', 'Windows', 'Logs', 'SQL'],
+    image: portfolioImages.services.support,
   },
 ];
 
@@ -69,9 +74,12 @@ export default function Services({ t }: ServicesProps) {
         </Reveal>
 
         <div className="services-offer-grid mt-10">
-          {services.map(({ number, icon: Icon, title, text, deliverable, tags, featured }) => (
+          {services.map(({ number, icon: Icon, title, text, deliverable, tags, featured, image }) => (
             <Reveal key={title}>
               <article className={'service-offer-card card card-hover' + (featured ? ' service-offer-featured' : '')}>
+                <div className="service-offer-visual">
+                  <img src={image} alt="" loading="lazy" decoding="async" />
+                </div>
                 <div className="service-offer-topline">
                   <span className="service-offer-icon"><Icon className="h-5 w-5" /></span>
                   <span className="service-offer-number">{number} / 04</span>
@@ -97,6 +105,9 @@ export default function Services({ t }: ServicesProps) {
 
         <Reveal>
           <div className="service-process">
+            <div className="service-process-backdrop" aria-hidden="true">
+              <img src={portfolioImages.pit} alt="" loading="lazy" decoding="async" />
+            </div>
             <div className="service-process-heading">
               <p className="kicker">{t('services.processKicker')}</p>
               <h3>{t('services.processTitle')}</h3>

@@ -40,6 +40,19 @@ jobs:
           test -s dist/index.html
           test -d dist/assets
           test -s dist/404.html
+          for image in \
+            images/hero/hero.png \
+            images/hero/pit.png \
+            images/case-studies/bay-fluxus.png \
+            images/case-studies/bay-hookstorm.png \
+            images/case-studies/bay-qa.png \
+            images/case-studies/bay-rxb.png \
+            images/services/service-api.png \
+            images/services/service-data.png \
+            images/services/service-qa.png \
+            images/services/service-support.png; do
+            test -s "dist/$image"
+          done
           for retired in now.html journal.html case-studies.html engineering-map.html ci-status.html website-development.html; do
             test ! -e "dist/$retired"
           done

@@ -40,7 +40,9 @@ Use large, condensed-feeling display hierarchy for headlines and compact upperca
 
 ## Visual motifs
 
-- Hero: Japanese drift-car photography with restrained violet shadow treatment, a route/checkpoint overlay, and a small engineering readout.
+- Hero: locally hosted Japanese drift-car artwork with restrained violet shadow treatment, a route/checkpoint overlay, and a small engineering readout.
+- Case Studies: one locally hosted project visual per flagship case; label artwork as a project visual unless it is a verified application screenshot.
+- Services: consistent category imagery for Backend/API, QA, Data and Support offers; the process panel uses a low-contrast pit-lane backdrop.
 - Navigation: compact brand lockup, translucent sticky surface, clear active/hover states, and a persistent language/theme control.
 - Sections: numbered engineering sections, thin technical separators, subtle grid texture, and consistent card surfaces.
 - Projects: racing-number-like sequence and status labels, but real names, scope, maturity, and repository evidence remain explicit.
@@ -58,6 +60,7 @@ Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and
 - `.btn-primary` / `.btn-ghost`: consistent action hierarchy.
 - `.brand-lockup`: BX mark and blvxx Performance Lab wordmark.
 - `.hero-section` / `.hero-photo-frame`: responsive hero composition.
+- `src/assets/portfolio-images.ts`: canonical GitHub Pages-safe image URLs for the hero, case studies and services.
 - `.reveal`: low-amplitude scroll reveal.
 
 ## Motion, accessibility, and performance
@@ -67,7 +70,7 @@ Shared CSS tokens are defined in `src/index.css`; the Tailwind brand palette and
 - Keep the hero image meaningful with localized alt text. Decorative SVG overlays are hidden from assistive technology.
 - Keep mobile navigation controls touch-friendly and the hero composition stacked on narrow screens.
 - Avoid invented speed, horsepower, lap-time, uptime, or test-result counters. Use real project evidence only.
-- The hero photograph is currently sourced from Pexels. Review its availability/licensing and consider moving an approved optimized copy into `public/` before relying on it permanently.
+- Portfolio-owned raster assets live in `public/images/`; their canonical runtime paths are centralized in `src/assets/portfolio-images.ts`. See `docs/ASSET_CATALOG.md` for ownership, usage and size rules.
 
 ## Content rules
 
