@@ -76,14 +76,14 @@ const caseStudies: CaseStudy[] = [
     evidence: [
       {
         status: 'success',
-        title: { ru: 'CI · passed', en: 'CI · passed' },
-        note: { ru: '22.12.2026 · revision b05481b', en: '22 Dec 2026 · revision b05481b' },
+        title: { ru: 'CI matrix + Windows demo · passed', en: 'CI matrix + Windows demo · passed' },
+        note: { ru: '22.12.2026 · main b05481b · Python 3.11–3.14', en: '22 Dec 2026 · main b05481b · Python 3.11–3.14' },
         href: 'https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078176',
       },
       {
         status: 'success',
-        title: { ru: 'Browser E2E · passed', en: 'Browser E2E · passed' },
-        note: { ru: 'Тот же commit SHA', en: 'Same commit SHA' },
+        title: { ru: 'Chromium Browser E2E · passed', en: 'Chromium Browser E2E · passed' },
+        note: { ru: '22.12.2026 · тот же main SHA b05481b', en: '22 Dec 2026 · same main SHA b05481b' },
         href: 'https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51087078117',
       },
     ],
@@ -135,15 +135,15 @@ const caseStudies: CaseStudy[] = [
     evidence: [
       {
         status: 'success',
-        title: { ru: 'Browser UI tests · passed', en: 'Browser UI tests · passed' },
-        note: { ru: '22.12.2026 · revision b9d6e7a', en: '22 Dec 2026 · revision b9d6e7a' },
-        href: 'https://github.com/blvxx/HookStorm/actions/runs/51123932307',
+        title: { ru: 'Main CI · 792 passed / 44 skipped', en: 'Main CI · 792 passed / 44 skipped' },
+        note: { ru: '22.12.2026 · текущий main b9d6e7a', en: '22 Dec 2026 · current main b9d6e7a' },
+        href: 'https://github.com/blvxx/HookStorm/actions/runs/51123932382',
       },
       {
-        status: 'warning',
-        title: { ru: 'Основной CI · требует исправления', en: 'Primary CI · needs attention' },
-        note: { ru: 'Последний проверенный запуск завершился failure', en: 'Latest reviewed run concluded with failure' },
-        href: 'https://github.com/blvxx/HookStorm/actions/runs/51123932382',
+        status: 'success',
+        title: { ru: 'Browser UI · 9 passed', en: 'Browser UI · 9 passed' },
+        note: { ru: '22.12.2026 · тот же main SHA b9d6e7a', en: '22 Dec 2026 · same main SHA b9d6e7a' },
+        href: 'https://github.com/blvxx/HookStorm/actions/runs/51123932307',
       },
     ],
     illustration: '/portfolio/assets/project-hookstorm.svg',
@@ -194,8 +194,8 @@ const caseStudies: CaseStudy[] = [
     evidence: [
       {
         status: 'success',
-        title: { ru: 'Python quality CI · passed', en: 'Python quality CI · passed' },
-        note: { ru: '21.12.2026 · revision 0779d65', en: '21 Dec 2026 · revision 0779d65' },
+        title: { ru: 'Python 3.11 + 3.12 · 79 passed each', en: 'Python 3.11 + 3.12 · 79 passed each' },
+        note: { ru: '21.12.2026 · main 0779d65 · по 1 warning на job', en: '21 Dec 2026 · main 0779d65 · 1 warning per job' },
         href: 'https://github.com/blvxx/RXB/actions/runs/50864426140',
       },
     ],
@@ -232,7 +232,7 @@ const caseStudies: CaseStudy[] = [
       { ru: 'JUnit / traces / reports', en: 'JUnit / traces / reports' },
     ],
     outputs: [
-      { ru: 'FinTech demo: 39 pytest + 2 UI E2E в проверенном workflow.', en: 'FinTech demo: 39 pytest + 2 UI E2E in the reviewed workflow.' },
+      { ru: 'FinTech demo: 65 pytest passed (1 warning) + 2 UI E2E passed; payment-to-ledger Compose smoke тоже прошёл.', en: 'FinTech demo: 65 pytest passed (1 warning) + 2 UI E2E passed; payment-to-ledger Compose smoke also passed.' },
       { ru: 'Другие отдельные примеры: API Automation 40 deterministic tests, Booking 31, Checkout 24 Playwright, DWH 14 + 1 PostgreSQL integration.', en: 'Other separate examples: API Automation 40 deterministic tests, Booking 31, Checkout 24 Playwright, DWH 14 + 1 PostgreSQL integration.' },
       { ru: 'В репозитории есть реальные скриншоты FinTech UI и Allure report.', en: 'The repository includes actual FinTech UI and Allure report screenshots.' },
     ],
@@ -247,14 +247,14 @@ const caseStudies: CaseStudy[] = [
     evidence: [
       {
         status: 'success',
-        title: { ru: 'FinTech QA · passed', en: 'FinTech QA · passed' },
-        note: { ru: '39 pytest + 2 UI E2E · 21.12.2026', en: '39 pytest + 2 UI E2E · 21 Dec 2026' },
-        href: 'https://github.com/blvxx/qa-engineering-labs/actions/runs/50794165833',
+        title: { ru: 'FinTech QA · 65 pytest + 2 UI E2E', en: 'FinTech QA · 65 pytest + 2 UI E2E' },
+        note: { ru: '21.12.2026 · 1 pytest warning · commit 345e1a9', en: '21 Dec 2026 · 1 pytest warning · commit 345e1a9' },
+        href: 'https://github.com/blvxx/qa-engineering-labs/actions/runs/50808052575',
       },
       {
         status: 'success',
-        title: { ru: 'Inventory integrity · passed', en: 'Inventory integrity · passed' },
-        note: { ru: '22.12.2026 · только структура и пути', en: '22 Dec 2026 · structure and paths only' },
+        title: { ru: 'Inventory integrity · passed on main', en: 'Inventory integrity · passed on main' },
+        note: { ru: '22.12.2026 · текущий main a20ce4e · структура и пути', en: '22 Dec 2026 · current main a20ce4e · structure and paths' },
         href: 'https://github.com/blvxx/qa-engineering-labs/actions/runs/51086983490',
       },
     ],
