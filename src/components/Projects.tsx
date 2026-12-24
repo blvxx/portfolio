@@ -142,7 +142,7 @@ const projects: Project[] = [
       en: 'Isolated test suites and dedicated CI workflows. Repository inventory checks do not replace each lab run.',
     },
     proof: {
-      ru: 'FinTech run: 65 pytest + 2 UI E2E (21.12); inventory integrity на текущем main прошла (22.12).',
+      ru: 'FinTech workflow: 65 тестов pytest + 2 UI E2E (21.12); inventory integrity на текущем main прошла (22.12).',
       en: 'FinTech run: 65 pytest + 2 UI E2E (21 Dec); inventory integrity passed on current main (22 Dec).',
     },
     stack: ['pytest', 'Playwright', 'PostgreSQL', 'GitHub Actions'],

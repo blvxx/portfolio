@@ -16,8 +16,8 @@ const workflows = [
     },
     latest: {
       title: { ru: 'Quality checks · passed', en: 'Quality checks · passed' },
-      note: { ru: '24.12.2026 · main 4033f6e', en: '24 Dec 2026 · main 4033f6e' },
-      href: 'https://github.com/blvxx/portfolio/actions/runs/51570212570',
+      note: { ru: '24.12.2026 · main e2fbafa', en: '24 Dec 2026 · main e2fbafa' },
+      href: 'https://github.com/blvxx/portfolio/actions/runs/51571112512',
     },
   },
   {
