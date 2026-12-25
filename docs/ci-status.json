@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:20:45+00:00",
+  "generated_at": "2026-12-25T14:03:25+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -11,11 +11,10 @@
     "failure": 1
   },
   "verification_counts": {
-    "success": 12,
+    "success": 13,
     "stale": 19,
     "in_progress": 1,
-    "never_run": 6,
-    "failure": 1
+    "never_run": 6
   },
   "repositories": [
     {
@@ -176,7 +175,7 @@
     {
       "repository": "blvxx/portfolio",
       "default_branch": "main",
-      "current_sha": "69a45e0938855179f7152d3ad09e9f4f78995860",
+      "current_sha": "e967a4285b109ac930ed60e873380abfd0beb922",
       "ci_state": "in_progress",
       "verification_targets": [
         {
@@ -215,29 +214,29 @@
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 51738629292,
-            "run_number": 108,
+            "run_id": 51796569368,
+            "run_number": 109,
             "status": "in_progress",
             "conclusion": null,
             "event": "schedule",
-            "head_sha": "69a45e0938855179f7152d3ad09e9f4f78995860",
+            "head_sha": "e967a4285b109ac930ed60e873380abfd0beb922",
             "exact_sha": true,
-            "created_at": "2026-12-25T06:20:21Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51738629292"
+            "created_at": "2026-12-25T14:02:51Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51796569368"
           },
           "last_main_run": {
             "workflow_id": 459423145,
             "workflow_path": ".github/workflows/project-registry.yml",
             "workflow_name": "Public repository health",
-            "run_id": 51738629292,
-            "run_number": 108,
+            "run_id": 51796569368,
+            "run_number": 109,
             "status": "in_progress",
             "conclusion": null,
             "event": "schedule",
-            "head_sha": "69a45e0938855179f7152d3ad09e9f4f78995860",
+            "head_sha": "e967a4285b109ac930ed60e873380abfd0beb922",
             "exact_sha": true,
-            "created_at": "2026-12-25T06:20:21Z",
-            "url": "https://github.com/blvxx/portfolio/actions/runs/51738629292"
+            "created_at": "2026-12-25T14:02:51Z",
+            "url": "https://github.com/blvxx/portfolio/actions/runs/51796569368"
           }
         }
       ],
@@ -1046,7 +1045,7 @@
     {
       "repository": "blvxx/Fluxus-Lima-Excel.CSV",
       "default_branch": "main",
-      "current_sha": "e96f92904965e08102b672ab13a6eab14df46dd4",
+      "current_sha": "ec29f972b855d5bdd89d4f3651dfe552347c6228",
       "ci_state": "failure",
       "verification_targets": [
         {
@@ -1056,34 +1055,34 @@
           "scope": "Python 3.11–3.14 matrix, Linux/Windows/macOS tests and packaging checks.",
           "mode": "every_main_push",
           "purpose": "quality",
-          "state": "failure",
+          "state": "success",
           "current_sha_run": {
             "workflow_id": 435680864,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 51648088375,
-            "run_number": 399,
+            "run_id": 51784856930,
+            "run_number": 450,
             "status": "completed",
-            "conclusion": "failure",
+            "conclusion": "success",
             "event": "push",
-            "head_sha": "e96f92904965e08102b672ab13a6eab14df46dd4",
+            "head_sha": "ec29f972b855d5bdd89d4f3651dfe552347c6228",
             "exact_sha": true,
-            "created_at": "2026-12-24T18:55:54Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51648088375"
+            "created_at": "2026-12-25T12:26:29Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51784856930"
           },
           "last_main_run": {
             "workflow_id": 435680864,
             "workflow_path": ".github/workflows/ci.yml",
             "workflow_name": "CI",
-            "run_id": 51648088375,
-            "run_number": 399,
+            "run_id": 51784856930,
+            "run_number": 450,
             "status": "completed",
-            "conclusion": "failure",
+            "conclusion": "success",
             "event": "push",
-            "head_sha": "e96f92904965e08102b672ab13a6eab14df46dd4",
+            "head_sha": "ec29f972b855d5bdd89d4f3651dfe552347c6228",
             "exact_sha": true,
-            "created_at": "2026-12-24T18:55:54Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51648088375"
+            "created_at": "2026-12-25T12:26:29Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51784856930"
           }
         }
       ],
