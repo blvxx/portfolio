@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T23:02:40+00:00",
-  "source_snapshot_generated_at": "2026-12-25T23:01:51+00:00",
+  "generated_at": "2026-12-26T06:08:48+00:00",
+  "source_snapshot_generated_at": "2026-12-26T06:07:58+00:00",
   "owner": "blvxx",
   "scope": "public_repositories_only",
   "private_repositories_included": false,
@@ -9,8 +9,8 @@
   "target_count": 39,
   "summary": {
     "targets_with_reports": 25,
-    "total_test_executions": 8383,
-    "passed": 8116,
+    "total_test_executions": 8718,
+    "passed": 8451,
     "failed": 0,
     "errors": 0,
     "skipped": 267,
@@ -979,12 +979,12 @@
           "target_id": "fluxus-ci",
           "status": "available",
           "run": {
-            "run_id": 51838569081,
-            "head_sha": "6bbc729549dc89a3543f98aa4493c27b28618bc0",
+            "run_id": 51902701545,
+            "head_sha": "ea3f3c3731ffb1bc4cd5bdcbe7688037f31ca611",
             "exact_sha": true,
-            "created_at": "2026-12-25T19:45:48Z",
-            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51838569081",
-            "conclusion": "failure"
+            "created_at": "2026-12-26T05:25:12Z",
+            "url": "https://github.com/blvxx/Fluxus-Lima-Excel.CSV/actions/runs/51902701545",
+            "conclusion": "success"
           },
           "artifact_count": 7,
           "oversized_artifacts": 0,
@@ -992,14 +992,14 @@
           "downloaded_artifacts": 7,
           "failed_downloads": 0,
           "download_errors": {},
-          "parsed_artifacts": 6,
+          "parsed_artifacts": 7,
           "parse_warnings": 0,
           "report_files": [
             "fluxus-lima-junit.xml"
           ],
           "metrics": {
-            "total": 2010,
-            "passed": 2010,
+            "total": 2345,
+            "passed": 2345,
             "failed": 0,
             "errors": 0,
             "skipped": 0,
